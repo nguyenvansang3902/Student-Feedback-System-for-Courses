@@ -35,7 +35,7 @@ export function AuthShell({
   children: React.ReactNode;
 }>) {
   return (
-    <main className="min-h-screen bg-[#f7faf9]">
+    <main className="min-h-screen bg-app-canvas">
       <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <Brand />

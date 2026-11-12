@@ -46,6 +46,7 @@ const include = {
 } satisfies Prisma.ImprovementPlanInclude;
 type PlanRow = Prisma.ImprovementPlanGetPayload<{ include: typeof include }>;
 const awaitingTeacher = ["CAN_GIAI_TRINH", "CAN_BO_SUNG"] as const;
+const visibleCampaignStatuses = ["DA_CONG_BO", "LUU_TRU"] as const;
 function resource(row: PlanRow): ImprovementResource {
   return {
     teacherId: row.teacherId,
@@ -105,12 +106,7 @@ function scope(actor: AuthActor): Prisma.ImprovementPlanWhereInput {
   const OR: Prisma.ImprovementPlanWhereInput[] = [];
   for (const g of grants) {
     if (g.role === "GIANG_VIEN")
-      OR.push({
-        teacherId: actor.userId,
-        cohort: {
-          section: { teaching: { some: { teacherId: actor.userId } } },
-        },
-      });
+      OR.push(teacherImprovementWhere(actor.userId));
     if (g.role === "TRUONG_BO_MON")
       OR.push({
         cohort: { section: { course: { departmentId: g.departmentId! } } },
@@ -123,6 +119,22 @@ function scope(actor: AuthActor): Prisma.ImprovementPlanWhereInput {
       });
   }
   return { OR };
+}
+function teacherImprovementWhere(userId: string): Prisma.ImprovementPlanWhereInput {
+  return {
+    teacherId: userId,
+    cohort: { section: { teaching: { some: { teacherId: userId } } } },
+  };
+}
+
+export function teacherWorkWhere(userId: string): Prisma.ImprovementPlanWhereInput {
+  return {
+    AND: [
+      teacherImprovementWhere(userId),
+      { cohort: { campaign: { status: { in: [...visibleCampaignStatuses] } } } },
+    ],
+    status: { in: [...awaitingTeacher] },
+  };
 }
 async function officers(
   tx: Prisma.TransactionClient,
@@ -334,7 +346,7 @@ export async function listImprovements(
     const where: Prisma.ImprovementPlanWhereInput = {
       AND: [
         scope(fresh),
-        { cohort: { campaign: { status: { in: ["DA_CONG_BO", "LUU_TRU"] } } } },
+        { cohort: { campaign: { status: { in: [...visibleCampaignStatuses] } } } },
         ...(data.status ? [{ status: data.status }] : []),
       ],
     };

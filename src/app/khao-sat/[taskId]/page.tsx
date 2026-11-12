@@ -1,3 +1,4 @@
+import { AppShell } from "@/components/app-shell/app-shell";
 import { notFound, redirect } from "next/navigation";
 import { StudentSurveyForm } from "@/components/student-surveys/survey-form";
 import { requireStudentSurveyPageActor } from "@/components/student-surveys/page-guard";
@@ -20,11 +21,13 @@ export default async function StudentSurveyPage({
   if (item.status === "DONE") redirect(`/khao-sat/${item.id}/da-nop`);
   const serverTime = new Date().getTime();
   return (
-    <StudentSurveyForm
-      key={item.id}
-      initial={item}
-      userId={actor.userId}
-      serverTime={serverTime}
-    />
+    <AppShell actor={actor} privacy>
+      <StudentSurveyForm
+        key={item.id}
+        initial={item}
+        userId={actor.userId}
+        serverTime={serverTime}
+      />
+    </AppShell>
   );
 }

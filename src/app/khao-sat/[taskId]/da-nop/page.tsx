@@ -1,3 +1,4 @@
+import { AppShell } from "@/components/app-shell/app-shell";
 import { notFound, redirect } from "next/navigation";
 import { StudentSurveyConfirmation } from "@/components/student-surveys/survey-confirmation";
 import { requireStudentSurveyPageActor } from "@/components/student-surveys/page-guard";
@@ -18,5 +19,9 @@ export default async function StudentSurveyConfirmationPage({
     throw error;
   }
   if (item.status !== "DONE") redirect(`/khao-sat/${item.id}`);
-  return <StudentSurveyConfirmation item={item} userId={actor.userId} />;
+  return (
+    <AppShell actor={actor} privacy>
+      <StudentSurveyConfirmation item={item} userId={actor.userId} />
+    </AppShell>
+  );
 }

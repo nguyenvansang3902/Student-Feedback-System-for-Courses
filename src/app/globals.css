@@ -1,10 +1,179 @@
 @import "tailwindcss";
 
+@theme static {
+  --color-app-canvas: #f7faf9;
+  --color-app-surface: #ffffff;
+  --color-app-subtle: #f1f5f9;
+  --color-app-line: #e2e8f0;
+  --color-app-control: #75859b;
+  --color-app-ink: #0f172b;
+  --color-app-text: #334155;
+  --color-app-muted: #475569;
+
+  --color-app-primary-50: #f0fbf9;
+  --color-app-primary-100: #d5f5f0;
+  --color-app-primary-200: #aeeae1;
+  --color-app-primary-300: #7cd8cd;
+  --color-app-primary-400: #46bfb2;
+  --color-app-primary-500: #22a195;
+  --color-app-primary-600: #118277;
+  --color-app-primary-700: #0b706a;
+  --color-app-primary: #005f5a;
+  --color-app-primary-dark: #0b4f4a;
+  --color-app-primary-950: #07322f;
+
+  --color-app-amber-50: #fffbeb;
+  --color-app-amber-soft: #fef3c7;
+  --color-app-amber-400: #fbbf24;
+  --color-app-amber-600: #d97706;
+  --color-app-amber: #92400e;
+  --color-app-amber-950: #451a03;
+  --color-app-success-soft: #dcfce7;
+  --color-app-success: #166534;
+  --color-app-danger-soft: #fee2e2;
+  --color-app-danger: #b91c1c;
+  --color-app-info-soft: #f0f9ff;
+  --color-app-info: #075985;
+  --color-app-focus: #4f46e5;
+  --color-app-academic-soft: #eef2ff;
+  --color-app-academic: #4338ca;
+  --color-app-office-soft: #f5f3ff;
+  --color-app-office: #6d28d9;
+  --color-app-oversight: #1e293b;
+
+  --radius-app-card: 1rem;
+  --radius-app-control: 0.625rem;
+  --shadow-app-card:
+    0 1px 2px rgb(15 23 43 / 5%), 0 6px 18px -12px rgb(15 23 43 / 18%);
+  --shadow-app-raised:
+    0 8px 24px -16px rgb(15 23 43 / 30%), 0 3px 6px -4px rgb(15 23 43 / 12%);
+  --shadow-app-overlay:
+    0 20px 44px -22px rgb(15 23 43 / 32%), 0 6px 18px -12px rgb(15 23 43 / 20%);
+  --ease-app: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --app-z-sticky: 20;
+  --app-z-overlay: 30;
+  --app-motion-fast: 150ms;
+  --app-heading: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam-pro), Arial, Helvetica, sans-serif;
+  --color-app-role: var(--app-role);
+  --color-app-role-soft: var(--app-role-soft);
+  --color-app-role-line: var(--app-role-line);
+}
+
 :root {
   color-scheme: light;
+  --app-role: var(--color-app-primary);
+  --app-role-soft: var(--color-app-primary-50);
+  --app-role-line: var(--color-app-primary);
+}
+
+[data-role-tone="learner"] {
+  --app-role: var(--color-app-primary);
+  --app-role-soft: var(--color-app-primary-50);
+  --app-role-line: var(--color-app-primary);
+}
+
+[data-role-tone="academic"] {
+  --app-role: var(--color-app-academic);
+  --app-role-soft: var(--color-app-academic-soft);
+  --app-role-line: var(--color-app-academic);
+}
+
+[data-role-tone="quality"] {
+  --app-role: var(--color-app-info);
+  --app-role-soft: var(--color-app-info-soft);
+  --app-role-line: var(--color-app-info);
+}
+
+[data-role-tone="office"] {
+  --app-role: var(--color-app-office);
+  --app-role-soft: var(--color-app-office-soft);
+  --app-role-line: var(--color-app-office);
+}
+
+[data-role-tone="oversight"] {
+  --app-role: var(--color-app-oversight);
+  --app-role-soft: var(--color-app-subtle);
+  --app-role-line: var(--color-app-oversight);
 }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+@utility ui-wrap {
+  overflow-wrap: anywhere;
+}
+
+@utility ui-dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--color-app-primary) 10%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 1.5rem 1.5rem;
+}
+
+@layer components {
+  .ui-control {
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid var(--color-app-control);
+    border-radius: var(--radius-app-control);
+    background-color: var(--color-app-surface);
+    padding: 0.625rem 0.875rem;
+    color: var(--color-app-ink);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .ui-control[aria-invalid="true"] {
+    border-color: var(--color-app-danger);
+  }
+
+  .ui-control:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-app-subtle);
+    color: var(--color-app-muted);
+  }
+
+  .ui-focus:focus-visible {
+    outline: 2px solid var(--color-app-focus);
+    outline-offset: 3px;
+  }
+
+  .ui-interactive {
+    transition:
+      background-color var(--app-motion-fast) var(--ease-app),
+      border-color var(--app-motion-fast) var(--ease-app),
+      box-shadow var(--app-motion-fast) var(--ease-app),
+      color var(--app-motion-fast) var(--ease-app);
+  }
+}
+
+/* Apply the same visible field boundary to existing forms during migration. */
+:where(input:not(:disabled), textarea:not(:disabled), select:not(:disabled)):is(
+    .border-slate-200,
+    .border-slate-300
+  ):not(:focus-visible):not([aria-invalid="true"]) {
+  border-color: var(--color-app-control);
+}
+
+:where(input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-app-focus);
+  outline-offset: 3px;
+}
+
+:where(p, span, small, dd, dt, label, legend).text-slate-500 {
+  color: var(--color-app-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-interactive {
+    transition: none;
+  }
 }
