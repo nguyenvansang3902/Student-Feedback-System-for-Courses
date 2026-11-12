@@ -1,5 +1,6 @@
 import {
   Bell,
+  BookOpen,
   ChartColumn,
   ClipboardCheck,
   ClipboardList,
@@ -138,6 +139,13 @@ const shortDate = new Intl.DateTimeFormat("vi-VN", {
 const numberFormat = new Intl.NumberFormat("vi-VN");
 
 function cardDetails(link: AppNavItem, role: Role | undefined) {
+  if (link.id === "workspace") {
+    return {
+      title: "Xem lớp học phần",
+      description: "Tra cứu các lớp trong phạm vi được phân công.",
+      icon: BookOpen,
+    };
+  }
   if (role === "SINH_VIEN" && link.href === "/phan-hoi") {
     return {
       title: "Theo dõi phản hồi",

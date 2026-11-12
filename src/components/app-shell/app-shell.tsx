@@ -69,26 +69,30 @@ function AccountMenu({ name, role }: { name: string; role?: Role }) {
       <summary className="ui-focus flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1.5 hover:bg-app-subtle sm:px-2 [&::-webkit-details-marker]:hidden">
         <span className="sr-only">Menu tài khoản</span>
         <Avatar name={name} />
-        <span className="hidden min-w-0 max-w-[15rem] items-center gap-2 sm:flex">
+        <span className="hidden min-w-0 max-w-[18rem] items-center gap-2 md:flex xl:max-w-[22rem]">
           <span
             title={name}
-            className="min-w-0 truncate text-sm font-semibold text-app-ink"
+            className="min-w-0 flex-1 truncate text-sm font-semibold text-app-ink"
           >
             {name}
           </span>
-          {role && <RoleBadge role={role} />}
+          {role && (
+            <span className="shrink-0 whitespace-nowrap">
+              <RoleBadge role={role} />
+            </span>
+          )}
         </span>
         <ChevronDown
-          className="hidden size-4 shrink-0 text-app-muted sm:block"
+          className="hidden size-4 shrink-0 text-app-muted md:block"
           aria-hidden="true"
         />
       </summary>
       <div className="absolute end-0 top-full z-10 mt-2 w-56 rounded-xl border border-app-line bg-app-surface p-2 shadow-lg">
-        <p className="ui-wrap px-2.5 py-1 text-sm font-semibold text-app-ink sm:hidden">
+        <p className="ui-wrap px-2.5 py-1 text-sm font-semibold text-app-ink md:hidden">
           {name}
         </p>
         {role && (
-          <div className="px-2.5 pb-2 sm:hidden">
+          <div className="px-2.5 pb-2 md:hidden">
             <RoleBadge role={role} />
           </div>
         )}
