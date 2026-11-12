@@ -87,10 +87,6 @@ Mỗi tuần: **Làm** (phạm vi), **Không làm** (tránh chạy trước), **
 * Nghiệm thu: chỉnh đồng hồ/dữ liệu để phản hồi quá hạn thì tự leo thang; lớp điểm thấp sinh yêu cầu giải trình; trưởng bộ môn xác nhận được.
 * Tài liệu: bảng SLA, nháp chương hiện thực.
 
-### Làm việc giao diện
-
-UI: **chưa bắt đầu, chờ nghiệm thu tuần 11**. Prompt nâng cấp được lưu tại [UI_NANG_CAP_PROMPT.md](UI_NANG_CAP_PROMPT.md), dành cho sau khi hoàn thành 15 tuần theo chỉ đạo mới nhất. Không chạy UI-0, không hỏi năm câu hoặc áp dụng luật UI cho lệnh BẮT ĐẦU TUẦN n. Các giai đoạn chỉ kích hoạt bằng BẮT ĐẦU GIAI ĐOẠN UI-n; ước lượng số phiên sẽ lập khi được kích hoạt, chưa coi là lịch cam kết. Tiếp tục Tuần 11 theo prompt chính và điều chỉnh số 01.
-
 **Tuần 12. Báo cáo, dashboard, xuất file.**
 
 * Điều chỉnh số01: dashboard PĐT, thống kê Khảo thí/Thanh tra (FR-147/151/159); cảnh báo bất thường FR-158/BR-65, seed cảnh báo đúng lúc hiện thực. Mở rộng UC-GOLD với xác nhận dữ liệu, phản hồi thi và hồ sơ Thanh tra. Mọi thống kê/tệp xuất áp dụng BR-67.
@@ -123,6 +119,23 @@ UI: **chưa bắt đầu, chờ nghiệm thu tuần 11**. Prompt nâng cấp đ�
 
 * Làm: ghép và hoàn thiện báo cáo tiểu luận từ `docs/`, slide, kịch bản demo 7-10 phút, bộ câu hỏi phản biện kèm đáp án ngắn cho cả nhóm, đóng băng phiên bản v1.0 (git tag), tổng kết tiến độ và hạn chế.
 * Nghiệm thu: demo trọn UC-GOLD không lỗi; mỗi thành viên giải thích được phần mình.
+
+### Làm việc giao diện
+
+**Chế độ A** sau bản bảo vệ `v1.0`. Các giai đoạn chạy tuần tự, có nghiệm thu riêng. UI-0 kiểm toán, đo đường cơ sở và chuẩn bị 5 lựa chọn. [Prompt](UI_NANG_CAP_PROMPT.md)
+
+| Giai đoạn | Phạm vi | Ước lượng phiên |
+| --- | --- | ---: |
+| UI-0 | Kiểm toán, đo baseline, so sánh bảng màu | 1–2 |
+| UI-1 | Token, thành phần nền, AppShell và trang chủ 10 vai trò | 2–3 |
+| UI-D | Dữ liệu minh họa và kịch bản demo | 1–2 |
+| UI-2 | Trang công khai, xác thực và nhận diện | 1–2 |
+| UI-3 | Luồng sinh viên, ưu tiên điện thoại | 2–3 |
+| UI-4 | Kết quả, phản hồi và các màn quản lý | 2–3 |
+| UI-5 | Quản trị, hoàn thiện, so sánh và hồ sơ đánh giá | 2–3 |
+
+Đây là ước lượng theo phạm vi hiện biết. Nhóm chốt lựa chọn ở UI-0. Giai đoạn sau cần nghiệm thu mốc trước và lệnh `BẮT ĐẦU GIAI ĐOẠN UI-n`.
+
 
 ## Điều chỉnh số01 — việc bù sau Tuần6, trước khi bắt đầu Tuần7
 

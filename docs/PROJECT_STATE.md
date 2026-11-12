@@ -17,4 +17,4 @@
 
 - Điền thông tin học vụ và đóng góp thực tế. Mỗi thành viên tập giải thích phần mình đã thực hiện. Lượt người ngoài nhóm tự cài theo README cần người thực hiện xác nhận. [Bảng thành viên](TEAM.md)
 - Lượt đo Tuần 13 có p95 3.595,91 ms, cao hơn mục tiêu 3.000 ms. Ẩn danh áp dụng ở mức ứng dụng. Các giới hạn kiểm thử, quét nguồn, khả năng tiếp cận và vận hành được ghi trong hồ sơ. [Giới hạn Tuần 13](LOI_CON_TON_TUAN_13.md)
-- Nâng cấp giao diện thực hiện theo lệnh giai đoạn riêng khi người dùng yêu cầu. [AGENTS.md](../AGENTS.md)
+- Nâng cấp giao diện **chế độ A**. UI-0 đã kiểm toán trên nhánh `ui/nang-cap-giao-dien`, chờ 5 lựa chọn và nghiệm thu. Mốc trước nâng cấp `v1.0`, mốc hồ sơ cục bộ `ui-0-xong`. [Báo cáo UI-0](UI_KIEM_TOAN.md) · [Xem hai bảng màu](ui/bang-mau-de-xuat.html)

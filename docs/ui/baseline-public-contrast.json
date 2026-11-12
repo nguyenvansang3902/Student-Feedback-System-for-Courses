@@ -1,0 +1,149 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "width": 320,
+    "scrollWidth": 320,
+    "title": "Khảo sát và phản hồi môn học",
+    "h1": 1,
+    "inputs": [],
+    "text": [
+      {
+        "tag": "P",
+        "color": "#45556c",
+        "adjacent": "#f7faf9",
+        "contrast": 7.222
+      },
+      {
+        "tag": "P",
+        "color": "#62748e",
+        "adjacent": "#f7faf9",
+        "contrast": 4.536
+      },
+      {
+        "tag": "P",
+        "color": "#45556c",
+        "adjacent": "#ffffff",
+        "contrast": 7.584
+      },
+      {
+        "tag": "P",
+        "color": "#45556c",
+        "adjacent": "#ffffff",
+        "contrast": 7.584
+      },
+      {
+        "tag": "P",
+        "color": "#45556c",
+        "adjacent": "#ffffff",
+        "contrast": 7.584
+      },
+      {
+        "tag": "P",
+        "color": "#62748e",
+        "adjacent": "#f7faf9",
+        "contrast": 4.536
+      }
+    ],
+    "width360": 360
+  },
+  {
+    "route": "/dang-nhap",
+    "status": 200,
+    "width": 320,
+    "scrollWidth": 320,
+    "title": "Đăng nhập | Khảo sát & phản hồi",
+    "h1": 1,
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "color": "#cad5e2",
+        "adjacent": "#ffffff",
+        "contrast": 1.486
+      },
+      {
+        "tag": "INPUT",
+        "color": "#cad5e2",
+        "adjacent": "#ffffff",
+        "contrast": 1.486
+      }
+    ],
+    "text": [
+      {
+        "tag": "P",
+        "color": "#45556c",
+        "adjacent": "#f7faf9",
+        "contrast": 7.222
+      },
+      {
+        "tag": "P",
+        "color": "#62748e",
+        "adjacent": "#ffffff",
+        "contrast": 4.764
+      }
+    ],
+    "width360": 360
+  },
+  {
+    "route": "/kich-hoat",
+    "status": 200,
+    "width": 320,
+    "scrollWidth": 320,
+    "title": "Kích hoạt tài khoản | Khảo sát & phản hồi",
+    "h1": 1,
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "color": "#cad5e2",
+        "adjacent": "#ffffff",
+        "contrast": 1.486
+      }
+    ],
+    "text": [
+      {
+        "tag": "P",
+        "color": "#45556c",
+        "adjacent": "#f7faf9",
+        "contrast": 7.222
+      },
+      {
+        "tag": "P",
+        "color": "#62748e",
+        "adjacent": "#ffffff",
+        "contrast": 4.764
+      }
+    ],
+    "width360": 360
+  },
+  {
+    "route": "/quen-mat-khau",
+    "status": 200,
+    "width": 320,
+    "scrollWidth": 320,
+    "title": "Quên mật khẩu | Khảo sát & phản hồi",
+    "h1": 1,
+    "inputs": [
+      {
+        "tag": "INPUT",
+        "color": "#cad5e2",
+        "adjacent": "#ffffff",
+        "contrast": 1.486
+      }
+    ],
+    "text": [
+      {
+        "tag": "P",
+        "color": "#45556c",
+        "adjacent": "#f7faf9",
+        "contrast": 7.222
+      },
+      {
+        "tag": "P",
+        "color": "#62748e",
+        "adjacent": "#ffffff",
+        "contrast": 4.764
+      }
+    ],
+    "width360": 360
+  }
+]

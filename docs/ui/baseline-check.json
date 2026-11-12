@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-11",
+  "source": "5c2a26c5fc6d6a42818bbc23a1cb41688fbd3709",
+  "tag": "v1.0",
+  "local": {
+    "command": "npm.cmd run check",
+    "exitCode": 0,
+    "os": "Windows",
+    "testFiles": 93,
+    "passed": 2155,
+    "skipped": 1,
+    "total": 2156,
+    "skipReason": "Windows symlink permission",
+    "coveragePercent": {
+      "statements": 78.49,
+      "branches": 73.48,
+      "functions": 82.22,
+      "lines": 79.69
+    }
+  },
+  "tagCi": {
+    "url": "https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/42986749602",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "check",
+        "conclusion": "success"
+      },
+      {
+        "name": "e2e",
+        "conclusion": "success"
+      },
+      {
+        "name": "smoke",
+        "conclusion": "success"
+      }
+    ]
+  }
+}

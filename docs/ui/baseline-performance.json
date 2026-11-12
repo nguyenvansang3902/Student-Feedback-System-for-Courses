@@ -1,0 +1,600 @@
+{
+  "stage": "UI-0",
+  "date": "2026-11-11",
+  "source": {
+    "tag": "v1.0",
+    "commit": "5c2a26c5fc6d6a42818bbc23a1cb41688fbd3709",
+    "packageVersion": "1.0.0",
+    "nextVersion": "16.4.3"
+  },
+  "build": {
+    "origin": "http://127.0.0.1:3025",
+    "mode": "Next.js production standalone, Docker Linux containers",
+    "nodeVersion": "v24.21.0",
+    "buildId": "Z5cYPJRfvcXmtKY7TZYjv",
+    "imageId": "sha256:3166284b134d1cb989dc97a8f18f97439a575a69467717cf85dca3ebd541ed6e",
+    "sourceCommand": "git archive --output=v1.0.tar v1.0^{}",
+    "buildCommand": "docker build --target production --tag sfs-ui0-v1-web:local <archive-directory>",
+    "serverCommand": "node server.js",
+    "scope": "Chỉ lượt tải trang công khai không đăng nhập. Máy chủ thử nghiệm bind loopback, không kết nối cơ sở dữ liệu."
+  },
+  "lighthouse": {
+    "version": "13.6.0",
+    "chromeVersion": "157.0.0.0",
+    "installedChromeVersion": "157.0.8103.40",
+    "host": "Windows",
+    "method": "Ba lần điều hướng trên trình duyệt mới mỗi route, lấy trung vị từng số đo. Kiểm tra production qua HTTP loopback, không đại diện cho mạng thực tế hoặc HTTPS công khai.",
+    "command": "node node_modules/lighthouse/cli/index.js <URL> --quiet --only-categories=performance,accessibility --output=json --output-path=<report> \"--chrome-flags=--headless --disable-background-networking --no-first-run\"",
+    "emulation": {
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "viewport": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    },
+    "limits": {
+      "accessibility": 95,
+      "performance": 90,
+      "lcpMsLessThan": 2500,
+      "clsLessThan": 0.1
+    },
+    "primaryAcceptancePath": "/",
+    "loginNote": "Kết quả đăng nhập là số đo bổ sung. Cả ba lượt có cảnh báo không đợi được trạng thái ổn định. Không dùng để nghiệm thu.",
+    "homepageContrastFinding": {
+      "instances": 3,
+      "foreground": "#90a1b9",
+      "background": "#ffffff",
+      "contrastRatio": 2.63,
+      "minimum": 4.5,
+      "element": "Số thứ tự 01–03 ở thẻ Chức năng hệ thống"
+    },
+    "pages": [
+      {
+        "path": "/",
+        "status": "complete",
+        "threshold": {
+          "accessibility": true,
+          "performance": false,
+          "lcp": true,
+          "cls": true
+        },
+        "medians": {
+          "accessibility": 95,
+          "performance": 85,
+          "lcpMs": 909.92,
+          "cls": 0,
+          "tbtMs": 599.99,
+          "fcpMs": 909.92,
+          "speedIndexMs": 1372.54
+        },
+        "runs": [
+          {
+            "attempt": 1,
+            "accessibility": 95,
+            "performance": 85,
+            "lcpMs": 917.02,
+            "cls": 0,
+            "tbtMs": 599.99,
+            "fcpMs": 917.02,
+            "speedIndexMs": 1563.14,
+            "documentStatus": 200,
+            "js": {
+              "scripts": 7,
+              "resourceBytes": 465172,
+              "networkTransferBytes": 142000,
+              "otherScriptRequests": 0
+            },
+            "warnings": [],
+            "accessibilityFailures": [
+              "color-contrast"
+            ]
+          },
+          {
+            "attempt": 2,
+            "accessibility": 95,
+            "performance": 85,
+            "lcpMs": 805.22,
+            "cls": 0,
+            "tbtMs": 609,
+            "fcpMs": 805.22,
+            "speedIndexMs": 1372.54,
+            "documentStatus": 200,
+            "js": {
+              "scripts": 7,
+              "resourceBytes": 465172,
+              "networkTransferBytes": 142000,
+              "otherScriptRequests": 0
+            },
+            "warnings": [],
+            "accessibilityFailures": [
+              "color-contrast"
+            ]
+          },
+          {
+            "attempt": 3,
+            "accessibility": 95,
+            "performance": 87,
+            "lcpMs": 909.92,
+            "cls": 0,
+            "tbtMs": 497.5,
+            "fcpMs": 909.92,
+            "speedIndexMs": 1221.13,
+            "documentStatus": 200,
+            "js": {
+              "scripts": 7,
+              "resourceBytes": 465172,
+              "networkTransferBytes": 142000,
+              "otherScriptRequests": 0
+            },
+            "warnings": [],
+            "accessibilityFailures": [
+              "color-contrast"
+            ]
+          }
+        ]
+      },
+      {
+        "path": "/dang-nhap",
+        "status": "partial",
+        "threshold": {
+          "accessibility": true,
+          "performance": true,
+          "lcp": true,
+          "cls": true
+        },
+        "medians": {
+          "accessibility": 100,
+          "performance": 92,
+          "lcpMs": 786.24,
+          "cls": 0,
+          "tbtMs": 357.08,
+          "fcpMs": 786.24,
+          "speedIndexMs": 862.93
+        },
+        "runs": [
+          {
+            "attempt": 1,
+            "accessibility": 100,
+            "performance": 89,
+            "lcpMs": 785.13,
+            "cls": 0,
+            "tbtMs": 454.44,
+            "fcpMs": 785.13,
+            "speedIndexMs": 962.58,
+            "documentStatus": 200,
+            "js": {
+              "scripts": 7,
+              "resourceBytes": 477043,
+              "networkTransferBytes": 146129,
+              "otherScriptRequests": 0
+            },
+            "warnings": [
+              "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+            ],
+            "accessibilityFailures": []
+          },
+          {
+            "attempt": 2,
+            "accessibility": 100,
+            "performance": 99,
+            "lcpMs": 786.24,
+            "cls": 0.02,
+            "tbtMs": 118,
+            "fcpMs": 786.24,
+            "speedIndexMs": 786.24,
+            "documentStatus": 200,
+            "js": {
+              "scripts": 7,
+              "resourceBytes": 477043,
+              "networkTransferBytes": 146129,
+              "otherScriptRequests": 0
+            },
+            "warnings": [
+              "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+            ],
+            "accessibilityFailures": []
+          },
+          {
+            "attempt": 3,
+            "accessibility": 100,
+            "performance": 92,
+            "lcpMs": 821.83,
+            "cls": 0,
+            "tbtMs": 357.08,
+            "fcpMs": 821.83,
+            "speedIndexMs": 862.93,
+            "documentStatus": 200,
+            "js": {
+              "scripts": 7,
+              "resourceBytes": 477043,
+              "networkTransferBytes": 146129,
+              "otherScriptRequests": 0
+            },
+            "warnings": [
+              "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+            ],
+            "accessibilityFailures": []
+          }
+        ]
+      }
+    ],
+    "supplementalLoginHttps": {
+      "repetitions": 1,
+      "status": "partial",
+      "method": "HTTPS loopback có proxy và chứng chỉ thử riêng. Đợi tải tối đa 20 giây.",
+      "performance": 83,
+      "accessibility": 100,
+      "lcpMs": 1101.96,
+      "warnings": [
+        "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+      ],
+      "unauthenticatedApiStatuses": [
+        {
+          "path": "/api/auth/me",
+          "status": 401
+        },
+        {
+          "path": "/api/auth/refresh",
+          "status": 401
+        }
+      ]
+    }
+  },
+  "javascript": {
+    "comparisonMetric": "gzipBytes per route pattern",
+    "maximumIncreasePercent": 10,
+    "method": "Hợp các tệp .js từ build-manifest.json rootMainFiles và entryJSFiles trong manifest client-reference từng trang. Mỗi tệp tính một lần trên mỗi route. Nén từng tệp bằng gzip level 9, rồi cộng.",
+    "scope": "Đo JS bootstrap theo manifest của 56 mẫu route giao diện. Bỏ API, trang lỗi nội bộ Next, polyfill trình duyệt cũ, JS tải muộn, CSS và RSC payload. Không phải số byte truyền mạng. Kiểm đối chiếu tập tệp và byte trước nén từ Lighthouse ở hai trang công khai.",
+    "routeCount": 56,
+    "routes": [
+      {
+        "route": "/",
+        "rawBytes": 465172,
+        "gzipBytes": 138861,
+        "chunks": 7
+      },
+      {
+        "route": "/bao-cao",
+        "rawBytes": 489845,
+        "gzipBytes": 147677,
+        "chunks": 8
+      },
+      {
+        "route": "/bao-cao/cau-hinh",
+        "rawBytes": 481261,
+        "gzipBytes": 145165,
+        "chunks": 8
+      },
+      {
+        "route": "/bao-mat/chu-ky",
+        "rawBytes": 489437,
+        "gzipBytes": 146961,
+        "chunks": 8
+      },
+      {
+        "route": "/bao-mat/thiet-lap",
+        "rawBytes": 489162,
+        "gzipBytes": 146728,
+        "chunks": 7
+      },
+      {
+        "route": "/bao-mat/xac-thuc",
+        "rawBytes": 489162,
+        "gzipBytes": 146728,
+        "chunks": 7
+      },
+      {
+        "route": "/chua-hoan-thanh/[campaignId]",
+        "rawBytes": 479471,
+        "gzipBytes": 143866,
+        "chunks": 7
+      },
+      {
+        "route": "/dang-nhap",
+        "rawBytes": 477043,
+        "gzipBytes": 142986,
+        "chunks": 7
+      },
+      {
+        "route": "/danh-muc",
+        "rawBytes": 473123,
+        "gzipBytes": 141662,
+        "chunks": 7
+      },
+      {
+        "route": "/danh-muc/[entity]",
+        "rawBytes": 491437,
+        "gzipBytes": 147579,
+        "chunks": 8
+      },
+      {
+        "route": "/danh-muc/nhap-lieu",
+        "rawBytes": 486405,
+        "gzipBytes": 146578,
+        "chunks": 8
+      },
+      {
+        "route": "/dat-lai-mat-khau",
+        "rawBytes": 477043,
+        "gzipBytes": 142986,
+        "chunks": 7
+      },
+      {
+        "route": "/doi-mat-khau",
+        "rawBytes": 477043,
+        "gzipBytes": 142986,
+        "chunks": 7
+      },
+      {
+        "route": "/dot-khao-sat",
+        "rawBytes": 482724,
+        "gzipBytes": 145351,
+        "chunks": 8
+      },
+      {
+        "route": "/dot-khao-sat/[id]",
+        "rawBytes": 508328,
+        "gzipBytes": 151753,
+        "chunks": 8
+      },
+      {
+        "route": "/dot-khao-sat/moi",
+        "rawBytes": 508328,
+        "gzipBytes": 151753,
+        "chunks": 8
+      },
+      {
+        "route": "/giai-trinh",
+        "rawBytes": 479608,
+        "gzipBytes": 144554,
+        "chunks": 8
+      },
+      {
+        "route": "/giai-trinh/[id]",
+        "rawBytes": 483792,
+        "gzipBytes": 145568,
+        "chunks": 8
+      },
+      {
+        "route": "/ket-qua",
+        "rawBytes": 480672,
+        "gzipBytes": 144920,
+        "chunks": 8
+      },
+      {
+        "route": "/ket-qua/[campaignId]",
+        "rawBytes": 489488,
+        "gzipBytes": 146945,
+        "chunks": 8
+      },
+      {
+        "route": "/ket-qua/[campaignId]/lop/[sectionId]",
+        "rawBytes": 489488,
+        "gzipBytes": 146945,
+        "chunks": 8
+      },
+      {
+        "route": "/khao-sat",
+        "rawBytes": 481689,
+        "gzipBytes": 145148,
+        "chunks": 8
+      },
+      {
+        "route": "/khao-sat/[taskId]",
+        "rawBytes": 493604,
+        "gzipBytes": 148572,
+        "chunks": 8
+      },
+      {
+        "route": "/khao-sat/[taskId]/da-nop",
+        "rawBytes": 477525,
+        "gzipBytes": 143577,
+        "chunks": 8
+      },
+      {
+        "route": "/khong-gian/[role]",
+        "rawBytes": 478000,
+        "gzipBytes": 143314,
+        "chunks": 7
+      },
+      {
+        "route": "/kich-hoat",
+        "rawBytes": 477043,
+        "gzipBytes": 142986,
+        "chunks": 7
+      },
+      {
+        "route": "/kiem-duyet/[campaignId]",
+        "rawBytes": 481109,
+        "gzipBytes": 144376,
+        "chunks": 7
+      },
+      {
+        "route": "/kien-nghi",
+        "rawBytes": 479871,
+        "gzipBytes": 144625,
+        "chunks": 8
+      },
+      {
+        "route": "/kien-nghi/[id]",
+        "rawBytes": 481426,
+        "gzipBytes": 145121,
+        "chunks": 8
+      },
+      {
+        "route": "/kien-nghi/gui",
+        "rawBytes": 480700,
+        "gzipBytes": 144857,
+        "chunks": 8
+      },
+      {
+        "route": "/mau-phieu",
+        "rawBytes": 481270,
+        "gzipBytes": 144961,
+        "chunks": 8
+      },
+      {
+        "route": "/mau-phieu/[id]",
+        "rawBytes": 492544,
+        "gzipBytes": 147753,
+        "chunks": 8
+      },
+      {
+        "route": "/mau-phieu/[id]/xem-truoc",
+        "rawBytes": 480735,
+        "gzipBytes": 144744,
+        "chunks": 8
+      },
+      {
+        "route": "/mau-phieu/moi",
+        "rawBytes": 492544,
+        "gzipBytes": 147753,
+        "chunks": 8
+      },
+      {
+        "route": "/phan-hoi",
+        "rawBytes": 494083,
+        "gzipBytes": 148673,
+        "chunks": 8
+      },
+      {
+        "route": "/phan-hoi/[id]",
+        "rawBytes": 504432,
+        "gzipBytes": 150791,
+        "chunks": 8
+      },
+      {
+        "route": "/phan-hoi/cau-hinh",
+        "rawBytes": 482557,
+        "gzipBytes": 145448,
+        "chunks": 8
+      },
+      {
+        "route": "/phan-hoi/cau-hinh/bat-thuong",
+        "rawBytes": 488617,
+        "gzipBytes": 147448,
+        "chunks": 8
+      },
+      {
+        "route": "/phan-hoi/chuyen/[feedbackId]",
+        "rawBytes": 489727,
+        "gzipBytes": 147691,
+        "chunks": 8
+      },
+      {
+        "route": "/phan-hoi/gui",
+        "rawBytes": 488146,
+        "gzipBytes": 147273,
+        "chunks": 8
+      },
+      {
+        "route": "/quan-tri",
+        "rawBytes": 473123,
+        "gzipBytes": 141662,
+        "chunks": 7
+      },
+      {
+        "route": "/quan-tri/cau-hinh-ket-qua",
+        "rawBytes": 482840,
+        "gzipBytes": 145336,
+        "chunks": 8
+      },
+      {
+        "route": "/quan-tri/cau-hinh-khao-sat",
+        "rawBytes": 480558,
+        "gzipBytes": 144888,
+        "chunks": 8
+      },
+      {
+        "route": "/quan-tri/chinh-sach-mfa",
+        "rawBytes": 479765,
+        "gzipBytes": 144736,
+        "chunks": 8
+      },
+      {
+        "route": "/quan-tri/nguoi-dung",
+        "rawBytes": 490647,
+        "gzipBytes": 147223,
+        "chunks": 8
+      },
+      {
+        "route": "/quan-tri/nguoi-dung/[id]",
+        "rawBytes": 490647,
+        "gzipBytes": 147223,
+        "chunks": 8
+      },
+      {
+        "route": "/quan-tri/nguoi-dung/tao",
+        "rawBytes": 490647,
+        "gzipBytes": 147223,
+        "chunks": 8
+      },
+      {
+        "route": "/quan-tri/nhat-ky",
+        "rawBytes": 479931,
+        "gzipBytes": 144523,
+        "chunks": 8
+      },
+      {
+        "route": "/quen-mat-khau",
+        "rawBytes": 477043,
+        "gzipBytes": 142986,
+        "chunks": 7
+      },
+      {
+        "route": "/suc-khoe",
+        "rawBytes": 465172,
+        "gzipBytes": 138861,
+        "chunks": 7
+      },
+      {
+        "route": "/tai-khoan",
+        "rawBytes": 473123,
+        "gzipBytes": 141662,
+        "chunks": 7
+      },
+      {
+        "route": "/thanh-tra",
+        "rawBytes": 482459,
+        "gzipBytes": 145638,
+        "chunks": 8
+      },
+      {
+        "route": "/thanh-tra/[id]",
+        "rawBytes": 511715,
+        "gzipBytes": 153404,
+        "chunks": 9
+      },
+      {
+        "route": "/thanh-tra/bat-thuong",
+        "rawBytes": 488617,
+        "gzipBytes": 147448,
+        "chunks": 8
+      },
+      {
+        "route": "/thanh-tra/bat-thuong/[id]",
+        "rawBytes": 488617,
+        "gzipBytes": 147448,
+        "chunks": 8
+      },
+      {
+        "route": "/thong-bao",
+        "rawBytes": 480650,
+        "gzipBytes": 144039,
+        "chunks": 7
+      }
+    ]
+  }
+}

@@ -458,3 +458,29 @@ Lượt GUI riêng trên Chrome chỉ hoàn tất: ĐBCL tạo mẫu/đợt ph�
 Migration/seed trên **database chính** đã áp dụng riêng với nhánh mã: runtime45model/thiết kế47, còn SurveyReminder và ImportBatch chỉ thiết kế; hash **43bảng/9.451bản ghi cũ** giữ nguyên, seed lặp giữ **45bảng/9.519bản ghi**. Kiểm lại sau khi dừng GUI ngày03/11/2026 lúc **08:46 UTC** tiếp tục qua cả hai mốc. Không sửa bundle cũ, reset dữ liệu hoặc đổi MFA chủ dự án. Xem [nghiệm thu kỹ thuật](NGHIEM_THU_TUAN_12.md), [bằng chứng](assets/tuan-12/verification.json), [công thức](CONG_THUC_BAO_CAO.md) và [ADR-012](decisions/ADR-012-bao-cao-va-nguong-du-lieu.md).
 
 Tiến độ nghiệm thu giữ **188/219 = 85,8%,68/84FR**; **208/219 = 95,0%,77/84FR** là mục tiêu khi chốt chín FR/20điểm, chưa tick. FR-145 còn backlog; FR-160 chưa đủ toàn bộ Tuần13. Cần bổ sung phần thủ công còn thiếu trước khi nghiệm thu/gộp nguồn; không tự bắt đầu Tuần13 hoặc UI-n.
+
+## Truy vết kiểm thử giao diện
+
+Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi được đưa vào mốc liên quan khi chỉnh UI. [Báo cáo và bằng chứng](UI_KIEM_TOAN.md)
+
+| Mã | Baseline hoặc mốc kiểm lại |
+| --- | --- |
+| TC-UI-01 | `npm run check` cục bộ và CI đúng thẻ, gồm job e2e. Chạy lại sau từng giai đoạn. |
+| TC-UI-02 | Axe UI-0 theo manifest. Còn lỗi tương phản ở trang chủ và các mục cần rà tay. |
+| TC-UI-03 | Ba cỡ màn hình của lượt chụp và bốn màn công khai ở 320/360 px. Kiểm đủ P0/P1 ở UI-5. |
+| TC-UI-04 | Luồng bàn phím hoàn chỉnh ở UI-2 và UI-3. |
+| TC-UI-05 | Giảm chuyển động khi hoàn thiện hiệu ứng ở UI-5. |
+| TC-UI-06 | Kiểm style guide dev trả 404 production khi thêm route UI-1. |
+| TC-UI-07 | Tải đăng nhập và phiếu đang mở trên production, 25 request cùng nguồn gốc trong mẫu đo. Kiểm lại ở UI-2/UI-3. [Bằng chứng](ui/baseline-network.json) |
+| TC-UI-08 | So thông tin xuất hiện trên phiếu với ảnh và cấu trúc baseline khi làm UI-3. |
+| TC-UI-09 | Lighthouse mobile trang chủ đã có baseline. Performance 85 thấp hơn 90. |
+| TC-UI-10 | Thử chuỗi dài và dấu tiếng Việt trên AppShell, thẻ, bảng ở UI-1/UI-4. |
+| TC-UI-11 | Thử danh sách ít/nhiều bản ghi, lỗi mạng và phiên hết hạn ở UI-4/UI-5. |
+| TC-UI-12 | Viền và chữ phụ đã đo từ CSS thực tế. Viền chưa đạt 3:1 ở các mẫu xác thực. |
+| TC-UI-13 | Kiểm mã màu cứng sau khi tạo token chung ở UI-1. |
+| TC-UI-14 | Manifest có số H1. Liên kết nội bộ ở trang chủ và tài khoản còn dùng ↗. Rà tiếp title và liên kết ở UI-1/UI-2. |
+| TC-UI-15 | Thử tên dài và chuỗi không có khoảng trắng ở UI-1. |
+| TC-UI-16 | Kiểm vị trí focus với đầu trang dính ở UI-1/UI-3. |
+| TC-UI-17 | Kiểm định dạng số và ngày theo màn ở UI-3/UI-4. |
+| TC-UI-18 | Kiểm tính lặp của seed và S1–S8 ở UI-D. |
+| TC-UI-19 | Đối chiếu 10 vai trò và phạm vi thẻ ở UI-1. |

@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-12",
+  "source": "v1.0",
+  "environment": "HTTPS loopback production, synthetic demo",
+  "scope": "Tải trực tiếp biểu mẫu ở phiên khách và phiên sinh viên mẫu, không nộp phiếu",
+  "routes": [
+    {
+      "template": "/dang-nhap",
+      "widths": [
+        {
+          "width": 320,
+          "scrollWidth": 320,
+          "h1": 1
+        },
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "h1": 1
+        }
+      ],
+      "foreignOrigins": [],
+      "requests": 11
+    },
+    {
+      "template": "/khao-sat/[taskId]",
+      "widths": [
+        {
+          "width": 320,
+          "scrollWidth": 320,
+          "h1": 1
+        },
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "h1": 1
+        }
+      ],
+      "foreignOrigins": [],
+      "requests": 14
+    }
+  ]
+}

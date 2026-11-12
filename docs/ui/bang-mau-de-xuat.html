@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề xuất bảng màu giao diện</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f7faf9;
+  --white: #ffffff;
+  --soft: #f1f5f9;
+  --ink: #0f172b;
+  --body: #334155;
+  --muted: #475569;
+  --line: #dce7e5;
+  --input: #75859b;
+  --primary: #005f5a;
+  --dark: #0b4f4a;
+  --focus: #4f46e5;
+  --teal50: #f0fbf9;
+  --teal100: #d5f5f0;
+  --teal200: #aeeae1;
+  --teal300: #7cd8cd;
+  --teal700: #0b706a;
+  --error: #b91c1c;
+  --errorTint: #fee2e2;
+  --radius: 16px;
+  --shadow: 0 12px 38px rgba(16, 61, 58, .09);
+}
+.a {
+  --accent-tint: #fffbeb;
+  --accent-badge: #fef3c7;
+  --accent-ink: #92400e;
+  --accent-edge: #a95012;
+}
+.b {
+  --accent-tint: #fff4f0;
+  --accent-badge: #ffe4dc;
+  --accent-ink: #9f302a;
+  --accent-edge: #b84c43;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 Inter, system-ui, sans-serif; }
+main { max-width: 1344px; margin-inline: auto; padding: clamp(20px, 4vw, 56px); }
+h1, h2, h3, h4, h5, p, figure { margin: 0; }
+h1, h2, h3, h4, h5 { line-height: 1.25; }
+h1 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(1.42rem, 2.5vw, 2rem); letter-spacing: -.024em; }
+h3 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); letter-spacing: -.02em; }
+h4 { font-size: 1.08rem; }
+h5 { font-size: 1rem; }
+a, input, [tabindex] { scroll-margin-top: 1rem; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.intro { padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.intro > p { color: var(--muted); margin-top: 10px; max-width: 72ch; }
+.recommendation { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 18px; }
+.recommendation strong { color: var(--primary); }
+.recommendation span { color: var(--body); }
+.comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); margin-top: 28px; }
+.preview { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: clamp(12px, 2.4vw, 24px); box-shadow: var(--shadow); }
+.option { display: flex; align-items: end; justify-content: space-between; gap: 8px; }
+.option-label { color: var(--muted); font-size: .86rem; font-weight: 650; }
+.swatches { display: flex; gap: 4px; padding: 0; margin: 0 0 4px; list-style: none; }
+.swatch { inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--primary); }
+.swatch.tint { background: var(--accent-badge); border: 1px solid var(--accent-edge); }
+.swatch.edge { background: var(--accent-edge); }
+.description { color: var(--muted); margin-top: 5px; min-height: 3em; font-size: .88rem; }
+.portal { margin-top: 13px; background: var(--page); border: 1px solid var(--line); border-radius: 14px; }
+.brandbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 14px; background: var(--white); border: 0 solid var(--line); border-bottom-width: 1px; border-radius: 14px 14px 0 0; font-size: .85rem; font-weight: 700; }
+.mark { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 9px; color: var(--white); background: var(--primary); font-size: .8rem; }
+.role, .deadline { display: inline-block; border-radius: 999px; padding: 4px 9px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.role { margin-inline-start: auto; background: var(--teal100); color: var(--dark); }
+.dashboard { padding: clamp(10px, 1.8vw, 20px); }
+.hero { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; justify-content: space-between; min-height: 102px; padding: 15px 16px; border-radius: 12px; color: var(--white); background: var(--primary); }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; opacity: .14; background: radial-gradient(circle, var(--white) 1px, transparent 1px) 0 0 / 16px 16px; }
+.welcome { overflow-wrap: anywhere; }
+.welcome p { margin-top: 3px; font-size: .88rem; }
+.motif { flex: 0 1 115px; width: min(26%, 115px); max-height: 70px; }
+.bubble-front { fill: var(--teal100); }
+.bubble-back { fill: var(--accent-badge); }
+.bubble-lines { stroke: var(--primary); stroke-width: 3; stroke-linecap: round; }
+.work, .sample { margin-top: 15px; }
+.task, .sample { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.task { margin-top: 6px; background: var(--accent-tint); border-inline-start: 4px solid var(--accent-edge); }
+.task-heading { display: flex; align-items: baseline; gap: 6px 10px; justify-content: space-between; flex-wrap: wrap; }
+.task p { margin-top: 4px; color: var(--accent-ink); font-size: .84rem; }
+.deadline { color: var(--accent-ink); background: var(--accent-badge); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 6px 11px; border: 1px solid var(--primary); border-radius: 10px; text-decoration: none; font-size: .83rem; font-weight: 700; }
+.button.solid { background: var(--primary); color: var(--white); }
+.button.solid:hover { background: var(--dark); }
+.button.outline { background: var(--white); color: var(--primary); }
+.button.outline:hover { background: var(--teal100); }
+.sample { min-width: 0; }
+.sample label { display: block; margin: 6px 0 4px; color: var(--body); font-size: .84rem; font-weight: 650; }
+input { display: block; width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--input); border-radius: 10px; padding: 8px 10px; background: var(--white); color: var(--ink); font: inherit; }
+.sample p { margin-top: 3px; color: var(--muted); font-size: .82rem; }
+.bar { display: flex; gap: 2px; height: 21px; margin-top: 9px; }
+.level { color: var(--dark); background: var(--teal100); border: 1px solid var(--dark); border-radius: 4px; }
+.bar .level { flex: var(--share) 1 0; }
+.l2 { background: var(--teal200); }
+.l3 { background: var(--teal300); }
+.l4 { background: var(--teal700); color: var(--white); }
+.l5 { background: var(--primary); color: var(--white); }
+.chart-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 13px; padding: 0; margin: 10px 0 0; list-style: none; }
+.chart-key li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 5px; font-size: .77rem; color: var(--body); }
+.chart-key .level { min-width: 20px; display: inline-flex; justify-content: center; }
+.chart-key strong, td { font-variant-numeric: tabular-nums; }
+.measure { margin-top: 32px; }
+.measure p { margin-top: 6px; color: var(--muted); }
+table { width: 100%; margin-top: 12px; border: 1px solid var(--line); border-collapse: collapse; background: var(--white); text-align: left; font-size: .88rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 8px 12px; vertical-align: top; }
+thead { color: var(--white); background: var(--primary); }
+tbody th { font-weight: 600; }
+tbody .group th { background: var(--soft); font-weight: 700; }
+td code { display: inline-block; margin-inline-end: 7px; white-space: nowrap; }
+td:nth-child(3), td:nth-child(4) { white-space: nowrap; }
+@media (max-width: 780px) { .comparison { grid-template-columns: minmax(0, 1fr); } .description { min-height: 0; } }
+@media (max-width: 465px) {
+  main { padding-inline: 14px; }
+  .comparison { gap: 15px; }
+  .hero { padding-inline: 12px; }
+  .motif { display: none; }
+  .chart-key { grid-template-columns: minmax(0, 1fr); }
+  th, td { padding: 7px 6px; font-size: .75rem; }
+  .option { align-items: start; }
+  td code { display: block; margin-inline-end: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Đề xuất bảng màu giao diện</h1>
+    <p>Hai bản xem thử dùng cùng nội dung và giữ màu chủ đạo teal <code>#005f5a</code>. Khác biệt nằm ở màu nhấn cho thẻ nhắc hạn và chi tiết minh họa.</p>
+    <div class="recommendation"><strong>Đề xuất chọn A · Hổ phách</strong><span>Nhãn nhắc hạn có độ tương phản 6,37:1 và dễ phân biệt với màu đỏ dành cho lỗi.</span></div>
+  </header>
+  <section class="comparison" aria-label="So sánh hai phương án bảng màu">
+    <article class="preview a" aria-labelledby="heading-a">
+      <header class="option">
+        <div><span class="option-label">Phương án A</span><h2 id="heading-a">Hổ phách</h2></div>
+        <ul class="swatches" aria-hidden="true">
+          <li class="swatch primary" title="#005f5a"></li>
+          <li class="swatch tint" title="#fef3c7"></li>
+          <li class="swatch edge" title="#a95012"></li>
+        </ul>
+      </header>
+      <p class="description">Màu nhấn vàng ấm dùng cho nhắc hạn và thẻ việc cần làm.</p>
+      <div class="portal" data-palette="A">
+        <div class="brandbar"><span class="mark" aria-hidden="true">KS</span><span>Khảo sát &amp; phản hồi</span><span class="role">Sinh viên</span></div>
+        <div class="dashboard">
+          <div class="hero">
+            <div class="welcome"><h3>Xin chào, Minh An</h3><p>Khảo sát và phản hồi môn học</p></div>
+            <svg class="motif" aria-hidden="true" viewBox="0 0 140 78" fill="none">
+              <path class="bubble-back" d="M66 19h52a10 10 0 0 1 10 10v25a10 10 0 0 1-10 10H93L82 74V64H66a10 10 0 0 1-10-10V29a10 10 0 0 1 10-10Z"/>
+              <path class="bubble-front" d="M19 6h72a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H52L35 69V56H19A10 10 0 0 1 9 46V16A10 10 0 0 1 19 6Z"/>
+              <path class="bubble-lines" d="M28 26h51M28 37h34"/>
+            </svg>
+          </div>
+
+          <section class="work" aria-labelledby="work-a">
+            <h4 id="work-a">Việc cần làm</h4>
+            <div class="task">
+              <div class="task-heading"><h5>Làm phiếu khảo sát</h5><span class="deadline">Sắp đến hạn</span></div>
+              <p>Thiết kế giao diện · Hạn 24/11/2026</p>
+              <div class="actions"><a class="button solid" href="#survey-a">Xem mục khảo sát</a><a class="button outline" href="#likert-a">Xem phân bố điểm</a></div>
+            </div>
+          </section>
+
+          <section class="sample" id="survey-a" tabindex="-1" aria-labelledby="search-title-a">
+            <h4 id="search-title-a">Khảo sát của tôi</h4>
+            <label for="course-a">Tên môn học</label>
+            <input id="course-a" name="course-a" type="text" autocomplete="off">
+          </section>
+
+          <figure class="sample distribution" id="likert-a" tabindex="-1">
+            <figcaption><h4>Phân bố điểm đánh giá</h4><p>Dữ liệu minh họa cho thang 5 mức</p></figcaption>
+            <div class="bar" aria-hidden="true"><span class="level l1" style="--share:2"></span><span class="level l2" style="--share:8"></span><span class="level l3" style="--share:15"></span><span class="level l4" style="--share:34"></span><span class="level l5" style="--share:41"></span></div>
+            <ol class="chart-key" aria-label="Tỷ lệ theo mức đánh giá"><li><span class="level l1">1</span><span>Rất không đồng ý</span><strong>2%</strong></li><li><span class="level l2">2</span><span>Không đồng ý</span><strong>8%</strong></li><li><span class="level l3">3</span><span>Trung lập</span><strong>15%</strong></li><li><span class="level l4">4</span><span>Đồng ý</span><strong>34%</strong></li><li><span class="level l5">5</span><span>Rất đồng ý</span><strong>41%</strong></li></ol>
+          </figure>
+        </div>
+      </div>
+    </article>
+    <article class="preview b" aria-labelledby="heading-b">
+      <header class="option">
+        <div><span class="option-label">Phương án B</span><h2 id="heading-b">San hô</h2></div>
+        <ul class="swatches" aria-hidden="true">
+          <li class="swatch primary" title="#005f5a"></li>
+          <li class="swatch tint" title="#ffe4dc"></li>
+          <li class="swatch edge" title="#b84c43"></li>
+        </ul>
+      </header>
+      <p class="description">Màu nhấn cam hồng dùng cho nhắc hạn và thẻ việc cần làm.</p>
+      <div class="portal" data-palette="B">
+        <div class="brandbar"><span class="mark" aria-hidden="true">KS</span><span>Khảo sát &amp; phản hồi</span><span class="role">Sinh viên</span></div>
+        <div class="dashboard">
+          <div class="hero">
+            <div class="welcome"><h3>Xin chào, Minh An</h3><p>Khảo sát và phản hồi môn học</p></div>
+            <svg class="motif" aria-hidden="true" viewBox="0 0 140 78" fill="none">
+              <path class="bubble-back" d="M66 19h52a10 10 0 0 1 10 10v25a10 10 0 0 1-10 10H93L82 74V64H66a10 10 0 0 1-10-10V29a10 10 0 0 1 10-10Z"/>
+              <path class="bubble-front" d="M19 6h72a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H52L35 69V56H19A10 10 0 0 1 9 46V16A10 10 0 0 1 19 6Z"/>
+              <path class="bubble-lines" d="M28 26h51M28 37h34"/>
+            </svg>
+          </div>
+
+          <section class="work" aria-labelledby="work-b">
+            <h4 id="work-b">Việc cần làm</h4>
+            <div class="task">
+              <div class="task-heading"><h5>Làm phiếu khảo sát</h5><span class="deadline">Sắp đến hạn</span></div>
+              <p>Thiết kế giao diện · Hạn 24/11/2026</p>
+              <div class="actions"><a class="button solid" href="#survey-b">Xem mục khảo sát</a><a class="button outline" href="#likert-b">Xem phân bố điểm</a></div>
+            </div>
+          </section>
+
+          <section class="sample" id="survey-b" tabindex="-1" aria-labelledby="search-title-b">
+            <h4 id="search-title-b">Khảo sát của tôi</h4>
+            <label for="course-b">Tên môn học</label>
+            <input id="course-b" name="course-b" type="text" autocomplete="off">
+          </section>
+
+          <figure class="sample distribution" id="likert-b" tabindex="-1">
+            <figcaption><h4>Phân bố điểm đánh giá</h4><p>Dữ liệu minh họa cho thang 5 mức</p></figcaption>
+            <div class="bar" aria-hidden="true"><span class="level l1" style="--share:2"></span><span class="level l2" style="--share:8"></span><span class="level l3" style="--share:15"></span><span class="level l4" style="--share:34"></span><span class="level l5" style="--share:41"></span></div>
+            <ol class="chart-key" aria-label="Tỷ lệ theo mức đánh giá"><li><span class="level l1">1</span><span>Rất không đồng ý</span><strong>2%</strong></li><li><span class="level l2">2</span><span>Không đồng ý</span><strong>8%</strong></li><li><span class="level l3">3</span><span>Trung lập</span><strong>15%</strong></li><li><span class="level l4">4</span><span>Đồng ý</span><strong>34%</strong></li><li><span class="level l5">5</span><span>Rất đồng ý</span><strong>41%</strong></li></ol>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="measure" aria-labelledby="contrast">
+    <h2 id="contrast">Tương phản màu</h2>
+    <p>Tỷ lệ được tính từ độ chói tương đối của hai mã màu. Mức tối thiểu là 4,5:1 cho chữ thường và 3:1 cho ranh giới thành phần hoặc vòng focus.</p>
+    <table aria-label="Tỷ lệ tương phản các cặp màu trong bản xem thử">
+      <thead><tr><th scope="col">Cặp màu</th><th scope="col">Hai mã màu</th><th scope="col">Tỷ lệ</th><th scope="col">Tối thiểu</th></tr></thead>
+      <tbody><tr class="group"><th scope="rowgroup" colspan="4">Màu dùng chung</th></tr><tr data-min="4.5" data-ratio="16.978919"><th scope="row">Chữ chính trên nền trang</th><td><code>#0f172b</code><code>#f7faf9</code></td><td>16,98:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="7.215735"><th scope="row">Chữ phụ trên nền trang</th><td><code>#475569</code><code>#f7faf9</code></td><td>7,22:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="7.577664"><th scope="row">Chữ phụ trong thẻ</th><td><code>#475569</code><code>#ffffff</code></td><td>7,58:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="7.541693"><th scope="row">Nút chính và dải trang chủ</th><td><code>#ffffff</code><code>#005f5a</code></td><td>7,54:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="7.541693"><th scope="row">Nút phụ và liên kết trong thẻ</th><td><code>#005f5a</code><code>#ffffff</code></td><td>7,54:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="8.132828"><th scope="row">Chữ trên nền teal nhạt</th><td><code>#0b4f4a</code><code>#d5f5f0</code></td><td>8,13:1</td><td>4,5:1</td></tr>
+<tr data-min="3" data-ratio="3.760270"><th scope="row">Viền ô nhập trên nền trắng</th><td><code>#75859b</code><code>#ffffff</code></td><td>3,76:1</td><td>3:1</td></tr>
+<tr data-min="3" data-ratio="3.580670"><th scope="row">Viền ô nhập liền nền trang</th><td><code>#75859b</code><code>#f7faf9</code></td><td>3,58:1</td><td>3:1</td></tr>
+<tr data-min="3" data-ratio="6.287529"><th scope="row">Vòng focus trên nền trắng</th><td><code>#4f46e5</code><code>#ffffff</code></td><td>6,29:1</td><td>3:1</td></tr>
+<tr data-min="3" data-ratio="5.987220"><th scope="row">Vòng focus trên nền trang</th><td><code>#4f46e5</code><code>#f7faf9</code></td><td>5,99:1</td><td>3:1</td></tr>
+<tr data-min="4.5" data-ratio="5.296473"><th scope="row">Chữ báo lỗi trên nền đỏ nhạt</th><td><code>#b91c1c</code><code>#fee2e2</code></td><td>5,30:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="8.132828"><th scope="row">Nhãn mức 1</th><td><code>#0b4f4a</code><code>#d5f5f0</code></td><td>8,13:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="7.015943"><th scope="row">Nhãn mức 2</th><td><code>#0b4f4a</code><code>#aeeae1</code></td><td>7,02:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="5.628901"><th scope="row">Nhãn mức 3</th><td><code>#0b4f4a</code><code>#7cd8cd</code></td><td>5,63:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="5.932171"><th scope="row">Nhãn mức 4</th><td><code>#ffffff</code><code>#0b706a</code></td><td>5,93:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="7.541693"><th scope="row">Nhãn mức 5</th><td><code>#ffffff</code><code>#005f5a</code></td><td>7,54:1</td><td>4,5:1</td></tr></tbody>
+      <tbody><tr class="group"><th scope="rowgroup" colspan="4">A · Hổ phách</th></tr><tr data-min="4.5" data-ratio="6.367237"><th scope="row">Chữ huy hiệu «Sắp đến hạn»</th><td><code>#92400e</code><code>#fef3c7</code></td><td>6,37:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="6.837002"><th scope="row">Chữ nhấn trên thẻ nhắc hạn</th><td><code>#92400e</code><code>#fffbeb</code></td><td>6,84:1</td><td>4,5:1</td></tr>
+<tr data-min="3" data-ratio="5.269175"><th scope="row">Vạch nhận biết trên thẻ nhắc hạn</th><td><code>#a95012</code><code>#fffbeb</code></td><td>5,27:1</td><td>3:1</td></tr></tbody>
+      <tbody><tr class="group"><th scope="rowgroup" colspan="4">B · San hô</th></tr><tr data-min="4.5" data-ratio="5.931894"><th scope="row">Chữ huy hiệu «Sắp đến hạn»</th><td><code>#9f302a</code><code>#ffe4dc</code></td><td>5,93:1</td><td>4,5:1</td></tr>
+<tr data-min="4.5" data-ratio="6.637499"><th scope="row">Chữ nhấn trên thẻ nhắc hạn</th><td><code>#9f302a</code><code>#fff4f0</code></td><td>6,64:1</td><td>4,5:1</td></tr>
+<tr data-min="3" data-ratio="4.683606"><th scope="row">Vạch nhận biết trên thẻ nhắc hạn</th><td><code>#b84c43</code><code>#fff4f0</code></td><td>4,68:1</td><td>3:1</td></tr></tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

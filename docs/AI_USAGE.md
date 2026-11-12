@@ -349,3 +349,9 @@ AI tổng hợp báo cáo sáu chương và phụ lục từ tài liệu dự á
 AI chạy lại Playwright 6/6 trên bản trích xuất `d39d4cc` và MySQL thử riêng. Ca UC-GOLD qua tám chặng, tải CSV, XLSX và PDF. Bằng chứng ghi rõ bước dùng trình duyệt, HTTP hoặc fixture MySQL. Lượt kiểm tay 04–05/11 của Tuần 13 giữ mốc riêng. [UC-GOLD](UC_GOLD_TUAN_15.md)
 
 AI đổi metadata gói lên `1.0.0`, dựng lại Docker demo và rà các cảnh bảo vệ qua trình duyệt ở cổng 3014. Đã đăng nhập năm vai trò và tải CSV từ báo cáo Lãnh đạo. Check Windows qua 2.155 ca, một ca symlink skipped. Hồ sơ dùng số liệu đo thật và nêu p95 cao hơn mục tiêu, giới hạn ẩn danh ứng dụng và các FR còn mở. [Nghiệm thu](NGHIEM_THU_TUAN_15.md)
+
+## UI-0 — kiểm toán giao diện, 11–12/11/2026
+
+Người dùng gửi lại prompt sau khi chốt bản bảo vệ và yêu cầu bắt đầu. AI đối chiếu bản lưu byte-for-byte, dùng chế độ A và thẻ `v1.0` làm mốc trước nâng cấp. AI chia lượt đo Lighthouse, rà trình duyệt và bản xem thử hai bảng màu. Bản chụp chính chạy bằng production trên HTTPS loopback với MySQL demo. Đã dùng tài khoản seed theo vai trò và dữ liệu giả, có thêm một kiến nghị và một phản hồi chuyển Thanh tra qua biểu mẫu để quan sát trang chi tiết. Tài khoản Quản trị giả do công cụ quản trị tạo, đăng nhập bằng MFA. Lượt 30 giây dùng fixture cũ giả trong đúng cơ sở dữ liệu demo. Ảnh trạng thái buộc đổi mật khẩu của tài khoản seed dùng bản dev và có nhãn riêng.
+
+AI giữ kết quả `npm run check`, CI đúng thẻ và bằng chứng trình duyệt theo từng lượt. Những trang hoặc trạng thái chưa mở được ghi riêng. Các số đo tự động, nhận xét từ ảnh và đánh giá người dùng có phạm vi khác nhau. Nhóm chưa thu thập SUS. [Báo cáo UI-0](UI_KIEM_TOAN.md)
