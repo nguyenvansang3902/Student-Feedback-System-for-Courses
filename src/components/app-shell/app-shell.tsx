@@ -66,10 +66,8 @@ const navIcons: Record<string, LucideIcon> = {
 function AccountMenu({ name, role }: { name: string; role?: Role }) {
   return (
     <details className="relative">
-      <summary
-        aria-label={`Menu tài khoản, ${name}`}
-        className="ui-focus flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1.5 hover:bg-app-subtle sm:px-2 [&::-webkit-details-marker]:hidden"
-      >
+      <summary className="ui-focus flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1.5 hover:bg-app-subtle sm:px-2 [&::-webkit-details-marker]:hidden">
+        <span className="sr-only">Menu tài khoản</span>
         <Avatar name={name} />
         <span className="hidden min-w-0 max-w-[15rem] items-center gap-2 sm:flex">
           <span
