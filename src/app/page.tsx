@@ -18,7 +18,7 @@ const description =
   "Sinh viên làm phiếu khảo sát, gửi phản hồi về môn học và theo dõi quá trình xử lý.";
 
 export const metadata: Metadata = {
-  title: "Trang chủ",
+  title: { absolute: "Trang chủ | Khảo sát & phản hồi" },
   description,
   openGraph: {
     type: "website",

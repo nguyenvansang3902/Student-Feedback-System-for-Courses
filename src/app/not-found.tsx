@@ -1,12 +1,14 @@
+import type { Metadata } from "next";
 import { StatusScreen } from "@/components/design/status-screen";
+
+export const metadata: Metadata = {
+  title: "Không tìm thấy trang",
+};
 
 export default function NotFound() {
   return (
-    <>
-      <title>Không tìm thấy trang | Khảo sát & phản hồi</title>
-      <main>
-        <StatusScreen code={404} />
-      </main>
-    </>
+    <main>
+      <StatusScreen code={404} />
+    </main>
   );
 }
