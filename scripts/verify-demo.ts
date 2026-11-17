@@ -739,7 +739,13 @@ try {
   assert.equal(
     await db.surveyTemplate.count({
       where: {
-        id: { notIn: [demoId("week9:template"), demoId("week12:template")] },
+        id: {
+          notIn: [
+            demoId("week9:template"),
+            demoId("week12:template"),
+            demoId("ui-d:template"),
+          ],
+        },
       },
     }),
     2 +
