@@ -17,9 +17,13 @@ import {
   StatusBadge,
 } from "@/components/design/primitives";
 import { roleLabels } from "@/components/auth/destination";
+import {
+  StatusIllustration,
+  statusIllustrations,
+} from "@/components/design/status-illustration";
 
 export const metadata: Metadata = {
-  title: "Thư viện giao diện | Khảo sát & phản hồi",
+  title: "Thư viện giao diện",
   robots: { index: false, follow: false },
 };
 
@@ -224,6 +228,34 @@ export default function StyleGuidePage() {
             Biểu tượng dùng cùng nhãn văn bản.
           </Card>
         </div>
+      </section>
+      <section aria-labelledby="illustrations-heading">
+        <h2
+          id="illustrations-heading"
+          className="mb-4 text-xl font-bold text-app-ink"
+        >
+          Minh họa trạng thái
+        </h2>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {(
+            Object.keys(statusIllustrations) as Array<
+              keyof typeof statusIllustrations
+            >
+          ).map((kind) => (
+            <li key={kind}>
+              <Card className="p-4">
+                <h3 className="font-semibold text-app-ink">
+                  {statusIllustrations[kind]}
+                </h3>
+                <div className="mt-3 flex flex-wrap items-end gap-4">
+                  <StatusIllustration kind={kind} className="w-10" />
+                  <StatusIllustration kind={kind} className="w-18" />
+                  <StatusIllustration kind={kind} className="w-28" />
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );

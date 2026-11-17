@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -33,9 +33,30 @@ const beVietnamPro = localFont({
 // Mỗi HTML phải dùng nonce của chính request, không tái sử dụng bản dựng tĩnh.
 export const dynamic = "force-dynamic";
 
+function metadataOrigin() {
+  const fallback = new URL("http://localhost:3000");
+  try {
+    const app = new URL(process.env.APP_URL ?? fallback);
+    return ["http:", "https:"].includes(app.protocol)
+      ? new URL(app.origin)
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export const metadata: Metadata = {
-  title: "Khảo sát và phản hồi môn học",
-  description: "Dự án quản lý khảo sát và phản hồi của sinh viên về môn học.",
+  metadataBase: metadataOrigin(),
+  title: {
+    default: "Khảo sát & phản hồi",
+    template: "%s | Khảo sát & phản hồi",
+  },
+  description:
+    "Hệ thống khảo sát và tiếp nhận phản hồi của sinh viên về môn học.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#005f5a",
 };
 
 export default function RootLayout({

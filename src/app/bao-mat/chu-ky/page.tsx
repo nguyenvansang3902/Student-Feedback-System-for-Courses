@@ -25,6 +25,7 @@ export default async function MfaPeriodPage() {
     <AuthShell
       title="Đổi chu kỳ mã xác minh"
       description="Giữ cấu hình đang dùng cho đến khi xác nhận mã từ mục 60 giây mới."
+      illustration="security"
     >
       <PeriodChangeForm />
     </AuthShell>

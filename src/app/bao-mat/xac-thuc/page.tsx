@@ -20,6 +20,7 @@ export default async function MfaVerifyPage() {
     <AuthShell
       title="Xác thực hai bước"
       description="Nhập mã xác thực để tiếp tục đăng nhập."
+      illustration="security"
     >
       <MfaForm
         mode="verify"

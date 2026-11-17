@@ -7,8 +7,10 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { Clock3, KeyRound, Shield, ShieldCheck } from "lucide-react";
+import { buttonClass } from "../design/primitives";
 import { authDestination } from "./destination";
-import { focusRing } from "./auth-shell";
+import { AuthNotice } from "./auth-notice";
 import { LogoutButton } from "./logout-button";
 import { useClientReady } from "./use-client-ready";
 import {
@@ -19,7 +21,12 @@ import {
   type MfaSetupTicket,
 } from "./mfa-setup-clock";
 
-const primary = `rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 disabled:opacity-50 ${focusRing}`;
+const primary = buttonClass();
+const textAction =
+  "ui-focus inline-flex min-h-11 items-center rounded-app-control text-sm font-semibold text-app-primary underline underline-offset-4 disabled:cursor-not-allowed disabled:opacity-55";
+const codeField = "ui-control ui-focus font-mono tabular-nums";
+const numericCode =
+  "text-center tracking-[0.34em] [font-size:1.375rem] [padding-inline-start:calc(0.875rem_+_0.34em)]";
 
 class MfaRequestError extends Error {
   constructor(
@@ -397,42 +404,50 @@ export function MfaForm({
     );
     input.value = "";
   }
+  const HeadingIcon = periodChanged
+    ? ShieldCheck
+    : codes.length
+      ? KeyRound
+      : Shield;
   return (
-    <div>
-      <h2 className="text-lg font-bold text-slate-900">
-        {periodChanged
-          ? "Đã chuyển sang chu kỳ 60 giây"
-          : changingPeriod
-            ? "Chuyển mã xác minh sang 60 giây"
-            : codes.length
-              ? "Lưu mã khôi phục"
-              : mode === "setup"
-                ? "Kết nối ứng dụng xác thực"
-                : "Xác minh bước thứ hai"}
-      </h2>
+    <div className="min-w-0">
+      <div className="flex items-center gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-app-control bg-app-primary-100 text-app-primary">
+          <HeadingIcon aria-hidden="true" className="size-5" />
+        </span>
+        <h2 className="ui-wrap text-lg leading-tight font-bold text-app-ink">
+          {periodChanged
+            ? "Đã chuyển sang chu kỳ 60 giây"
+            : changingPeriod
+              ? "Chuyển mã xác minh sang 60 giây"
+              : codes.length
+                ? "Lưu mã khôi phục"
+                : mode === "setup"
+                  ? "Kết nối ứng dụng xác thực"
+                  : "Xác minh bước thứ hai"}
+        </h2>
+      </div>
       {error && (
-        <div
-          ref={alertRef}
-          role="alert"
-          tabIndex={-1}
-          className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-800"
-        >
-          {error}{" "}
+        <AuthNotice ref={alertRef} tabIndex={-1} className="mt-5">
+          <p id="mfa-error-message">{error}</p>
           {(!changingPeriod || needsLogin) && (
-            <a href="/dang-nhap" className="underline">
+            <a
+              href="/dang-nhap"
+              className="ui-focus mt-1 inline-block rounded font-semibold underline underline-offset-4"
+            >
               Đăng nhập lại
             </a>
           )}
-        </div>
+        </AuthNotice>
       )}
       {periodChanged ? (
         <div className="mt-5 space-y-5">
-          <p className="text-sm leading-7 text-slate-600">
+          <p role="status" className="text-sm leading-7 text-app-muted">
             Từ lần đăng nhập tiếp theo, dùng mục mới có chu kỳ 60 giây trong ứng
             dụng xác thực. Có thể xóa mục 30 giây cũ. Các mã khôi phục hiện có
             vẫn dùng được.
           </p>
-          <a href="/tai-khoan" className={`${primary} inline-block`}>
+          <a href="/tai-khoan" className={primary}>
             Về tài khoản
           </a>
         </div>
@@ -460,13 +475,16 @@ export function MfaForm({
             input.value = "";
           }}
         >
-          <p className="text-sm leading-7 text-slate-600">
+          <p
+            id="old-mfa-code-hint"
+            className="text-sm leading-7 text-app-muted"
+          >
             Xác nhận bằng mã hiện tại trước khi tạo QR mới. Nếu mã vừa dùng để
             đăng nhập, đợi mã mới xuất hiện.
           </p>
           <label
             htmlFor="old-mfa-code"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-sm font-semibold text-app-ink"
           >
             Mã xác thực 30 giây hiện tại
           </label>
@@ -479,7 +497,12 @@ export function MfaForm({
             maxLength={6}
             disabled={!clientReady || busy}
             aria-invalid={error ? true : undefined}
-            className="w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-lg outline-none focus:ring-2 focus:ring-teal-700"
+            aria-describedby={
+              error
+                ? "mfa-error-message old-mfa-code-hint"
+                : "old-mfa-code-hint"
+            }
+            className={`${codeField} ${numericCode}`}
           />
           <button
             className={`${primary} w-full`}
@@ -487,44 +510,44 @@ export function MfaForm({
           >
             {busy ? "Đang xác nhận…" : "Tạo QR cho chu kỳ 60 giây"}
           </button>
-          <a
-            href="/tai-khoan"
-            className={`inline-block rounded text-sm font-semibold text-teal-800 underline ${focusRing}`}
-          >
+          <a href="/tai-khoan" className={textAction}>
             Về tài khoản
           </a>
         </form>
       ) : codes.length > 0 ? (
         <div className="mt-5 space-y-5">
-          <p className="text-sm leading-7 text-slate-600">
-            10 mã dưới đây chỉ xuất hiện lần này. Mỗi mã dùng một lần khi không
-            sử dụng được ứng dụng xác thực. Lưu ở nơi riêng tư và không chia sẻ.
-          </p>
+          <AuthNotice tone="success">
+            <p>
+              Xác thực hai bước đã bật. 10 mã dưới đây chỉ xuất hiện lần này.
+              Lưu ở nơi riêng tư để dùng khi không mở được ứng dụng xác thực.
+              Mỗi mã dùng được một lần.
+            </p>
+          </AuthNotice>
           <ul
             aria-label="Mười mã khôi phục"
-            className="grid grid-cols-1 gap-2 rounded-xl bg-slate-50 p-4 font-mono text-sm sm:grid-cols-2"
+            className="grid grid-cols-2 gap-2 rounded-app-control bg-app-subtle p-3 font-mono text-sm tabular-nums"
           >
             {codes.map((code) => (
               <li
                 key={code}
-                className="break-all rounded border border-slate-200 bg-white p-2"
+                className="ui-wrap min-w-0 rounded-app-control border border-app-line bg-app-surface px-2 py-2.5 text-center text-app-ink"
               >
                 {code}
               </li>
             ))}
           </ul>
-          <label className="flex items-start gap-3 text-sm leading-6">
+          <label className="flex min-h-11 items-start gap-3 rounded-app-control border border-app-line p-3 text-sm leading-6 text-app-text">
             <input
               type="checkbox"
               checked={saved}
               disabled={!clientReady}
               onChange={(event) => setSaved(event.target.checked)}
-              className="mt-1 size-4 accent-teal-800"
+              className="ui-focus mt-0.5 size-5 shrink-0 rounded accent-app-primary ring-1 ring-app-control"
             />
             Tôi đã lưu an toàn các mã khôi phục.
           </label>
           <button
-            className={primary}
+            className={`${primary} w-full`}
             disabled={!clientReady || !saved}
             onClick={() => {
               setCodes([]);
@@ -536,7 +559,7 @@ export function MfaForm({
         </div>
       ) : (
         <>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
+          <p className="mt-3 text-sm leading-7 text-app-muted">
             {changingPeriod
               ? "Thêm mục mới trong ứng dụng Mật Khẩu và giữ mục 30 giây đến khi xác nhận thành công. Quét QR mới vào mục có tên riêng để tránh ghi đè cấu hình đang dùng."
               : mode === "setup"
@@ -545,7 +568,7 @@ export function MfaForm({
           </p>
           {hasSetup && !setup && !sessionExpired && (
             <button
-              className={`${primary} mt-6`}
+              className={`${primary} mt-6 w-full`}
               disabled={!clientReady || busy}
               onClick={() => void requestSetup()}
             >
@@ -557,14 +580,20 @@ export function MfaForm({
             </button>
           )}
           {setup && !sessionExpired && (
-            <div className="mt-5 rounded-xl border border-slate-200 p-4">
-              <div className="mb-4 flex flex-wrap justify-between gap-x-5 gap-y-2 text-sm text-slate-700">
-                <p role="timer" aria-label="Thời gian còn lại của mã QR">
+            <div className="mt-5 rounded-app-card border border-app-line bg-app-subtle p-3 sm:p-4">
+              <div className="mb-4 grid gap-2 text-xs text-app-text tabular-nums sm:grid-cols-2">
+                <p
+                  role="timer"
+                  aria-label="Thời gian còn lại của mã QR"
+                  className="flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-app-control bg-app-primary-100 px-3 py-2 text-app-primary-dark"
+                >
+                  <Clock3 aria-hidden="true" className="size-4 shrink-0" />
                   QR còn hiệu lực: <strong>{clock?.qrSeconds ?? 0} giây</strong>
                 </p>
                 <p
                   role="timer"
                   aria-label="Thời gian còn lại của phiên thiết lập"
+                  className="rounded-app-control border border-app-line bg-app-surface px-3 py-2"
                 >
                   Phiên thiết lập:{" "}
                   <strong>
@@ -574,22 +603,24 @@ export function MfaForm({
               </div>
               {usableSetup ? (
                 <>
-                  {/* QR được tạo ở máy chủ, chỉ hiển thị trong phiên thiết lập này. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={setup.qrDataUrl}
-                    alt="Mã QR kết nối tài khoản với ứng dụng xác thực"
-                    width={240}
-                    height={240}
-                    className="mx-auto max-w-full"
-                  />
-                  <p className="mt-4 text-xs font-semibold text-slate-600">
+                  <div className="mx-auto w-fit max-w-full rounded-app-control border border-app-line bg-app-surface p-3">
+                    {/* QR tạo từ máy chủ cho riêng phiên thiết lập. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={setup.qrDataUrl}
+                      alt="Mã QR kết nối tài khoản với ứng dụng xác thực"
+                      width={240}
+                      height={240}
+                      className="block h-auto max-w-full"
+                    />
+                  </div>
+                  <p className="mt-4 text-sm font-semibold text-app-ink">
                     Hoặc nhập khóa này vào ứng dụng:
                   </p>
-                  <p className="mt-2 break-all rounded bg-slate-50 p-3 font-mono text-sm text-slate-900">
+                  <p className="mt-2 break-all rounded-app-control border border-app-line bg-app-surface p-3 font-mono text-sm text-app-ink">
                     {setup.secret}
                   </p>
-                  <p className="mt-3 text-xs leading-6 text-slate-600">
+                  <p className="mt-3 text-xs leading-6 text-app-muted">
                     Ưu tiên quét QR để nhập đúng cấu hình. Nếu nhập khóa thủ
                     công, chọn mã theo thời gian, 6 chữ số, SHA-1 và chu kỳ{" "}
                     {currentPeriod} giây. Ứng dụng không cho chọn chu kỳ này cần
@@ -598,7 +629,7 @@ export function MfaForm({
                 </>
               ) : (
                 <div
-                  className="flex min-h-60 items-center justify-center rounded bg-slate-50 px-4 text-center text-sm leading-7 text-slate-600"
+                  className="flex min-h-60 items-center justify-center rounded-app-control bg-app-surface px-4 text-center text-sm leading-7 text-app-muted"
                   role="status"
                 >
                   {busy
@@ -607,7 +638,7 @@ export function MfaForm({
                 </div>
               )}
               <p
-                className="mt-4 text-sm leading-7 text-slate-600"
+                className="mt-4 text-sm leading-6 text-app-muted"
                 role="status"
               >
                 {setupNotice}
@@ -632,7 +663,7 @@ export function MfaForm({
               aria-busy={!clientReady || busy}
             >
               <label
-                className="block text-sm font-semibold text-slate-800"
+                className="block text-sm font-semibold text-app-ink"
                 htmlFor="mfa-code"
               >
                 {recovery
@@ -650,12 +681,19 @@ export function MfaForm({
                 maxLength={recovery ? 64 : 6}
                 ref={codeRef}
                 disabled={!clientReady || busy || (hasSetup && !usableSetup)}
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-lg outline-none focus:ring-2 focus:ring-teal-700"
+                className={`${codeField} ${recovery ? "" : numericCode}`}
                 aria-invalid={error ? true : undefined}
+                aria-describedby={
+                  error ? "mfa-error-message mfa-code-hint" : "mfa-code-hint"
+                }
               />
-              <p className="text-xs leading-6 text-slate-500">
-                Nếu mã vừa được dùng, đợi mã mới ở chu kỳ {currentPeriod} giây
-                tiếp theo. Sai nhiều lần sẽ bị khóa tạm.
+              <p
+                id="mfa-code-hint"
+                className="text-xs leading-6 text-app-muted"
+              >
+                {recovery
+                  ? "Dùng một trong các mã đã lưu khi thiết lập xác thực hai bước."
+                  : `Nếu mã vừa được dùng, đợi mã mới ở chu kỳ ${currentPeriod} giây tiếp theo. Sai nhiều lần sẽ bị khóa tạm.`}
               </p>
               <button
                 className={`${primary} w-full`}
@@ -677,7 +715,7 @@ export function MfaForm({
                 setRecovery(!recovery);
                 setError("");
               }}
-              className={`mt-5 rounded text-sm font-semibold text-teal-800 underline ${focusRing}`}
+              className={`${textAction} mt-3 text-left`}
             >
               {recovery
                 ? "Dùng mã từ ứng dụng xác thực"
@@ -688,7 +726,7 @@ export function MfaForm({
             <button
               type="button"
               disabled={!clientReady || busy}
-              className={`mt-5 rounded text-sm font-semibold text-teal-800 underline ${focusRing}`}
+              className={`${textAction} mt-3 text-left`}
               onClick={async () => {
                 if (pending.current) return;
                 pending.current = true;
@@ -722,7 +760,7 @@ export function MfaForm({
           )}
         </>
       )}
-      <div className="mt-7 border-t border-slate-100 pt-5">
+      <div className="mt-6 border-t border-app-line pt-4">
         <LogoutButton />
       </div>
     </div>

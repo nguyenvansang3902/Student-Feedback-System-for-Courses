@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, CircleAlert, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import {
   useEffect,
@@ -8,7 +9,9 @@ import {
   type FormEvent,
   type InputHTMLAttributes,
 } from "react";
+import { Button, buttonClass } from "../design/primitives";
 import { authRequest, restoreSession } from "./auth-client";
+import { AuthNotice } from "./auth-notice";
 import { authDestination } from "./destination";
 import { focusRing } from "./auth-shell";
 import { useClientReady } from "./use-client-ready";
@@ -36,7 +39,7 @@ function Field({
     <div>
       <label
         htmlFor={input.name}
-        className="mb-2 block text-sm font-semibold text-slate-800"
+        className="mb-2 block text-sm font-semibold text-app-ink"
       >
         {label}
       </label>
@@ -49,7 +52,7 @@ function Field({
           aria-describedby={
             [hintId, errorId].filter(Boolean).join(" ") || undefined
           }
-          className={`w-full rounded-xl border bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition focus:border-teal-700 focus:ring-2 focus:ring-teal-700/15 disabled:bg-slate-50 disabled:text-slate-500 ${password ? "pr-20" : ""} ${error ? "border-red-500" : "border-slate-300"}`}
+          className={`ui-control ui-focus ui-interactive min-h-12 text-base ${password ? "pr-24" : ""}`}
         />
         {password && (
           <button
@@ -62,20 +65,32 @@ function Field({
                 : `Hiện ${label.toLowerCase()}`
             }
             aria-pressed={visible}
-            className={`absolute top-1/2 right-2 -translate-y-1/2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 ${focusRing}`}
+            className={`absolute top-1/2 right-1.5 inline-flex min-h-9 -translate-y-1/2 items-center gap-1.5 rounded-app-control px-2.5 text-xs font-semibold text-app-primary hover:bg-app-primary-50 disabled:cursor-wait ${focusRing}`}
           >
+            {visible ? (
+              <EyeOff aria-hidden="true" className="size-4 shrink-0" />
+            ) : (
+              <Eye aria-hidden="true" className="size-4 shrink-0" />
+            )}
             {visible ? "Ẩn" : "Hiện"}
           </button>
         )}
       </div>
       {hint && (
-        <p id={hintId} className="mt-2 text-xs leading-5 text-slate-500">
+        <p
+          id={hintId}
+          className="ui-wrap mt-2 text-xs leading-5 text-app-muted"
+        >
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} className="mt-2 text-sm text-red-700">
-          {error}
+        <p
+          id={errorId}
+          className="ui-wrap mt-2 flex items-start gap-1.5 text-sm leading-6 text-app-danger"
+        >
+          <CircleAlert aria-hidden="true" className="mt-1 size-4 shrink-0" />
+          <span>{error}</span>
         </p>
       )}
     </div>
@@ -238,34 +253,20 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
 
   return (
     <div>
-      <h2 className="text-lg font-bold text-slate-900">
-        {mode === "login"
-          ? "Thông tin đăng nhập"
-          : emailRequest
-            ? "Nhận liên kết qua email"
-            : "Mật khẩu mới"}
-      </h2>
-      <p className="mt-2 text-sm leading-6 text-slate-500">
-        {mode === "login"
-          ? "Nhập tài khoản hoặc email và mật khẩu."
-          : emailRequest
-            ? "Nhập email được gắn với tài khoản."
-            : "Dùng mật khẩu riêng cho tài khoản và tránh mật khẩu phổ biến."}
-      </p>
       {restoring && (
-        <p role="status" className="mt-5 text-sm text-slate-500">
+        <AuthNotice tone="info" className="mb-5">
           Đang kiểm tra phiên đăng nhập…
-        </p>
+        </AuthNotice>
       )}
       {message && (
-        <div
+        <AuthNotice
           ref={messageRef}
           tabIndex={-1}
-          role={complete ? "status" : "alert"}
-          className={`mt-5 rounded-xl border p-4 text-sm leading-7 outline-none ${complete ? "border-teal-200 bg-teal-50 text-teal-900" : "border-red-200 bg-red-50 text-red-800"}`}
+          tone={complete ? "success" : "danger"}
+          className="mb-5"
         >
           {message}
-        </div>
+        </AuthNotice>
       )}
       {!complete && (
         <form
@@ -274,7 +275,7 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
           onChange={clearFieldError}
           noValidate
           aria-busy={!clientReady || busy || restoring}
-          className="mt-6 space-y-5"
+          className="space-y-4"
         >
           {mode === "login" && (
             <>
@@ -351,28 +352,30 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
             <div className="text-right">
               <Link
                 href="/quen-mat-khau"
-                className={`rounded text-sm font-semibold text-teal-800 hover:underline ${focusRing}`}
+                className={`inline-flex min-h-7 items-center rounded-app-control text-sm font-semibold text-app-primary hover:underline ${focusRing}`}
               >
                 Quên mật khẩu?
               </Link>
             </div>
           )}
-          <button
+          <Button
             type="submit"
             disabled={!clientReady || busy || restoring}
-            className={`w-full rounded-xl bg-teal-800 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-900 disabled:cursor-wait disabled:bg-slate-300 disabled:text-slate-700 ${focusRing}`}
+            pending={busy}
+            size="lg"
+            className="w-full"
           >
             {busy ? "Đang xử lý…" : buttonLabels[mode]}
-          </button>
+          </Button>
         </form>
       )}
-      <div className="mt-6 border-t border-slate-100 pt-5 text-sm leading-7 text-slate-500">
+      <div className="mt-5 border-t border-app-line pt-4 text-sm leading-7 text-app-muted">
         {mode === "login" ? (
           <>
             Lần đầu sử dụng?{" "}
             <Link
               href="/kich-hoat"
-              className={`rounded font-semibold text-teal-800 hover:underline ${focusRing}`}
+              className={`inline-flex min-h-7 items-center rounded-app-control font-semibold text-app-primary hover:underline ${focusRing}`}
             >
               Kích hoạt tài khoản
             </Link>
@@ -380,16 +383,17 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
         ) : (
           <Link
             href="/dang-nhap"
-            className={`rounded font-semibold text-teal-800 hover:underline ${focusRing}`}
+            className={`inline-flex min-h-7 items-center gap-2 rounded-app-control font-semibold text-app-primary hover:underline ${focusRing}`}
           >
-            ← Trở về đăng nhập
+            <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+            Trở về đăng nhập
           </Link>
         )}
         {(mode === "reset" || mode === "activate") && !complete && (
           <p className="mt-2">
             <Link
               href={mode === "reset" ? "/quen-mat-khau" : "/kich-hoat"}
-              className={`rounded text-teal-800 underline underline-offset-4 ${focusRing}`}
+              className={`inline-flex min-h-7 items-center rounded-app-control text-app-primary underline underline-offset-4 ${focusRing}`}
             >
               Yêu cầu liên kết mới
             </Link>
@@ -426,26 +430,16 @@ export function TokenForm({ purpose }: { purpose: "activate" | "reset" }) {
     };
   }, []);
   if (token === null)
-    return (
-      <p role="status" className="py-6 text-sm text-slate-500">
-        Đang kiểm tra liên kết…
-      </p>
-    );
+    return <AuthNotice tone="info">Đang kiểm tra liên kết…</AuthNotice>;
   if (token) return <AuthForm mode={purpose} token={token} />;
   if (purpose === "activate") return <AuthForm mode="request-activation" />;
   return (
     <div>
-      <h2 className="text-lg font-bold text-slate-900">
-        Liên kết đặt lại mật khẩu
-      </h2>
-      <p className="mt-3 text-sm leading-7 text-slate-600">
-        Hãy mở liên kết nhận qua email. Nếu liên kết bị thiếu hoặc hết hạn, sinh
-        viên có thể yêu cầu gửi lại.
-      </p>
-      <Link
-        href="/quen-mat-khau"
-        className={`mt-6 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-      >
+      <AuthNotice tone="info">
+        Hãy mở liên kết nhận qua email. Nếu liên kết bị thiếu hoặc hết hạn, hãy
+        yêu cầu một liên kết mới.
+      </AuthNotice>
+      <Link href="/quen-mat-khau" className={`mt-5 ${buttonClass()}`}>
         Yêu cầu liên kết mới
       </Link>
     </div>

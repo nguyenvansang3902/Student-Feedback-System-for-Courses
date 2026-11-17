@@ -18,6 +18,7 @@ export default async function MfaSetupPage() {
     <AuthShell
       title="Thiết lập xác thực hai bước"
       description="Thiết lập ứng dụng xác thực để nhận mã đăng nhập."
+      illustration="security"
     >
       <MfaForm
         mode="setup"

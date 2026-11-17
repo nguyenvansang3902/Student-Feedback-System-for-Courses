@@ -1,74 +1,72 @@
+import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { Brand } from "../design/brand";
+import { AuthIllustration } from "./auth-illustration";
 
-export const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700";
+export { Brand } from "../design/brand";
 
-export function Brand() {
-  return (
-    <Link
-      href="/"
-      className={`flex min-w-0 items-center gap-3 rounded-lg ${focusRing}`}
-    >
-      <span
-        aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-800 text-sm font-bold text-white"
-      >
-        KS
-      </span>
-      <span>
-        <span className="block text-sm font-bold tracking-tight text-slate-900">
-          Khảo sát &amp; phản hồi
-        </span>
-        <span className="sr-only"> — Trang chủ</span>
-      </span>
-    </Link>
-  );
-}
+export const focusRing = "ui-focus";
 
 export function AuthShell({
   title,
   description,
+  illustration = "login",
   children,
 }: Readonly<{
   title: string;
   description: string;
-  children: React.ReactNode;
+  illustration?: "login" | "security";
+  children: ReactNode;
 }>) {
   return (
-    <main className="min-h-screen bg-app-canvas">
-      <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
-        <header className="flex flex-wrap items-center justify-between gap-4">
+    <div className="flex min-h-svh flex-col bg-app-canvas">
+      <a
+        href="#noi-dung-xac-thuc"
+        className="ui-focus sr-only rounded-app-control bg-app-surface px-4 py-2 font-semibold text-app-primary focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-10"
+      >
+        Bỏ qua tới nội dung
+      </a>
+      <header className="border-b border-app-line bg-app-surface">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 sm:px-8">
           <Brand />
           <Link
             href="/"
-            className={`rounded text-sm font-medium text-slate-600 hover:text-teal-800 ${focusRing}`}
+            className="ui-focus inline-flex min-h-11 items-center gap-2 rounded-app-control px-1.5 text-sm font-semibold text-app-primary hover:underline"
           >
-            ← Trang chủ
+            <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+            Trang chủ
           </Link>
-        </header>
-        <div className="mx-auto grid max-w-5xl gap-10 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-20 lg:py-20">
-          <aside className="lg:pt-10">
-            <p className="text-xs font-bold tracking-[0.15em] text-teal-800 uppercase">
-              Cổng tài khoản
-            </p>
-            <h1 className="mt-4 text-3xl leading-tight font-bold tracking-tight text-slate-950 sm:text-4xl">
+        </div>
+      </header>
+      <main
+        id="noi-dung-xac-thuc"
+        tabIndex={-1}
+        className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 px-4 py-8 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:py-16"
+      >
+        <aside className="ui-dot-grid hidden min-w-0 rounded-app-card border border-app-primary-100 bg-app-primary-50 px-7 pt-7 pb-8 lg:block xl:px-9">
+          <AuthIllustration variant={illustration} />
+          <p className="ui-wrap mt-4 text-center text-sm leading-6 text-app-primary-dark">
+            {illustration === "security"
+              ? "Giữ riêng mật khẩu, mã xác thực và mã khôi phục."
+              : "Các chức năng hiển thị theo quyền của tài khoản được cấp."}
+          </p>
+        </aside>
+        <div className="w-full min-w-0 max-w-[36rem] justify-self-center">
+          <div className="rounded-app-card border border-app-line bg-app-surface px-5 pt-6 pb-6 shadow-app-raised sm:px-8 sm:pt-8 sm:pb-8">
+            <h1 className="ui-wrap text-balance text-(length:--app-heading) leading-tight font-bold tracking-tight text-app-ink">
               {title}
             </h1>
-            <p className="mt-4 max-w-md text-base leading-8 text-slate-600">
+            <p className="ui-wrap mt-3 max-w-prose text-sm leading-6 text-app-muted sm:text-base sm:leading-7">
               {description}
             </p>
-          </aside>
-          <section
-            aria-label={title}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_16px_50px_-35px_rgba(15,118,110,0.35)] sm:p-8"
-          >
-            {children}
-          </section>
+            <div className="mt-6">{children}</div>
+          </div>
         </div>
-        <footer className="border-t border-slate-200 py-6 text-center text-xs leading-6 text-slate-500">
-          Hệ thống khảo sát và phản hồi về môn học
-        </footer>
-      </div>
-    </main>
+      </main>
+      <footer className="border-t border-app-line bg-app-surface px-4 py-5 text-center text-xs leading-6 text-app-muted">
+        Hệ thống khảo sát và phản hồi về môn học
+      </footer>
+    </div>
   );
 }

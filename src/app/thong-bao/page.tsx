@@ -6,7 +6,7 @@ import { getPageActor } from "@/server/auth/http";
 import { requireCan } from "@/server/policies/can";
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Thông báo | Khảo sát & phản hồi",
+  title: "Thông báo",
   robots: { index: false, follow: false },
 };
 export default async function NotificationsPage() {

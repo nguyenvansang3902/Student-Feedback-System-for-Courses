@@ -3,15 +3,16 @@ import { AuthForm } from "@/components/auth/auth-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 
 export const metadata: Metadata = {
-  title: "Quên mật khẩu | Khảo sát & phản hồi",
+  title: "Quên mật khẩu",
   robots: { index: false, follow: false },
 };
 
 export default function ForgotPasswordPage() {
   return (
     <AuthShell
-      title="Quên mật khẩu?"
-      description="Tạo mật khẩu mới qua liên kết được gửi đến email của tài khoản."
+      title="Quên mật khẩu"
+      description="Nhập email của tài khoản để nhận liên kết đặt lại mật khẩu."
+      illustration="security"
     >
       <AuthForm mode="forgot" />
     </AuthShell>

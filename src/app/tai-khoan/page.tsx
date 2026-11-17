@@ -10,7 +10,7 @@ import { getMfaStatus } from "@/server/services/mfa";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Tài khoản của tôi | Khảo sát & phản hồi",
+  title: "Tài khoản của tôi",
   robots: { index: false, follow: false },
 };
 
