@@ -1,4 +1,4 @@
-import { ArrowRight, House, RotateCcw } from "lucide-react";
+import { ArrowRight, House } from "lucide-react";
 import Link from "next/link";
 import { Brand } from "./brand";
 import { buttonClass } from "./primitives";
@@ -21,23 +21,9 @@ const messages = {
     href: "/",
     action: "Về trang chủ",
   },
-  500: {
-    kind: "error",
-    title: "Chưa tải được trang",
-    description:
-      "Trang gặp sự cố khi tải. Thử lại hoặc về trang chủ để tiếp tục.",
-    href: "/",
-    action: "Về trang chủ",
-  },
 } as const;
 
-export function StatusScreen({
-  code,
-  retry,
-}: {
-  code: keyof typeof messages;
-  retry?: () => void;
-}) {
+export function StatusScreen({ code }: { code: keyof typeof messages }) {
   const message = messages[code];
 
   return (
@@ -55,18 +41,7 @@ export function StatusScreen({
             {message.description}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            {retry && (
-              <button type="button" className={buttonClass({})} onClick={retry}>
-                <RotateCcw aria-hidden="true" className="size-4" />
-                Thử lại
-              </button>
-            )}
-            <Link
-              href={message.href}
-              className={buttonClass({
-                variant: retry ? "secondary" : "primary",
-              })}
-            >
+            <Link href={message.href} className={buttonClass()}>
               {message.action}
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>

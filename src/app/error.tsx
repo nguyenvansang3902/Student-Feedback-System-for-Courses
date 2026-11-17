@@ -1,11 +1,7 @@
 "use client";
 
-import { StatusScreen } from "@/components/design/status-screen";
+import { ErrorScreen } from "@/components/design/error-screen";
 
-export default function ErrorBoundary({ reset }: { reset: () => void }) {
-  return (
-    <main>
-      <StatusScreen code={500} retry={reset} />
-    </main>
-  );
+export default function ErrorBoundary({ retry }: { retry: () => void }) {
+  return <ErrorScreen retry={retry} />;
 }
