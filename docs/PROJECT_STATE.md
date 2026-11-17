@@ -17,4 +17,4 @@
 
 - Điền thông tin học vụ và đóng góp thực tế. Mỗi thành viên tập giải thích phần mình đã thực hiện. Lượt người ngoài nhóm tự cài theo README cần người thực hiện xác nhận. [Bảng thành viên](TEAM.md)
 - Lượt đo Tuần 13 có p95 3.595,91 ms, cao hơn mục tiêu 3.000 ms. Ẩn danh áp dụng ở mức ứng dụng. Các giới hạn kiểm thử, quét nguồn, khả năng tiếp cận và vận hành được ghi trong hồ sơ. [Giới hạn Tuần 13](LOI_CON_TON_TUAN_13.md)
-- Nâng cấp giao diện **chế độ A**. UI-1 đã chốt hồ sơ ngày 17/11/2026 trên nhánh `ui/nang-cap-giao-dien`, mốc cục bộ `ui-1-xong`. Chờ nghiệm thu UI-1 trước UI-D. [Báo cáo UI-1](UI_BAO_CAO_UI_1.md) · [Lựa chọn thiết kế](decisions/ADR-014-mau-va-kieu-chu-giao-dien.md)
+- Nâng cấp giao diện **chế độ A**. Người dùng đã nghiệm thu UI-1 tại mốc `ui-1-xong` và yêu cầu bắt đầu UI-D trên nhánh `ui/nang-cap-giao-dien`. [Báo cáo UI-1](UI_BAO_CAO_UI_1.md) · [Lựa chọn thiết kế](decisions/ADR-014-mau-va-kieu-chu-giao-dien.md)

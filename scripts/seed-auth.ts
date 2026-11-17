@@ -21,7 +21,7 @@ try {
     {
       loginCode: "SV2026001",
       email: "sinhvien@demo.invalid",
-      displayName: "Sinh viên minh họa",
+      displayName: "Lê Minh Khôi",
       role: "SINH_VIEN" as const,
       status: "ACTIVE" as const,
       mustChangePassword: false,
@@ -29,7 +29,7 @@ try {
     {
       loginCode: "GV2026001",
       email: "giangvien@demo.invalid",
-      displayName: "Giảng viên minh họa",
+      displayName: "Nguyễn Hoài Phương",
       role: "GIANG_VIEN" as const,
       status: "ACTIVE" as const,
       mustChangePassword: false,
@@ -37,7 +37,7 @@ try {
     {
       loginCode: "TEMP2026001",
       email: "tam@demo.invalid",
-      displayName: "Sinh viên dùng mật khẩu tạm",
+      displayName: "Trần Bảo Trâm",
       role: "SINH_VIEN" as const,
       status: "ACTIVE" as const,
       mustChangePassword: true,
@@ -45,7 +45,7 @@ try {
     {
       loginCode: "NEW2026001",
       email: "moikichhoat@demo.invalid",
-      displayName: "Sinh viên chờ kích hoạt",
+      displayName: "Phạm Anh Đào",
       role: "SINH_VIEN" as const,
       status: "PENDING_ACTIVATION" as const,
       mustChangePassword: true,
@@ -80,7 +80,7 @@ try {
     });
   }
   console.log(
-    "Seed chỉ tạo tài khoản minh họa, chưa tạo dữ liệu khảo sát. Mật khẩu mẫu xem README.",
+    "Đã chuẩn bị tài khoản xác thực mẫu. Thông tin đăng nhập xem README.",
   );
 } finally {
   await db.$disconnect();

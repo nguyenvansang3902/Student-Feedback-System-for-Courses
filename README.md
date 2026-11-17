@@ -197,11 +197,13 @@ Phần danh mục `DEMO-*` trong kỳ `DEMO-HK1-2026`, mặc định `DEMO_SIZE=
 
 | DEMO_SIZE | Khoa / bộ môn / môn / lớp | Giảng viên / sinh viên | Đăng ký trong kỳ DEMO-HK1-2026 |
 | --- | --- | --- | --- |
-| small | 3 / 8 / 8 / 12 | 6 / 30 | 91 |
+| small | 3 / 8 / 12 / 12 | 8 / 60 | 181 |
 | medium | 3 / 8 / 40 / 120 | 60 / 1.500 | 4.501 |
 | large | 3 / 8 / 80 / 240 | 120 / 3.000 | 9.001 |
 
 Bundle W7 bổ sung riêng **1 môn, 2 học kỳ, 8 lớp, 26 đăng ký, 1 sinh viên chờ kích hoạt và 2 đợt nháp** vào mọi size. Các số trong bảng chỉ tính phần DEMO-*; không phải tổng toàn database sau bổ sung.
+
+UI-D bổ sung kịch bản khảo sát, kết quả, phản hồi và Thanh tra trên cả ba size. [Kịch bản trình diễn](docs/DEMO_KICH_BAN.md)
 
 Đổi size trong `.env`, hoặc `$env:DEMO_SIZE='small'` trước lệnh demo. `npm.cmd run demo -- --prepare` chỉ chuẩn bị dữ liệu, không mở server. `db:seed` bổ sung vào DB đang cấu hình, không giảm/xóa dữ liệu khi đổi xuống size nhỏ, không cân lại đăng ký đã có hay danh sách khảo sát đã chốt; từ chối nếu học kỳ demo đã khóa. Dữ liệu đợt đang mở giữ mốc đã tạo khi seed lại, nên chạy demo mới khi cần mốc thời gian mới.
 

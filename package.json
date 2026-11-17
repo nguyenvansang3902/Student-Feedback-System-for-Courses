@@ -31,6 +31,7 @@
     "design:check": "node scripts/export-erd.mjs --check",
     "auth:key": "node scripts/generate-auth-key.mjs",
     "db:seed": "tsx scripts/seed-auth.ts && tsx scripts/seed-demo.ts",
+    "seed": "npm run db:seed",
     "demo": "node scripts/demo.mjs",
     "predemo": "npm run db:generate",
     "test:auth": "tsx scripts/verify-auth.ts",

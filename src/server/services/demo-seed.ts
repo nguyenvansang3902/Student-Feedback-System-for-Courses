@@ -13,14 +13,16 @@ import { seedDefaultTemplate } from "./seed-template-default";
 import { seedWeek7ReadinessData } from "./week7-demo-seed";
 import { seedWeek9ResultsData } from "./week9-demo-seed";
 import { seedWeek10FeedbackData } from "./week10-demo-seed";
+import { seedUiDSurveyData } from "./ui-d-survey-seed";
+import { seedUiDFeedbackData } from "./ui-d-feedback-seed";
 
 export const demoSizes = {
   small: {
     departments: 8,
-    courses: 8,
+    courses: 12,
     sections: 12,
-    teachers: 6,
-    students: 30,
+    teachers: 8,
+    students: 60,
   },
   medium: {
     departments: 8,
@@ -43,7 +45,7 @@ export function demoId(key: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
 
-/** Chỉ thêm dữ liệu giả còn thiếu; không đặt lại mật khẩu/trạng thái/quyền đã đổi. */
+/** Thêm dữ liệu giả còn thiếu và thay tên minh họa cũ nếu chưa được chỉnh sửa. */
 export async function seedDemo(
   actor: ServerConsoleActor | null,
   size: DemoSize,
@@ -65,28 +67,59 @@ export async function seedDemo(
   const passwordHash = await hash("Demo2026!HocTap", config.bcryptCost);
   fakerVI.seed(20261022);
   const facultyNames = ["Công nghệ thông tin", "Kinh tế", "Ngôn ngữ"];
+  const departmentNames = [
+    "Công nghệ phần mềm",
+    "Quản trị kinh doanh",
+    "Ngôn ngữ Anh",
+    "Dữ liệu và hệ thống",
+    "Tài chính",
+    "Biên phiên dịch",
+    "Mạng máy tính",
+    "Vận hành doanh nghiệp",
+  ];
+  const courseNames = [
+    "Phân tích yêu cầu phần mềm",
+    "Quản trị dự án",
+    "Tiếng Anh học thuật",
+    "Cơ sở dữ liệu",
+    "Kế toán quản trị",
+    "Biên dịch ứng dụng",
+    "Mạng máy tính",
+    "Quản trị chuỗi cung ứng",
+    "Kiểm thử phần mềm",
+    "Hành vi tổ chức",
+    "Kỹ năng thuyết trình tiếng Anh",
+    "Trực quan hóa dữ liệu",
+    "Tài chính doanh nghiệp",
+    "Phiên dịch nối tiếp",
+    "An toàn hệ thống",
+    "Phân tích vận hành",
+  ];
   const faculties = facultyNames.map((name, i) => ({
     id: demoId(`faculty:${i}`),
     code: `DEMO-K${i + 1}`,
-    name: `Khoa ${name} (giả lập)`,
+    name: `Khoa ${name}`,
   }));
   const departments = Array.from({ length: counts.departments }, (_, i) => ({
     id: demoId(`department:${i}`),
     code: `DEMO-BM${i + 1}`,
-    name: `Bộ môn minh họa ${i + 1}`,
+    name: departmentNames[i],
     facultyId: faculties[i % 3].id,
   }));
   const courses = Array.from({ length: counts.courses }, (_, i) => ({
     id: demoId(`course:${i}`),
     code: `DEMO-MH${String(i + 1).padStart(3, "0")}`,
-    name: `Môn học minh họa ${i + 1}`,
+    name:
+      i < courseNames.length
+        ? courseNames[i]
+        : `${courseNames[i % courseNames.length]} – Chuyên đề ${Math.floor(i / courseNames.length)}`,
     credits: 3,
     departmentId: departments[i % departments.length].id,
   }));
   const semester = {
     id: demoId("semester:2026-1"),
     code: "DEMO-HK1-2026",
-    name: "Học kỳ 1 2026–2027 (giả lập)",
+    name: "Học kỳ 1 năm học 2026–2027 (DEMO)",
     startsOn: new Date("2026-09-30T00:00:00Z"),
     endsOn: new Date("2027-01-15T00:00:00Z"),
   };
@@ -111,6 +144,7 @@ export async function seedDemo(
   const operators = [
     {
       loginCode: "DBCL2026001",
+      displayName: "Trịnh An Nhiên",
       role: "CAN_BO_DBCL",
       scopeType: "GLOBAL",
       facultyId: null,
@@ -118,6 +152,7 @@ export async function seedDemo(
     },
     {
       loginCode: "TK2026001",
+      displayName: "Võ Hải Lam",
       role: "TRUONG_KHOA",
       scopeType: "FACULTY",
       facultyId: faculties[0].id,
@@ -125,6 +160,7 @@ export async function seedDemo(
     },
     {
       loginCode: "TBM2026001",
+      displayName: "Lâm Quang Vũ",
       role: "TRUONG_BO_MON",
       scopeType: "DEPARTMENT",
       facultyId: null,
@@ -132,6 +168,7 @@ export async function seedDemo(
     },
     {
       loginCode: "LD2026001",
+      displayName: "Phan Minh Châu",
       role: "LANH_DAO",
       scopeType: "GLOBAL",
       facultyId: null,
@@ -139,14 +176,15 @@ export async function seedDemo(
     },
     ...(
       [
-        ["PDT2026001", "PHONG_DAO_TAO"],
-        ["KT2026001", "PHONG_KHAO_THI"],
-        ["TT2026001", "THANH_TRA"],
-        ["TT2026002", "THANH_TRA"],
+        ["PDT2026001", "PHONG_DAO_TAO", "Lý Ngọc San"],
+        ["KT2026001", "PHONG_KHAO_THI", "Đặng Thu An"],
+        ["TT2026001", "THANH_TRA", "Bùi Minh Khuê"],
+        ["TT2026002", "THANH_TRA", "Đỗ Chiêu Vân"],
       ] as const
-    ).map(([loginCode, role]) => ({
+    ).map(([loginCode, role, displayName]) => ({
       loginCode,
       role,
+      displayName,
       scopeType: "GLOBAL" as const,
       facultyId: null,
       departmentId: null,
@@ -156,7 +194,7 @@ export async function seedDemo(
     id: demoId(p.loginCode),
     loginCode: p.loginCode,
     email: `${p.loginCode.toLowerCase()}@seed.demo.invalid`,
-    displayName: `Tài khoản minh họa ${p.role}`,
+    displayName: p.displayName,
     passwordHash,
     status: "ACTIVE" as const,
     mustChangePassword: false,
@@ -240,22 +278,77 @@ export async function seedDemo(
           "Mã/email demo trùng hoặc đã đổi; giữ nguyên dữ liệu, hủy seed.",
         );
       const existingIds = new Set(existingUsers.map((u) => u.id));
-      await tx.faculty.createMany({ data: faculties, skipDuplicates: true });
-      await tx.department.createMany({
+      const newFaculties = await tx.faculty.createMany({
+        data: faculties,
+        skipDuplicates: true,
+      });
+      const newDepartments = await tx.department.createMany({
         data: departments,
         skipDuplicates: true,
       });
-      await tx.course.createMany({ data: courses, skipDuplicates: true });
-      await tx.semester.createMany({ data: [semester], skipDuplicates: true });
-      await tx.courseSection.createMany({
+      const newCourses = await tx.course.createMany({
+        data: courses,
+        skipDuplicates: true,
+      });
+      const newSemesters = await tx.semester.createMany({
+        data: [semester],
+        skipDuplicates: true,
+      });
+      const newSections = await tx.courseSection.createMany({
         data: sections,
         skipDuplicates: true,
+      });
+      // Chỉ đổi nhãn gốc khớp cả ID và mã demo. Giữ nhãn người dùng đã sửa.
+      for (const faculty of faculties)
+        await tx.faculty.updateMany({
+          where: {
+            id: faculty.id,
+            code: faculty.code,
+            name: `${faculty.name} (giả lập)`,
+          },
+          data: { name: faculty.name },
+        });
+      for (const [index, department] of departments.entries())
+        await tx.department.updateMany({
+          where: {
+            id: department.id,
+            code: department.code,
+            name: `Bộ môn minh họa ${index + 1}`,
+          },
+          data: { name: department.name },
+        });
+      for (const [index, course] of courses.entries())
+        await tx.course.updateMany({
+          where: {
+            id: course.id,
+            code: course.code,
+            name: `Môn học minh họa ${index + 1}`,
+          },
+          data: { name: course.name },
+        });
+      await tx.semester.updateMany({
+        where: {
+          id: semester.id,
+          code: semester.code,
+          name: "Học kỳ 1 2026–2027 (giả lập)",
+        },
+        data: { name: semester.name },
       });
       for (let offset = 0; offset < allUsers.length; offset += 300)
         await tx.user.createMany({
           data: allUsers
             .slice(offset, offset + 300)
             .filter((u) => !existingIds.has(u.id)),
+        });
+      for (const operator of operators)
+        await tx.user.updateMany({
+          where: {
+            id: demoId(operator.loginCode),
+            loginCode: operator.loginCode,
+            email: `${operator.loginCode.toLowerCase()}@seed.demo.invalid`,
+            displayName: `Tài khoản minh họa ${operator.role}`,
+          },
+          data: { displayName: operator.displayName },
         });
       const grants: {
         userId: string;
@@ -353,15 +446,18 @@ export async function seedDemo(
             });
         }
       }
-      await tx.teachingAssignment.createMany({
+      const newTeaching = await tx.teachingAssignment.createMany({
         data: teaching,
         skipDuplicates: true,
       });
+      let newEnrollments = 0;
       for (let offset = 0; offset < enrollments.length; offset += 500)
-        await tx.enrollment.createMany({
-          data: enrollments.slice(offset, offset + 500),
-          skipDuplicates: true,
-        });
+        newEnrollments += (
+          await tx.enrollment.createMany({
+            data: enrollments.slice(offset, offset + 500),
+            skipDuplicates: true,
+          })
+        ).count;
       const surveyData = await seedDemoSurveyData(
         actor,
         tx,
@@ -389,19 +485,68 @@ export async function seedDemo(
         createdById: demoId("DBCL2026001"),
         templateId: demoId("amendment1-default-template"),
       });
-      await tx.auditLog.create({
-        data: {
-          actorId: null,
-          action: "DEMO_SEEDED",
-          objectType: "System",
-          redactedSummary: {
-            console: true,
-            size,
-            newUsers: allUsers.length - existingIds.size,
-            futureModules: true,
-          },
-        },
+      const resultsData = await seedWeek9ResultsData(actor, tx, {
+        id: demoId,
+        departmentId: departments[0].id,
+        teacherIds: teachers.map((teacher) => teacher.id),
+        studentIds: students.map((student) => student.id),
+        createdById: demoId("DBCL2026001"),
+        approvedById: demoId("LD2026001"),
       });
+      const workflowData = await seedWeek11WorkflowData(actor, tx);
+      const anomalyData = await seedWeek12AnomalyData(actor, tx);
+      const feedbackData = await seedWeek10FeedbackData(actor, tx, {
+        id: demoId,
+        semesterId: semester.id,
+        courseId: courses[0].id,
+        teacherId: teachers[0].id,
+        studentIds: students.map((student) => student.id),
+        qualityId: demoId("DBCL2026001"),
+        headId: demoId("TBM2026001"),
+        trainingId: demoId("PDT2026001"),
+        examId: demoId("KT2026001"),
+        inspectorId: demoId("TT2026001"),
+      });
+      const uiDSurveyData = await seedUiDSurveyData(actor, tx, {
+        id: demoId,
+        courseIds: courses.map((course) => course.id),
+        instructorIds: teachers.map((teacher) => teacher.id),
+        studentIds: students.map((student) => student.id),
+        qualityId: demoId("DBCL2026001"),
+        trainingId: demoId("PDT2026001"),
+        leadershipId: demoId("LD2026001"),
+      });
+      const uiDFeedbackData = await seedUiDFeedbackData(
+        actor,
+        tx,
+        passwordHash,
+      );
+      const newUsers = allUsers.length - existingIds.size;
+      if (
+        newUsers ||
+        newFaculties.count ||
+        newDepartments.count ||
+        newCourses.count ||
+        newSemesters.count ||
+        newSections.count ||
+        newTeaching.count ||
+        newEnrollments ||
+        uiDSurveyData.created ||
+        uiDFeedbackData.created
+      )
+        await tx.auditLog.create({
+          data: {
+            actorId: null,
+            action: "DEMO_SEEDED",
+            objectType: "System",
+            redactedSummary: {
+              console: true,
+              size,
+              newUsers,
+              futureModules: true,
+            },
+          },
+        });
       return {
         size,
         faculties: faculties.length,
@@ -409,28 +554,12 @@ export async function seedDemo(
         enrollments: enrollments.length,
         surveyData,
         readinessData,
-        resultsData: await seedWeek9ResultsData(actor, tx, {
-          id: demoId,
-          departmentId: departments[0].id,
-          teacherIds: teachers.map((teacher) => teacher.id),
-          studentIds: students.map((student) => student.id),
-          createdById: demoId("DBCL2026001"),
-          approvedById: demoId("LD2026001"),
-        }),
-        workflowData: await seedWeek11WorkflowData(actor, tx),
-        anomalyData: await seedWeek12AnomalyData(actor, tx),
-        feedbackData: await seedWeek10FeedbackData(actor, tx, {
-          id: demoId,
-          semesterId: semester.id,
-          courseId: courses[0].id,
-          teacherId: teachers[0].id,
-          studentIds: students.map((student) => student.id),
-          qualityId: demoId("DBCL2026001"),
-          headId: demoId("TBM2026001"),
-          trainingId: demoId("PDT2026001"),
-          examId: demoId("KT2026001"),
-          inspectorId: demoId("TT2026001"),
-        }),
+        resultsData,
+        workflowData,
+        anomalyData,
+        feedbackData,
+        uiDSurveyData,
+        uiDFeedbackData,
       };
     },
     { maxWait: 15000, timeout: 60000 },
