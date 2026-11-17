@@ -500,3 +500,13 @@ Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi đ�
 | TC-UI-19 | 11 ca chọn thẻ theo quyền. Kiểm thực tế 10 vai trò và các thẻ số liệu từ demo. |
 
 [Hồ sơ UI-1 và các phần còn phải kiểm ở giai đoạn sau](UI_BAO_CAO_UI_1.md)
+
+### Kết quả UI-D ngày 17/11/2026
+
+| Mã | Kết quả đã đo |
+| --- | --- |
+| TC-UI-01 | `npm run check` qua 2.209 ca, bỏ qua một ca quyền symlink Windows. Playwright 6/6. Bộ kiểm seed cũ 19/19 nhóm. |
+| TC-UI-02 / 03 / 12 | Chín mẫu UI-D qua axe và kiểm tràn ngang. Viền ô đăng nhập 3,76:1. |
+| TC-UI-18 | Hai lượt `npm run seed` khớp SHA-256 của 34 bảng dữ liệu seed. S1–S8 đạt trên database thử có ADMIN cấp qua CLI. Prisma và khóa ngoại MySQL giữ tách riêng nhiệm vụ và phiếu trả lời. |
+
+[Báo cáo và bằng chứng UI-D](UI_BAO_CAO_UI_D.md)

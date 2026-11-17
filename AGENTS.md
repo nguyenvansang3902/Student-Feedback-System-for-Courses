@@ -49,7 +49,7 @@ dev · build · start · lint · typecheck · test · test:e2e · check · db:mi
 
 ## Giai đoạn nâng cấp giao diện
 
-- Trạng thái UI: **chế độ A, đã nghiệm thu UI-1 và bắt đầu UI-D theo lệnh người dùng**. Mốc trước nâng cấp là `v1.0`. [Prompt nguyên văn](docs/UI_NANG_CAP_PROMPT.md) · [Kế hoạch và ước lượng](docs/KE_HOACH_15_TUAN.md#làm-việc-giao-diện)
+- Trạng thái UI: **chế độ A, UI-1 đã nghiệm thu, UI-D chờ nghiệm thu**. Mốc trước nâng cấp là `v1.0`. [Báo cáo UI-D](docs/UI_BAO_CAO_UI_D.md) · [Prompt nguyên văn](docs/UI_NANG_CAP_PROMPT.md) · [Kế hoạch và ước lượng](docs/KE_HOACH_15_TUAN.md#làm-việc-giao-diện)
 - Ngày 11/11/2026, người dùng gửi lại prompt và yêu cầu tiến hành, kích hoạt UI-0 sau Tuần 15. UI-0 chỉ kiểm toán. Người dùng chốt lựa chọn và yêu cầu tiếp tục, kích hoạt UI-1. Giai đoạn tiếp theo cần người dùng nghiệm thu mốc trước rồi gõ `BẮT ĐẦU GIAI ĐOẠN UI-n`. Lệnh `BẮT ĐẦU TUẦN n` tiếp tục nghiệp vụ theo prompt chính và Điều chỉnh số 01.
 - Phạm vi là CSS, bố cục, thành phần và tài nguyên hiển thị. Giữ route, form ID, test selector, quyền, xác thực, ẩn danh, schema và nghiệp vụ. Lỗi do hành vi thì hoàn tác phần gây lỗi. Trang bổ sung giới hạn ở trạng thái hệ thống và style guide dev. Đề xuất đổi hành vi ghi ở `docs/UI_DE_XUAT.md`.
 - E1 chỉ áp dụng seed giả ở UI-D theo prompt. E2 ưu tiên hàm đọc sẵn, hàm mới cần người dùng đồng ý, đi qua `can()`, chỉ trả dữ liệu trong phạm vi và có test. E3 chỉ thêm thuộc tính HTML hỗ trợ trình duyệt và trợ năng. Ở chế độ B, P0 nghiệp vụ của tuần luôn được ưu tiên.

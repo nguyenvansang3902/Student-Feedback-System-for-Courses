@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-17",
+  "seedSource": "f9c2a80",
+  "seedCommand": "npm run seed",
+  "successfulRuns": 2,
+  "equalSnapshots": true,
+  "stableTableCount": 34,
+  "sha256": "ee228523856d616fd0b719a66ea6f0b0a9ec185b0d8d3eafda3580a50ca901d5",
+  "check": {
+    "exitCode": 0,
+    "testFiles": 97,
+    "passed": 2209,
+    "skipped": 1,
+    "skipReason": "Windows symlink permission"
+  },
+  "playwright": {
+    "source": "f9c2a80",
+    "command": "node scripts/run-week12-e2e.mjs",
+    "developmentServer": true,
+    "databaseIsolated": true,
+    "stats": {
+      "startTime": "2026-11-17T05:02:51.01Z",
+      "duration": 133944.837,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "legacyDemo": {
+    "source": "1d12682",
+    "command": "tsx scripts/verify-demo.ts",
+    "passedGroups": 19,
+    "totalGroups": 19
+  }
+}

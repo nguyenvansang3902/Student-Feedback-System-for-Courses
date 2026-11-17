@@ -1,0 +1,90 @@
+{
+  "mode": "Next.js development, isolated demo database",
+  "browser": "156.0.8078.4",
+  "origins": [
+    "http://127.0.0.1:3046"
+  ],
+  "runs": [
+    {
+      "scenario": "S1",
+      "route": "/khao-sat",
+      "status": 200,
+      "file": "s1-sinh-vien-360.jpg",
+      "width": 360,
+      "scroll": 360,
+      "axe": []
+    },
+    {
+      "scenario": "S1",
+      "route": "/dot-khao-sat/77999cce-0381-4a91-a10c-52ade51a222a",
+      "status": 200,
+      "file": "s1-tien-do-1440.jpg",
+      "width": 1440,
+      "scroll": 1440,
+      "axe": []
+    },
+    {
+      "scenario": "S5",
+      "route": "/phan-hoi/ea9d4085-c0e3-4a67-a916-3430408bb2c8",
+      "status": 200,
+      "file": "s5-phan-hoi-1440.jpg",
+      "width": 1440,
+      "scroll": 1440,
+      "axe": []
+    },
+    {
+      "scenario": "S2",
+      "route": "/ket-qua/29d93225-4c9b-40ef-aa8c-1ee066cc4561",
+      "status": 200,
+      "file": "s2-ket-qua-1440.jpg",
+      "width": 1440,
+      "scroll": 1440,
+      "axe": []
+    },
+    {
+      "scenario": "S3",
+      "route": "/ket-qua/29d93225-4c9b-40ef-aa8c-1ee066cc4561/lop/9fd5615d-d57a-4516-a0ee-a5a0757c112f",
+      "status": 200,
+      "file": "s3-thieu-mau-1440.jpg",
+      "width": 1440,
+      "scroll": 1440,
+      "axe": []
+    },
+    {
+      "scenario": "S4",
+      "route": "/dot-khao-sat/304c4264-21a5-4089-ace5-058ba9d8c6e0",
+      "status": 200,
+      "file": "s4-xac-nhan-1440.jpg",
+      "width": 1440,
+      "scroll": 1440,
+      "axe": []
+    },
+    {
+      "scenario": "S6",
+      "route": "/thanh-tra",
+      "status": 200,
+      "file": "s6-thanh-tra-1440.jpg",
+      "width": 1440,
+      "scroll": 1440,
+      "axe": []
+    },
+    {
+      "scenario": "S7",
+      "route": "/thanh-tra/bat-thuong/783e85b7-b52d-4cf9-93ae-982b72024ca9",
+      "status": 200,
+      "file": "s7-bat-thuong-1440.jpg",
+      "width": 1440,
+      "scroll": 1440,
+      "axe": []
+    },
+    {
+      "scenario": "S8",
+      "route": "/tai-khoan",
+      "status": 200,
+      "file": "s8-quan-tri-360.jpg",
+      "width": 360,
+      "scroll": 360,
+      "axe": []
+    }
+  ]
+}

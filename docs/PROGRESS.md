@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+**UI-D, 17/11/2026:** đã bổ sung dữ liệu giả cho kịch bản S1–S8 và kiểm TC-UI-18. Độ hoàn thành nghiệp vụ là 213/219 điểm, 79/84 FR. [Báo cáo UI-D](UI_BAO_CAO_UI_D.md)
+
 **UI-1, 12–17/11/2026:** hoàn thiện nền tảng, AppShell và trang chủ 10 vai trò. E2 bổ sung số liệu hiển thị theo quyền. Đã chạy lại check và chốt hồ sơ ngày 17/11. Tiến độ nghiệp vụ 213/219 điểm và 79/84 FR. [Báo cáo UI-1](UI_BAO_CAO_UI_1.md)
 
 **UI-0 ngày 11–12/11/2026:** kiểm toán giao diện bản `v1.0` sau Tuần 15. Ma trận nghiệp vụ giữ 213/219 điểm (97,3%), 79/84 FR. [Báo cáo UI-0](UI_KIEM_TOAN.md)

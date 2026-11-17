@@ -363,3 +363,7 @@ Người dùng chọn Hổ phách, đồng ý chế độ tối ở UI-5 và c�
 Người dùng đã chốt năm lựa chọn và yêu cầu tiếp tục. AI phối hợp triển khai token, font, thành phần, AppShell, trang chủ theo vai trò và bảy truy vấn E2 theo quyền. Các phép thử dùng bản production loopback với dữ liệu giả và Playwright trên MySQL thử riêng. Lỗi tên đọc của menu tài khoản và việc huy hiệu bị ép cạnh tên dài đã được sửa và chạy lại trước khi chốt. Các phiên Quản trị tạo để chụp ảnh được thu hồi. [Kết quả và giới hạn](UI_BAO_CAO_UI_1.md)
 
 Ngày 17/11/2026, AI chạy lại `npm run check` và đối chiếu báo cáo Playwright 6/6 với commit ứng dụng `dbfc0db` trước khi chốt hồ sơ. [Kiểm tra mã](ui/sau/UI-1/check.json) · [Playwright](ui/sau/UI-1/e2e.json)
+
+## UI-D · Dữ liệu trình diễn, 17/11/2026
+
+Người dùng nghiệm thu UI-1 và yêu cầu bắt đầu UI-D. AI bổ sung dữ liệu giả, kịch bản trình diễn, kiểm tính lặp và phân quyền trên MySQL riêng. Các phép thử sử dụng ADMIN giả cấp bằng CLI với TOTP. Phiên ADMIN thử đã được thu hồi. [Báo cáo UI-D](UI_BAO_CAO_UI_D.md)

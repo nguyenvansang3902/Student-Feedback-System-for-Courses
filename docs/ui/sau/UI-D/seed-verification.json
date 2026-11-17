@@ -1,0 +1,285 @@
+{
+  "id": "TC-UI-18",
+  "scenarios": {
+    "S1": {
+      "campaignId": "77999cce-0381-4a91-a10c-52ade51a222a",
+      "rate": 0.6,
+      "tasks": 80,
+      "responses": 48,
+      "sections": [
+        {
+          "id": "e60cbd8a-a47b-4163-a776-c98628186284",
+          "code": "DEMO-UI-D-LHP01",
+          "tasks": 20,
+          "responses": 18,
+          "rate": 0.9
+        },
+        {
+          "id": "88a00c55-d9bd-48a9-ad24-57367a6d92f6",
+          "code": "DEMO-UI-D-LHP02",
+          "tasks": 20,
+          "responses": 13,
+          "rate": 0.65
+        },
+        {
+          "id": "99643fec-cab7-4293-aeaf-f96b3cbddf01",
+          "code": "DEMO-UI-D-LHP03",
+          "tasks": 20,
+          "responses": 12,
+          "rate": 0.6
+        },
+        {
+          "id": "9fd5615d-d57a-4516-a0ee-a5a0757c112f",
+          "code": "DEMO-UI-D-LHP04",
+          "tasks": 20,
+          "responses": 5,
+          "rate": 0.25
+        }
+      ]
+    },
+    "S2": {
+      "campaignId": "29d93225-4c9b-40ef-aa8c-1ee066cc4561",
+      "scores": [
+        {
+          "section": "DEMO-UI-D-LHP02",
+          "sectionId": "88a00c55-d9bd-48a9-ad24-57367a6d92f6",
+          "score": 3.69
+        },
+        {
+          "section": "DEMO-UI-D-LHP03",
+          "sectionId": "99643fec-cab7-4293-aeaf-f96b3cbddf01",
+          "score": 3.17
+        },
+        {
+          "section": "DEMO-UI-D-LHP01",
+          "sectionId": "e60cbd8a-a47b-4163-a776-c98628186284",
+          "score": 4.67
+        }
+      ],
+      "explanationPlans": 1
+    },
+    "S3": {
+      "campaignId": "29d93225-4c9b-40ef-aa8c-1ee066cc4561",
+      "lockedSections": [
+        {
+          "id": "9fd5615d-d57a-4516-a0ee-a5a0757c112f",
+          "code": "DEMO-UI-D-LHP04"
+        }
+      ]
+    },
+    "S4": {
+      "campaignId": "304c4264-21a5-4089-ace5-058ba9d8c6e0",
+      "warnings": [
+        "RS-05"
+      ]
+    },
+    "S5": {
+      "categories": [
+        "GIANG_DAY",
+        "KHAC",
+        "KHIEU_NAI_NGHIEM_TRONG",
+        "KIEM_TRA_DANH_GIA",
+        "NOI_DUNG_DE_CUONG",
+        "TAI_LIEU",
+        "THI_KET_THUC_HOC_PHAN",
+        "TO_CHUC_LOP_HOC"
+      ],
+      "statuses": [
+        "DANG_XU_LY",
+        "DA_DONG",
+        "DA_TIEP_NHAN",
+        "DA_TRA_LOI",
+        "MOI",
+        "TU_CHOI"
+      ],
+      "nearDueId": "a863e9cf-4ab4-4131-a9a9-f2e0105f260e",
+      "overdueId": "71d39a20-6b69-4b9f-a127-69b753eb16c7",
+      "escalatedId": "ea9d4085-c0e3-4a67-a916-3430408bb2c8",
+      "escalationLevel": 1
+    },
+    "S6": {
+      "statuses": [
+        "CHUYEN_LAI",
+        "DONG",
+        "KET_LUAN",
+        "THONG_BAO",
+        "TIEP_NHAN",
+        "TU_CHOI",
+        "XAC_MINH"
+      ],
+      "conflictCaseId": "67d6807e-1c3d-4a81-a2f7-37b839b162c0",
+      "conflictedOfficerExcluded": true
+    },
+    "S7": {
+      "campaignId": "d17a5b97-3047-4706-a1df-4c048d17fd64",
+      "flags": [
+        {
+          "id": "783e85b7-b52d-4cf9-93ae-982b72024ca9",
+          "ruleCode": "UNIFORM_LIKERT",
+          "status": "CHO_XEM_XET"
+        }
+      ]
+    },
+    "S8": {
+      "roles": [
+        "ADMIN",
+        "CAN_BO_DBCL",
+        "GIANG_VIEN",
+        "LANH_DAO",
+        "PHONG_DAO_TAO",
+        "PHONG_KHAO_THI",
+        "SINH_VIEN",
+        "THANH_TRA",
+        "TRUONG_BO_MON",
+        "TRUONG_KHOA"
+      ],
+      "students": 1500,
+      "teachers": 60,
+      "courses": 40,
+      "adminProvisioning": "server-console"
+    }
+  },
+  "anonymity": {
+    "prismaSchema": true,
+    "databaseForeignKeys": true
+  },
+  "sha256": "ee228523856d616fd0b719a66ea6f0b0a9ec185b0d8d3eafda3580a50ca901d5",
+  "tables": {
+    "faculty": {
+      "count": 3,
+      "sha256": "5b88389f4a5fa411eabe7c23a05ffef852e693c2b914dd4df0e139f802861d46"
+    },
+    "department": {
+      "count": 8,
+      "sha256": "6dc5dec32c706ac1b1d82fb8c492ffcc1999b7e7d17cd1da3386421af6b9de34"
+    },
+    "course": {
+      "count": 42,
+      "sha256": "01427828d84954f06bb51d350c87da81beba8b8bd73e209f109ad50da243a74c"
+    },
+    "semester": {
+      "count": 6,
+      "sha256": "a8dfe6135a4bd8cf1efc415ab13493b49b47a9a8cc299d4beffe2cc87c926616"
+    },
+    "courseSection": {
+      "count": 149,
+      "sha256": "6ed402457637ff9ff96d63c8140d1e6eda0e96b990a562ee3c7b9b2e635c6f1e"
+    },
+    "teaching": {
+      "count": 150,
+      "sha256": "7f5088922e03511a36418a281bbcffd9b4d068bbba2591bddf5b4fbcd330ffbb"
+    },
+    "enrollment": {
+      "count": 4702,
+      "sha256": "2db20fb3d5e51f4af40497552a9c430c2996edc913a577d330beac85b54dfb71"
+    },
+    "users": {
+      "count": 1575,
+      "sha256": "29c832f7f132a342680e4bcb4792cbc847c2939dee341dda722b33b7ae32ac3f"
+    },
+    "roles": {
+      "count": 1576,
+      "sha256": "4918ff8cbc31eafd73da515c1437bdd7bd662702a33158b919da788957ee897e"
+    },
+    "templates": {
+      "count": 5,
+      "sha256": "b5d483a40866401d5cad520680cbfe6ce750d0cb99b138dcaa869ab6ca8b11eb"
+    },
+    "criterionGroups": {
+      "count": 9,
+      "sha256": "bf7068f06c610233ee34c4dc4f5e39ff3580d067b79f698e84d6ee1ce75dfe97"
+    },
+    "questions": {
+      "count": 18,
+      "sha256": "fa4c62a3471f6aaaf940784c560ab8346cedce4788d81bdc351b93d98bae171e"
+    },
+    "questionOptions": {
+      "count": 6,
+      "sha256": "11b3e0fc66130c46bb9f4968b82c79b3dde2946c5dcd5057103a5665b42e7027"
+    },
+    "campaigns": {
+      "count": 11,
+      "sha256": "6ef5d9f5ec4134b07519444a9b7f906c6eb68973481bba79fb578d28dcbdd686"
+    },
+    "campaignSections": {
+      "count": 23,
+      "sha256": "fcc85ad0b0f1355b69bdfbeb16959d2d1217c69b386eb2aa274b1a5f2a5826d7"
+    },
+    "campaignHistory": {
+      "count": 27,
+      "sha256": "d6ce7423d822cf06b4497cbb9ecdf5f81646c161f4e3d9e8954ddee2865a9ed2"
+    },
+    "tasks": {
+      "count": 443,
+      "sha256": "7b6d603dc3f1bf829a7edb51fc7422fb99f60d6b71d2700530d45781d232d1ab"
+    },
+    "responses": {
+      "count": 200,
+      "sha256": "f75437fa53aaa1b6a4beec1766e1c46eaa3e9e7a0fb194cfa2a5020add681c99"
+    },
+    "answers": {
+      "count": 525,
+      "sha256": "7856279f7405dbffba4dcd8cf6d725c273317cb41bcea5824408b1d15c7648a8"
+    },
+    "aggregateResults": {
+      "count": 13,
+      "sha256": "0ac43fa108d01027a0b454047391a2ce5f2129b8ed0e78f6dbef0afcdd6cfc73"
+    },
+    "improvements": {
+      "count": 2,
+      "sha256": "420f71afa7d96bb795f730f8ae2ecaaae57aace3a530d6b12f30b4d2f2290485"
+    },
+    "improvementHistory": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "dataConfirmations": {
+      "count": 2,
+      "sha256": "1addc1588ca7edb097a44e7ae4523fd2efdbeed9e0bd7d56ea91d14fb673318f"
+    },
+    "feedback": {
+      "count": 26,
+      "sha256": "c6b02924367fcfcc24f471cda27d2b44dcdf07922d8932fe3ab57f2f2b6d8dc6"
+    },
+    "feedbackHistory": {
+      "count": 44,
+      "sha256": "eb289339acb52f7b0760d7d4c1d380c85589549f3e86e7c79d0412625f3183c2"
+    },
+    "feedbackRecipients": {
+      "count": 28,
+      "sha256": "5eb40a22277cce8aac35439959b12e9986cb59772e464703203b40928539d9ec"
+    },
+    "feedbackMessages": {
+      "count": 2,
+      "sha256": "23b46204c1dae597019cb1f9ebada30e251d5f3bc95f6ab2046fd7e299edd7fb"
+    },
+    "feedbackRatings": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "escalations": {
+      "count": 1,
+      "sha256": "3221a465acadda2904ef07850a960a06b35c19608de2d50424af6a8cd0b59ffc"
+    },
+    "flags": {
+      "count": 1,
+      "sha256": "cdefd2e21f503327006fdfc35922c7d599deea1abf0e739039e17cba757058c8"
+    },
+    "flagEvents": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "inspectionCases": {
+      "count": 10,
+      "sha256": "15f695ac9532d0e9a276cc755d864f552530cd304dac64f0f52702c4f4cd3e4f"
+    },
+    "inspectionEvents": {
+      "count": 23,
+      "sha256": "a052be4d21c597ae5f5c06bc7e337ae5f3d75e46e7bb705044dfaae34d3150ae"
+    },
+    "inspectionNotes": {
+      "count": 5,
+      "sha256": "0268263f58c591a319109796f64053fb9a26ecee40a45cbb8a80f6c6329f943d"
+    }
+  }
+}
