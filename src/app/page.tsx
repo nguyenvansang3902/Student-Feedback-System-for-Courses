@@ -45,7 +45,7 @@ const features = [
     icon: ClipboardList,
     tone: "bg-app-primary-100 text-app-primary",
     href: "/tai-khoan",
-    action: "Mở khu vực khảo sát",
+    action: "Xem chức năng theo vai trò",
   },
   {
     title: "Phản hồi môn học",
@@ -231,15 +231,15 @@ export default function HomePage() {
           <h2 id="tieu-de-cac-buoc" className={sectionTitle}>
             Cách hoạt động
           </h2>
-          <ol className="relative mt-7 grid list-none gap-6 before:absolute before:inset-y-5 before:left-5 before:w-px before:bg-app-primary-300 md:grid-cols-3 md:gap-6 md:before:inset-x-5 md:before:top-5 md:before:bottom-auto md:before:h-px md:before:w-auto">
+          <ol role="list" className="mt-7 grid list-none gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
               <li
                 key={step.title}
-                className="relative grid grid-cols-[auto_1fr] items-start gap-4 md:block"
+                className="relative grid grid-cols-[auto_1fr] items-start gap-4 before:absolute before:top-5 before:left-5 before:h-[calc(100%_+_1.5rem)] before:w-px before:bg-app-primary-300 last:before:hidden md:block md:before:h-px md:before:w-[calc(100%_+_1.5rem)]"
               >
                 <span
                   aria-hidden="true"
-                  className="grid size-10 place-items-center rounded-full border border-app-primary-300 bg-app-primary-100 text-sm font-bold text-app-primary"
+                  className="relative grid size-10 place-items-center rounded-full border border-app-primary-300 bg-app-primary-100 text-sm font-bold text-app-primary"
                 >
                   {index + 1}
                 </span>
@@ -291,7 +291,7 @@ export default function HomePage() {
           aria-labelledby="tieu-de-truy-cap"
           className={`${pageWidth} py-10 sm:py-14`}
         >
-          <div className="grid gap-5 rounded-app-card bg-app-primary-950 p-5 text-app-surface sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="grid gap-5 rounded-app-card bg-app-primary-950 p-5 text-app-surface [--color-app-focus:var(--color-app-amber-400)] sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <h2
                 id="tieu-de-truy-cap"
