@@ -357,3 +357,9 @@ Người dùng gửi lại prompt sau khi chốt bản bảo vệ và yêu cầu
 AI giữ kết quả `npm run check`, CI đúng thẻ và bằng chứng trình duyệt theo từng lượt. Những trang hoặc trạng thái chưa mở được ghi riêng. Các số đo tự động, nhận xét từ ảnh và đánh giá người dùng có phạm vi khác nhau. Nhóm chưa thu thập SUS. [Báo cáo UI-0](UI_KIEM_TOAN.md)
 
 Người dùng chọn Hổ phách, đồng ý chế độ tối ở UI-5 và cả bảy đề xuất E2, yêu cầu hai mẫu biểu tượng ở UI-2. Người dùng giao chọn kiểu chữ. AI chọn Be Vietnam Pro cho toàn giao diện để thống nhất cách trình bày tiếng Việt. [Quyết định thiết kế](decisions/ADR-014-mau-va-kieu-chu-giao-dien.md)
+
+## UI-1 — nền tảng và trang chủ vai trò, 12/11/2026
+
+Người dùng đã chốt năm lựa chọn và yêu cầu tiếp tục. AI phối hợp triển khai token, font, thành phần, AppShell, trang chủ theo vai trò và bảy truy vấn E2 theo quyền. Các phép thử dùng bản production loopback với dữ liệu giả và Playwright trên MySQL thử riêng. Lỗi tên đọc của menu tài khoản và việc huy hiệu bị ép cạnh tên dài đã được sửa và chạy lại trước khi chốt. Các phiên Quản trị tạo để chụp ảnh được thu hồi. [Kết quả và giới hạn](UI_BAO_CAO_UI_1.md)
+
+Ngày 17/11/2026, AI chạy lại `npm run check` và đối chiếu báo cáo Playwright 6/6 với commit ứng dụng `dbfc0db` trước khi chốt hồ sơ. [Kiểm tra mã](ui/sau/UI-1/check.json) · [Playwright](ui/sau/UI-1/e2e.json)

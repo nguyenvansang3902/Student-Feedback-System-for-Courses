@@ -1,0 +1,563 @@
+{
+  "source": "dbfc0db707337ad0718899967cc4c776ae09d8bf",
+  "mode": "Docker production standalone, Loopback HTTP mobile Lighthouse",
+  "buildId": "k5_GfcgCcQqZy6oP63kYB",
+  "lighthouseVersion": "13.6.0",
+  "mobile": {
+    "accessibility": 100,
+    "performance": 100,
+    "lcpMs": 761.76,
+    "cls": 0.0002105836385859838,
+    "tbtMs": 28.5,
+    "runs": [
+      {
+        "run": 1,
+        "accessibility": 100,
+        "performance": 100,
+        "lcpMs": 764.39,
+        "cls": 0.0002105836385859838,
+        "tbtMs": 28.5,
+        "warnings": []
+      },
+      {
+        "run": 2,
+        "accessibility": 100,
+        "performance": 100,
+        "lcpMs": 761.76,
+        "cls": 0.0002105836385859838,
+        "tbtMs": 28.5,
+        "warnings": []
+      },
+      {
+        "run": 3,
+        "accessibility": 100,
+        "performance": 100,
+        "lcpMs": 761.27,
+        "cls": 0.0002105836385859838,
+        "tbtMs": 29,
+        "warnings": []
+      }
+    ]
+  },
+  "javascript": {
+    "method": "Same application route and entry client chunk set method as UI-0, gzip level 9 per chunk",
+    "compared": 56,
+    "worst": {
+      "route": "/kiem-duyet/[campaignId]",
+      "baselineRaw": 481109,
+      "afterRaw": 490653,
+      "rawChangePercent": 1.984,
+      "baselineGzip": 144376,
+      "afterGzip": 148563,
+      "gzipChangePercent": 2.9
+    },
+    "above10Gzip": 0,
+    "above10Raw": 0,
+    "routes": [
+      {
+        "route": "/",
+        "baselineRaw": 465172,
+        "afterRaw": 467556,
+        "rawChangePercent": 0.512,
+        "baselineGzip": 138861,
+        "afterGzip": 139865,
+        "gzipChangePercent": 0.723
+      },
+      {
+        "route": "/bao-cao",
+        "baselineRaw": 489845,
+        "afterRaw": 499252,
+        "rawChangePercent": 1.92,
+        "baselineGzip": 147677,
+        "afterGzip": 151262,
+        "gzipChangePercent": 2.428
+      },
+      {
+        "route": "/bao-cao/cau-hinh",
+        "baselineRaw": 481261,
+        "afterRaw": 490668,
+        "rawChangePercent": 1.955,
+        "baselineGzip": 145165,
+        "afterGzip": 148767,
+        "gzipChangePercent": 2.481
+      },
+      {
+        "route": "/bao-mat/chu-ky",
+        "baselineRaw": 489437,
+        "afterRaw": 489437,
+        "rawChangePercent": 0,
+        "baselineGzip": 146961,
+        "afterGzip": 146961,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/bao-mat/thiet-lap",
+        "baselineRaw": 489162,
+        "afterRaw": 489162,
+        "rawChangePercent": 0,
+        "baselineGzip": 146728,
+        "afterGzip": 146728,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/bao-mat/xac-thuc",
+        "baselineRaw": 489162,
+        "afterRaw": 489162,
+        "rawChangePercent": 0,
+        "baselineGzip": 146728,
+        "afterGzip": 146728,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/chua-hoan-thanh/[campaignId]",
+        "baselineRaw": 479471,
+        "afterRaw": 489015,
+        "rawChangePercent": 1.991,
+        "baselineGzip": 143866,
+        "afterGzip": 147955,
+        "gzipChangePercent": 2.842
+      },
+      {
+        "route": "/dang-nhap",
+        "baselineRaw": 477043,
+        "afterRaw": 477043,
+        "rawChangePercent": 0,
+        "baselineGzip": 142986,
+        "afterGzip": 142986,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/danh-muc",
+        "baselineRaw": 473123,
+        "afterRaw": 480007,
+        "rawChangePercent": 1.455,
+        "baselineGzip": 141662,
+        "afterGzip": 144259,
+        "gzipChangePercent": 1.833
+      },
+      {
+        "route": "/danh-muc/[entity]",
+        "baselineRaw": 491437,
+        "afterRaw": 500844,
+        "rawChangePercent": 1.914,
+        "baselineGzip": 147579,
+        "afterGzip": 151178,
+        "gzipChangePercent": 2.439
+      },
+      {
+        "route": "/danh-muc/nhap-lieu",
+        "baselineRaw": 486405,
+        "afterRaw": 495812,
+        "rawChangePercent": 1.934,
+        "baselineGzip": 146578,
+        "afterGzip": 150182,
+        "gzipChangePercent": 2.459
+      },
+      {
+        "route": "/dat-lai-mat-khau",
+        "baselineRaw": 477043,
+        "afterRaw": 477043,
+        "rawChangePercent": 0,
+        "baselineGzip": 142986,
+        "afterGzip": 142986,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/doi-mat-khau",
+        "baselineRaw": 477043,
+        "afterRaw": 477043,
+        "rawChangePercent": 0,
+        "baselineGzip": 142986,
+        "afterGzip": 142986,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/dot-khao-sat",
+        "baselineRaw": 482724,
+        "afterRaw": 492131,
+        "rawChangePercent": 1.949,
+        "baselineGzip": 145351,
+        "afterGzip": 148985,
+        "gzipChangePercent": 2.5
+      },
+      {
+        "route": "/dot-khao-sat/[id]",
+        "baselineRaw": 508328,
+        "afterRaw": 517718,
+        "rawChangePercent": 1.847,
+        "baselineGzip": 151753,
+        "afterGzip": 155370,
+        "gzipChangePercent": 2.383
+      },
+      {
+        "route": "/dot-khao-sat/moi",
+        "baselineRaw": 508328,
+        "afterRaw": 517718,
+        "rawChangePercent": 1.847,
+        "baselineGzip": 151753,
+        "afterGzip": 155370,
+        "gzipChangePercent": 2.383
+      },
+      {
+        "route": "/giai-trinh",
+        "baselineRaw": 479608,
+        "afterRaw": 489015,
+        "rawChangePercent": 1.961,
+        "baselineGzip": 144554,
+        "afterGzip": 148176,
+        "gzipChangePercent": 2.506
+      },
+      {
+        "route": "/giai-trinh/[id]",
+        "baselineRaw": 483792,
+        "afterRaw": 493199,
+        "rawChangePercent": 1.944,
+        "baselineGzip": 145568,
+        "afterGzip": 149192,
+        "gzipChangePercent": 2.49
+      },
+      {
+        "route": "/ket-qua",
+        "baselineRaw": 480672,
+        "afterRaw": 490079,
+        "rawChangePercent": 1.957,
+        "baselineGzip": 144920,
+        "afterGzip": 148552,
+        "gzipChangePercent": 2.506
+      },
+      {
+        "route": "/ket-qua/[campaignId]",
+        "baselineRaw": 489488,
+        "afterRaw": 498895,
+        "rawChangePercent": 1.922,
+        "baselineGzip": 146945,
+        "afterGzip": 150594,
+        "gzipChangePercent": 2.483
+      },
+      {
+        "route": "/ket-qua/[campaignId]/lop/[sectionId]",
+        "baselineRaw": 489488,
+        "afterRaw": 498895,
+        "rawChangePercent": 1.922,
+        "baselineGzip": 146945,
+        "afterGzip": 150594,
+        "gzipChangePercent": 2.483
+      },
+      {
+        "route": "/khao-sat",
+        "baselineRaw": 481689,
+        "afterRaw": 491096,
+        "rawChangePercent": 1.953,
+        "baselineGzip": 145148,
+        "afterGzip": 148626,
+        "gzipChangePercent": 2.396
+      },
+      {
+        "route": "/khao-sat/[taskId]",
+        "baselineRaw": 493604,
+        "afterRaw": 502994,
+        "rawChangePercent": 1.902,
+        "baselineGzip": 148572,
+        "afterGzip": 152074,
+        "gzipChangePercent": 2.357
+      },
+      {
+        "route": "/khao-sat/[taskId]/da-nop",
+        "baselineRaw": 477525,
+        "afterRaw": 486932,
+        "rawChangePercent": 1.97,
+        "baselineGzip": 143577,
+        "afterGzip": 146970,
+        "gzipChangePercent": 2.363
+      },
+      {
+        "route": "/khong-gian/[role]",
+        "baselineRaw": 478000,
+        "afterRaw": 487544,
+        "rawChangePercent": 1.997,
+        "baselineGzip": 143314,
+        "afterGzip": 147275,
+        "gzipChangePercent": 2.764
+      },
+      {
+        "route": "/kich-hoat",
+        "baselineRaw": 477043,
+        "afterRaw": 477043,
+        "rawChangePercent": 0,
+        "baselineGzip": 142986,
+        "afterGzip": 142986,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/kiem-duyet/[campaignId]",
+        "baselineRaw": 481109,
+        "afterRaw": 490653,
+        "rawChangePercent": 1.984,
+        "baselineGzip": 144376,
+        "afterGzip": 148563,
+        "gzipChangePercent": 2.9
+      },
+      {
+        "route": "/kien-nghi",
+        "baselineRaw": 479871,
+        "afterRaw": 489278,
+        "rawChangePercent": 1.96,
+        "baselineGzip": 144625,
+        "afterGzip": 148244,
+        "gzipChangePercent": 2.502
+      },
+      {
+        "route": "/kien-nghi/[id]",
+        "baselineRaw": 481426,
+        "afterRaw": 490833,
+        "rawChangePercent": 1.954,
+        "baselineGzip": 145121,
+        "afterGzip": 148741,
+        "gzipChangePercent": 2.494
+      },
+      {
+        "route": "/kien-nghi/gui",
+        "baselineRaw": 480700,
+        "afterRaw": 490090,
+        "rawChangePercent": 1.953,
+        "baselineGzip": 144857,
+        "afterGzip": 148455,
+        "gzipChangePercent": 2.484
+      },
+      {
+        "route": "/mau-phieu",
+        "baselineRaw": 481270,
+        "afterRaw": 490660,
+        "rawChangePercent": 1.951,
+        "baselineGzip": 144961,
+        "afterGzip": 148578,
+        "gzipChangePercent": 2.495
+      },
+      {
+        "route": "/mau-phieu/[id]",
+        "baselineRaw": 492544,
+        "afterRaw": 501934,
+        "rawChangePercent": 1.906,
+        "baselineGzip": 147753,
+        "afterGzip": 151332,
+        "gzipChangePercent": 2.422
+      },
+      {
+        "route": "/mau-phieu/[id]/xem-truoc",
+        "baselineRaw": 480735,
+        "afterRaw": 490142,
+        "rawChangePercent": 1.957,
+        "baselineGzip": 144744,
+        "afterGzip": 148350,
+        "gzipChangePercent": 2.491
+      },
+      {
+        "route": "/mau-phieu/moi",
+        "baselineRaw": 492544,
+        "afterRaw": 501934,
+        "rawChangePercent": 1.906,
+        "baselineGzip": 147753,
+        "afterGzip": 151332,
+        "gzipChangePercent": 2.422
+      },
+      {
+        "route": "/phan-hoi",
+        "baselineRaw": 494083,
+        "afterRaw": 503473,
+        "rawChangePercent": 1.9,
+        "baselineGzip": 148673,
+        "afterGzip": 152286,
+        "gzipChangePercent": 2.43
+      },
+      {
+        "route": "/phan-hoi/[id]",
+        "baselineRaw": 504432,
+        "afterRaw": 513822,
+        "rawChangePercent": 1.861,
+        "baselineGzip": 150791,
+        "afterGzip": 154415,
+        "gzipChangePercent": 2.403
+      },
+      {
+        "route": "/phan-hoi/cau-hinh",
+        "baselineRaw": 482557,
+        "afterRaw": 491964,
+        "rawChangePercent": 1.949,
+        "baselineGzip": 145448,
+        "afterGzip": 149078,
+        "gzipChangePercent": 2.496
+      },
+      {
+        "route": "/phan-hoi/cau-hinh/bat-thuong",
+        "baselineRaw": 488617,
+        "afterRaw": 498024,
+        "rawChangePercent": 1.925,
+        "baselineGzip": 147448,
+        "afterGzip": 151091,
+        "gzipChangePercent": 2.471
+      },
+      {
+        "route": "/phan-hoi/chuyen/[feedbackId]",
+        "baselineRaw": 489727,
+        "afterRaw": 499117,
+        "rawChangePercent": 1.917,
+        "baselineGzip": 147691,
+        "afterGzip": 151299,
+        "gzipChangePercent": 2.443
+      },
+      {
+        "route": "/phan-hoi/gui",
+        "baselineRaw": 488146,
+        "afterRaw": 497553,
+        "rawChangePercent": 1.927,
+        "baselineGzip": 147273,
+        "afterGzip": 150894,
+        "gzipChangePercent": 2.459
+      },
+      {
+        "route": "/quan-tri",
+        "baselineRaw": 473123,
+        "afterRaw": 480007,
+        "rawChangePercent": 1.455,
+        "baselineGzip": 141662,
+        "afterGzip": 144259,
+        "gzipChangePercent": 1.833
+      },
+      {
+        "route": "/quan-tri/cau-hinh-ket-qua",
+        "baselineRaw": 482840,
+        "afterRaw": 492247,
+        "rawChangePercent": 1.948,
+        "baselineGzip": 145336,
+        "afterGzip": 148949,
+        "gzipChangePercent": 2.486
+      },
+      {
+        "route": "/quan-tri/cau-hinh-khao-sat",
+        "baselineRaw": 480558,
+        "afterRaw": 489965,
+        "rawChangePercent": 1.958,
+        "baselineGzip": 144888,
+        "afterGzip": 148522,
+        "gzipChangePercent": 2.508
+      },
+      {
+        "route": "/quan-tri/chinh-sach-mfa",
+        "baselineRaw": 479765,
+        "afterRaw": 489172,
+        "rawChangePercent": 1.961,
+        "baselineGzip": 144736,
+        "afterGzip": 148366,
+        "gzipChangePercent": 2.508
+      },
+      {
+        "route": "/quan-tri/nguoi-dung",
+        "baselineRaw": 490647,
+        "afterRaw": 500054,
+        "rawChangePercent": 1.917,
+        "baselineGzip": 147223,
+        "afterGzip": 150826,
+        "gzipChangePercent": 2.447
+      },
+      {
+        "route": "/quan-tri/nguoi-dung/[id]",
+        "baselineRaw": 490647,
+        "afterRaw": 500054,
+        "rawChangePercent": 1.917,
+        "baselineGzip": 147223,
+        "afterGzip": 150826,
+        "gzipChangePercent": 2.447
+      },
+      {
+        "route": "/quan-tri/nguoi-dung/tao",
+        "baselineRaw": 490647,
+        "afterRaw": 500054,
+        "rawChangePercent": 1.917,
+        "baselineGzip": 147223,
+        "afterGzip": 150826,
+        "gzipChangePercent": 2.447
+      },
+      {
+        "route": "/quan-tri/nhat-ky",
+        "baselineRaw": 479931,
+        "afterRaw": 489338,
+        "rawChangePercent": 1.96,
+        "baselineGzip": 144523,
+        "afterGzip": 148158,
+        "gzipChangePercent": 2.515
+      },
+      {
+        "route": "/quen-mat-khau",
+        "baselineRaw": 477043,
+        "afterRaw": 477043,
+        "rawChangePercent": 0,
+        "baselineGzip": 142986,
+        "afterGzip": 142986,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/suc-khoe",
+        "baselineRaw": 465172,
+        "afterRaw": 465172,
+        "rawChangePercent": 0,
+        "baselineGzip": 138861,
+        "afterGzip": 138861,
+        "gzipChangePercent": 0
+      },
+      {
+        "route": "/tai-khoan",
+        "baselineRaw": 473123,
+        "afterRaw": 480007,
+        "rawChangePercent": 1.455,
+        "baselineGzip": 141662,
+        "afterGzip": 144259,
+        "gzipChangePercent": 1.833
+      },
+      {
+        "route": "/thanh-tra",
+        "baselineRaw": 482459,
+        "afterRaw": 491866,
+        "rawChangePercent": 1.95,
+        "baselineGzip": 145638,
+        "afterGzip": 149275,
+        "gzipChangePercent": 2.497
+      },
+      {
+        "route": "/thanh-tra/[id]",
+        "baselineRaw": 511715,
+        "afterRaw": 521105,
+        "rawChangePercent": 1.835,
+        "baselineGzip": 153404,
+        "afterGzip": 157028,
+        "gzipChangePercent": 2.362
+      },
+      {
+        "route": "/thanh-tra/bat-thuong",
+        "baselineRaw": 488617,
+        "afterRaw": 498024,
+        "rawChangePercent": 1.925,
+        "baselineGzip": 147448,
+        "afterGzip": 151091,
+        "gzipChangePercent": 2.471
+      },
+      {
+        "route": "/thanh-tra/bat-thuong/[id]",
+        "baselineRaw": 488617,
+        "afterRaw": 498024,
+        "rawChangePercent": 1.925,
+        "baselineGzip": 147448,
+        "afterGzip": 151091,
+        "gzipChangePercent": 2.471
+      },
+      {
+        "route": "/thong-bao",
+        "baselineRaw": 480650,
+        "afterRaw": 490184,
+        "rawChangePercent": 1.984,
+        "baselineGzip": 144039,
+        "afterGzip": 148172,
+        "gzipChangePercent": 2.869
+      }
+    ]
+  }
+}

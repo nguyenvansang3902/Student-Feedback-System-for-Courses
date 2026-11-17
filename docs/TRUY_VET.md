@@ -484,3 +484,19 @@ Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi đ�
 | TC-UI-17 | Kiểm định dạng số và ngày theo màn ở UI-3/UI-4. |
 | TC-UI-18 | Kiểm tính lặp của seed và S1–S8 ở UI-D. |
 | TC-UI-19 | Đối chiếu 10 vai trò và phạm vi thẻ ở UI-1. |
+
+### Kết quả UI-1 ngày 12/11/2026
+
+| Mã | Kết quả đã đo |
+| --- | --- |
+| TC-UI-01 | `npm run check` qua 2.209, bỏ qua một ca quyền symlink Windows. Lượt kiểm lại ngày 17/11 cho cùng kết quả. Playwright qua 6/6 ngày 12/11 trên `dbfc0db`. |
+| TC-UI-02 / 03 | 36 ảnh production qua axe và không tràn ngang. Mười trang chủ cũng được kiểm chiều rộng 320 và 360 px. |
+| TC-UI-04 / 16 | E2E cũ về bàn phím qua. Menu mở bằng Enter, đóng bằng Escape và trả focus cho nút mở. |
+| TC-UI-06 | Style guide 200 ở dev, 404 trên production đã dựng. |
+| TC-UI-07 / 08 | Đăng nhập và phiếu tải cùng nguồn trong lượt đo. HTML phiếu mẫu không chứa tên, mã hay email người làm. |
+| TC-UI-09 | Lighthouse mobile trang chủ trung vị 100 Accessibility và 100 Performance trên máy thử. |
+| TC-UI-12 / 13 | Viền đăng nhập đạt 3,76:1. Kiểm token qua 33 trường hợp. Không thấy mã màu hex trong tệp TS/TSX của `src/components`. |
+| TC-UI-14 / 15 | Bỏ ký hiệu mũi tên chéo nội bộ còn lại. Trang chủ vai trò có một H1. Đã thử tên 80 ký tự ở 360 px. |
+| TC-UI-19 | 11 ca chọn thẻ theo quyền. Kiểm thực tế 10 vai trò và các thẻ số liệu từ demo. |
+
+[Hồ sơ UI-1 và các phần còn phải kiểm ở giai đoạn sau](UI_BAO_CAO_UI_1.md)

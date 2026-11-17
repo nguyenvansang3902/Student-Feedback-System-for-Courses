@@ -1,0 +1,104 @@
+[
+  {
+    "title": "Thư viện giao diện | Khảo sát & phản hồi",
+    "width": 360,
+    "scrollWidth": 360,
+    "h1": 1,
+    "bodyFont": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+    "fontStatus": [
+      {
+        "family": "beVietnamPro",
+        "weight": "400"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "500"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "600"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "700"
+      },
+      {
+        "family": "beVietnamPro Fallback",
+        "weight": "normal"
+      }
+    ],
+    "controlBorder": "rgb(117, 133, 155)",
+    "controlHeight": 44,
+    "outline": "rgb(79, 70, 229)",
+    "outlineWidth": "2px",
+    "axes": []
+  },
+  {
+    "title": "Thư viện giao diện | Khảo sát & phản hồi",
+    "width": 768,
+    "scrollWidth": 768,
+    "h1": 1,
+    "bodyFont": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+    "fontStatus": [
+      {
+        "family": "beVietnamPro",
+        "weight": "400"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "500"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "600"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "700"
+      },
+      {
+        "family": "beVietnamPro Fallback",
+        "weight": "normal"
+      }
+    ],
+    "controlBorder": "rgb(117, 133, 155)",
+    "controlHeight": 44,
+    "outline": "rgb(79, 70, 229)",
+    "outlineWidth": "2px",
+    "axes": []
+  },
+  {
+    "title": "Thư viện giao diện | Khảo sát & phản hồi",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": 1,
+    "bodyFont": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+    "fontStatus": [
+      {
+        "family": "beVietnamPro",
+        "weight": "400"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "500"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "600"
+      },
+      {
+        "family": "beVietnamPro",
+        "weight": "700"
+      },
+      {
+        "family": "beVietnamPro Fallback",
+        "weight": "normal"
+      }
+    ],
+    "controlBorder": "rgb(117, 133, 155)",
+    "controlHeight": 44,
+    "outline": "rgb(79, 70, 229)",
+    "outlineWidth": "2px",
+    "axes": []
+  }
+]

@@ -134,7 +134,11 @@ Mỗi tuần: **Làm** (phạm vi), **Không làm** (tránh chạy trước), **
 | UI-4 | Kết quả, phản hồi và các màn quản lý | 2–3 |
 | UI-5 | Quản trị, hoàn thiện, so sánh và hồ sơ đánh giá | 2–3 |
 
-Đây là ước lượng theo phạm vi hiện biết. Nhóm chốt lựa chọn ở UI-0. Giai đoạn sau cần nghiệm thu mốc trước và lệnh `BẮT ĐẦU GIAI ĐOẠN UI-n`.
+Đây là ước lượng theo phạm vi hiện biết.
+
+Từ UI-1, màn hình mới đạt [Quy tắc giao diện](../AGENTS.md#quy-tắc-giao-diện) trước khi nghiệm thu. Kết quả kiểm ở 360 px, bằng bàn phím và axe được ghi cùng hồ sơ giai đoạn.
+
+ Nhóm chốt lựa chọn ở UI-0. Giai đoạn sau cần nghiệm thu mốc trước và lệnh `BẮT ĐẦU GIAI ĐOẠN UI-n`.
 
 
 ## Điều chỉnh số01 — việc bù sau Tuần6, trước khi bắt đầu Tuần7

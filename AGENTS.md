@@ -49,10 +49,17 @@ dev · build · start · lint · typecheck · test · test:e2e · check · db:mi
 
 ## Giai đoạn nâng cấp giao diện
 
-- Trạng thái UI: **chế độ A, UI-0 đã kiểm toán và chờ nghiệm thu**. Mốc trước nâng cấp là `v1.0`. [Prompt nguyên văn](docs/UI_NANG_CAP_PROMPT.md) · [Kế hoạch và ước lượng](docs/KE_HOACH_15_TUAN.md#làm-việc-giao-diện)
-- Ngày 11/11/2026, người dùng gửi lại prompt và yêu cầu tiến hành, kích hoạt UI-0 sau Tuần 15. UI-0 chỉ kiểm toán. Giai đoạn tiếp theo cần người dùng nghiệm thu mốc trước rồi gõ `BẮT ĐẦU GIAI ĐOẠN UI-n`. Lệnh `BẮT ĐẦU TUẦN n` tiếp tục nghiệp vụ theo prompt chính và Điều chỉnh số 01.
+- Trạng thái UI: **chế độ A, UI-1 đã triển khai và chờ nghiệm thu**. Mốc trước nâng cấp là `v1.0`. [Prompt nguyên văn](docs/UI_NANG_CAP_PROMPT.md) · [Kế hoạch và ước lượng](docs/KE_HOACH_15_TUAN.md#làm-việc-giao-diện)
+- Ngày 11/11/2026, người dùng gửi lại prompt và yêu cầu tiến hành, kích hoạt UI-0 sau Tuần 15. UI-0 chỉ kiểm toán. Người dùng chốt lựa chọn và yêu cầu tiếp tục, kích hoạt UI-1. Giai đoạn tiếp theo cần người dùng nghiệm thu mốc trước rồi gõ `BẮT ĐẦU GIAI ĐOẠN UI-n`. Lệnh `BẮT ĐẦU TUẦN n` tiếp tục nghiệp vụ theo prompt chính và Điều chỉnh số 01.
 - Phạm vi là CSS, bố cục, thành phần và tài nguyên hiển thị. Giữ route, form ID, test selector, quyền, xác thực, ẩn danh, schema và nghiệp vụ. Lỗi do hành vi thì hoàn tác phần gây lỗi. Trang bổ sung giới hạn ở trạng thái hệ thống và style guide dev. Đề xuất đổi hành vi ghi ở `docs/UI_DE_XUAT.md`.
 - E1 chỉ áp dụng seed giả ở UI-D theo prompt. E2 ưu tiên hàm đọc sẵn, hàm mới cần người dùng đồng ý, đi qua `can()`, chỉ trả dữ liệu trong phạm vi và có test. E3 chỉ thêm thuộc tính HTML hỗ trợ trình duyệt và trợ năng. Ở chế độ B, P0 nghiệp vụ của tuần luôn được ưu tiên.
 - Giữ teal, dùng token chung, AppShell và điều hướng thật cho các vai trò. Đưa việc cần làm lên trang chủ vai trò, ưu tiên luồng sinh viên trên điện thoại. Biểu đồ cần nhãn và bảng thay thế. Số liệu bị khóa ngưỡng chỉ hiện thông báo. Phiếu giữ ẩn danh ở mức ứng dụng, hồ sơ Thanh tra dùng thiết kế kín đáo và giữ bí mật.
 - Tự vẽ SVG, dùng một bộ icon có giấy phép mở, ghi nguồn. Tự lưu trữ font và tài nguyên, giữ CSP và header bảo mật. Thư viện mới theo danh sách prompt. Văn bản ngắn, giữ thuật ngữ và ngữ cảnh từng vai trò, ghi thay đổi câu chữ. Tránh hiệu ứng phô trương, số liệu và lời chứng thực giả, thay đổi dữ liệu thật, bí mật hoặc cấu hình triển khai.
 - Mỗi giai đoạn chạy check, E2E và axe theo phạm vi, đo tương phản và hiệu năng, lưu ảnh trước/sau nén, tự chấm rubric với dẫn chứng. WCAG 2.2 AA là mục tiêu, viền ô nhập đạt ít nhất 3:1. SUS do nhóm tự thu thập. Commit `ui:` và tag `ui-n-xong` trên nhánh riêng, chờ nghiệm thu. Push cần người dùng đồng ý.
+
+## Quy tắc giao diện
+
+- Dùng AppShell, PageHeader và thành phần dùng chung cho màn hình mới. Lấy màu từ token. Khung của phiếu và trang xác nhận nộp không thêm thông tin định danh.
+- Thiết kế trạng thái tải, rỗng, lỗi và không đủ quyền. Câu chữ chỉ rõ thao tác tiếp theo. Nhãn nút là động từ và đối tượng. Liên kết nội bộ dùng mũi tên phải hoặc chevron nếu cần.
+- Dùng quy tắc xuống dòng hoặc dấu ba chấm kèm tên đầy đủ cho chuỗi dài. Định dạng số và ngày bằng `vi-VN`.
+- Kiểm ở 360 px, dùng bàn phím, giữ focus hiển thị và chạy axe. Màn hình mới đạt các quy tắc này trước khi nghiệm thu. [Báo cáo UI-1](docs/UI_BAO_CAO_UI_1.md)

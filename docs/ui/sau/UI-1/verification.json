@@ -1,0 +1,624 @@
+{
+  "source": "dbfc0db707337ad0718899967cc4c776ae09d8bf",
+  "browser": "156.0.8078.4",
+  "axe": "4.14.0",
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "rows": [
+    {
+      "screen": "home",
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "home-390.jpg",
+          "bytes": 27599,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "home-1440.jpg",
+          "bytes": 48894,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "login",
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "login-390.jpg",
+          "bytes": 24873,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "login-1440.jpg",
+          "bytes": 36453,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "SINH_VIEN",
+      "tasks": [
+        "/khao-sat",
+        "/phan-hoi"
+      ],
+      "metrics": 2,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "sinh_vien-tong-quan-390.jpg",
+          "bytes": 25160,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "sinh_vien-tong-quan-768.jpg",
+          "bytes": 47148,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "sinh_vien-tong-quan-1440.jpg",
+          "bytes": 69589,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "survey-form",
+      "role": "SINH_VIEN",
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "sinh-vien-phieu-390.jpg",
+          "bytes": 35794,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "sinh-vien-phieu-1440.jpg",
+          "bytes": 63633,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "GIANG_VIEN",
+      "tasks": [
+        "/phan-hoi",
+        "/giai-trinh",
+        "/ket-qua"
+      ],
+      "metrics": 2,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "giang_vien-tong-quan-390.jpg",
+          "bytes": 25971,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "giang_vien-tong-quan-768.jpg",
+          "bytes": 42967,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "giang_vien-tong-quan-1440.jpg",
+          "bytes": 66220,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "TRUONG_BO_MON",
+      "tasks": [
+        "/giai-trinh",
+        "/ket-qua",
+        "/kien-nghi",
+        "/phan-hoi"
+      ],
+      "metrics": 0,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "truong_bo_mon-tong-quan-390.jpg",
+          "bytes": 26344,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "truong_bo_mon-tong-quan-768.jpg",
+          "bytes": 50032,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "truong_bo_mon-tong-quan-1440.jpg",
+          "bytes": 74874,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "TRUONG_KHOA",
+      "tasks": [
+        "/ket-qua",
+        "/giai-trinh",
+        "/phan-hoi",
+        "/bao-cao"
+      ],
+      "metrics": 0,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "truong_khoa-tong-quan-390.jpg",
+          "bytes": 25735,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "truong_khoa-tong-quan-768.jpg",
+          "bytes": 48936,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "truong_khoa-tong-quan-1440.jpg",
+          "bytes": 74963,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "CAN_BO_DBCL",
+      "tasks": [
+        "/dot-khao-sat",
+        "/mau-phieu",
+        "/phan-hoi"
+      ],
+      "metrics": 2,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "can_bo_dbcl-tong-quan-390.jpg",
+          "bytes": 26198,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "can_bo_dbcl-tong-quan-768.jpg",
+          "bytes": 46725,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "can_bo_dbcl-tong-quan-1440.jpg",
+          "bytes": 71144,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "LANH_DAO",
+      "tasks": [
+        "/dot-khao-sat",
+        "/bao-cao",
+        "/ket-qua",
+        "/phan-hoi"
+      ],
+      "metrics": 0,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "lanh_dao-tong-quan-390.jpg",
+          "bytes": 26531,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "lanh_dao-tong-quan-768.jpg",
+          "bytes": 48347,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "lanh_dao-tong-quan-1440.jpg",
+          "bytes": 74271,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "PHONG_DAO_TAO",
+      "tasks": [
+        "/dot-khao-sat",
+        "/danh-muc/nhap-lieu",
+        "/phan-hoi"
+      ],
+      "metrics": 2,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "phong_dao_tao-tong-quan-390.jpg",
+          "bytes": 26828,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "phong_dao_tao-tong-quan-768.jpg",
+          "bytes": 47667,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "phong_dao_tao-tong-quan-1440.jpg",
+          "bytes": 71170,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "PHONG_KHAO_THI",
+      "tasks": [
+        "/phan-hoi",
+        "/ket-qua",
+        "/kien-nghi"
+      ],
+      "metrics": 1,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "phong_khao_thi-tong-quan-390.jpg",
+          "bytes": 27207,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "phong_khao_thi-tong-quan-768.jpg",
+          "bytes": 47014,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "phong_khao_thi-tong-quan-1440.jpg",
+          "bytes": 66165,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "THANH_TRA",
+      "tasks": [
+        "/thanh-tra",
+        "/thanh-tra/bat-thuong",
+        "/phan-hoi"
+      ],
+      "metrics": 1,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "thanh_tra-tong-quan-390.jpg",
+          "bytes": 27719,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "thanh_tra-tong-quan-768.jpg",
+          "bytes": 44930,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "thanh_tra-tong-quan-1440.jpg",
+          "bytes": 68301,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    },
+    {
+      "screen": "role-home",
+      "role": "ADMIN",
+      "tasks": [
+        "/quan-tri/nguoi-dung",
+        "/quan-tri/nhat-ky",
+        "/quan-tri/chinh-sach-mfa"
+      ],
+      "metrics": 0,
+      "drawerKeyboard": true,
+      "captures": [
+        {
+          "width": 390,
+          "height": 844,
+          "file": "admin-tong-quan-390.jpg",
+          "bytes": 27406,
+          "scroll": 390,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "file": "admin-tong-quan-768.jpg",
+          "bytes": 46698,
+          "scroll": 768,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "file": "admin-tong-quan-1440.jpg",
+          "bytes": 84760,
+          "scroll": 1440,
+          "h1": 1,
+          "main": 1,
+          "lang": "vi",
+          "font": "beVietnamPro, \"beVietnamPro Fallback\", Arial, Helvetica, sans-serif",
+          "axe": []
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "loginBorder": {
+      "border": [
+        117,
+        133,
+        155
+      ],
+      "surface": [
+        255,
+        255,
+        255
+      ],
+      "ratio": 3.76
+    },
+    "loginSameOrigin": true,
+    "productionStyleGuide": 404,
+    "surveySameOrigin": true,
+    "surveyIdentityAbsent": true,
+    "longName": {
+      "characters": 80,
+      "viewport": 360
+    }
+  }
+}

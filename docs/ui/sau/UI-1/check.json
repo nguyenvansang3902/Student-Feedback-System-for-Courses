@@ -1,0 +1,18 @@
+{
+  "source": "dbfc0db707337ad0718899967cc4c776ae09d8bf",
+  "date": "2026-11-12",
+  "recheckedOn": "2026-11-17",
+  "command": "npm.cmd run check",
+  "exitCode": 0,
+  "testFiles": 97,
+  "passed": 2209,
+  "skipped": 1,
+  "total": 2210,
+  "skipReason": "Windows symlink permission",
+  "coverage": {
+    "statements": 78.83,
+    "branches": 73.86,
+    "functions": 82.42,
+    "lines": 80.06
+  }
+}
