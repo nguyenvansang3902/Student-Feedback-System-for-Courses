@@ -1,0 +1,32 @@
+[
+  {
+    "run": 1,
+    "lighthouse": "13.6.0",
+    "formFactor": "mobile",
+    "accessibility": 100.0,
+    "performance": 100.0,
+    "lcpMs": 766.22,
+    "cls": 0,
+    "warnings": 0
+  },
+  {
+    "run": 2,
+    "lighthouse": "13.6.0",
+    "formFactor": "mobile",
+    "accessibility": 100.0,
+    "performance": 100.0,
+    "lcpMs": 772.29,
+    "cls": 0,
+    "warnings": 0
+  },
+  {
+    "run": 3,
+    "lighthouse": "13.6.0",
+    "formFactor": "mobile",
+    "accessibility": 100.0,
+    "performance": 100.0,
+    "lcpMs": 770.9,
+    "cls": 0,
+    "warnings": 0
+  }
+]

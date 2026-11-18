@@ -1,0 +1,25 @@
+{
+  "mode": "Isolated production preview with intentional server fault",
+  "route": "/__ui2-preview-fault",
+  "initialHttpStatus": 500,
+  "viewport": {
+    "width": 360,
+    "height": 800
+  },
+  "heading": "Chưa tải được trang",
+  "title": "Khảo sát & phản hồi",
+  "h1Count": 1,
+  "viewportWidth": 360,
+  "documentWidth": 360,
+  "sanitized": true,
+  "retry": {
+    "keyboardFocus": true,
+    "requestedRender": true,
+    "responseStatus": 200,
+    "errorRemainsVisible": true,
+    "sanitized": true
+  },
+  "homeLinkWorks": true,
+  "axe": [],
+  "screenshot": "500-360.jpg"
+}

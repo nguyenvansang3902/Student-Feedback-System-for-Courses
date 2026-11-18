@@ -1,0 +1,69 @@
+{
+  "browser": "157.0.8103.79",
+  "routes": [
+    {
+      "route": "/",
+      "controlsChecked": 10,
+      "reducedMotion": true,
+      "mutedSamples": 9,
+      "mutedMin": 7.22,
+      "activeAnimations": 0,
+      "titleCount": 1
+    },
+    {
+      "route": "/dang-nhap",
+      "controlsChecked": 3,
+      "reducedMotion": true,
+      "mutedSamples": 2,
+      "mutedMin": 7.58,
+      "activeAnimations": 0,
+      "titleCount": 1
+    },
+    {
+      "route": "/kich-hoat",
+      "controlsChecked": 2,
+      "reducedMotion": true,
+      "mutedSamples": 2,
+      "mutedMin": 7.58,
+      "activeAnimations": 0,
+      "titleCount": 1
+    },
+    {
+      "route": "/quen-mat-khau",
+      "controlsChecked": 2,
+      "reducedMotion": true,
+      "mutedSamples": 2,
+      "mutedMin": 7.58,
+      "activeAnimations": 0,
+      "titleCount": 1
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "controlsChecked": 1,
+      "reducedMotion": true,
+      "mutedSamples": 1,
+      "mutedMin": 7.58,
+      "activeAnimations": 0,
+      "titleCount": 1
+    },
+    {
+      "route": "/khong-co-quyen",
+      "controlsChecked": 2,
+      "reducedMotion": true,
+      "mutedSamples": 1,
+      "mutedMin": 7.22,
+      "activeAnimations": 0,
+      "titleCount": 1
+    },
+    {
+      "route": "/ui2-kiem-thu-trang-khong-ton-tai",
+      "controlsChecked": 1,
+      "reducedMotion": true,
+      "mutedSamples": 1,
+      "mutedMin": 7.22,
+      "activeAnimations": 0,
+      "titleCount": 1
+    }
+  ],
+  "styleGuideProductionStatus": 404
+}

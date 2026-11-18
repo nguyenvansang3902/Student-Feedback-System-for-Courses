@@ -367,3 +367,7 @@ Ngày 17/11/2026, AI chạy lại `npm run check` và đối chiếu báo cáo P
 ## UI-D · Dữ liệu trình diễn, 17/11/2026
 
 Người dùng nghiệm thu UI-1 và yêu cầu bắt đầu UI-D. AI bổ sung dữ liệu giả, kịch bản trình diễn, kiểm tính lặp và phân quyền trên MySQL riêng. Các phép thử sử dụng ADMIN giả cấp bằng CLI với TOTP. Phiên ADMIN thử đã được thu hồi. [Báo cáo UI-D](UI_BAO_CAO_UI_D.md)
+
+## UI-2 · Trang công khai và xác thực, 17–18/11/2026
+
+Người dùng nghiệm thu UI-D và yêu cầu làm UI-2. AI thực hiện phần trình bày, minh họa SVG, nhận diện trình duyệt và hai mẫu biểu tượng KS. AI chạy kiểm hồi quy, Lighthouse, axe và xác thực hai bước bằng tài khoản giả trên MySQL riêng. Ảnh 2FA che thông tin xác thực và phiên quản trị thử đã được thu hồi. Người dùng duyệt giao diện và chọn biểu tượng. [Báo cáo UI-2](UI_BAO_CAO_UI_2.md)

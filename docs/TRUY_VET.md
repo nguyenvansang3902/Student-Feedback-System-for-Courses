@@ -510,3 +510,17 @@ Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi đ�
 | TC-UI-18 | Hai lượt `npm run seed` khớp SHA-256 của 34 bảng dữ liệu seed. S1–S8 đạt trên database thử có ADMIN cấp qua CLI. Prisma và khóa ngoại MySQL giữ tách riêng nhiệm vụ và phiếu trả lời. |
 
 [Báo cáo và bằng chứng UI-D](UI_BAO_CAO_UI_D.md)
+
+### Kết quả UI-2 ngày 18/11/2026
+
+| Mã | Kết quả trong phạm vi UI-2 |
+| --- | --- |
+| TC-UI-01 | `npm run check` đạt 2.209 ca, một ca symlink bỏ qua trên Windows. Playwright Chromium đạt 6/6 trên MySQL hồi quy riêng. |
+| TC-UI-02 / 03 | Bảy màn công khai trên Chrome và Edge có 56 lượt axe, không có vi phạm và không tràn ngang. Bốn trạng thái 2FA và màn lỗi 500 được kiểm riêng. Kiểm bổ sung 390, 1280 px và mô phỏng 200% trên Chromium. |
+| TC-UI-04 / 05 / 16 | Kiểm Tab trên đăng nhập ở 360 px, vòng focus hiện rõ. Lượt kiểm reduced motion trên màn công khai. Bộ E2E kiểm lại luồng điền phiếu và bàn phím đã có. |
+| TC-UI-06 / 07 | Style guide trả HTTP 404 trên production. Đăng nhập tải tài nguyên cùng nguồn trong các lượt kiểm. |
+| TC-UI-09 | Lighthouse mobile ba lượt đạt Accessibility 100, Performance 100, CLS 0. LCP trung vị 770,90 ms. JS của 56 route chung đạt giới hạn tăng 10%. |
+| TC-UI-12 / 13 | Viền hai ô đăng nhập là 3,76:1. Mẫu công khai dùng thành phần và token hiện có. |
+| TC-UI-14 | Bảy màn công khai có một H1 và title theo mẫu. Tài nguyên nhận diện tải thành công. Phạm vi kiểm màn lỗi 500 ghi riêng trong báo cáo. |
+
+[Báo cáo và bằng chứng UI-2](UI_BAO_CAO_UI_2.md)

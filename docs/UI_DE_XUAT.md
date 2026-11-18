@@ -19,3 +19,7 @@ Dự kiến UI-1 đặt tối đa bốn thẻ hành động trên `/tai-khoan` t
 - Lãnh đạo, Trưởng khoa và Trưởng bộ môn ưu tiên liên kết tới báo cáo, kết quả và các hàng đợi có quyền. Quản trị ưu tiên liên kết đến người dùng, nhật ký và chính sách hai bước.
 - Một số hàm danh sách hiện có làm thêm việc khi mở trang đích, như cập nhật đợt đến hạn, bổ sung dữ liệu giải trình hoặc ghi nhật ký đọc hồ sơ. Chỉ gọi trên trang chủ nếu phù hợp với hành vi đọc ở đó. Đề xuất E2 cần hàm đọc thuần khi việc gọi lại có tác dụng phụ hoặc bộ lọc sẵn có chưa đủ.
 - Mọi hàm mới cần kiểm `can()`, dùng lại phạm vi quyền, trả tổng hoặc hạn gần nhất, có test cùng vai trò và trạng thái. Chỉ thêm những mã người dùng chọn. [Ngoại lệ E2](UI_NANG_CAP_PROMPT.md)
+
+## Màn hình thiếu quyền ở UI-2
+
+Màn hình 403 có địa chỉ `/khong-co-quyen` để xem và nghiệm thu. Nối màn này vào các điểm từ chối hiện có sẽ thay đổi điều hướng hoặc mã HTTP của từng luồng. Cần xác định riêng các điểm có thể đổi và kiểm thử theo từng vai trò. [Cơ chế 403 của Next.js](https://nextjs.org/docs/app/api-reference/functions/forbidden)
