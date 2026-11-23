@@ -34,7 +34,7 @@ import {
   validateFeedbackFiles,
   violationLabels,
 } from "./labels";
-import { FeedbackCategoryCards } from "./student-feedback";
+import { FeedbackCategoryCards } from "./feedback-category-cards";
 import type {
   FeedbackCategory,
   FeedbackOptions,

@@ -30,8 +30,8 @@ import {
   FeedbackStatus,
   severityLabels,
   statusLabels,
+  StudentFeedbackStatus,
 } from "./labels";
-import { StudentFeedbackStatus } from "./student-feedback";
 
 function StudentFeedbackCard({ item }: { item: FeedbackListItem }) {
   const href = `/phan-hoi/${item.id}`;

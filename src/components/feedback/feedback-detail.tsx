@@ -32,11 +32,9 @@ import {
   Panel,
   severityLabels,
   statusLabels,
-} from "./labels";
-import {
-  StudentFeedbackHistory,
   StudentFeedbackStatus,
-} from "./student-feedback";
+} from "./labels";
+import { StudentFeedbackHistory } from "./student-feedback";
 
 export function FeedbackContent({
   item,
