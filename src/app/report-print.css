@@ -2,11 +2,14 @@
   main:has([data-report-print]) {
     min-width: 0;
     padding: 0;
+    background: white !important;
   }
 
-  main:has([data-report-print]),
-  main:has([data-report-print]) :is(section, article, div) {
-    background: white !important;
+  [data-report-print] {
+    print-color-adjust: exact;
+  }
+
+  [data-report-print] :is(section, article, div, figure) {
     box-shadow: none !important;
   }
 
@@ -24,7 +27,7 @@
   body:has([data-report-print]) > div > div > aside,
   body:has([data-report-print]) > div > div > div > footer,
   main:has([data-report-print]) > :not([data-report-print]),
-  [data-report-print] :is(button, summary) {
+  [data-report-print] :is(button, summary, a[href^="#"]) {
     display: none !important;
   }
 
@@ -37,7 +40,7 @@
     color: black !important;
   }
 
-  [data-report-print] :is(img, svg, tr, blockquote) {
+  [data-report-print] :is(article, img, svg, tr, blockquote) {
     break-inside: avoid;
   }
 
@@ -62,9 +65,5 @@
 
   [data-report-print] thead {
     display: table-header-group;
-  }
-
-  [data-report-print] svg {
-    print-color-adjust: exact;
   }
 }
