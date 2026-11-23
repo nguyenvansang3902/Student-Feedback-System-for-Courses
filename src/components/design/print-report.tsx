@@ -4,6 +4,7 @@ import { Printer } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { formatVietnameseDateTime } from "./date-time";
 import { secondaryStyle } from "../admin/ui";
+import { useClientReady } from "../auth/use-client-ready";
 
 export function PrintReport({
   title,
@@ -14,6 +15,7 @@ export function PrintReport({
   scope: string;
   children: ReactNode;
 }) {
+  const ready = useClientReady();
   const time = useRef<HTMLTimeElement>(null);
   useEffect(() => {
     function stamp() {
@@ -38,6 +40,7 @@ export function PrintReport({
       <button
         type="button"
         className={`${secondaryStyle} mt-5`}
+        disabled={!ready}
         onClick={() => window.print()}
       >
         <Printer aria-hidden="true" className="size-4" />

@@ -5,12 +5,22 @@ const css = readFileSync(
   new URL("../src/app/globals.css", import.meta.url),
   "utf8",
 );
-const colors = Object.fromEntries(
-  Array.from(
-    css.matchAll(/--color-app-([\w-]+):\s*(#[0-9a-f]{6});/gi),
-    ([, name, color]) => [name, color],
-  ),
-);
+function colorsFrom(rule: RegExp) {
+  const block = css.match(rule)?.[1] ?? "";
+  return Object.fromEntries(
+    Array.from(
+      block.matchAll(/--color-app-([\w-]+):\s*(#[0-9a-f]{6});/gi),
+      ([, name, color]) => [name, color],
+    ),
+  );
+}
+
+const lightColors = colorsFrom(/@theme static \{([^}]+)\}/);
+const darkColors = {
+  ...lightColors,
+  ...colorsFrom(/:root\[data-theme="dark"\] \{([^}]+)\}/),
+  white: "#ffffff",
+};
 
 function luminance(hex: string) {
   const srgb = [1, 3, 5].map(
@@ -22,7 +32,11 @@ function luminance(hex: string) {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-function contrast(foreground: string, background: string) {
+function contrast(
+  colors: Record<string, string>,
+  foreground: string,
+  background: string,
+) {
   const a = luminance(colors[foreground]);
   const b = luminance(colors[background]);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -37,9 +51,6 @@ const textPairs = [
   ["muted", "canvas"],
   ["muted", "surface"],
   ["muted", "subtle"],
-  ["surface", "primary"],
-  ["surface", "primary-dark"],
-  ["surface", "danger"],
   ["primary", "canvas"],
   ["primary", "surface"],
   ["primary", "primary-50"],
@@ -67,18 +78,41 @@ const boundaryPairs = [
   ["focus", "office-soft"],
 ];
 
-describe("TC-UI-12 — tương phản token nền tảng", () => {
-  it.each(textPairs)(
+describe.each([
+  {
+    theme: "sáng",
+    colors: lightColors,
+    buttonPairs: [
+      ["surface", "primary"],
+      ["surface", "primary-dark"],
+      ["surface", "danger"],
+    ],
+  },
+  {
+    theme: "tối",
+    colors: darkColors,
+    buttonPairs: [
+      ["white", "primary-fill"],
+      ["white", "primary-fill-hover"],
+      ["white", "danger-fill"],
+    ],
+  },
+])("TC-UI-12 — tương phản token nền $theme", ({ colors, buttonPairs }) => {
+  it.each([...textPairs, ...buttonPairs])(
     "%s trên %s đạt ít nhất 4,5:1 cho chữ",
     (foreground, background) => {
-      expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors, foreground, background)).toBeGreaterThanOrEqual(
+        4.5,
+      );
     },
   );
 
   it.each(boundaryPairs)(
     "%s trên %s đạt ít nhất 3:1 cho ranh giới và focus",
     (foreground, background) => {
-      expect(contrast(foreground, background)).toBeGreaterThanOrEqual(3);
+      expect(contrast(colors, foreground, background)).toBeGreaterThanOrEqual(
+        3,
+      );
     },
   );
 });
