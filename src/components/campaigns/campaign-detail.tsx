@@ -318,8 +318,8 @@ function CampaignFacts({ item }: { item: Detail }) {
       `${scopeLabels[item.scope]}${named.facultyName ? ` · ${named.facultyName}` : named.departmentName ? ` · ${named.departmentName}` : ""}`,
     ],
     ["Số lớp trong phạm vi", campaignNumber.format(item.sectionCount)],
-    ["Bắt đầu · giờ Việt Nam"(item.startsAt)],
-    ["Kết thúc · giờ Việt Nam"(item.endsAt)],
+    ["Bắt đầu · giờ Việt Nam", formatVietnameseDateTime(item.startsAt)],
+    ["Kết thúc · giờ Việt Nam", formatVietnameseDateTime(item.endsAt)],
     [
       "Ngưỡng công bố",
       `${campaignNumber.format(item.minResponses)} phiếu và ${campaignNumber.format(item.minRate * 100)}% tham gia`,
