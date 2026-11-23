@@ -2,30 +2,35 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import type { InspectionWorkflowDetail } from "@/server/services/inspection-workflow-types";
-import { InspectionWorkflowPanel } from "./inspection-workflow-panel";
+import {
+  inspectionConclusionLabels,
+  InspectionWorkflowPanel,
+} from "./inspection-workflow-panel";
 import {
   buttonStyle,
   Field,
   inputStyle,
   Notice,
   secondaryStyle,
-  vietnamTime,
 } from "../admin/ui";
 import { useClientReady } from "../auth/use-client-ready";
+import { formatVietnameseDateTime } from "../design/date-time";
 import {
   feedbackError,
   feedbackRequest,
   useFeedbackResource,
 } from "./feedback-client";
 import { FeedbackContent } from "./feedback-detail";
-import { FeedbackStatus, Panel, statusLabels, violationLabels } from "./labels";
+import {
+  ConfidentialBanner,
+  InspectionBadges,
+  InspectionConflictNotice,
+  InspectionJournal,
+  InspectionProgress,
+  InspectionStatus,
+} from "./inspection-presentation";
+import { Panel, statusLabels, violationLabels } from "./labels";
 
-const conclusionLabels: Record<string, string> = {
-  CO_CAN_CU: "Có căn cứ",
-  KHONG_CAN_CU: "Không có căn cứ",
-  KHONG_DU_THONG_TIN: "Không đủ thông tin",
-  CHUYEN_DON_VI_KHAC: "Chuyển đơn vị khác",
-};
 export function InspectionDetailPanel({ id }: { id: string }) {
   const ready = useClientReady();
   const resource = useFeedbackResource<{ item: InspectionWorkflowDetail }>(
@@ -65,7 +70,8 @@ export function InspectionDetailPanel({ id }: { id: string }) {
   }
   const item = resource.data?.item;
   return (
-    <>
+    <div className="[&_:where(a,button,input,select,textarea,[tabindex])]:scroll-mt-28">
+      {item && <ConfidentialBanner />}
       <Link href="/thanh-tra" className={`${secondaryStyle} mb-5 inline-flex`}>
         ← Danh sách hồ sơ
       </Link>
@@ -82,23 +88,30 @@ export function InspectionDetailPanel({ id }: { id: string }) {
       )}
       {item && (
         <>
-          <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-bold text-slate-950">
+          <div className="mb-5 rounded-xl border border-app-line bg-app-subtle p-4 sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <h1 className="text-2xl font-bold text-app-ink sm:text-3xl">
                 {item.level === "summary"
                   ? "Tóm tắt hồ sơ Thanh tra"
                   : "Hồ sơ Thanh tra"}
               </h1>
-              <p className="mt-3 text-sm leading-7 text-slate-600">
-                {item.violation
-                  ? violationLabels[item.violation]
-                  : item.source === "BAT_THUONG_KHAO_SAT"
-                    ? "Bất thường khảo sát"
-                    : "Khiếu nại nghiêm trọng"}{" "}
-                · {vietnamTime(item.createdAt)}
-              </p>
+              <InspectionStatus status={item.status} />
             </div>
-            <FeedbackStatus status={item.status} />
+            <p className="mt-2 text-sm leading-7 text-app-muted">
+              {item.violation
+                ? violationLabels[item.violation]
+                : item.source === "BAT_THUONG_KHAO_SAT"
+                  ? "Bất thường khảo sát"
+                  : "Khiếu nại nghiêm trọng"}{" "}
+              ·{" "}
+              <time dateTime={item.createdAt}>
+                {formatVietnameseDateTime(item.createdAt)}
+              </time>
+            </p>
+            <InspectionBadges item={item} />
+          </div>
+          <div className="mb-5">
+            <InspectionProgress status={item.status} />
           </div>
           {item.level === "summary" ? (
             <Panel title="Thông tin tóm tắt">
@@ -119,7 +132,8 @@ export function InspectionDetailPanel({ id }: { id: string }) {
                   <dt className="text-xs text-slate-500">Kết luận</dt>
                   <dd>
                     {item.conclusion
-                      ? (conclusionLabels[item.conclusion] ?? item.conclusion)
+                      ? (inspectionConclusionLabels[item.conclusion] ??
+                        item.conclusion)
                       : "Chưa có kết luận"}
                   </dd>
                 </div>
@@ -129,7 +143,7 @@ export function InspectionDetailPanel({ id }: { id: string }) {
             <>
               <div
                 role="note"
-                className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950"
+                className="mb-6 rounded-xl border border-app-line bg-app-subtle p-4 text-sm leading-7 text-app-text"
               >
                 Hồ sơ được bảo mật theo quyền truy cập. Việc ghi nhận tại đây
                 không thay thế quy trình thanh tra hoặc kỷ luật chính thức của
@@ -190,7 +204,8 @@ export function InspectionDetailPanel({ id }: { id: string }) {
                       <div>
                         <dt className="text-xs text-slate-500">Kết luận</dt>
                         <dd className="font-semibold text-slate-900">
-                          {conclusionLabels[item.conclusion] ?? item.conclusion}
+                          {inspectionConclusionLabels[item.conclusion] ??
+                            item.conclusion}
                         </dd>
                       </div>
                       {item.conclusionReason && (
@@ -210,6 +225,12 @@ export function InspectionDetailPanel({ id }: { id: string }) {
               {item.canAssign && (
                 <div className="mb-6">
                   <Panel title="Giao xử lý">
+                    <div className="mb-4">
+                      <InspectionConflictNotice>
+                        Danh sách chỉ gồm cán bộ có quyền xử lý và không có xung
+                        đột lợi ích với hồ sơ.
+                      </InspectionConflictNotice>
+                    </div>
                     <p className="mb-4 text-sm text-slate-600">
                       Người đang được giao:{" "}
                       {item.assignee?.displayName ?? "Chưa có"}
@@ -283,34 +304,12 @@ export function InspectionDetailPanel({ id }: { id: string }) {
               )}
               <InspectionWorkflowPanel item={item} reload={resource.reload} />
               <div className="mt-6">
-                <Panel title="Lịch sử hồ sơ">
-                  <ol className="space-y-4">
-                    {item.events?.map((entry) => (
-                      <li
-                        key={entry.id}
-                        className="border-l-2 border-teal-200 pl-4"
-                      >
-                        <p className="text-sm font-semibold text-slate-800">
-                          {entry.actorLabel} ·{" "}
-                          {statusLabels[entry.toStatus] ?? entry.toStatus}
-                        </p>
-                        <p className="mt-1 text-xs leading-6 text-slate-500">
-                          {vietnamTime(entry.occurredAt)}
-                        </p>
-                        {entry.reason && (
-                          <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-700">
-                            {entry.reason}
-                          </p>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                </Panel>
+                <InspectionJournal events={item.events} />
               </div>
             </>
           )}
         </>
       )}
-    </>
+    </div>
   );
 }

@@ -11,7 +11,7 @@ const studentEventLabels: Record<string, string> = {
   KIEM_DUYET: "Kiểm duyệt phản hồi",
 };
 
-export function StudentFeedbackHistory({
+export function FeedbackHistory({
   history,
 }: {
   history: FeedbackDetail["history"];

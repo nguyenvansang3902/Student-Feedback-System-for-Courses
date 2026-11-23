@@ -24,6 +24,7 @@ import {
   feedbackRequest,
   useFeedbackResource,
 } from "./feedback-client";
+import { FeedbackDeadline } from "./feedback-deadline";
 import {
   actionLabels,
   categoryLabels,
@@ -34,21 +35,23 @@ import {
   statusLabels,
   StudentFeedbackStatus,
 } from "./labels";
-import { StudentFeedbackHistory } from "./student-feedback";
+import { FeedbackHistory } from "./student-feedback";
 
 export function FeedbackContent({
   item,
   reload,
   inspection = false,
+  receivedAt,
 }: {
   item: FeedbackDTO;
   reload: () => void;
   inspection?: boolean;
+  receivedAt?: number;
 }) {
   const ready = useClientReady();
   const Title = inspection ? "h2" : "h1";
   const studentView = !inspection && item.isAuthor;
-  const displayTime = studentView ? formatVietnameseDateTime : vietnamTime;
+  const displayTime = inspection ? vietnamTime : formatVietnameseDateTime;
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -120,6 +123,12 @@ export function FeedbackContent({
           description={`${categoryLabels[item.category]} · ${severityLabels[item.severity]}`}
           actions={<StudentFeedbackStatus status={item.status} />}
         />
+      ) : !inspection ? (
+        <PageHeader
+          title={item.title}
+          description={`${categoryLabels[item.category]} · ${severityLabels[item.severity]}`}
+          actions={<FeedbackStatus status={item.status} />}
+        />
       ) : (
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
@@ -160,7 +169,7 @@ export function FeedbackContent({
               {item.body}
             </p>
           </Panel>
-          {studentView && <StudentFeedbackHistory history={item.history} />}
+          {studentView && <FeedbackHistory history={item.history} />}
           <FeedbackAttachments
             feedbackId={item.id}
             attachments={item.attachments}
@@ -218,13 +227,18 @@ export function FeedbackContent({
           </Panel>
         </div>
         <aside className="min-w-0 space-y-6">
-          {item.isOverdue && <Notice message="Phản hồi đã quá hạn xử lý." />}
+          {(studentView || inspection) && item.isOverdue && (
+            <Notice message="Phản hồi đã quá hạn xử lý." />
+          )}
           <FeedbackSatisfaction item={item} reload={reload} />
           {item.canTransferToInspection && (
             <InspectionTransferForm item={item} />
           )}
           <Panel title="Thông tin phản hồi">
-            <dl className="space-y-4 text-sm leading-7">
+            {!studentView && !inspection && (
+              <FeedbackDeadline item={item} receivedAt={receivedAt} />
+            )}
+            <dl className="mt-4 space-y-4 text-sm leading-7">
               <div>
                 <dt className="text-xs text-slate-500">Lớp học phần</dt>
                 <dd className="break-words font-semibold text-slate-800">
@@ -368,7 +382,12 @@ export function FeedbackContent({
           )}
         </aside>
       </div>
-      {!studentView && (
+      {!studentView && !inspection && (
+        <div className="mt-6">
+          <FeedbackHistory history={item.history} />
+        </div>
+      )}
+      {inspection && (
         <div className="mt-6">
           <Panel title="Lịch sử xử lý">
             <ol className="space-y-4">
@@ -444,7 +463,11 @@ export function FeedbackDetailPanel({
         </button>
       )}
       {resource.data && (
-        <FeedbackContent item={resource.data.item} reload={resource.reload} />
+        <FeedbackContent
+          item={resource.data.item}
+          reload={resource.reload}
+          receivedAt={resource.receivedAt}
+        />
       )}
     </>
   );

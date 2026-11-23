@@ -89,15 +89,18 @@ export async function feedbackRequest<T>(
 export function useFeedbackResource<T>(path: string | null) {
   const [version, setVersion] = useState(0);
   const key = `${path}:${version}`;
-  const [state, setState] = useState<{ key: string; data?: T; error?: string }>(
-    { key: "" },
-  );
+  const [state, setState] = useState<{
+    key: string;
+    data?: T;
+    error?: string;
+    receivedAt?: number;
+  }>({ key: "" });
   useEffect(() => {
     if (!path) return;
     let active = true;
     void feedbackRequest<T>(path)
       .then((data) => {
-        if (active) setState({ key, data });
+        if (active) setState({ key, data, receivedAt: Date.now() });
       })
       .catch((error) => {
         if (active) setState({ key, error: feedbackError(error) });
@@ -108,6 +111,7 @@ export function useFeedbackResource<T>(path: string | null) {
   }, [path, key]);
   return {
     data: state.key === key ? state.data : undefined,
+    receivedAt: state.key === key ? state.receivedAt : undefined,
     error: state.key === key ? state.error : undefined,
     loading: !!path && state.key !== key,
     reload: () => setVersion((value) => value + 1),

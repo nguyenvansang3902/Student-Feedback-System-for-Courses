@@ -3,9 +3,14 @@ import Link from "next/link";
 import { useState } from "react";
 import type { InspectionWorkflowList } from "@/server/services/inspection-workflow-types";
 import { inspectionStatuses } from "@/server/inspection-contract";
-import { Notice, Pager, secondaryStyle, vietnamTime } from "../admin/ui";
+import { inputStyle, Notice, Pager, secondaryStyle } from "../admin/ui";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { useFeedbackResource } from "./feedback-client";
-import { FeedbackStatus, statusLabels, violationLabels } from "./labels";
+import {
+  InspectionConflictNotice,
+  InspectionStatus,
+} from "./inspection-presentation";
+import { statusLabels, violationLabels } from "./labels";
 
 export function InspectionListPanel() {
   const [page, setPage] = useState(1);
@@ -15,8 +20,15 @@ export function InspectionListPanel() {
   );
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold text-slate-950">Hồ sơ Thanh tra</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-app-line bg-app-subtle p-4 sm:p-6">
+        <div>
+          <h1 className="text-2xl font-bold text-app-ink sm:text-3xl">
+            Hồ sơ Thanh tra
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-app-muted">
+            Hồ sơ khiếu nại nghiêm trọng và hồ sơ lập từ cảnh báo khảo sát.
+          </p>
+        </div>
         <button
           className={secondaryStyle}
           disabled={resource.loading}
@@ -25,11 +37,14 @@ export function InspectionListPanel() {
           Tải lại
         </button>
       </div>
-      <p className="mt-3 text-sm leading-7 text-slate-600">
-        Hồ sơ tiếp nhận khiếu nại nghiêm trọng về môn học.
-      </p>
+      <div className="mt-4">
+        <InspectionConflictNotice>
+          Hệ thống giới hạn danh sách theo quyền truy cập và quy định về xung
+          đột lợi ích.
+        </InspectionConflictNotice>
+      </div>
       <label
-        className="mt-4 block text-sm font-semibold"
+        className="mt-5 block text-sm font-semibold text-app-ink"
         htmlFor="inspection-status-filter"
       >
         Lọc trạng thái
@@ -37,7 +52,7 @@ export function InspectionListPanel() {
       <select
         id="inspection-status-filter"
         value={status}
-        className="mt-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+        className={`${inputStyle} mt-2 min-h-11 max-w-sm`}
         onChange={(event) => {
           setStatus(event.target.value);
           setPage(1);
@@ -62,44 +77,44 @@ export function InspectionListPanel() {
             {resource.data.items.map((item) => (
               <article
                 key={item.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+                className="rounded-xl border border-app-line bg-app-surface p-4 sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-500">
+                    <p className="text-xs font-semibold text-app-muted">
                       {item.level === "summary"
                         ? "Thông tin tóm tắt"
-                        : "Hồ sơ Thanh tra"}
+                        : "Bản đầy đủ"}
                     </p>
-                    <h2 className="mt-2 break-words text-lg font-bold text-slate-950">
+                    <h2 className="mt-2 wrap-anywhere text-lg font-bold text-app-ink">
                       <Link
-                        className="rounded hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-teal-700"
+                        className="ui-focus rounded hover:underline"
                         href={`/thanh-tra/${item.id}`}
                       >
-                        {item.level === "full" && item.title
-                          ? item.title
-                          : item.violation
-                            ? violationLabels[item.violation]
+                        {item.violation
+                          ? violationLabels[item.violation]
+                          : item.source === "BAT_THUONG_KHAO_SAT"
+                            ? "Bất thường khảo sát"
                             : "Khiếu nại nghiêm trọng"}
                       </Link>
                     </h2>
                   </div>
-                  <FeedbackStatus status={item.status} />
+                  <InspectionStatus status={item.status} />
                   {item.isOverdue && (
-                    <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-800">
+                    <span className="rounded-md bg-app-danger-soft px-2.5 py-1 text-xs font-semibold leading-5 text-app-danger">
                       Quá hạn
                     </span>
                   )}
                 </div>
-                <p className="mt-3 text-xs leading-6 text-slate-500">
-                  {vietnamTime(item.createdAt)}
-                  {item.level === "full"
-                    ? ` · Người xử lý: ${item.assignee?.displayName ?? "Chưa được giao"}`
-                    : ""}
+                <p className="mt-3 text-xs leading-6 text-app-muted">
+                  Tiếp nhận{" "}
+                  <time dateTime={item.createdAt}>
+                    {formatVietnameseDateTime(item.createdAt)}
+                  </time>
                 </p>
                 <Link
                   href={`/thanh-tra/${item.id}`}
-                  className={`${secondaryStyle} mt-4 inline-flex`}
+                  className={`${secondaryStyle} mt-4 inline-flex min-h-11 items-center`}
                 >
                   {item.level === "summary" ? "Xem tóm tắt" : "Mở hồ sơ"}
                 </Link>
@@ -107,7 +122,7 @@ export function InspectionListPanel() {
             ))}
           </div>
           {!resource.data.items.length && (
-            <p className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-sm leading-7 text-slate-600">
+            <p className="mt-5 rounded-xl border border-dashed border-app-control bg-app-surface p-6 text-sm leading-7 text-app-muted">
               Chưa có hồ sơ trong phạm vi được truy cập.
             </p>
           )}

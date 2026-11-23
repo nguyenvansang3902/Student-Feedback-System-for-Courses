@@ -10,6 +10,7 @@ import {
 } from "../admin/ui";
 import { useCampaignResource, messageOf } from "./campaign-client";
 import {
+  campaignNumber,
   scopeLabels,
   vietnamInput,
   vietnamIso,
@@ -87,7 +88,7 @@ function OptionPicker({
       </Field>
       <label
         htmlFor={`${id}-search`}
-        className="mt-3 block text-xs font-medium text-slate-500"
+        className="mt-3 block text-xs font-medium text-app-muted"
       >
         Tìm {label.toLowerCase()}
       </label>
@@ -103,7 +104,7 @@ function OptionPicker({
         }}
       />
       {resource.loading && (
-        <p role="status" className="mt-2 text-xs text-slate-500">
+        <p role="status" className="mt-2 text-xs text-app-muted">
           Đang tải danh sách…
         </p>
       )}
@@ -139,16 +140,13 @@ function SectionPicker({
   return (
     <section
       aria-labelledby="campaign-sections-title"
-      className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+      className="min-w-0 rounded-app-control border border-app-line bg-app-subtle p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3
-          id="campaign-sections-title"
-          className="font-semibold text-slate-900"
-        >
+        <h3 id="campaign-sections-title" className="font-semibold text-app-ink">
           Chọn lớp học phần{" "}
-          <span className="text-sm font-normal text-slate-500">
-            ({selected.length}/1.000)
+          <span className="text-sm font-normal text-app-muted">
+            ({campaignNumber.format(selected.length)}/1.000)
           </span>
         </h3>
         <button
@@ -161,13 +159,13 @@ function SectionPicker({
         </button>
       </div>
       {!semesterId ? (
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-3 text-sm text-app-text">
           Chọn học kỳ trước khi chọn các lớp.
         </p>
       ) : (
         <>
           <label
-            className="mt-4 block text-sm font-medium text-slate-700"
+            className="mt-4 block text-sm font-medium text-app-text"
             htmlFor="campaign-section-search"
           >
             Tìm lớp trong học kỳ đã chọn
@@ -183,12 +181,12 @@ function SectionPicker({
               setPage(1);
             }}
           />
-          <p className="mt-2 text-xs leading-6 text-slate-500">
+          <p className="mt-2 text-xs leading-6 text-app-muted">
             Lựa chọn được giữ khi đổi trang hoặc tìm kiếm. Đợt sẽ áp dụng cho
             đúng các lớp đã chọn.
           </p>
           {resource.loading && (
-            <p role="status" className="mt-3 text-sm text-slate-500">
+            <p role="status" className="mt-3 text-sm text-app-muted">
               Đang tải lớp học phần…
             </p>
           )}
@@ -197,11 +195,11 @@ function SectionPicker({
             {resource.data?.items.map((option) => (
               <label
                 key={option.id}
-                className="flex min-w-0 items-start gap-3 rounded-lg border border-slate-200 bg-white p-3 text-sm leading-6 text-slate-700"
+                className="flex min-h-11 min-w-0 cursor-pointer items-start gap-3 rounded-app-control border border-app-line bg-app-surface p-3 text-sm leading-6 text-app-text has-checked:border-app-primary"
               >
                 <input
                   type="checkbox"
-                  className="mt-1 size-4 shrink-0 accent-teal-800"
+                  className="ui-focus mt-1 size-4 shrink-0 accent-app-primary"
                   checked={selected.includes(option.id)}
                   disabled={
                     !selected.includes(option.id) && selected.length >= 1000
@@ -214,17 +212,15 @@ function SectionPicker({
                     )
                   }
                 />
-                <span className="min-w-0 break-words">
-                  <strong className="block text-slate-900">
-                    {option.code}
-                  </strong>
+                <span className="ui-wrap min-w-0">
+                  <strong className="block text-app-ink">{option.code}</strong>
                   {option.name}
                 </span>
               </label>
             ))}
           </div>
           {resource.data && !resource.data.items.length && (
-            <p className="mt-3 text-sm text-slate-500">Không có lớp phù hợp.</p>
+            <p className="mt-3 text-sm text-app-muted">Không có lớp phù hợp.</p>
           )}
           {resource.data && (
             <Pager page={page} total={resource.data.total} change={setPage} />
@@ -303,8 +299,8 @@ export function CampaignForm({
       className="space-y-6"
     >
       <fieldset disabled={busy} className="min-w-0 space-y-6">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-bold text-slate-900">
+        <section className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6">
+          <h2 className="text-lg font-bold text-app-ink">
             Thông tin đợt khảo sát
           </h2>
           <div className="mt-5">
@@ -347,8 +343,8 @@ export function CampaignForm({
             />
           </div>
         </section>
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-bold text-slate-900">
+        <section className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6">
+          <h2 className="text-lg font-bold text-app-ink">
             Phạm vi và thời gian
           </h2>
           <div className="mt-5 max-w-xl">
@@ -404,7 +400,7 @@ export function CampaignForm({
               />
             )}
           </div>
-          <p className="mt-5 text-xs font-semibold text-teal-800">
+          <p className="mt-5 text-xs font-semibold text-app-primary">
             Các thời điểm dưới đây theo giờ Việt Nam (UTC+7).
           </p>
           <div className="mt-3 grid gap-5 sm:grid-cols-2">
@@ -430,9 +426,9 @@ export function CampaignForm({
             </Field>
           </div>
         </section>
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-bold text-slate-900">Ngưỡng của đợt</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-500">
+        <section className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6">
+          <h2 className="text-lg font-bold text-app-ink">Ngưỡng của đợt</h2>
+          <p className="mt-2 text-sm leading-7 text-app-muted">
             Giá trị mặc định lấy từ cấu hình hệ thống. Việc công bố và xử lý kết
             quả thực hiện ở giai đoạn sau.
           </p>
@@ -497,9 +493,9 @@ export function CampaignForm({
               />
             </Field>
           </div>
-          <label className="mt-5 flex items-start gap-3 text-sm leading-7 text-slate-700">
+          <label className="mt-5 flex items-start gap-3 text-sm leading-7 text-app-text">
             <input
-              className="mt-1.5 size-4 shrink-0 accent-teal-800"
+              className="ui-focus mt-1.5 size-4 shrink-0 accent-app-primary"
               type="checkbox"
               name="mandatory"
               defaultChecked={initial?.mandatory ?? false}
@@ -517,7 +513,7 @@ export function CampaignForm({
               ? "Lưu thay đổi bản nháp"
               : "Tạo bản nháp"}
         </button>
-        <p className="text-xs leading-6 text-slate-500">
+        <p className="text-xs leading-6 text-app-muted">
           Sau khi lưu, ĐBCL trình PĐT xác nhận dữ liệu rồi lãnh đạo phê duyệt.
         </p>
       </div>

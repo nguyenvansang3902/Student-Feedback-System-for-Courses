@@ -103,6 +103,10 @@ describe("FR-90/91, BR-67 — biểu đồ và bảng chỉ dùng ô được ph
     expect(html).toContain("Chưa đủ dữ liệu");
     expect(html).toContain("width:100%");
     expect(html).toContain("25%");
+    for (const chart of html.matchAll(/<figure[^>]*>(.*?)<\/figure>/g)) {
+      expect(chart[1]).not.toContain("Nhóm thiếu mẫu");
+      expect(chart[1]).toContain("Xem dạng bảng");
+    }
   });
   it("escape nội dung và có bảng dữ liệu cho biểu đồ", () => {
     const html = renderToStaticMarkup(

@@ -5,6 +5,9 @@ import { getPageActor } from "@/server/auth/http";
 import { AuthError } from "@/server/auth/types";
 import { can } from "@/server/policies/can";
 import { getCampaign } from "@/server/services/campaigns";
+
+export const metadata = { title: "Chi tiết đợt khảo sát" };
+
 export default async function CampaignPage({
   params,
 }: {
