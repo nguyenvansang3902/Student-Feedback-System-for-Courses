@@ -212,12 +212,16 @@ async function scan(page: Page, info: TestInfo, name: string) {
   // Chờ trạng thái giao diện ổn định sau hydration/enable; không đo màu trung gian
   // của transition đang chạy thành màu cuối của điều khiển. Không chờ spinner vô hạn.
   await page.evaluate(async () => {
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => resolve()),
+    );
     const transitions = document.getAnimations().filter((animation) => {
       const timing = animation.effect?.getComputedTiming();
       return timing && Number.isFinite(timing.endTime);
     });
-    await Promise.all(transitions.map((animation) => animation.finished.catch(() => undefined)));
+    await Promise.all(
+      transitions.map((animation) => animation.finished.catch(() => undefined)),
+    );
   });
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -390,17 +394,38 @@ test("W13 FR-90/160 NFR-15 — dashboard mười vai trò với axe, bàn phím 
   }
 });
 
-test("W13 FR-50/70/153 NFR-15 — khảo sát và phản hồi sinh viên, đủ nhãn và thao tác bàn phím", async ({
+test("TC-UI-02/03/04/07/08/16 · FR-50/70/153 — khảo sát và phản hồi sinh viên", async ({
   page,
 }, info) => {
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-    await openGoldPage(
-      page,
-      fixture,
-      fixture.students[0],
-      `/khao-sat/${taskId}`,
-    );
+    const student = fixture.students[0];
+    if (viewport.name === "mobile360") {
+      await openGoldPage(page, fixture, student, "/khao-sat");
+      await expect(page.locator(`a[href="/khao-sat/${taskId}"]`)).toBeVisible();
+      await scan(page, info, "student-tasks-mobile360");
+      await page.screenshot({
+        path: info.outputPath("ui3-tasks-360.jpg"),
+        type: "jpeg",
+        quality: 46,
+      });
+      await page.evaluate(
+        ({ userId, task }) => {
+          const prefix = `sfs:survey-draft:v1:${encodeURIComponent(userId)}:${encodeURIComponent(task)}:`;
+          for (const key of Object.keys(localStorage)) {
+            if (key.startsWith(prefix)) localStorage.removeItem(key);
+          }
+        },
+        { userId: student.id, task: taskId },
+      );
+    }
+    const origins = new Set<string>();
+    const recordOrigin = (request: { url(): string }) => {
+      const url = new URL(request.url());
+      if (["http:", "https:"].includes(url.protocol)) origins.add(url.origin);
+    };
+    page.on("request", recordOrigin);
+    await openGoldPage(page, fixture, student, `/khao-sat/${taskId}`);
     const submit = page.getByRole("button", {
       name: "Nộp phiếu khảo sát",
       exact: true,
@@ -409,6 +434,18 @@ test("W13 FR-50/70/153 NFR-15 — khảo sát và phản hồi sinh viên, đủ
     const [likert, single, multiple, boolean, text] =
       template.groups[0].questions;
     const likertField = page.locator(`#survey-question-${likert.id}`);
+    const progress = page.getByRole("progressbar", {
+      name: "Tiến trình trả lời khảo sát",
+    });
+    await expect(progress).toHaveAttribute("value", "0");
+    await submit.click();
+    const summary = page.getByRole("region", {
+      name: "Câu bắt buộc chưa trả lời",
+    });
+    await expect(summary).toBeFocused();
+    await expect(
+      summary.getByRole("link", { name: likert.label }),
+    ).toHaveAttribute("href", `#survey-question-${likert.id}`);
     await likertField.getByRole("radio", { name: "2", exact: true }).focus();
     await page.keyboard.press("ArrowRight");
     await expect(
@@ -417,6 +454,7 @@ test("W13 FR-50/70/153 NFR-15 — khảo sát và phản hồi sinh viên, đủ
     await visibleKeyboardFocus(
       likertField.getByRole("radio", { name: "3", exact: true }),
     );
+    await expect(progress).toHaveAttribute("value", "1");
     await page
       .locator(`#survey-question-${single.id}`)
       .getByRole("radio", { name: "Trực tiếp", exact: true })
@@ -436,13 +474,35 @@ test("W13 FR-50/70/153 NFR-15 — khảo sát và phản hồi sinh viên, đủ
       page.getByLabel(`Câu trả lời cho ${text.label}`, { exact: true }),
     ).toBeEditable();
     await scan(page, info, `student-survey-${viewport.name}`);
-    if (viewport.name === "mobile360")
+    const visible = await page.locator("body").innerText();
+    for (const identifier of [
+      student.actor.displayName,
+      student.actor.loginCode,
+      student.actor.email,
+    ])
+      expect(visible).not.toContain(identifier);
+    expect([...origins]).toEqual([fixture.origin]);
+    page.off("request", recordOrigin);
+    if (viewport.name === "mobile360") {
       await page.screenshot({
         path: info.outputPath("student-survey-mobile360.png"),
         fullPage: true,
       });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({
+        path: info.outputPath("ui3-survey-360.jpg"),
+        type: "jpeg",
+        quality: 46,
+      });
+    }
 
-    await openGoldPage(page, fixture, fixture.students[0], "/phan-hoi/gui");
+    await openGoldPage(page, fixture, student, "/phan-hoi/gui");
+    const seriousType = page.getByRole("radio", {
+      name: "Khiếu nại nghiêm trọng",
+      exact: true,
+    });
+    await expect(seriousType).toBeEnabled();
+    await page.getByText("Chọn từ danh sách", { exact: true }).click();
     const category = page.getByLabel("Loại phản hồi", { exact: true });
     await expect(category).toBeEnabled();
     await expect(page.getByLabel("Tiêu đề", { exact: true })).toBeEditable();
@@ -450,7 +510,16 @@ test("W13 FR-50/70/153 NFR-15 — khảo sát và phản hồi sinh viên, đủ
       page.getByLabel("Nội dung phản hồi", { exact: true }),
     ).toBeEditable();
     await scan(page, info, `student-feedback-${viewport.name}`);
+    if (viewport.name === "mobile360") {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.screenshot({
+        path: info.outputPath("ui3-feedback-create-360.jpg"),
+        type: "jpeg",
+        quality: 46,
+      });
+    }
     await category.selectOption("KHIEU_NAI_NGHIEM_TRONG");
+    await expect(seriousType).toBeChecked();
     await expect(
       page.getByLabel("Loại vi phạm", { exact: true }),
     ).toBeEnabled();

@@ -309,10 +309,21 @@ test("UC-GOLD — quy trình từ lập đợt tới báo cáo và các nhánh b
     await expect(
       page.getByRole("heading", { name: "Đã nộp khảo sát", exact: true }),
     ).toBeVisible();
+    assertNoGoldIdentity(fixture, await page.locator("body").innerText());
     await page.screenshot({
       path: testInfo.outputPath("sv-da-nop-desktop.png"),
       fullPage: true,
     });
+    const viewport = page.viewportSize();
+    if (viewport) {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.screenshot({
+        path: testInfo.outputPath("ui3-confirmation-360.jpg"),
+        type: "jpeg",
+        quality: 46,
+      });
+      await page.setViewportSize(viewport);
+    }
     for (let section = 0; section < 2; section++)
       for (let index = 0; index < fixture.students.length; index++) {
         if (section === 0 && index === 0) continue;
@@ -520,6 +531,22 @@ test("UC-GOLD — quy trình từ lập đợt tới báo cáo và các nhánh b
       body: "Đã ghi nhận góp ý giả và bổ sung tài liệu phục vụ học phần.",
     });
     await openGoldPage(page, fixture, fixture.students[0], `/phan-hoi/${id}`);
+    const history = page.getByRole("region", {
+      name: "Lịch sử xử lý",
+      exact: true,
+    });
+    await expect(history.getByRole("listitem").first()).toBeVisible();
+    const viewport = page.viewportSize();
+    if (viewport) {
+      await page.setViewportSize({ width: 360, height: 800 });
+      await history.scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: testInfo.outputPath("ui3-feedback-timeline-360.jpg"),
+        type: "jpeg",
+        quality: 46,
+      });
+      await page.setViewportSize(viewport);
+    }
     await page.getByLabel("Mức hài lòng", { exact: true }).selectOption("5");
     await page
       .getByLabel("Nhận xét (không bắt buộc)", { exact: true })

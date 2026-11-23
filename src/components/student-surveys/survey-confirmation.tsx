@@ -1,8 +1,10 @@
 "use client";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import type { StudentSurveyDetail } from "@/server/services/student-survey-types";
-import { buttonStyle } from "../admin/ui";
+import { buttonClass, PageHeader } from "../design/primitives";
+import { StatusIllustration } from "../design/status-illustration";
 import { clearTaskSurveyDrafts } from "./survey-draft";
 import { surveyDate } from "./survey-status";
 export function StudentSurveyConfirmation({
@@ -16,45 +18,60 @@ export function StudentSurveyConfirmation({
     clearTaskSurveyDrafts({ userId, taskId: item.id });
   }, [userId, item.id]);
   return (
-    <section className="mx-auto max-w-2xl rounded-2xl border border-teal-200 bg-white p-6 sm:p-9">
-      <div
-        aria-hidden="true"
-        className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-teal-100 text-2xl font-bold text-teal-800"
+    <div className="mx-auto max-w-3xl">
+      <PageHeader
+        title="Đã nộp khảo sát"
+        role="SINH_VIEN"
+        description={
+          <p>
+            Cảm ơn sinh viên đã gửi phiếu. Sau khi nộp, nội dung không hiển thị
+            lại và phiếu không thể sửa, xóa hoặc nộp lại.
+          </p>
+        }
+        illustration={<StatusIllustration kind="success" className="w-28" />}
+      />
+      <section
+        aria-labelledby="survey-completion-details"
+        className="mt-4 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6"
       >
-        ✓
-      </div>
-      <h1 className="text-3xl font-bold tracking-tight text-slate-950">
-        Đã nộp khảo sát
-      </h1>
-      <p className="mt-4 text-sm leading-7 text-slate-600">
-        Khảo sát đã được ghi nhận. Sinh viên không thể sửa, xóa hoặc nộp lại
-        phiếu này.
-      </p>
-      <dl className="mt-6 space-y-4 rounded-xl bg-slate-50 p-5 text-sm">
-        <div>
-          <dt className="text-xs text-slate-500">Môn học · lớp học phần</dt>
-          <dd className="mt-1 font-semibold break-words text-slate-900">
-            {item.courseName} · {item.sectionCode}
-          </dd>
+        <div className="flex items-center gap-2">
+          <StatusIllustration
+            kind="success"
+            className="w-16 shrink-0 sm:hidden"
+          />
+          <h2
+            id="survey-completion-details"
+            className="text-lg font-semibold text-app-ink"
+          >
+            Phiếu đã ghi nhận
+          </h2>
         </div>
-        <div>
-          <dt className="text-xs text-slate-500">Đợt khảo sát</dt>
-          <dd className="mt-1 break-words text-slate-700">
-            {item.campaignTitle}
-          </dd>
-        </div>
-        <div>
-          <dt className="text-xs text-slate-500">Ngày hoàn thành</dt>
-          <dd className="mt-1 text-slate-700">{surveyDate(item.doneDate)}</dd>
-        </div>
-      </dl>
-      <p className="mt-5 text-sm leading-7 text-slate-600">
-        Trang này xác nhận sinh viên đã nộp khảo sát và không hiển thị lại câu
-        trả lời.
-      </p>
-      <Link href="/khao-sat" className={`mt-7 inline-flex ${buttonStyle}`}>
-        Về khảo sát của tôi →
-      </Link>
-    </section>
+        <dl className="mt-4 grid gap-4 rounded-app-control bg-app-subtle p-4 text-sm sm:grid-cols-2">
+          <div className="min-w-0 sm:col-span-2">
+            <dt className="text-xs text-app-muted">Môn học · lớp học phần</dt>
+            <dd className="ui-wrap mt-1 font-semibold text-app-ink">
+              {item.courseName} · {item.sectionCode}
+            </dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-xs text-app-muted">Đợt khảo sát</dt>
+            <dd className="ui-wrap mt-1 text-app-text">{item.campaignTitle}</dd>
+          </div>
+          <div>
+            <dt className="text-xs text-app-muted">Ngày hoàn thành</dt>
+            <dd className="mt-1 text-app-text tabular-nums">
+              {surveyDate(item.doneDate)}
+            </dd>
+          </div>
+        </dl>
+        <Link
+          href="/khao-sat"
+          className={`mt-5 w-full sm:w-auto ${buttonClass()}`}
+        >
+          Về khảo sát của tôi
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </section>
+    </div>
   );
 }

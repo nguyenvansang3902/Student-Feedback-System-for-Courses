@@ -5,6 +5,11 @@ export default async function FeedbackDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireFeedbackPageActor("feedback:read");
-  return <FeedbackDetailPanel id={(await params).id} />;
+  const actor = await requireFeedbackPageActor("feedback:read");
+  return (
+    <FeedbackDetailPanel
+      id={(await params).id}
+      student={actor.roles.includes("SINH_VIEN")}
+    />
+  );
 }
