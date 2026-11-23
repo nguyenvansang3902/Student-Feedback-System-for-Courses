@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { headers } from "next/headers";
+import { themeScript } from "@/components/design/theme-toggle";
 import "./globals.css";
 
 const beVietnamPro = localFont({
@@ -59,11 +61,21 @@ export const viewport: Viewport = {
   themeColor: "#005f5a",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const nonce = (await headers()).get("x-nonce");
+
   return (
-    <html lang="vi" className={beVietnamPro.variable}>
+    <html lang="vi" className={beVietnamPro.variable} suppressHydrationWarning>
+      <head>
+        {nonce && (
+          <script
+            nonce={nonce}
+            dangerouslySetInnerHTML={{ __html: themeScript }}
+          />
+        )}
+      </head>
       <body className="min-h-screen bg-app-canvas font-sans text-app-ink antialiased">
         {children}
       </body>

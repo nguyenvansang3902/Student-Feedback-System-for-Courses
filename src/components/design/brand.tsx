@@ -10,7 +10,7 @@ export function Brand() {
         aria-hidden="true"
         focusable="false"
         viewBox="0 0 64 64"
-        className="size-10 shrink-0"
+        className="brand-mark size-10 shrink-0"
       >
         <rect width="64" height="64" rx="16" className="fill-app-primary" />
         <path

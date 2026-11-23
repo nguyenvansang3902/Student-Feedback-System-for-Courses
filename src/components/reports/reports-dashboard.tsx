@@ -15,6 +15,7 @@ import {
 import { roleLabels } from "../auth/destination";
 import { useClientReady } from "../auth/use-client-ready";
 import { formatVietnameseDateTime } from "../design/date-time";
+import { PrintReport } from "../design/print-report";
 import {
   EmptyState,
   PageHeader,
@@ -392,16 +393,21 @@ export function ReportsWorkspace({
               </div>
             )}
           </div>
-          <div className="space-y-6">
-            {dashboard.sections.map((section) => (
-              <ReportSectionView key={section.key} section={section} />
-            ))}
-            {!dashboard.sections.length && (
-              <EmptyState title="Chưa có dữ liệu báo cáo trong phạm vi được phép.">
-                {null}
-              </EmptyState>
-            )}
-          </div>
+          <PrintReport
+            title="Báo cáo khảo sát và phản hồi"
+            scope={appliedDescription.join(" · ")}
+          >
+            <div className="mt-5 space-y-6">
+              {dashboard.sections.map((section) => (
+                <ReportSectionView key={section.key} section={section} />
+              ))}
+              {!dashboard.sections.length && (
+                <EmptyState title="Chưa có dữ liệu báo cáo trong phạm vi được phép.">
+                  {null}
+                </EmptyState>
+              )}
+            </div>
+          </PrintReport>
         </>
       )}
     </>

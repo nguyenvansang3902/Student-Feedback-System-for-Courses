@@ -2,6 +2,7 @@ import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "../design/brand";
+import { ThemeToggle } from "../design/theme-toggle";
 import { AuthIllustration } from "./auth-illustration";
 
 export { Brand } from "../design/brand";
@@ -28,15 +29,18 @@ export function AuthShell({
         Bỏ qua tới nội dung
       </a>
       <header className="border-b border-app-line bg-app-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <Brand />
-          <Link
-            href="/"
-            className="ui-focus inline-flex min-h-11 items-center gap-2 rounded-app-control px-1.5 text-sm font-semibold text-app-primary hover:underline"
-          >
-            <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
-            Trang chủ
-          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href="/"
+              className="ui-focus inline-flex min-h-11 items-center gap-2 rounded-app-control px-1.5 text-sm font-semibold text-app-primary hover:underline"
+            >
+              <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+              Trang chủ
+            </Link>
+          </div>
         </div>
       </header>
       <main

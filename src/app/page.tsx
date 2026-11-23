@@ -12,6 +12,7 @@ import Link from "next/link";
 import { Brand } from "@/components/design/brand";
 import { buttonClass } from "@/components/design/primitives";
 import { PublicHero } from "@/components/design/public-hero";
+import { ThemeToggle } from "@/components/design/theme-toggle";
 
 const title = "Khảo sát và phản hồi về môn học";
 const description =
@@ -141,12 +142,15 @@ export default function HomePage() {
               </a>
             ))}
           </nav>
-          <Link
-            href="/dang-nhap"
-            className={`${buttonClass({ variant: "secondary" })} shrink-0`}
-          >
-            Đăng nhập
-          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href="/dang-nhap"
+              className={buttonClass({ variant: "secondary" })}
+            >
+              Đăng nhập
+            </Link>
+          </div>
         </div>
       </header>
       <main id="noi-dung" tabIndex={-1} className="ui-focus">

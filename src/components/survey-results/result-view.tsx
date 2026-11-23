@@ -79,6 +79,18 @@ export function ResultSummary({
             {rateText(result.participationRate)}
           </dd>
         </div>
+        <div>
+          <dt className="text-xs text-app-muted">Số phiếu</dt>
+          <dd className="mt-1 font-semibold text-app-ink tabular-nums">
+            {countText(result.responseCount)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs text-app-muted">Nhiệm vụ khảo sát</dt>
+          <dd className="mt-1 font-semibold text-app-ink tabular-nums">
+            {countText(result.taskCount)}
+          </dd>
+        </div>
         {result.rating && (
           <div className="col-span-2">
             <dt className="text-xs text-app-muted">Mức đánh giá</dt>

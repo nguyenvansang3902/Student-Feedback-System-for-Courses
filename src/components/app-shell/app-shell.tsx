@@ -30,6 +30,7 @@ import type { AuthActor } from "@/server/auth/types";
 import { Brand } from "@/components/auth/auth-shell";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { Avatar, RoleBadge, roleTone } from "@/components/design/primitives";
+import { ThemeToggle } from "@/components/design/theme-toggle";
 import { getAppNavigation, getAppRole } from "./navigation";
 import {
   AppBreadcrumbs,
@@ -160,6 +161,7 @@ export function AppShell({
             <Brand />
           </div>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <ThemeToggle />
             {!privacy && <AccountMenu name={actor.displayName} role={role} />}
             <div className="[&_button]:min-h-11 [&_button]:px-2 sm:[&_button]:px-4">
               <LogoutButton />

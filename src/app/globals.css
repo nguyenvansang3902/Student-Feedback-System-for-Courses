@@ -177,3 +177,138 @@ body {
     transition: none;
   }
 }
+
+.theme-dark-content,
+:root[data-theme="dark"] .theme-light-content {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-dark-content {
+  display: block;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-app-canvas: #101820;
+    --color-app-surface: #1a2631;
+    --color-app-subtle: #243443;
+    --color-app-line: #394c5f;
+    --color-app-control: #8496a8;
+    --color-app-ink: #edf6fb;
+    --color-app-text: #d6e2ea;
+    --color-app-muted: #adc2cf;
+
+    --color-app-primary-50: #132d30;
+    --color-app-primary-100: #1e3e41;
+    --color-app-primary-200: #2b5354;
+    --color-app-primary-300: #528481;
+    --color-app-primary-400: #69b7af;
+    --color-app-primary-500: #6acfc1;
+    --color-app-primary-600: #49b6a7;
+    --color-app-primary-700: #74d2c7;
+    --color-app-primary: #87e0d3;
+    --color-app-primary-dark: #a6ede2;
+    --color-app-primary-950: #102b2e;
+    --color-app-primary-fill: #0b6159;
+    --color-app-primary-fill-hover: #087467;
+    --color-app-danger-fill: #a32632;
+
+    --color-app-amber-50: #322715;
+    --color-app-amber-soft: #45351b;
+    --color-app-amber-400: #f9c35e;
+    --color-app-amber-600: #e6a844;
+    --color-app-amber: #ffce80;
+    --color-app-amber-950: #ffe2a9;
+    --color-app-success-soft: #17392e;
+    --color-app-success: #a8edc3;
+    --color-app-danger-soft: #48272e;
+    --color-app-danger: #ffb1b7;
+    --color-app-info-soft: #1c354e;
+    --color-app-info: #a8d9ff;
+    --color-app-focus: #bec0ff;
+    --color-app-academic-soft: #2a3253;
+    --color-app-academic: #c3ceff;
+    --color-app-office-soft: #352749;
+    --color-app-office: #e2c9ff;
+    --color-app-oversight: #e4eef4;
+
+    --shadow-app-card: 0 1px 2px rgb(0 0 0 / 22%);
+    --shadow-app-raised: 0 8px 24px -12px rgb(0 0 0 / 45%);
+    --shadow-app-overlay: 0 20px 44px -20px rgb(0 0 0 / 60%);
+
+    /* Legacy screens still use Tailwind names for these semantic colors. */
+    --color-slate-50: var(--color-app-subtle);
+    --color-slate-100: var(--color-app-subtle);
+    --color-slate-200: var(--color-app-line);
+    --color-slate-300: var(--color-app-control);
+    --color-slate-500: var(--color-app-muted);
+    --color-slate-600: var(--color-app-muted);
+    --color-slate-700: var(--color-app-text);
+    --color-slate-800: var(--color-app-text);
+    --color-slate-900: var(--color-app-ink);
+    --color-slate-950: var(--color-app-ink);
+    --color-teal-50: var(--color-app-primary-50);
+    --color-teal-100: var(--color-app-primary-100);
+    --color-teal-200: var(--color-app-primary-200);
+    --color-teal-300: var(--color-app-primary-300);
+    --color-teal-500: var(--color-app-primary-500);
+    --color-teal-700: var(--color-app-primary-700);
+    --color-teal-800: var(--color-app-primary);
+    --color-teal-900: var(--color-app-primary-dark);
+    --color-amber-50: var(--color-app-amber-50);
+    --color-amber-100: var(--color-app-amber-soft);
+    --color-amber-200: var(--color-app-amber-600);
+    --color-amber-300: var(--color-app-amber-600);
+    --color-amber-800: var(--color-app-amber);
+    --color-amber-900: var(--color-app-amber);
+    --color-amber-950: var(--color-app-amber-950);
+    --color-red-50: var(--color-app-danger-soft);
+    --color-red-100: var(--color-app-danger-soft);
+    --color-red-700: var(--color-app-danger);
+    --color-red-800: var(--color-app-danger);
+    --color-red-900: var(--color-app-danger);
+    --color-emerald-100: var(--color-app-success-soft);
+    --color-emerald-800: var(--color-app-success);
+    --color-indigo-50: var(--color-app-academic-soft);
+    --color-indigo-800: var(--color-app-academic);
+  }
+
+  :root[data-theme="dark"] .bg-white:not(svg, img) {
+    background-color: var(--color-app-surface);
+  }
+
+  :root[data-theme="dark"] :is(.bg-app-primary, .bg-teal-800).text-white {
+    background-color: var(--color-app-primary-fill);
+  }
+
+  :root[data-theme="dark"]
+    .text-white:is(.hover\:bg-app-primary-dark, .hover\:bg-teal-900):hover {
+    background-color: var(--color-app-primary-fill-hover);
+  }
+
+  :root[data-theme="dark"] .bg-app-danger.text-white {
+    background-color: var(--color-app-danger-fill);
+  }
+
+  :root[data-theme="dark"] :is(.bg-slate-800, .bg-slate-900).text-white {
+    background-color: var(--color-app-subtle);
+  }
+
+  :root[data-theme="dark"] .backdrop\:bg-slate-950\/50::backdrop {
+    background-color: rgb(0 0 0 / 55%);
+  }
+
+  :root[data-theme="dark"] .brand-mark {
+    --color-app-primary: #005f5a;
+    --color-app-primary-100: #d5f5f0;
+    --color-app-amber-400: #fbbf24;
+  }
+
+  :root[data-theme="dark"]
+    .bg-app-primary-950
+    :is(.text-app-primary-100, .text-app-surface),
+  :root[data-theme="dark"] .bg-app-primary-950.text-app-surface {
+    color: var(--color-app-ink);
+  }
+}

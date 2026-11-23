@@ -1,0 +1,70 @@
+@media print {
+  main:has([data-report-print]) {
+    min-width: 0;
+    padding: 0;
+  }
+
+  main:has([data-report-print]),
+  main:has([data-report-print]) :is(section, article, div) {
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  body:has([data-report-print]),
+  body:has([data-report-print]) > div,
+  body:has([data-report-print]) > div > div {
+    display: block;
+    min-height: 0;
+    max-width: none;
+    background: white !important;
+    color: black !important;
+  }
+
+  body:has([data-report-print]) > div > :is(a, header),
+  body:has([data-report-print]) > div > div > aside,
+  body:has([data-report-print]) > div > div > div > footer,
+  main:has([data-report-print]) > :not([data-report-print]),
+  [data-report-print] :is(button, summary) {
+    display: none !important;
+  }
+
+  [data-report-print-header] {
+    display: block !important;
+    margin-bottom: 0.75rem;
+  }
+
+  [data-report-print] * {
+    color: black !important;
+  }
+
+  [data-report-print] :is(img, svg, tr, blockquote) {
+    break-inside: avoid;
+  }
+
+  [data-report-print] :is(h2, h3, caption) {
+    break-after: avoid;
+  }
+
+  [data-report-print] :has(> table) {
+    overflow: visible;
+  }
+
+  [data-report-print] table {
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  [data-report-print] :is(th, td) {
+    position: static;
+    white-space: normal;
+  }
+
+  [data-report-print] thead {
+    display: table-header-group;
+  }
+
+  [data-report-print] svg {
+    print-color-adjust: exact;
+  }
+}
