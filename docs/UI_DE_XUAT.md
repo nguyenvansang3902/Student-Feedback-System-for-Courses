@@ -23,3 +23,7 @@ Dự kiến UI-1 đặt tối đa bốn thẻ hành động trên `/tai-khoan` t
 ## Màn hình thiếu quyền ở UI-2
 
 Màn hình 403 có địa chỉ `/khong-co-quyen` để xem và nghiệm thu. Nối màn này vào các điểm từ chối hiện có sẽ thay đổi điều hướng hoặc mã HTTP của từng luồng. Cần xác định riêng các điểm có thể đổi và kiểm thử theo từng vai trò. [Cơ chế 403 của Next.js](https://nextjs.org/docs/app/api-reference/functions/forbidden)
+
+## Tên giảng viên trên thẻ khảo sát ở UI-3
+
+Dữ liệu nhiệm vụ hiện có môn, lớp, học kỳ, đợt và hạn nộp. Để hiển thị giảng viên trên thẻ, cần thống nhất tên lấy theo phân công hiện tại hay danh sách đã chốt cho đợt khảo sát, kể cả lớp đồng giảng. Cần xác định trường hiển thị được phép đọc và kiểm quyền theo lớp trước khi bổ sung dữ liệu trả về.

@@ -1,0 +1,67 @@
+{
+  "runs": [
+    {
+      "view": "feedback-create",
+      "route": "/phan-hoi/gui",
+      "width": 360,
+      "documentWidth": 360,
+      "file": "feedback-create-360.jpg",
+      "axe": []
+    },
+    {
+      "view": "feedback-serious",
+      "route": "/phan-hoi/gui",
+      "width": 360,
+      "documentWidth": 360,
+      "axe": []
+    },
+    {
+      "view": "feedback-list",
+      "route": "/phan-hoi",
+      "width": 360,
+      "documentWidth": 360,
+      "file": "feedback-list-360.jpg",
+      "axe": []
+    },
+    {
+      "view": "feedback-detail",
+      "route": "/phan-hoi/[id]",
+      "width": 360,
+      "documentWidth": 360,
+      "file": "feedback-detail-360.jpg",
+      "axe": []
+    },
+    {
+      "view": "feedback-create",
+      "route": "/phan-hoi/gui",
+      "width": 1440,
+      "documentWidth": 1440,
+      "file": "feedback-create-1440.jpg",
+      "axe": []
+    },
+    {
+      "view": "feedback-serious",
+      "route": "/phan-hoi/gui",
+      "width": 1440,
+      "documentWidth": 1440,
+      "axe": []
+    },
+    {
+      "view": "feedback-list",
+      "route": "/phan-hoi",
+      "width": 1440,
+      "documentWidth": 1440,
+      "file": "feedback-list-1440.jpg",
+      "axe": []
+    },
+    {
+      "view": "feedback-detail",
+      "route": "/phan-hoi/[id]",
+      "width": 1440,
+      "documentWidth": 1440,
+      "file": "feedback-detail-1440.jpg",
+      "axe": []
+    }
+  ],
+  "fullYear": true
+}

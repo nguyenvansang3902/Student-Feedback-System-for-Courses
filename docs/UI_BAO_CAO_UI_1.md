@@ -29,7 +29,7 @@ Check trên Windows thoát mã 0 ngày 12/11 và 17/11. Một ca bỏ qua do quy
 
 Đã chụp **36 ảnh production** ở 390, 768 và 1440 px theo phạm vi UI-1. Tất cả lượt này qua axe và không tràn ngang. Mười trang chủ cũng được kiểm ở 320 và 360 px. Enter mở menu và Escape đóng, focus trở về nút mở. Tên giả 80 ký tự được thử ở 360 px và huy hiệu được rà ở 768 và 1440 px. Phiếu khảo sát không có tên, mã hay email của tài khoản thử trong HTML. Trang đăng nhập và phiếu chỉ tải cùng nguồn trong lượt đo. Viền ô nhập đăng nhập đo trên nền trắng đạt **3,76:1**, trước là **1,49:1**. Bản production trả **HTTP 404** cho thư viện giao diện, bản dev trả 200 và qua axe ở 360, 768 và 1440 px.
 
-Ảnh trước ở [baseline UI-0](ui/truoc/baseline-browser.json). Ảnh sau và số đo nằm ở [hồ sơ trình duyệt UI-1](ui/sau/UI-1/verification.json). Ảnh thư viện giao diện có ngữ cảnh development riêng. [Thư viện giao diện](ui/sau/UI-1/style-guide-results.json)
+Ảnh trước ở [baseline UI-0 (JSON nén gzip)](ui/truoc/baseline-browser.json.gz). Ảnh sau và số đo nằm ở [hồ sơ trình duyệt UI-1](ui/sau/UI-1/verification.json). Ảnh thư viện giao diện có ngữ cảnh development riêng. [Thư viện giao diện](ui/sau/UI-1/style-guide-results.json)
 
 ## Hiệu năng production
 

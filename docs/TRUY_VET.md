@@ -524,3 +524,16 @@ Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi đ�
 | TC-UI-14 | Bảy màn công khai có một H1 và title theo mẫu. Tài nguyên nhận diện tải thành công. Phạm vi kiểm màn lỗi 500 ghi riêng trong báo cáo. |
 
 [Báo cáo và bằng chứng UI-2](UI_BAO_CAO_UI_2.md)
+
+### Kết quả UI-3 ngày 23/11/2026
+
+| Mã | Kết quả trong phạm vi UI-3 |
+| --- | --- |
+| TC-UI-01 | `npm run check` đạt 2.209 ca, một ca bỏ qua do quyền symlink Windows. Playwright 6/6 trên bản `8b2ed08` và MySQL hồi quy riêng. |
+| TC-UI-02 / 03 | Danh sách, phiếu và phản hồi qua axe trên Chromium hoặc Edge ở 360 px. Phiếu được kiểm thêm năm kích thước. |
+| TC-UI-04 / 16 | Bàn phím thay đổi mức Likert, cập nhật tiến độ và đưa focus tới câu bắt buộc còn thiếu. Focus nhìn thấy ở 360 px giữa hai thanh dính. |
+| TC-UI-06 / 07 / 08 | Style guide trả 404 trên production. Phiếu tải cùng nguồn và phần chữ của phiếu, màn xác nhận không lộ tên, mã hoặc email của sinh viên thử. |
+| TC-UI-09 | Trang chủ đạt Accessibility và Performance 100 qua ba lượt Lighthouse mobile. LCP trung vị 764,47 ms, CLS 0. JavaScript của 56 route chung tăng trong giới hạn 10%. |
+| TC-UI-14 / 17 | Logo mẫu B và ba tài nguyên nhận diện dùng đúng bản dựng. Ngày trên phiếu và lịch sử phản hồi được kiểm định dạng `dd/MM/yyyy` trên máy chủ thử. |
+
+[Báo cáo và bằng chứng UI-3](UI_BAO_CAO_UI_3.md)

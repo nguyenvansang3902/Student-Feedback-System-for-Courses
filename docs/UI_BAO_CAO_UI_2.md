@@ -12,7 +12,7 @@ Người dùng nghiệm thu UI-D và yêu cầu bắt đầu UI-2. Giai đoạn 
 | Lỗi và thiếu quyền | `src/app/not-found.tsx`, `src/app/khong-co-quyen/page.tsx`, `src/app/error.tsx` và `src/app/global-error.tsx` dùng các thành phần trong `src/components/design/` để chỉ rõ cách quay về hoặc thử lại. Mẫu lỗi dùng bản hiển thị nhẹ để hạn chế tác động tới kích thước tải của các trang. |
 | Nhận diện trình duyệt | `src/app/layout.tsx` đặt màu thanh trình duyệt và mẫu tiêu đề tab. `src/app/icon.svg` và `src/app/apple-icon.png` cung cấp biểu tượng SVG và PNG 180×180. Ảnh chia sẻ tĩnh kích thước 1200×630 nằm ở `src/app/anh-chia-se/opengraph-image.png`. |
 
-[Hai mẫu biểu tượng KS](ui/bieu-tuong-ks.html) để người dùng chọn. Mẫu A dùng bong bóng và dấu tích, mẫu B dùng bong bóng và ba cột. Website, favicon và ảnh chia sẻ đang dùng dấu chữ KS. [Ảnh hai mẫu](ui/sau/UI-2/ks-preview.jpg)
+[Hai mẫu biểu tượng KS](ui/bieu-tuong-ks.html) được trình bày khi đóng UI-2. Ngày 23/11/2026, người dùng chọn mẫu B, bong bóng và ba cột. Mẫu B đã được áp dụng cho logo, favicon SVG, biểu tượng iOS và ảnh chia sẻ tại commit `c2b0a2b`. [Ảnh hai mẫu](ui/sau/UI-2/ks-preview.jpg)
 
 ## Câu chữ giao diện
 
@@ -87,5 +87,5 @@ Toàn bộ `docs/ui/` có 19.981.548 byte trên bản lưu. Ảnh JPEG giữ ngu
 
 - `/khong-co-quyen` là địa chỉ xem màn thiếu quyền. Các luồng phân quyền tiếp tục dùng cơ chế từ chối hiện hành. Nối mẫu 403 vào từng điểm từ chối cần xem xét thay đổi điều hướng và mã HTTP. [Đề xuất](UI_DE_XUAT.md#màn-hình-thiếu-quyền-ở-ui-2)
 - Windows Code Integrity chặn Firefox và WebKit khi chạy tự động. Safari trên thiết bị Apple và thao tác trên điện thoại thật còn chờ nghiệm thu. [Sự kiện Windows](ui/sau/UI-2/windows-browser-policy.json)
-- Trên điện thoại thật, kiểm các thao tác nhập, dán và hiển thị mật khẩu. Với tài khoản demo, thử tự điền mã xác minh, bấm phóng to và cuộn từ đầu đến cuối trang. Chọn mẫu A hoặc B để áp dụng cho logo và favicon.
+- Trên điện thoại thật, kiểm các thao tác nhập, dán và hiển thị mật khẩu. Với tài khoản demo, thử tự điền mã xác minh, bấm phóng to và cuộn từ đầu đến cuối trang.
 - Điểm rubric dùng để nghiệm thu nội bộ. Kết quả SUS chờ nhóm thu thập. Sau nghiệm thu UI-2, UI-3 bắt đầu theo lệnh riêng.

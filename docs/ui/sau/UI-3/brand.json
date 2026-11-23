@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "8b2ed0862f5c706663e9e0c6fd84bf9b777c0b36",
+  "buildId": "XYKLv3xGbBj7wbWRB7rD5",
+  "homeStatus": 200,
+  "title": "Trang chủ | Khảo sát & phản hồi",
+  "visibleMarkBars": [
+    7,
+    12,
+    17
+  ],
+  "icon": "/icon.svg?icon.0jwrnki7zkbmj.svg",
+  "apple": "/apple-icon.png?apple-icon.3xrv0sp_1hve2.png",
+  "og": "https://127.0.0.1:3161/anh-chia-se/opengraph-image.png",
+  "records": [
+    {
+      "path": "/icon.svg",
+      "origin": "http://127.0.0.1:3160",
+      "status": 200,
+      "type": "image/svg+xml",
+      "dimensions": null,
+      "matchesCommitAsset": true
+    },
+    {
+      "path": "/apple-icon.png",
+      "origin": "http://127.0.0.1:3160",
+      "status": 200,
+      "type": "image/png",
+      "dimensions": [
+        180,
+        180
+      ],
+      "matchesCommitAsset": true
+    },
+    {
+      "path": "/anh-chia-se/opengraph-image.png",
+      "origin": "https://127.0.0.1:3161",
+      "status": 200,
+      "type": "image/png",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "matchesCommitAsset": true
+    }
+  ],
+  "productionStyleGuideStatus": 404
+}

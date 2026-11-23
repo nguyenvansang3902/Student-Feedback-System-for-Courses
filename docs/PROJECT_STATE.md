@@ -17,4 +17,4 @@
 
 - Điền thông tin học vụ và đóng góp thực tế. Mỗi thành viên tập giải thích phần mình đã thực hiện. Lượt người ngoài nhóm tự cài theo README cần người thực hiện xác nhận. [Bảng thành viên](TEAM.md)
 - Lượt đo Tuần 13 có p95 3.595,91 ms, cao hơn mục tiêu 3.000 ms. Ẩn danh áp dụng ở mức ứng dụng. Các giới hạn kiểm thử, quét nguồn, khả năng tiếp cận và vận hành được ghi trong hồ sơ. [Giới hạn Tuần 13](LOI_CON_TON_TUAN_13.md)
-- Nâng cấp giao diện **chế độ A**. Người dùng đã nghiệm thu UI-D. UI-2 đã có trang công khai, xác thực, mẫu lỗi và nhận diện trình duyệt trên nhánh `ui/nang-cap-giao-dien`, chờ nghiệm thu và chọn mẫu KS. [Báo cáo UI-2](UI_BAO_CAO_UI_2.md) · [Hai mẫu KS](ui/bieu-tuong-ks.html)
+- Nâng cấp giao diện **chế độ A**. Ngày 23/11/2026 người dùng chọn mẫu B và yêu cầu tiếp tục. Logo, favicon, biểu tượng iOS và ảnh chia sẻ đã dùng mẫu B. UI-3 ưu tiên danh sách, phiếu khảo sát và phản hồi sinh viên ở 360 px, chờ kiểm trên điện thoại thật và nghiệm thu. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md) · [Biểu tượng](ui/bieu-tuong-ks.html)

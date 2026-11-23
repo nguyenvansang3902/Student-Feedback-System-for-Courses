@@ -371,3 +371,7 @@ Người dùng nghiệm thu UI-1 và yêu cầu bắt đầu UI-D. AI bổ sung 
 ## UI-2 · Trang công khai và xác thực, 17–18/11/2026
 
 Người dùng nghiệm thu UI-D và yêu cầu làm UI-2. AI thực hiện phần trình bày, minh họa SVG, nhận diện trình duyệt và hai mẫu biểu tượng KS. AI chạy kiểm hồi quy, Lighthouse, axe và xác thực hai bước bằng tài khoản giả trên MySQL riêng. Ảnh 2FA che thông tin xác thực và phiên quản trị thử đã được thu hồi. Người dùng duyệt giao diện và chọn biểu tượng. [Báo cáo UI-2](UI_BAO_CAO_UI_2.md)
+
+## UI-3 · Luồng sinh viên, 23/11/2026
+
+Người dùng chọn biểu tượng B và yêu cầu tiếp tục nâng cấp. AI hiểu đây là yêu cầu chuyển sang UI-3 sau khi áp dụng mẫu B. AI đổi phần trình bày cho danh sách khảo sát, phiếu, xác nhận nộp và phản hồi. Các lượt kiểm dùng dữ liệu giả và MySQL biệt lập. Nhóm thực hiện phần đánh giá trên điện thoại thật. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)

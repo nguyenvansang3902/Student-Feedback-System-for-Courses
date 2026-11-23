@@ -21,3 +21,8 @@
 - Viết một đoạn ngắn cho mỗi bước. Đặt nhãn ngoài ô nhập và dùng chữ mô tả ngoài ô nếu cần.
 - Với trạng thái lỗi, nêu tình trạng và bước tiếp theo. Dùng hướng dẫn chung ở thông báo xác thực để tránh tiết lộ tình trạng riêng của một tài khoản.
 - Diễn giải quyền riêng tư theo cơ chế đang áp dụng. Tách thông tin nhận phiếu với quyền xem kết quả hoặc quyền xử lý phản hồi.
+
+## Luồng sinh viên
+
+- Danh sách khảo sát dùng “Chưa nộp”, “Đã nộp” và “Còn … ngày” theo trạng thái và lịch thực tế. Phiếu dùng “Đã trả lời” kèm số câu và “Bắt buộc” kèm số câu bắt buộc đã trả lời. Trạng thái xác nhận dùng “Đã nộp khảo sát”.
+- Phản hồi dùng tên loại có sẵn, một dòng mô tả khi chọn và “Lịch sử xử lý” cho các sự kiện thật. Giữ nguyên câu chữ giải thích danh tính và cảnh báo của luồng Thanh tra.

@@ -6,7 +6,7 @@ Thực hiện ngày 11–12/11/2026. Chế độ A sau Tuần 15. Baseline là m
 
 Đối chiếu **56 mẫu route**. Đã chụp **54 mẫu có màn hình**, xác minh **2 mẫu chuyển hướng** và ghi nhận **10/10** vai trò. Lưu **483 ảnh production**. Có **161 lượt màn hình theo vai trò/trạng thái** đủ cả ba độ rộng. Ghi riêng trang 404 mặc định, trạng thái xác thực và các trường hợp chuyển hướng. Đã bổ sung một kiến nghị và một phản hồi chuyển Thanh tra bằng biểu mẫu trên dữ liệu demo để xem hai trạng thái chi tiết. Thêm 3 ảnh bổ sung từ cùng mã v1.0 ở chế độ phát triển để ghi trạng thái buộc đổi mật khẩu của tài khoản seed.
 
-Dữ liệu minh họa đọc từ Docker demo. Các trạng thái cần mã bí mật chỉ ghi phạm vi quan sát hoặc chụp với vùng mã được che. Tài liệu dùng ảnh JPEG ở 390×844, 768×1024 và 1440×900. Mỗi route động dùng bản ghi đại diện có quyền truy cập. JSON ghi rõ lượt chuyển hướng, lỗi đo và trạng thái thiếu fixture. [Danh mục ảnh và số đo](ui/truoc/baseline-browser.json) · [Backlog](UI_BACKLOG.md)
+Dữ liệu minh họa đọc từ Docker demo. Các trạng thái cần mã bí mật chỉ ghi phạm vi quan sát hoặc chụp với vùng mã được che. Tài liệu dùng ảnh JPEG ở 390×844, 768×1024 và 1440×900. Mỗi route động dùng bản ghi đại diện có quyền truy cập. JSON ghi rõ lượt chuyển hướng, lỗi đo và trạng thái thiếu fixture. [Danh mục ảnh và số đo (JSON nén gzip)](ui/truoc/baseline-browser.json.gz) · [Backlog](UI_BACKLOG.md)
 
 ## Kết quả kỹ thuật
 
@@ -129,7 +129,7 @@ Cột vai trò ghi các phiên đã mở được và có ảnh. Bảng này là
 | `/thong-bao` | P1 | SV, TK, GV, TBM, PKT, TT, QT, LĐ, PĐT, ĐBCL · [Ảnh mẫu](ui/truoc/sinh_vien--thong-bao--390.jpg) | Rà đọc/chưa đọc, rỗng và điều hướng về tác vụ. |
 
 SV là Sinh viên, GV là Giảng viên, TBM là Trưởng bộ môn, TK là Trưởng khoa, ĐBCL là Cán bộ đảm bảo chất lượng, LĐ là Lãnh đạo, PĐT là Phòng Đào tạo, PKT là Phòng Khảo thí, TT là Thanh tra, QT là Quản trị.
-Ba biến thể theo vai trò chưa có bản ghi phù hợp trong dữ liệu đã dùng. Chi tiết phản hồi chưa mở được bằng tài khoản mẫu của Trưởng khoa và Lãnh đạo. Tóm tắt chuyển Thanh tra chưa có bản ghi do tài khoản ĐBCL mẫu chuyển. Hai mẫu route này đã được chụp qua các vai trò có bản ghi phù hợp. [Phạm vi theo từng tài khoản](ui/truoc/baseline-browser.json)
+Ba biến thể theo vai trò chưa có bản ghi phù hợp trong dữ liệu đã dùng. Chi tiết phản hồi chưa mở được bằng tài khoản mẫu của Trưởng khoa và Lãnh đạo. Tóm tắt chuyển Thanh tra chưa có bản ghi do tài khoản ĐBCL mẫu chuyển. Hai mẫu route này đã được chụp qua các vai trò có bản ghi phù hợp. [Phạm vi theo từng tài khoản](ui/truoc/baseline-browser.json.gz)
 
 ## Rubric baseline
 
