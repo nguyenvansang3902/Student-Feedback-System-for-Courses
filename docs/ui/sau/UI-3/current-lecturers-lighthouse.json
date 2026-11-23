@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "a4c017b00e846e7a2629e9dfced6e9f1de916e76",
+  "origin": "http://127.0.0.1:3162/",
+  "method": "Three mobile runs on Next production standalone with the same Lighthouse CLI and flags as UI-0.",
+  "runs": [
+    {
+      "run": 1,
+      "lighthouse": "13.6.0",
+      "formFactor": "mobile",
+      "accessibility": 100.0,
+      "performance": 100.0,
+      "lcpMs": 771.75,
+      "cls": 0,
+      "warnings": 0
+    },
+    {
+      "run": 2,
+      "lighthouse": "13.6.0",
+      "formFactor": "mobile",
+      "accessibility": 100.0,
+      "performance": 100.0,
+      "lcpMs": 767.54,
+      "cls": 0,
+      "warnings": 0
+    },
+    {
+      "run": 3,
+      "lighthouse": "13.6.0",
+      "formFactor": "mobile",
+      "accessibility": 100.0,
+      "performance": 100.0,
+      "lcpMs": 775.26,
+      "cls": 0,
+      "warnings": 0
+    }
+  ]
+}

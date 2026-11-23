@@ -375,3 +375,5 @@ Người dùng nghiệm thu UI-D và yêu cầu làm UI-2. AI thực hiện ph�
 ## UI-3 · Luồng sinh viên, 23/11/2026
 
 Người dùng chọn biểu tượng B và yêu cầu tiếp tục nâng cấp. AI hiểu đây là yêu cầu chuyển sang UI-3 sau khi áp dụng mẫu B. AI đổi phần trình bày cho danh sách khảo sát, phiếu, xác nhận nộp và phản hồi. Các lượt kiểm dùng dữ liệu giả và MySQL biệt lập. Nhóm thực hiện phần đánh giá trên điện thoại thật. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)
+
+Người dùng xác nhận cách hiển thị giảng viên theo phân công hiện tại và chọn kiểm trên iPhone sau. AI bổ sung tên hiển thị vào danh sách nhiệm vụ thuộc lớp sinh viên còn đăng ký. Các lượt kiểm dùng tài khoản và lớp đồng giảng giả. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)

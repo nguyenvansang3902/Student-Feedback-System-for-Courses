@@ -24,5 +24,5 @@
 
 ## Luồng sinh viên
 
-- Danh sách khảo sát dùng “Chưa nộp”, “Đã nộp” và “Còn … ngày” theo trạng thái và lịch thực tế. Phiếu dùng “Đã trả lời” kèm số câu và “Bắt buộc” kèm số câu bắt buộc đã trả lời. Trạng thái xác nhận dùng “Đã nộp khảo sát”.
+- Danh sách khảo sát dùng “Chưa nộp”, “Đã nộp” và “Còn … ngày” theo trạng thái và lịch thực tế. Dùng “Giảng viên theo phân công hiện tại” trên thẻ có dữ liệu. Phiếu dùng “Đã trả lời” kèm số câu và “Bắt buộc” kèm số câu bắt buộc đã trả lời. Trạng thái xác nhận dùng “Đã nộp khảo sát”.
 - Phản hồi dùng tên loại có sẵn, một dòng mô tả khi chọn và “Lịch sử xử lý” cho các sự kiện thật. Giữ nguyên câu chữ giải thích danh tính và cảnh báo của luồng Thanh tra.

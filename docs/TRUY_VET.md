@@ -537,3 +537,12 @@ Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi đ�
 | TC-UI-14 / 17 | Logo mẫu B và ba tài nguyên nhận diện dùng đúng bản dựng. Ngày trên phiếu và lịch sử phản hồi được kiểm định dạng `dd/MM/yyyy` trên máy chủ thử. |
 
 [Báo cáo và bằng chứng UI-3](UI_BAO_CAO_UI_3.md)
+
+| Bổ sung UI-3 trên `a4c017b` | Kết quả |
+| --- | --- |
+| FR-50 / BR-16 / BR-50 | Danh sách hiển thị tên theo phân công hiện tại cho lớp sinh viên còn đăng ký. Kiểm lớp đồng giảng, nhiệm vụ đã rút, tài khoản nhiều vai trò và phiếu chi tiết chỉ dùng dữ liệu đã có. |
+| TC-UI-01 / 02 / 03 | 2.210 ca đạt và một ca symlink bỏ qua trên Windows. Playwright đạt đủ sáu ca qua hai lượt. Edge ở 360 px hiển thị tên trên 16 nhiệm vụ demo, không có lỗi axe. |
+| TC-UI-05 / 12 | Đo ở 360 px, viền thấp nhất 3,76:1 và chữ phụ thấp nhất 7,17:1. Chuyển tiếp của các điều khiển đo được tắt khi chọn giảm chuyển động. |
+| TC-UI-09 | Cả 56 route chung đạt ngưỡng JavaScript. Lighthouse mobile đạt 100/100 ở cả ba lượt, CLS 0 và LCP trung vị 771,75 ms. |
+
+[Hồi quy](ui/sau/UI-3/current-lecturers-regression.json) · [Tương phản](ui/sau/UI-3/control-contrast.json) · [Hiệu năng](ui/sau/UI-3/current-lecturers-lighthouse.json)

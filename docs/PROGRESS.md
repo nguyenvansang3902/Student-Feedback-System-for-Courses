@@ -1,6 +1,6 @@
 # Tiến độ yêu cầu chức năng
 
-**UI-3, 23/11/2026:** áp dụng mẫu B cho nhận diện. Nâng cấp danh sách khảo sát, phiếu, xác nhận nộp và luồng phản hồi của sinh viên. Chờ kiểm điện thoại thật. Tiến độ nghiệp vụ giữ 213/219 điểm, 79/84 FR. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)
+**UI-3, 23/11/2026:** áp dụng mẫu B cho nhận diện. Nâng cấp danh sách khảo sát, phiếu, xác nhận nộp và luồng phản hồi của sinh viên. Thẻ khảo sát hiển thị tên giảng viên theo phân công hiện tại trong lớp còn đăng ký. Người dùng chọn kiểm trên iPhone sau. Tiến độ nghiệp vụ giữ 213/219 điểm, 79/84 FR. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)
 
 **UI-2, 18/11/2026:** người dùng đã nghiệm thu UI-D. Trang công khai, xác thực, màn lỗi và hai phương án KS đã có hồ sơ kiểm thử và chờ nghiệm thu. Độ hoàn thành nghiệp vụ giữ 213/219 điểm, 79/84 FR. [Báo cáo UI-2](UI_BAO_CAO_UI_2.md)
 

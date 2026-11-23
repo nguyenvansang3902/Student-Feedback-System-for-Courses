@@ -26,4 +26,4 @@ Màn hình 403 có địa chỉ `/khong-co-quyen` để xem và nghiệm thu. N�
 
 ## Tên giảng viên trên thẻ khảo sát ở UI-3
 
-Dữ liệu nhiệm vụ hiện có môn, lớp, học kỳ, đợt và hạn nộp. Để hiển thị giảng viên trên thẻ, cần thống nhất tên lấy theo phân công hiện tại hay danh sách đã chốt cho đợt khảo sát, kể cả lớp đồng giảng. Cần xác định trường hiển thị được phép đọc và kiểm quyền theo lớp trước khi bổ sung dữ liệu trả về.
+Người dùng chọn hiển thị tên theo phân công hiện tại ngày 23/11/2026. Thẻ hiển thị tất cả tên trong phạm vi lớp sinh viên còn đăng ký, với giảng viên phụ trách đứng trước. Đợt khảo sát không có danh sách tên lịch sử để hiển thị. Quy tắc khảo sát theo lớp, phạm vi đọc kết quả và phiếu trả lời tiếp tục dùng thiết kế của BR-16 và BR-50. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)

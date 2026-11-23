@@ -6,7 +6,7 @@ Ngày 23/11/2026, người dùng chọn mẫu B và yêu cầu tiếp tục nân
 
 | Màn hình | Nội dung |
 | --- | --- |
-| Danh sách khảo sát | Mỗi thẻ đặt học phần, trạng thái và hạn nộp theo giờ Việt Nam cùng nhau. Nhiệm vụ sắp hết hạn có biểu tượng và số ngày còn lại. Giữ bộ lọc, phân trang và đường dẫn hiện có. |
+| Danh sách khảo sát | Mỗi thẻ đặt học phần, giảng viên theo phân công hiện tại, trạng thái và hạn nộp theo giờ Việt Nam cùng nhau. Nhiệm vụ sắp hết hạn có biểu tượng và số ngày còn lại. Giữ bộ lọc, phân trang và đường dẫn hiện có. |
 | Phiếu khảo sát | Thanh tiến độ tính từ câu trả lời trên máy, mục lục nhóm ở màn rộng và thanh nộp dính trên điện thoại. Mức Likert 1–5 có nhãn chữ, dấu chọn và vùng chạm ít nhất 44 px. Phần tự luận hiển thị bộ đếm trong giới hạn sẵn có. Khi thiếu câu bắt buộc, focus chuyển tới tóm tắt có liên kết đến câu. |
 | Đã nộp | Màn xác nhận dùng minh họa tĩnh, thời điểm hoàn thành và lối về danh sách. Phiếu và màn xác nhận giữ khung ẩn danh, quy tắc gửi một lần và phạm vi dữ liệu hiển thị. |
 | Gửi phản hồi | Tám loại có thẻ chọn, mô tả ngắn và điều khiển bàn phím. Danh sách thu gọn đồng bộ với thẻ. Cảnh báo thi và khiếu nại nghiêm trọng giữ nội dung hiện có. |
@@ -18,14 +18,14 @@ Trình bày dùng token teal, hổ phách và phông Be Vietnam Pro. Ngày giờ
 
 | Màn hình | Trước | Sau |
 | --- | --- | --- |
-| Danh sách nhiệm vụ | [390 px](ui/truoc/sinh_vien--khao-sat--390.jpg) | [360 px](ui/sau/UI-3/tasks-360.jpg) |
+| Danh sách nhiệm vụ | [390 px](ui/truoc/sinh_vien--khao-sat--390.jpg) | [Thẻ có tên giảng viên ở 360 px](ui/sau/UI-3/current-lecturers-360.jpg) · [Mẫu trạng thái nhận phiếu](ui/sau/UI-3/tasks-360.jpg) |
 | Điền phiếu | [390 px](ui/truoc/sinh_vien--khao-sat-taskId--dang-nhan-bai--390.jpg) | [360 px](ui/sau/UI-3/survey-360.jpg) · [1440 px](ui/sau/UI-3/survey-1440.jpg) |
 | Xác nhận nộp | [390 px](ui/truoc/sinh_vien--khao-sat-taskId-da-nop--390.jpg) | [360 px](ui/sau/UI-3/confirmation-360.jpg) |
 | Gửi phản hồi | [390 px](ui/truoc/sinh_vien--phan-hoi-gui--390.jpg) | [360 px](ui/sau/UI-3/feedback-create-360.jpg) |
 | Danh sách phản hồi | [390 px](ui/truoc/sinh_vien--phan-hoi--390.jpg) | [360 px](ui/sau/UI-3/feedback-list-360.jpg) |
 | Chi tiết phản hồi | [390 px](ui/truoc/sinh_vien--phan-hoi-id--390.jpg) | [360 px](ui/sau/UI-3/feedback-detail-360.jpg) |
 
-Ảnh dùng dữ liệu giả. Ảnh danh sách nhiệm vụ dùng các trạng thái giả lập trên trình duyệt, có phép kiểm danh sách demo thật riêng. Ảnh development phục vụ kiểm thử có thể ẩn chỉ báo của Next.js ở lúc chụp để thấy nút bên dưới. Chỉ mục baseline UI-0 được lưu gzip, giải nén cho đúng từng byte.
+Ảnh dùng dữ liệu giả. Ảnh thẻ có tên giảng viên lấy từ MySQL demo. Mẫu trạng thái nhận phiếu dùng phản hồi giả lập trên trình duyệt. Ảnh development phục vụ kiểm thử có thể ẩn chỉ báo của Next.js ở lúc chụp để thấy nút bên dưới. Chỉ mục baseline UI-0 được lưu gzip, giải nén cho đúng từng byte.
 
 ## Kiểm thử
 
@@ -59,6 +59,14 @@ Các lượt kiểm UI trên dữ liệu giả gồm:
 
 Tách bộ chọn loại khỏi danh sách và chi tiết giúp tránh tải mã của trang gửi phản hồi ở hai trang kia. So với UI-0, toàn bộ 56 route chung đạt giới hạn tăng JavaScript 10%. Mức tăng cao nhất là **7,893% thô và 9,315% gzip**, cùng ở trang điền phiếu. [Lighthouse](ui/sau/UI-3/lighthouse.json) · [So sánh JavaScript](ui/sau/UI-3/javascript.json)
 
+### Bổ sung tên giảng viên theo phân công hiện tại
+
+- Bản `a4c017b` dùng một lượt đọc theo nhóm lớp của trang danh sách. Kết quả chứa tên hiển thị của các giảng viên theo phân công hiện tại, với giảng viên phụ trách đứng trước. Khi đăng ký lớp đã rút, nhiệm vụ vẫn dùng quyền sở hữu đã chốt và thẻ bỏ dòng giảng viên. Dữ liệu chi tiết phiếu dùng cấu trúc trước đó.
+- `npm run check` đạt **2.210 ca** trong 97 tệp. Một ca symlink bỏ qua vì quyền Windows. Ca mới xác nhận một lượt đọc theo nhóm lớp, hai người đồng giảng, nhiệm vụ lớp đã rút và phạm vi của tài khoản có thêm vai trò quản lý.
+- Cả sáu ca Playwright đạt trên cùng mã nguồn qua hai lượt. Nhóm trợ năng đạt 3/3, gồm lớp đồng giảng ở 360 px. Nhóm UC-GOLD đạt 3/3 sau khi chạy lại vì lần đầu mất kết nối với máy chủ thử. [Kết quả hồi quy bản bổ sung](ui/sau/UI-3/current-lecturers-regression.json)
+- Edge ở 360 px xác nhận cả 16 nhiệm vụ demo có tên, chiều rộng trang bằng 360 px và axe không có vi phạm. Viền thấp nhất trong các ô nhập và thẻ lựa chọn đã đo là **3,76:1**, chữ phụ thấp nhất là **7,17:1**. Khi bật giảm chuyển động, thời gian chuyển tiếp của các điều khiển đo được bằng 0. [Tên trên danh sách](ui/sau/UI-3/current-lecturers-demo.json) · [Tương phản và chuyển động](ui/sau/UI-3/control-contrast.json)
+- Bản production `a4c017b` đạt 100 hiệu năng, 100 trợ năng và CLS 0 ở cả ba lượt Lighthouse mobile. LCP trung vị **771,75 ms**. Cả 56 route chung đạt giới hạn JavaScript 10%. Route danh sách khảo sát tăng **8,96% gzip** so với UI-0. [Lighthouse bản bổ sung](ui/sau/UI-3/current-lecturers-lighthouse.json) · [JavaScript bản bổ sung](ui/sau/UI-3/current-lecturers-javascript.json)
+
 ## Tự rà giao diện
 
 Các cột R1–R10 lần lượt là thứ bậc, khoảng cách, tương phản, nhất quán, trạng thái, tương tác, responsive, hình ảnh, câu chữ và tốc độ cảm nhận. Đây là điểm tự rà từ ảnh và phép thử, chưa phải đánh giá của người dùng.
@@ -74,7 +82,7 @@ Các cột R1–R10 lần lượt là thứ bậc, khoảng cách, tương phả
 
 ## Nghiệm thu
 
-- Kiểm trên điện thoại thật với tài khoản demo. Mở một phiếu, cuộn giữa các nhóm, chọn mức Likert, nhập tự luận để bàn phím hiện, rồi thử nộp và xem trang xác nhận. Trên luồng phản hồi, chọn một loại, kiểm cảnh báo và xem lịch sử sau khi có thông tin.
-- Thẻ khảo sát hiện sử dụng dữ liệu nhiệm vụ có sẵn. Cách lấy tên giảng viên cho lớp đồng giảng hoặc có thay đổi phân công được ghi trong [đề xuất](UI_DE_XUAT.md#tên-giảng-viên-trên-thẻ-khảo-sát-ở-ui-3).
+- Người dùng chọn kiểm trên iPhone thật sau. Khi kiểm với tài khoản demo, mở một phiếu, cuộn giữa các nhóm, chọn mức Likert, nhập tự luận để bàn phím hiện, rồi thử nộp và xem trang xác nhận. Trên luồng phản hồi, chọn một loại, kiểm cảnh báo và xem lịch sử sau khi có thông tin.
+- Thẻ hiển thị tất cả giảng viên theo phân công hiện tại, với giảng viên phụ trách đứng trước. Tên được trả ở danh sách nhiệm vụ của lớp sinh viên còn đăng ký. [Quyết định đã chốt](UI_DE_XUAT.md#tên-giảng-viên-trên-thẻ-khảo-sát-ở-ui-3)
 - Điều hướng dùng khung sẵn có. Sau khi người dùng nghiệm thu UI-3, UI-4 bắt đầu theo yêu cầu riêng.
 - Lượt kiểm UI-3 dùng Chromium và Edge trên Windows. Firefox, Safari và thao tác bằng thiết bị thật còn chờ kiểm.
