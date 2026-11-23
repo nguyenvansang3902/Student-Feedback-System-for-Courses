@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => {
   const delegate = () => ({ findUnique: vi.fn(), findFirst: vi.fn(), findMany: vi.fn(), count: vi.fn(), create: vi.fn(), createMany: vi.fn(), updateMany: vi.fn() });
   return {
     advance: vi.fn(), advanceDue: vi.fn(),
-    db: { surveyTask: delegate(), surveyTemplate: delegate(), surveyResponse: delegate(), surveyAnswer: delegate(),
+    db: { surveyTask: delegate(), surveyTemplate: delegate(), surveyResponse: delegate(), surveyAnswer: delegate(), courseSection: delegate(),
       userSession: delegate(), systemSetting: delegate(), auditLog: delegate(),
       $transaction: vi.fn(), $executeRaw: vi.fn(), $queryRaw: vi.fn() },
   };
@@ -82,6 +82,7 @@ beforeEach(() => {
     where.id === task.id && where.studentId === ids[0] ? structuredClone(task) : null);
   db.surveyTask.findMany.mockImplementation(async () => [structuredClone(task)]);
   db.surveyTask.count.mockResolvedValue(1);
+  db.courseSection.findMany.mockResolvedValue([]);
   db.surveyTask.updateMany.mockImplementation(async ({ where, data }: { where: { status: string }; data: { status: "DONE"; doneDate: Date } }) => {
     if (task.status !== where.status) return { count: 0 };
     task.status = data.status; task.doneDate = data.doneDate;
@@ -132,6 +133,48 @@ describe("BR-01/34 — chính sách và quyền trên task đã chốt", () => {
     expect(mocks.advanceDue.mock.invocationCallOrder[0]).toBeLessThan(db.surveyTask.findMany.mock.invocationCallOrder[0]);
     expect(result).toMatchObject({ total: 1, page: 2, pageSize: 7, items: [{ id: task.id, availability: "AVAILABLE", canSubmit: true }] });
     expect(JSON.stringify(db.surveyTask.findMany.mock.calls)).not.toContain("enrollments");
+  });
+  it("UI-3 BR-16/BR-50 chỉ đọc tên giảng viên theo phân công của lớp còn đăng ký", async () => {
+    const withdrawn = { ...task, id: randomUUID(), sectionId: ids[7] };
+    current.roles.push("CAN_BO_DBCL");
+    current.assignments?.push({
+      role: "CAN_BO_DBCL",
+      scopeType: "GLOBAL",
+      facultyId: null,
+      departmentId: null,
+    });
+    stored = session(current);
+    db.surveyTask.findMany.mockResolvedValue([task, { ...task, id: randomUUID() }, withdrawn]);
+    db.surveyTask.count.mockResolvedValue(3);
+    db.courseSection.findMany.mockResolvedValue([{
+      id: task.sectionId,
+      teaching: [
+        { teacher: { displayName: "Giảng viên phụ trách giả" } },
+        { teacher: { displayName: "Giảng viên đồng giảng giả" } },
+      ],
+    }]);
+    const result = await listStudentSurveys(current);
+    expect(db.courseSection.findMany).toHaveBeenCalledExactlyOnceWith({
+      where: {
+        id: { in: [task.sectionId, withdrawn.sectionId] },
+        AND: [{}],
+        enrollments: { some: { studentId: current.userId, withdrawnAt: null } },
+      },
+      select: {
+        id: true,
+        teaching: {
+          orderBy: [{ isLead: "desc" }, { teacher: { displayName: "asc" } }, { teacherId: "asc" }],
+          select: { teacher: { select: { displayName: true } } },
+        },
+      },
+    });
+    expect(result.total).toBe(3);
+    expect(result.items.map(({ lecturerNames }) => lecturerNames)).toEqual([
+      ["Giảng viên phụ trách giả", "Giảng viên đồng giảng giả"],
+      ["Giảng viên phụ trách giả", "Giảng viên đồng giảng giả"],
+      [],
+    ]);
+    expect(result.items[2]).toMatchObject({ id: withdrawn.id, canSubmit: true });
   });
   it("GET/POST task người khác và UUID không tồn tại có cùng404, không chạy lifecycle", async () => {
     const other = { ...current, userId: randomUUID() }; stored = session(other);
@@ -223,6 +266,8 @@ describe("BR-02/03/04/17 — một lần trong cùng giao dịch và ngày Việ
   it("BR-03 GET trả mẫu khi đang làm, DONE chỉ xác nhận không đọc mẫu/đáp án", async () => {
     const detail = await getStudentSurvey(current, task.id);
     expect(detail).toMatchObject({ id: task.id, canSubmit: true, template: { id: template.id, version: 1 } });
+    expect(detail).not.toHaveProperty("lecturerNames");
+    expect(db.courseSection.findMany).not.toHaveBeenCalled();
     await submitStudentSurvey(current, task.id, input);
     db.surveyTemplate.findUnique.mockClear();
     const done = await getStudentSurvey(current, task.id);

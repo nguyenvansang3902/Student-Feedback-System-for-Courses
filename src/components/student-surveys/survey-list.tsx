@@ -9,8 +9,8 @@ import {
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import type {
-  StudentSurveyItem,
   StudentSurveyList as SurveyListData,
+  StudentSurveyListItem,
 } from "@/server/services/student-survey-types";
 import {
   Button,
@@ -64,7 +64,7 @@ function SurveyTaskCard({
   item,
   serverTime,
 }: {
-  item: StudentSurveyItem;
+  item: StudentSurveyListItem;
   serverTime: string | undefined;
 }) {
   const done = item.status === "DONE";
@@ -87,6 +87,16 @@ function SurveyTaskCard({
           <p className="ui-wrap mt-1 text-sm leading-6 text-app-text">
             {item.campaignTitle}
           </p>
+          {item.lecturerNames.length > 0 && (
+            <dl className="mt-2 text-sm leading-6">
+              <dt className="text-xs font-medium text-app-muted">
+                Giảng viên theo phân công hiện tại
+              </dt>
+              <dd className="ui-wrap text-app-text">
+                {item.lecturerNames.join(", ")}
+              </dd>
+            </dl>
+          )}
         </div>
       </div>
       <div className="mt-4 flex flex-wrap items-start gap-2">

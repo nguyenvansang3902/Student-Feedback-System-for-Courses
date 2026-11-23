@@ -401,8 +401,21 @@ test("TC-UI-02/03/04/07/08/16 · FR-50/70/153 — khảo sát và phản hồi s
     await page.setViewportSize(viewport);
     const student = fixture.students[0];
     if (viewport.name === "mobile360") {
+      await fixture.db.teachingAssignment.create({
+        data: {
+          sectionId: fixture.sectionIds[0],
+          teacherId: fixture.teacher2.id,
+          isLead: false,
+        },
+      });
       await openGoldPage(page, fixture, student, "/khao-sat");
       await expect(page.locator(`a[href="/khao-sat/${taskId}"]`)).toBeVisible();
+      await expect(
+        page.getByText(
+          `${fixture.teacher.actor.displayName}, ${fixture.teacher2.actor.displayName}`,
+          { exact: true },
+        ),
+      ).toBeVisible();
       await scan(page, info, "student-tasks-mobile360");
       await page.screenshot({
         path: info.outputPath("ui3-tasks-360.jpg"),
