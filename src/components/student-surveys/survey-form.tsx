@@ -21,13 +21,8 @@ import type {
   StudentSurveyQuestion,
   StudentSurveySubmitResult,
 } from "@/server/services/student-survey-types";
-import {
-  buttonStyle,
-  inputStyle,
-  Notice,
-  secondaryStyle,
-  vietnamTime,
-} from "../admin/ui";
+import { buttonStyle, inputStyle, Notice, secondaryStyle } from "../admin/ui";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { PageHeader } from "../design/primitives";
 import { StatusIllustration } from "../design/status-illustration";
 import {
@@ -761,13 +756,21 @@ export function StudentSurveyForm({
         <dl className="grid content-start gap-3 rounded-app-card border border-app-line bg-app-surface px-4 py-4 text-sm min-[480px]:grid-cols-2">
           <div>
             <dt className="text-xs text-app-muted">Bắt đầu · giờ Việt Nam</dt>
-            <dd className="mt-1 text-app-text">{vietnamTime(item.startsAt)}</dd>
+            <dd className="mt-1 text-app-text">
+              <time dateTime={item.startsAt}>
+                {formatVietnameseDateTime(item.startsAt)}
+              </time>
+            </dd>
           </div>
           <div>
             <dt className="text-xs text-app-muted">
               Kết thúc theo lịch · giờ Việt Nam
             </dt>
-            <dd className="mt-1 text-app-text">{vietnamTime(item.endsAt)}</dd>
+            <dd className="mt-1 text-app-text">
+              <time dateTime={item.endsAt}>
+                {formatVietnameseDateTime(item.endsAt)}
+              </time>
+            </dd>
           </div>
         </dl>
         <aside className="flex items-start gap-3 rounded-app-card border border-app-primary-200 bg-app-primary-50 p-4 text-sm leading-6 text-app-primary-dark">

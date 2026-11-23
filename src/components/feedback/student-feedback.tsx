@@ -17,7 +17,7 @@ import type {
   FeedbackDetail,
   FeedbackStatus,
 } from "@/server/services/feedback-types";
-import { vietnamTime } from "../admin/ui";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { Card, StatusBadge } from "../design/primitives";
 import { categoryLabels, eventLabels, statusLabels } from "./labels";
 
@@ -190,7 +190,7 @@ export function StudentFeedbackHistory({
                 </div>
                 <p className="ui-wrap mt-1 text-xs leading-6 text-app-muted">
                   <time dateTime={entry.occurredAt}>
-                    {vietnamTime(entry.occurredAt)}
+                    {formatVietnameseDateTime(entry.occurredAt)}
                   </time>
                   {" · "}
                   {entry.actorLabel}

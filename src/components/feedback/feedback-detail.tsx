@@ -16,6 +16,7 @@ import {
   vietnamTime,
 } from "../admin/ui";
 import { useClientReady } from "../auth/use-client-ready";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { Alert, Card, PageHeader, Skeleton } from "../design/primitives";
 import { FeedbackAttachments } from "./attachments";
 import {
@@ -49,6 +50,7 @@ export function FeedbackContent({
   const ready = useClientReady();
   const Title = inspection ? "h2" : "h1";
   const studentView = !inspection && item.isAuthor;
+  const displayTime = studentView ? formatVietnameseDateTime : vietnamTime;
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -180,7 +182,7 @@ export function FeedbackContent({
                   className={`rounded-xl border p-4 ${message.isOwn ? "border-teal-100 bg-teal-50/50" : "border-slate-200 bg-slate-50"}`}
                 >
                   <p className="text-xs font-semibold text-slate-600">
-                    {message.authorLabel} · {vietnamTime(message.createdAt)}
+                    {message.authorLabel} · {displayTime(message.createdAt)}
                   </p>
                   <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-slate-800">
                     {message.body}
@@ -250,7 +252,7 @@ export function FeedbackContent({
               {item.acceptDueAt && (
                 <div>
                   <dt className="text-xs text-slate-500">Hạn tiếp nhận</dt>
-                  <dd>{vietnamTime(item.acceptDueAt)}</dd>
+                  <dd>{displayTime(item.acceptDueAt)}</dd>
                 </div>
               )}
               {item.replyDueAt && (
@@ -258,7 +260,7 @@ export function FeedbackContent({
                   <dt className="text-xs text-slate-500">
                     {item.inspectionId ? "Hạn hoàn tất" : "Hạn trả lời"}
                   </dt>
-                  <dd>{vietnamTime(item.replyDueAt)}</dd>
+                  <dd>{displayTime(item.replyDueAt)}</dd>
                 </div>
               )}
               {!!item.escalationLevel && (
@@ -269,7 +271,7 @@ export function FeedbackContent({
               )}
               <div>
                 <dt className="text-xs text-slate-500">Thời điểm gửi</dt>
-                <dd>{vietnamTime(item.createdAt)}</dd>
+                <dd>{displayTime(item.createdAt)}</dd>
               </div>
               {item.identityLevel && (
                 <div>

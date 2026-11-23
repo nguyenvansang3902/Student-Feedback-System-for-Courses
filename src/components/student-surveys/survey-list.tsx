@@ -21,6 +21,7 @@ import {
   StatusBadge,
   buttonClass,
 } from "../design/primitives";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { StatusIllustration } from "../design/status-illustration";
 import { Field, inputStyle, Notice, Pager } from "../admin/ui";
 import { useSurveyResource } from "./survey-client";
@@ -31,20 +32,10 @@ type SurveyListResponse = SurveyListData & { serverTime?: string };
 
 const dayMillis = 24 * 60 * 60 * 1000;
 const numberFormat = new Intl.NumberFormat("vi-VN");
-const scheduleFormat = new Intl.DateTimeFormat("vi-VN", {
-  timeZone: "Asia/Ho_Chi_Minh",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
-
 function ScheduleTime({ value }: { value: string }) {
   const millis = Date.parse(value);
   return Number.isFinite(millis) ? (
-    <time dateTime={value}>{scheduleFormat.format(millis)}</time>
+    <time dateTime={value}>{formatVietnameseDateTime(value)}</time>
   ) : (
     "—"
   );

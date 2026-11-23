@@ -1,6 +1,7 @@
 "use client";
 import { ArrowRight, BookOpen, Clock, MessageSquarePlus } from "lucide-react";
 import Link from "next/link";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { useState, type FormEvent } from "react";
 import type {
   FeedbackList,
@@ -69,7 +70,9 @@ function StudentFeedbackCard({ item }: { item: FeedbackListItem }) {
           />
           <span className="min-w-0">
             {item.authorLabel} ·{" "}
-            <time dateTime={item.createdAt}>{vietnamTime(item.createdAt)}</time>
+            <time dateTime={item.createdAt}>
+              {formatVietnameseDateTime(item.createdAt)}
+            </time>
           </span>
         </p>
       </div>
