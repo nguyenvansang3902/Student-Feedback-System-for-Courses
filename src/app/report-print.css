@@ -50,6 +50,7 @@
 
   [data-report-print] :has(> table) {
     overflow: visible;
+    max-height: none;
   }
 
   [data-report-print] table {
@@ -65,5 +66,38 @@
 
   [data-report-print] thead {
     display: table-header-group;
+  }
+
+  [data-report-print] table[data-report-wide],
+  [data-report-print] [data-report-wide] tbody {
+    display: block;
+  }
+
+  [data-report-print] [data-report-wide] thead {
+    display: none;
+  }
+
+  [data-report-print] [data-report-wide] tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem;
+    border-block-end: 1px solid var(--color-app-line);
+  }
+
+  [data-report-print] [data-report-wide] :is(th, td) {
+    padding: 0.25rem;
+    border: 0;
+    text-align: start;
+  }
+
+  [data-report-print] [data-report-wide] :is(th, td[colspan]) {
+    grid-column: 1 / -1;
+  }
+
+  [data-report-print] [data-report-print-label]::before {
+    display: block;
+    content: attr(data-report-print-label);
+    font-weight: 600;
   }
 }

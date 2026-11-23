@@ -46,6 +46,7 @@ export function ReportDataTable({
   section: ReportSection;
   id?: string;
 }) {
+  const wide = section.columns.length > 7;
   return (
     <div
       id={id}
@@ -54,7 +55,10 @@ export function ReportDataTable({
       tabIndex={0}
       className="ui-focus mt-5 max-h-[32rem] scroll-mt-16 overflow-auto rounded-app-control border border-app-line"
     >
-      <table className="w-full min-w-[32rem] border-separate border-spacing-0 text-left text-sm">
+      <table
+        data-report-wide={wide ? "" : undefined}
+        className="w-full min-w-[32rem] border-separate border-spacing-0 text-left text-sm"
+      >
         <caption className="sr-only">Số liệu {section.title}</caption>
         <thead className="sticky top-0 bg-app-subtle text-app-text">
           <tr>
@@ -98,6 +102,7 @@ export function ReportDataTable({
                 section.columns.map((column) => (
                   <td
                     key={column.key}
+                    data-report-print-label={wide ? column.label : undefined}
                     className={`ui-wrap border-t border-app-line px-4 py-3 text-app-text ${column.format === "text" ? "" : "text-right tabular-nums"}`}
                   >
                     {formatReportCell(
