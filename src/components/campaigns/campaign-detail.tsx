@@ -1,14 +1,9 @@
 "use client";
 import Link from "next/link";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Field,
-  inputStyle,
-  Notice,
-  secondaryStyle,
-  vietnamTime,
-} from "../admin/ui";
+import { Field, inputStyle, Notice, secondaryStyle } from "../admin/ui";
 import { Alert, Button, PageHeader, Skeleton } from "../design/primitives";
 import {
   campaignRequest,
@@ -323,8 +318,8 @@ function CampaignFacts({ item }: { item: Detail }) {
       `${scopeLabels[item.scope]}${named.facultyName ? ` · ${named.facultyName}` : named.departmentName ? ` · ${named.departmentName}` : ""}`,
     ],
     ["Số lớp trong phạm vi", campaignNumber.format(item.sectionCount)],
-    ["Bắt đầu · giờ Việt Nam", vietnamTime(item.startsAt)],
-    ["Kết thúc · giờ Việt Nam", vietnamTime(item.endsAt)],
+    ["Bắt đầu · giờ Việt Nam"(item.startsAt)],
+    ["Kết thúc · giờ Việt Nam"(item.endsAt)],
     [
       "Ngưỡng công bố",
       `${campaignNumber.format(item.minResponses)} phiếu và ${campaignNumber.format(item.minRate * 100)}% tham gia`,
@@ -471,7 +466,7 @@ export function CampaignDetail({
         eyebrow={<CampaignStatus status={item.status} />}
         description={
           <>
-            Cập nhật {vietnamTime(item.updatedAt)} · giờ Việt Nam
+            Cập nhật {formatVietnameseDateTime(item.updatedAt)} · giờ Việt Nam
             {["DA_DUYET", "DANG_MO"].includes(item.status) && (
               <p className="mt-1">Trang tự cập nhật mỗi 30 giây.</p>
             )}
@@ -545,7 +540,7 @@ export function CampaignDetail({
               {confirmation.status === "DA_XAC_NHAN"
                 ? "Đã xác nhận dữ liệu"
                 : "Đã trả về bản nháp"}{" "}
-              · {vietnamTime(confirmation.occurredAt)}
+              · {formatVietnameseDateTime(confirmation.occurredAt)}
             </p>
             <p className="ui-wrap mt-2 text-sm text-app-text">
               Người thực hiện: {confirmation.confirmedByName}
@@ -604,7 +599,7 @@ export function CampaignDetail({
                     : `${statusLabels[event.fromStatus]} → ${statusLabels[event.toStatus]}`}
                 </p>
                 <p className="ui-wrap mt-1 text-xs text-app-muted">
-                  {vietnamTime(event.occurredAt)} ·{" "}
+                  {formatVietnameseDateTime(event.occurredAt)} ·{" "}
                   {event.actorName ?? "Hệ thống"}
                 </p>
                 {event.reason && (

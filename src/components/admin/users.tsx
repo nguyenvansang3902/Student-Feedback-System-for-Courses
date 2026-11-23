@@ -330,7 +330,7 @@ function UserActionDialog({
         aria-labelledby={`${id}-title`}
         aria-describedby={`${id}-effects`}
         onClose={() => form.current?.reset()}
-        className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-app-card border border-app-line bg-app-surface p-0 text-app-ink shadow-app-overlay backdrop:bg-slate-950/60"
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-app-card border border-app-line bg-app-surface p-0 text-app-ink shadow-app-overlay backdrop:bg-slate-950/50"
       >
         <form
           ref={form}

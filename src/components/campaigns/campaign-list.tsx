@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { useState, type FormEvent } from "react";
 import {
   buttonStyle,
@@ -7,7 +8,6 @@ import {
   Notice,
   Pager,
   secondaryStyle,
-  vietnamTime,
 } from "../admin/ui";
 import { EmptyState, PageHeader, Skeleton } from "../design/primitives";
 import { useCampaignResource } from "./campaign-client";
@@ -131,7 +131,7 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
                       Bắt đầu · giờ Việt Nam
                     </dt>
                     <dd className="mt-1 font-medium text-app-text">
-                      {vietnamTime(item.startsAt)}
+                      {formatVietnameseDateTime(item.startsAt)}
                     </dd>
                   </div>
                   <div>
@@ -139,7 +139,7 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
                       Kết thúc · giờ Việt Nam
                     </dt>
                     <dd className="mt-1 font-medium text-app-text">
-                      {vietnamTime(item.endsAt)}
+                      {formatVietnameseDateTime(item.endsAt)}
                     </dd>
                   </div>
                   <div>

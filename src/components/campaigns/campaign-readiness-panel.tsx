@@ -1,7 +1,8 @@
 "use client";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { CircleCheck, CircleMinus, CircleX, TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { Notice, Pager, secondaryStyle, vietnamTime } from "../admin/ui";
+import { Notice, Pager, secondaryStyle } from "../admin/ui";
 import { Skeleton, StatusBadge } from "../design/primitives";
 import { campaignNumber, type CampaignReadiness } from "./types";
 
@@ -183,8 +184,8 @@ export function CampaignReadinessPanel({
             </div>
           )}
           <p className="mt-4 text-xs leading-6 text-app-muted">
-            Kiểm tra lúc {vietnamTime(item.checkedAt)}. Hệ thống sẽ đối chiếu
-            lại dữ liệu khi xác nhận.
+            Kiểm tra lúc {formatVietnameseDateTime(item.checkedAt)}. Hệ thống sẽ
+            đối chiếu lại dữ liệu khi xác nhận.
           </p>
         </>
       )}
