@@ -138,6 +138,13 @@ const statusTones = {
   TU_CHOI: "danger",
 } as const satisfies Record<FeedbackStatus, string>;
 
+const studentEventLabels: Record<string, string> = {
+  ...eventLabels,
+  MO_LAI: "Mở lại phản hồi",
+  LEO_THANG: "Chuyển cấp xử lý",
+  KIEM_DUYET: "Kiểm duyệt phản hồi",
+};
+
 export function StudentFeedbackStatus({ status }: { status: FeedbackStatus }) {
   return (
     <StatusBadge tone={statusTones[status]}>{statusLabels[status]}</StatusBadge>
@@ -175,7 +182,7 @@ export function StudentFeedbackHistory({
                 />
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <p className="ui-wrap min-w-0 text-sm font-semibold text-app-ink">
-                    {eventLabels[entry.event] ?? entry.event}
+                    {studentEventLabels[entry.event] ?? "Cập nhật phản hồi"}
                   </p>
                   {index === history.length - 1 && (
                     <StatusBadge tone="info">Gần nhất</StatusBadge>
