@@ -40,7 +40,7 @@
     color: black !important;
   }
 
-  [data-report-print] :is(article, img, svg, tr, blockquote) {
+  [data-report-print] :is([data-report-keep], img, svg, tr, blockquote) {
     break-inside: avoid;
   }
 

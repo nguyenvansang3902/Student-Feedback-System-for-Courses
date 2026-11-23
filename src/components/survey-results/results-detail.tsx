@@ -220,6 +220,7 @@ export function ResultsDetailPanel({ campaignId }: { campaignId: string }) {
               {detail.buckets.map((bucket) => (
                 <article
                   key={`${bucket.level}:${bucket.id}`}
+                  data-report-keep={bucket.level === "CLASS" ? "" : undefined}
                   className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-3 shadow-app-card sm:p-6"
                 >
                   <p className="text-xs text-slate-500">
