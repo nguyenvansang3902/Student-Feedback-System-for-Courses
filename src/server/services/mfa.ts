@@ -107,21 +107,20 @@ export async function startMfaSetup(
       where: { id: fresh.sessionId },
       select: { expiresAt: true },
     });
-    const now = new Date();
-    if (!session || session.expiresAt <= now) throw notReady();
-    const maximumExpiry = new Date(
-      Math.min(now.getTime() + SETUP_QR_TTL_MS, session.expiresAt.getTime()),
-    );
     await lockCredential(tx, actor.userId);
     const current = await tx.totpCredential.findUnique({
       where: { userId: actor.userId },
     });
-    if (current?.enabledAt) throw notReady();
+    const now = new Date();
+    if (!session || session.expiresAt <= now || current?.enabledAt)
+      throw notReady();
+    const newExpiry = new Date(now.getTime() + SETUP_QR_TTL_MS);
     if (current?.pendingExpiresAt && current.pendingExpiresAt > now) {
-      // Reuse không gia hạn. Chỉ rút ngắn thiết lập cũ nếu còn quá60giây.
+      // Giữ hạn đã cấp. Dữ liệu cũ có thể còn hạn dài hơn 60 giây.
       const expiresAt = new Date(
-        Math.min(current.pendingExpiresAt.getTime(), maximumExpiry.getTime()),
+        Math.min(current.pendingExpiresAt.getTime(), newExpiry.getTime()),
       );
+      if (expiresAt > session.expiresAt) throw setupWindowTooShort();
       if (expiresAt.getTime() < current.pendingExpiresAt.getTime()) {
         await tx.totpCredential.update({
           where: { userId: actor.userId },
@@ -147,13 +146,14 @@ export async function startMfaSetup(
         periodSeconds: mfaPeriod(current.periodSeconds),
       };
     }
+    if (newExpiry > session.expiresAt) throw setupWindowTooShort();
     const value = newMfaSecret();
     const data = {
       encryptedSecret: encryptMfaSecret(value, actor.userId),
       keyVersion: getMfaKeyVersion(),
       periodSeconds: 60,
       enabledAt: null,
-      pendingExpiresAt: maximumExpiry,
+      pendingExpiresAt: newExpiry,
       lastUsedStep: null,
       failedAttempts: 0,
       lockedUntil: null,
@@ -178,7 +178,7 @@ export async function startMfaSetup(
     });
     return {
       secret: value,
-      expiresAt: maximumExpiry,
+      expiresAt: newExpiry,
       sessionExpiresAt: session.expiresAt,
       periodSeconds: 60,
     };
@@ -198,6 +198,14 @@ export async function startMfaSetup(
     sessionExpiresAt: setup.sessionExpiresAt.toISOString(),
     periodSeconds: setup.periodSeconds,
   };
+}
+
+function setupWindowTooShort(): AuthError {
+  return new AuthError(
+    "Phiên thiết lập còn dưới 60 giây. Đăng nhập lại để nhận mã QR mới.",
+    409,
+    "MFA_SETUP_WINDOW_TOO_SHORT",
+  );
 }
 
 export async function consumeTotp(

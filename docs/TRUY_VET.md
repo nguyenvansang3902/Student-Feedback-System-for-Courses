@@ -560,3 +560,13 @@ Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi đ�
 | BR-57 / BR-67 | Biểu đồ, thay thế dạng bảng và in lọc theo ngưỡng. Thống kê của Khảo thí dùng nhóm gộp. [Kiểm riêng UI-4](UI_BAO_CAO_UI_4.md) |
 
 [Hồi quy](ui/sau/UI-3/current-lecturers-regression.json) · [Tương phản](ui/sau/UI-3/control-contrast.json) · [Hiệu năng](ui/sau/UI-3/current-lecturers-lighthouse.json)
+
+## Kiểm tra sau khi chuyển thư mục · 24/11/2026
+
+Tệp khởi động mở web ở cổng 3000 và tác vụ lịch. Trang đăng nhập trả HTTP 200. `npm run check` chạy 97 tệp, 2.243 ca đạt, 1 ca bỏ qua. Container, volume, số lượng tài khoản, đợt khảo sát, phiếu và câu trả lời khớp trước và sau khi chuyển.
+
+Kiểm thử kết xuất xác nhận “Quản trị dự án” hiển thị `QD`, kể cả khi tên có khoảng trắng thừa hoặc dùng ký tự Unicode dạng tổ hợp. `npm run check` sau bản sửa chạy 98 tệp, 2.248 ca đạt và 1 ca bỏ qua.
+
+FR-05 và FR-07 được kiểm tra bằng API với MySQL và Mailpit riêng. Quản trị viên đang thao tác xác nhận bằng TOTP mới để tạo ADMIN chờ kích hoạt. Yêu cầu kích hoạt trả phản hồi chung và chỉ gửi thư cho tài khoản đủ điều kiện. Tài khoản mới dùng liên kết để đặt mật khẩu, thiết lập QR, xác nhận TOTP và nhận 10 mã khôi phục. Lần đăng nhập kế tiếp yêu cầu mã TOTP mới. Chrome xác nhận trang kích hoạt ở cổng 3000 giữ liên kết Mailpit sau khi gửi yêu cầu giả lập ở độ rộng 360 px. `npm run check` chạy 98 tệp, 2.249 ca đạt và 1 ca bỏ qua.
+
+FR-07 và BR-32 có kiểm thử mốc còn 50 và đúng 60 giây. Lượt API trong MySQL riêng kiểm trường hợp cấp QR đầu tiên, yêu cầu cấp lại sau khi QR hết hạn, giữ hạn của QR còn hiệu lực và đăng nhập lại để nhận QR mới. Chrome với đồng hồ mô phỏng xác nhận thông báo phút cuối và nút **Đăng nhập lại**. `npm run check` chạy 98 tệp, 2.252 ca đạt và 1 ca bỏ qua.

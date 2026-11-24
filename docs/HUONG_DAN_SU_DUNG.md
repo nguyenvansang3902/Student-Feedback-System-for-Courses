@@ -79,6 +79,13 @@ Tài khoản mẫu trên dữ liệu cục bộ của máy đang dùng là `ADMI
 
 ![Cấu hình ngưỡng khảo sát sau xác thực hai bước](assets/tuan-14/huong-dan-ui/07-quan-tri.png)
 
+### Tạo quản trị viên để trình diễn
+
+1. Đăng nhập bằng `ADMINKS`. Vào **Người dùng → Tạo tài khoản**, điền tài khoản, email và họ tên. Có thể dùng `ADMINDEMOKS` và `quantri-demo@demo.invalid` nếu hai giá trị này chưa được sử dụng. Chọn **Quản trị viên**, nhập mã TOTP mới của `ADMINKS` rồi bấm **Tạo tài khoản**.
+2. Mở **Kích hoạt tài khoản** trong một cửa sổ ẩn danh, nhập email đã khai báo và bấm **Gửi liên kết kích hoạt**. Với bản chạy ở cổng 3000, mở [Mailpit](http://localhost:8025). Với bản demo Docker ở cổng 3014, mở [Mailpit của bản demo](http://127.0.0.1:8034). Mở liên kết trong thư trên máy tính để đặt mật khẩu.
+3. Đăng nhập bằng tài khoản vừa kích hoạt, chọn **Bắt đầu thiết lập** và dùng camera iPhone quét QR trên màn hình máy tính. Chọn mục dành riêng cho tài khoản mới trong **Mật khẩu**. Nhập mã sáu chữ số vào website và bấm **Xác nhận**. Lưu 10 mã khôi phục rồi chọn **Tiếp tục vào tài khoản**.
+4. Đăng nhập lại để trình diễn bước xác thực. Mở đúng mục tài khoản mới trong **Mật khẩu** và nhập mã sáu chữ số đang hiển thị.
+
 ## 8. Phòng Đào tạo
 
 Tài khoản minh họa `PDTKS`.

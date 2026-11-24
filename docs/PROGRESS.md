@@ -242,3 +242,13 @@ Hoàn tất FR-66/74/75/80/81/82/152/154/156/157; thêm 23 điểm, tổng188/21
 Chín FR-90/91/92/93/94/147/151/158/159 đã có mã, tài liệu và kiểm tự động. Nguồn6692854e97088845ce5b263318dfb1f6239fef04, [CI41588831428](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/41588831428) qua check/smoke/e2e; Linux1285/1285 trong86tệp, E2E3/3; Windows1284passed/1skip, build qua. MySQL báo cáo13+bất thường9, xuất tệp10; hồi quy12/19/43,SQL16,demo19.
 
 Kiểm tay đã tạo mẫu/đợt, xác nhận/phê duyệt, nộp một phiếu và gửi phản hồi ẩn danh. Công cụ điều khiển Windows dừng vì không xác định URL đủ chắc chắn, nên còn các bước cuối UC-GOLD tại [Mục8](UC_GOLD_TUAN_12.md). Không nhận E2E thay kiểm tay. Giữ **188/219=85,8%,68/84FR**, chưa tick chín FR; mục tiêu sau nghiệm thu208/219=95,0%,77/84FR. Main giữ Tuần11; nhánh tính năng lưu toàn bộ công việc Tuần12. Không bắt đầu Tuần13/UI-n.
+
+## Vận hành cục bộ · 24/11/2026
+
+Đã chuyển thư mục dự án và kiểm tra tệp khởi động tại vị trí mới. Trang đăng nhập trả HTTP 200, kho Git và volume MySQL khớp với trước khi chuyển. [Đường dẫn hiện tại](PROJECT_STATE.md#chạy-và-kiểm-tra)
+
+Chữ đại diện của “Quản trị dự án” lấy chữ đầu của hai cụm “Quản trị” và “Dự án”, hiển thị `QD`.
+
+Trang kích hoạt có liên kết đến Mailpit cho bản chạy cục bộ và giải thích điều kiện gửi thư. Đã bổ sung các bước tạo quản trị viên, kích hoạt qua email và thiết lập TOTP để trình diễn.
+
+Màn thiết lập TOTP giải thích thời hạn riêng của phiên và QR. Mỗi mã QR mới dùng đủ 60 giây tính từ lúc máy chủ cấp. Khi phiên còn dưới 60 giây và cần QR mới, nút **Đăng nhập lại** đưa người dùng về bước nhập mật khẩu.

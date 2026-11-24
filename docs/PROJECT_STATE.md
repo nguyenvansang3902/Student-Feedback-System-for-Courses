@@ -7,8 +7,12 @@
 ## Chạy và kiểm tra
 
 - Bản demo dùng Docker Linux containers và Node.js 24. Chạy `node scripts/start-demo-compose.mjs`. Website ở `http://127.0.0.1:3014`, Mailpit ở `http://127.0.0.1:8034`. [README](../README.md)
+- Thư mục dự án trên máy hiện tại là `C:\Users\nguye\Documents\20-10-2026\website-khao-sat-phan-hoi`. [Mở lại dự án](../README.md#mở-lại-dự-án-hằng-ngày-trên-windows)
 - Dữ liệu dự án trên máy hiện tại dùng launcher `KHOI_DONG_DU_AN.cmd` và cổng 3000. Kho Docker WSL trên máy ở `D:\DockerData\DockerDesktopWSL`. [Hồ sơ Docker](DOCKER_MOT_KHO_DU_LIEU.md)
 - Ngày 24/11/2026 đổi mã 10 tài khoản mẫu sang đuôi `KS` trên dữ liệu cục bộ. Bản chạy cổng 3000 đăng nhập thành công cả 10, với `ADMINKS` vào bước TOTP đã thiết lập. Nhóm container chính là `website-khao-sat-phan-hoi`. [Danh sách tài khoản](../README.md#tài-khoản-demo-dev)
+- Ngày 24/11/2026 sửa chữ đại diện của “Quản trị dự án” thành `QD` trong menu tài khoản và các màn hình dùng cùng thành phần.
+- Trang kích hoạt chỉ dẫn đến Mailpit trong các cấu hình chạy cục bộ của dự án. [Tạo và kích hoạt quản trị viên để trình diễn](HUONG_DAN_SU_DUNG.md#tạo-quản-trị-viên-để-trình-diễn)
+- Mỗi QR mới ở màn thiết lập 2FA có hiệu lực 60 giây. Cuối phiên, màn hình yêu cầu đăng nhập lại nếu thời gian còn lại dưới 60 giây và cần cấp QR mới. [Hướng dẫn xác thực](../README.md)
 - Check Windows trên gói 1.0.0 qua 93 tệp, 2.155 passed và 1 skipped do quyền symlink. [Kết quả](assets/tuan-15/check.json)
 - CI trên commit ứng dụng `e53d083` qua cả check, smoke và e2e. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/42982583192) · [Kết quả](assets/tuan-15/ci-e53d083.json)
 - Hồi quy UC-GOLD qua 6/6 ca ngày 11/11 trên mã ứng dụng nền `d39d4cc`. Lượt kiểm tay trọn chuỗi ngày 04–05/11 lưu riêng. [UC-GOLD Tuần 15](UC_GOLD_TUAN_15.md)

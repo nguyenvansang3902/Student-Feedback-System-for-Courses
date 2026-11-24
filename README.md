@@ -63,7 +63,7 @@ Tệp khởi động tự bật MySQL (`db`) và Mailpit trong nhóm **`website-
 
 Giữ cửa sổ khởi động mở trong lúc sử dụng. Khi muốn dừng, nhấn **Ctrl+C** trong cửa sổ đó; dữ liệu vẫn được giữ. Nếu cửa sổ báo website đã chạy ở cửa sổ khác, có thể đóng riêng cửa sổ thông báo này. Mở Docker rồi chỉ nhập localhost:3000 chưa đủ: Docker chạy MySQL/email, còn tệp khởi động mở máy chủ web và tác vụ lịch/email của dự án.
 
-Thư mục trên máy hiện tại: `C:\Users\nguye\Documents\Codex\2026-10-02\hay\outputs\website-khao-sat-phan-hoi`. Có thể tạo shortcut của tệp CMD ra Desktop để mở nhanh. Nếu đã mở PowerShell tại thư mục dự án, dùng `npm.cmd run local:start` cho cùng kết quả. Tệp khởi động nhận diện bản web đang chạy, không tự chuyển sang cổng khác và không đặt lại tài khoản, khóa 2FA hoặc dữ liệu.
+Thư mục dự án trên máy hiện tại là `C:\Users\nguye\Documents\20-10-2026\website-khao-sat-phan-hoi`. Có thể tạo shortcut của tệp CMD ra Desktop để mở nhanh. Nếu đã mở PowerShell tại thư mục dự án, dùng `npm.cmd run local:start` cho cùng kết quả. Tệp khởi động nhận diện bản web đang chạy, không tự chuyển sang cổng khác và không đặt lại tài khoản, khóa 2FA hoặc dữ liệu.
 
 Lỗi tệp CMD vừa mở đã tự đóng được sửa ngày02/11: [nguyên nhân và kiểm tra lại](docs/SUA_KHOI_DONG_CMD_2026_11_02.md). Tệp dùng đúng định dạng xuống dòng Windows, giữ nguyên qua Git và bản ZIP.
 
@@ -237,7 +237,7 @@ Nhập mã ADMIN, lý do, email, tên và mật khẩu riêng theo lời nhắc;
 
 Đổi quyền, tạo tài khoản, sửa chính sách MFA hoặc đặt lại 2FA yêu cầu một mã TOTP mới. Mã vừa dùng bị chặn dùng lại, nên có thể cần chờ chu kỳ tiếp theo (60 giây với thiết lập mới, 30 giây với tài khoản cũ chưa chuyển). Mã khôi phục chỉ dùng để đăng nhập, không thay xác nhận thao tác nhạy cảm. ADMIN luôn bắt buộc MFA; có thể bật bắt buộc cho các vai trò khác.
 
-Theo yêu cầu ngày31/10, **QR đang chờ thiết lập có hạn tối đa60giây**, có đếm ngược và tự cấp QR mới ngay trên trang. Khi QR đổi, quét lại QR mới trong ứng dụng trước khi nhập mã xác thực; mã gắn với QR cũ không còn dùng được. Trang cũng đếm ngược phiên thiết lập5phút: hết phiên thì ẩn QR, dừng cấp lại và hiện liên kết đăng nhập. [Bằng chứng thay đổi QR ban đầu](docs/QR_60_GIAY_2026_10_31.md).
+**Mỗi QR thiết lập mới có hiệu lực 60 giây**. Phiên thiết lập giới hạn 5 phút kể từ khi xác nhận mật khẩu. Khi QR hết hạn, trang tự cấp mã mới nếu phiên còn ít nhất 60 giây. Nếu thời gian còn lại ngắn hơn, chọn **Đăng nhập lại** để mở phiên thiết lập mới. Khi QR đổi, quét lại mã đang hiển thị trước khi nhập mã xác thực. [Bằng chứng thay đổi QR ban đầu](docs/QR_60_GIAY_2026_10_31.md).
 
 Theo yêu cầu tiếp theo, **mã xác minh sáu chữ số của thiết lập mới đổi mỗi60giây**. Tài khoản đã bật2FA vẫn dùng30giây đến khi tự chuyển tại [Tài khoản](http://localhost:3000/tai-khoan) → **Chuyển mã xác minh sang60giây**. Nhập mã30giây mới chưa dùng, thêm QR vào một mục mới trong ứng dụng Mật Khẩu (giữ mục cũ), rồi nhập mã từ mục60giây để xác nhận. Chỉ khi xác nhận thành công website mới đổi cấu hình và thu hồi các phiên khác; mã khôi phục giữ nguyên. Không tự đổi cấu hình đã lưu trên iPhone. [Thiết kế, kiểm thử và cách chuyển](docs/TOTP_60_GIAY_2026_10_31.md).
 

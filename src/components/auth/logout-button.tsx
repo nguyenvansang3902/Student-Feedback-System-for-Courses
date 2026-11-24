@@ -5,7 +5,7 @@ import { authRequest } from "./auth-client";
 import { focusRing } from "./auth-shell";
 import { clearAllSurveyDrafts } from "../student-surveys/survey-draft";
 
-export function LogoutButton() {
+export function LogoutButton({ label = "Đăng xuất" }: { label?: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const pending = useRef(false);
@@ -40,7 +40,7 @@ export function LogoutButton() {
         disabled={busy}
         className={`rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60 ${focusRing}`}
       >
-        {busy ? "Đang đăng xuất…" : "Đăng xuất"}
+        {busy ? "Đang đăng xuất…" : label}
       </button>
       {error && (
         <p role="alert" className="mt-2 max-w-xs text-sm text-red-700">

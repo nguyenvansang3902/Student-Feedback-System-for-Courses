@@ -732,7 +732,7 @@ try {
     "QR mới chưa được bật trước xác nhận và hạn DB phải khớpDTO.",
   );
   pass(
-    "QR tối đa60giây/cắt theo phiên, gọi lại không gia hạn, hết hạn403 riêng và đổi đồng thời đúng một lần",
+    "QR tối đa 60 giây trong hạn phiên, gọi lại giữ hạn đã cấp, hết hạn trả 403 và đổi đồng thời đúng một lần",
   );
   const enrolled1 = await enroll(admin1, adminJar1);
   ensure(

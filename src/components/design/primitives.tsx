@@ -145,11 +145,14 @@ export function Avatar({
   name: string;
   className?: string;
 }) {
-  const words = name.trim().split(/\s+/).filter(Boolean);
+  const words = name.normalize("NFC").trim().split(/\s+/).filter(Boolean);
+  const secondInitialIndex = /^quản trị /iu.test(words.join(" "))
+    ? 2
+    : words.length - 1;
   const initials = (
-    words.length > 1 ? [words[0], words[words.length - 1]] : words
+    words.length > 1 ? [words[0], words[secondInitialIndex]] : words
   )
-    .map((word) => Array.from(word.normalize("NFC"))[0])
+    .map((word) => Array.from(word)[0])
     .join("")
     .toLocaleUpperCase("vi-VN");
   return (

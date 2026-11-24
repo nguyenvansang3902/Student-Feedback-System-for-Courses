@@ -385,3 +385,13 @@ Người dùng nghiệm thu UI-D và yêu cầu làm UI-2. AI thực hiện ph�
 Người dùng chọn biểu tượng B và yêu cầu tiếp tục nâng cấp. AI hiểu đây là yêu cầu chuyển sang UI-3 sau khi áp dụng mẫu B. AI đổi phần trình bày cho danh sách khảo sát, phiếu, xác nhận nộp và phản hồi. Các lượt kiểm dùng dữ liệu giả và MySQL biệt lập. Nhóm thực hiện phần đánh giá trên điện thoại thật. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)
 
 Người dùng xác nhận cách hiển thị giảng viên theo phân công hiện tại và chọn kiểm trên iPhone sau. AI bổ sung tên hiển thị vào danh sách nhiệm vụ thuộc lớp sinh viên còn đăng ký. Các lượt kiểm dùng tài khoản và lớp đồng giảng giả. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)
+
+## Vận hành cục bộ · 24/11/2026
+
+Trợ lý chuyển thư mục dự án theo yêu cầu, cập nhật hướng dẫn mở dự án và kiểm tra tệp khởi động từ vị trí mới.
+
+Trợ lý sửa cách lấy chữ đại diện cho tên bắt đầu bằng cụm “Quản trị” và thêm kiểm thử hồi quy.
+
+Trợ lý bổ sung chỉ dẫn Mailpit và hướng dẫn trình diễn kích hoạt quản trị viên. Lượt kiểm tạo tài khoản, nhận thư và xác thực hai bước dùng MySQL, Mailpit và tài khoản giả trong môi trường riêng.
+
+Trợ lý điều chỉnh điều kiện cấp QR ở cuối phiên thiết lập TOTP và kiểm thử các mốc thời gian bằng tài khoản giả trong MySQL riêng.

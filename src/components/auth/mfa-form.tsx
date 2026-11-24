@@ -85,7 +85,7 @@ export function MfaForm({
   const [setup, setSetup] = useState<MfaSetupTicket | null>(null);
   const [now, setNow] = useState(0);
   const [started, setStarted] = useState(false);
-  const [sessionExpired, setSessionExpired] = useState(false);
+  const [setupEnded, setSetupEnded] = useState(false);
   const [setupNotice, setSetupNotice] = useState("");
   const [canRetrySetup, setCanRetrySetup] = useState(false);
   const [codes, setCodes] = useState<string[]>([]);
@@ -110,7 +110,7 @@ export function MfaForm({
     !!clock &&
     !clock.qrExpired &&
     !clock.sessionExpired &&
-    !sessionExpired;
+    !setupEnded;
   const currentPeriod = setup?.periodSeconds ?? periodSeconds;
 
   useEffect(() => {
@@ -121,16 +121,17 @@ export function MfaForm({
     };
   }, []);
 
-  const expireSession = useCallback(() => {
+  const endSetup = useCallback((message?: string) => {
     stopped.current = true;
     currentSetup.current = null;
     setSetup(null);
-    setSessionExpired(true);
+    setSetupEnded(true);
     setSetupNotice("");
     setError(
-      changingPeriod
-        ? "Thời gian chuyển đổi đã hết. Về Tài khoản để kiểm tra chu kỳ đang dùng, hoặc nhập mã hiện tại để bắt đầu lại."
-        : "Phiên thiết lập đã hết hạn. Đăng nhập lại để tiếp tục.",
+      message ??
+        (changingPeriod
+          ? "Thời gian chuyển đổi đã hết. Về Tài khoản để kiểm tra chu kỳ đang dùng, hoặc nhập mã hiện tại để bắt đầu lại."
+          : "Phiên thiết lập đã hết hạn. Đăng nhập lại để tiếp tục."),
     );
     if (codeRef.current) codeRef.current.value = "";
   }, [changingPeriod]);
@@ -147,7 +148,7 @@ export function MfaForm({
       const previous = currentSetup.current;
       if (changingPeriod && !previous && !oldCode) return;
       if (previous && mfaSetupClock(previous).sessionExpired) {
-        expireSession();
+        endSetup();
         return;
       }
       if (previous && !mfaSetupClock(previous).renewDue) return;
@@ -182,6 +183,14 @@ export function MfaForm({
         );
       } catch (caught) {
         if (!mounted.current || stopped.current) return;
+        if (
+          caught instanceof MfaRequestError &&
+          caught.code === "MFA_SETUP_WINDOW_TOO_SHORT"
+        ) {
+          endSetup(caught.message);
+          requestAnimationFrame(() => alertRef.current?.focus());
+          return;
+        }
         renewalBlocked.current = true;
         setCanRetrySetup(true);
         if (
@@ -209,7 +218,7 @@ export function MfaForm({
           (caught instanceof MfaSetupClockError &&
             caught.code === "MFA_SESSION_EXPIRED")
         ) {
-          expireSession();
+          endSetup();
         } else {
           setError(
             caught instanceof Error && caught.name !== "AbortError"
@@ -225,7 +234,7 @@ export function MfaForm({
         if (mounted.current) setBusy(false);
       }
     },
-    [clientReady, changingPeriod, expireSession],
+    [clientReady, changingPeriod, endSetup],
   );
 
   useEffect(() => {
@@ -242,7 +251,7 @@ export function MfaForm({
         remaining.sessionExpired &&
         !["mfa-confirm", "mfa-period-confirm"].includes(pendingAction.current)
       ) {
-        expireSession();
+        endSetup();
       } else if (
         remaining.renewDue &&
         !pending.current &&
@@ -260,7 +269,7 @@ export function MfaForm({
       clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [hasSetup, expireSession, requestSetup]);
+  }, [hasSetup, endSetup, requestSetup]);
 
   async function send(
     action: "mfa-confirm" | "mfa-verify" | "mfa-period-confirm",
@@ -334,7 +343,7 @@ export function MfaForm({
             caught.code,
           ))
       ) {
-        expireSession();
+        endSetup();
         return;
       }
       if (
@@ -379,10 +388,10 @@ export function MfaForm({
       hasSetup &&
       (!currentSetup.current ||
         mfaSetupClock(currentSetup.current).qrExpired ||
-        sessionExpired)
+        setupEnded)
     ) {
       input.value = "";
-      if (!sessionExpired) void requestSetup();
+      if (!setupEnded) void requestSetup();
       return;
     }
     if (!code || (!recovery && !/^\d{6}$/.test(code))) {
@@ -409,6 +418,7 @@ export function MfaForm({
     : codes.length
       ? KeyRound
       : Shield;
+  const restartSetup = mode === "setup" && setupEnded;
   return (
     <div className="min-w-0">
       <div className="flex items-center gap-3">
@@ -430,7 +440,7 @@ export function MfaForm({
       {error && (
         <AuthNotice ref={alertRef} tabIndex={-1} className="mt-5">
           <p id="mfa-error-message">{error}</p>
-          {(!changingPeriod || needsLogin) && (
+          {!restartSetup && (!changingPeriod || needsLogin) && (
             <a
               href="/dang-nhap"
               className="ui-focus mt-1 inline-block rounded font-semibold underline underline-offset-4"
@@ -469,7 +479,7 @@ export function MfaForm({
               return;
             }
             stopped.current = false;
-            setSessionExpired(false);
+            setSetupEnded(false);
             currentSetup.current = null;
             void requestSetup(code);
             input.value = "";
@@ -566,7 +576,7 @@ export function MfaForm({
                 ? `Quét QR bằng ứng dụng Mật Khẩu trên iPhone hoặc ứng dụng TOTP hỗ trợ chu kỳ ${currentPeriod} giây. Không chia sẻ QR hay khóa thiết lập.`
                 : `Mở ứng dụng xác thực, lấy mã gồm 6 chữ số. Mã đổi mỗi ${currentPeriod} giây và chỉ được dùng một lần.`}
           </p>
-          {hasSetup && !setup && !sessionExpired && (
+          {hasSetup && !setup && !setupEnded && (
             <button
               className={`${primary} mt-6 w-full`}
               disabled={!clientReady || busy}
@@ -579,7 +589,7 @@ export function MfaForm({
                   : "Bắt đầu thiết lập"}
             </button>
           )}
-          {setup && !sessionExpired && (
+          {setup && !setupEnded && (
             <div className="mt-5 rounded-app-card border border-app-line bg-app-subtle p-3 sm:p-4">
               <div className="mb-4 grid gap-2 text-xs text-app-text tabular-nums sm:grid-cols-2">
                 <p
@@ -595,7 +605,7 @@ export function MfaForm({
                   aria-label="Thời gian còn lại của phiên thiết lập"
                   className="rounded-app-control border border-app-line bg-app-surface px-3 py-2"
                 >
-                  Phiên thiết lập:{" "}
+                  Phiên thiết lập còn{" "}
                   <strong>
                     {formatMfaSessionTime(clock?.sessionSeconds ?? 0)}
                   </strong>
@@ -761,7 +771,7 @@ export function MfaForm({
         </>
       )}
       <div className="mt-6 border-t border-app-line pt-4">
-        <LogoutButton />
+        <LogoutButton label={restartSetup ? "Đăng nhập lại" : undefined} />
       </div>
     </div>
   );

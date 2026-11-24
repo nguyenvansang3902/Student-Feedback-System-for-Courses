@@ -114,7 +114,15 @@ const endpoints: Record<Mode, string> = {
   change: "/api/auth/change-password",
 };
 
-export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
+export function AuthForm({
+  mode,
+  token,
+  mailpitUrl,
+}: {
+  mode: Mode;
+  token?: string;
+  mailpitUrl?: string;
+}) {
   const clientReady = useClientReady();
   const [busy, setBusy] = useState(false);
   const [restoring, setRestoring] = useState(mode === "login");
@@ -123,7 +131,8 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
   const [complete, setComplete] = useState(false);
   const submitting = useRef(false);
   const messageRef = useRef<HTMLDivElement>(null);
-  const emailRequest = mode === "forgot" || mode === "request-activation";
+  const activationRequest = mode === "request-activation";
+  const emailRequest = mode === "forgot" || activationRequest;
   const newPassword =
     mode === "reset" || mode === "activate" || mode === "change";
 
@@ -233,11 +242,13 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
       form.reset();
       setComplete(true);
       setMessage(
-        emailRequest
-          ? "Nếu email phù hợp với một tài khoản đủ điều kiện, liên kết hướng dẫn sẽ được gửi. Vui lòng kiểm tra hộp thư và thư rác."
-          : mode === "activate"
-            ? "Tài khoản đã được kích hoạt. Vui lòng đăng nhập bằng mật khẩu vừa tạo."
-            : "Mật khẩu đã được cập nhật. Vui lòng đăng nhập lại bằng mật khẩu mới.",
+        activationRequest
+          ? `Nếu email thuộc tài khoản đang chờ kích hoạt, liên kết sẽ được gửi.${mailpitUrl ? "" : " Hãy kiểm tra hộp thư và thư rác."}`
+          : emailRequest
+            ? "Nếu email phù hợp với một tài khoản đủ điều kiện, liên kết hướng dẫn sẽ được gửi. Vui lòng kiểm tra hộp thư và thư rác."
+            : mode === "activate"
+              ? "Tài khoản đã được kích hoạt. Vui lòng đăng nhập bằng mật khẩu vừa tạo."
+              : "Mật khẩu đã được cập nhật. Vui lòng đăng nhập lại bằng mật khẩu mới.",
       );
       requestAnimationFrame(() => messageRef.current?.focus());
     } catch {
@@ -262,7 +273,7 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
         <AuthNotice
           ref={messageRef}
           tabIndex={-1}
-          tone={complete ? "success" : "danger"}
+          tone={complete ? (activationRequest ? "info" : "success") : "danger"}
           className="mb-5"
         >
           {message}
@@ -369,6 +380,20 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
           </Button>
         </form>
       )}
+      {activationRequest && mailpitUrl && (
+        <p className="mt-4 text-sm leading-6 text-app-muted">
+          Thư kích hoạt của bản chạy cục bộ đến{" "}
+          <a
+            href={mailpitUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`inline-flex min-h-7 items-center rounded-app-control font-semibold text-app-primary underline underline-offset-4 ${focusRing}`}
+          >
+            hộp thư Mailpit
+          </a>
+          .
+        </p>
+      )}
       <div className="mt-5 border-t border-app-line pt-4 text-sm leading-7 text-app-muted">
         {mode === "login" ? (
           <>
@@ -404,7 +429,13 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
   );
 }
 
-export function TokenForm({ purpose }: { purpose: "activate" | "reset" }) {
+export function TokenForm({
+  purpose,
+  mailpitUrl,
+}: {
+  purpose: "activate" | "reset";
+  mailpitUrl?: string;
+}) {
   const [token, setToken] = useState<string | null>(null);
   const read = useRef(false);
   const fragmentToken = useRef("");
@@ -432,7 +463,8 @@ export function TokenForm({ purpose }: { purpose: "activate" | "reset" }) {
   if (token === null)
     return <AuthNotice tone="info">Đang kiểm tra liên kết…</AuthNotice>;
   if (token) return <AuthForm mode={purpose} token={token} />;
-  if (purpose === "activate") return <AuthForm mode="request-activation" />;
+  if (purpose === "activate")
+    return <AuthForm mode="request-activation" mailpitUrl={mailpitUrl} />;
   return (
     <div>
       <AuthNotice tone="info">
