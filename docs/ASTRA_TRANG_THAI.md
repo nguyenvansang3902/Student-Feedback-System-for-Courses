@@ -1,6 +1,6 @@
 # Trạng thái kiểm định cuối
 
-**F-01 đã xử lý và kiểm tra. ASTRA-0 dừng ở G0, chờ lệnh bắt đầu ASTRA-1.** Bản vá `e850c97` qua build, check và 6/6 ca E2E. F-02 còn mở với 3 gói mức cao trong chuỗi phụ thuộc Prisma.
+**ASTRA-1 đang tạm dừng tại F-03 theo mục 1.10. Chưa tới G1.** [Báo cáo và điểm tiếp tục](KIEM_DINH_ASTRA.md). F-01 đã xử lý ở baseline, F-02 còn mở.
 
 | Bước ngày 24/11/2026 (UTC+7) | Kết quả |
 | --- | --- |
@@ -10,7 +10,7 @@
 | Đo | Cài sạch, hai schema hợp lệ, 11 migration đồng bộ. Check 2.252 đạt và 1 bỏ qua. Audit báo 3 gói mức cao, 1 mức vừa. |
 | Dừng | F-01 build mã 1. F-02 chuỗi phụ thuộc Prisma có cảnh báo cao. Hai container thử đã dừng. |
 
-Lệnh để tiếp tục là **BẮT ĐẦU GIAI ĐOẠN ASTRA-1**. Bảng so sánh hai lượt đo và phiếu G0 sau vá nằm ở cuối báo cáo.
+Ở thời điểm kết thúc ASTRA-0, nhóm chờ lệnh bắt đầu ASTRA-1. Bảng so sánh hai lượt đo và phiếu G0 sau vá nằm ở cuối báo cáo.
 
 [Báo cáo và phiếu G0](astra/BASELINE.md) · [Môi trường](astra/MOI_TRUONG.md) · [Prompt](ASTRA_PROMPT.md)
 Cập nhật lúc 24/11/2026 18:57 +07:00.
@@ -22,3 +22,7 @@ Cập nhật lúc 24/11/2026 18:57 +07:00.
 G0 đã nhận đủ ba câu trả lời. Nhóm chưa xác định ngày nộp và bảo vệ, GVHD chưa yêu cầu giữ nguyên phần nào, nhóm chưa rõ thời điểm chuyển model. Lần tiếp tục chỉ đối chiếu mốc Git khi chưa có xác nhận bổ sung.
 
 24/11/2026 23:51 +07:00 · Đã bổ sung tài liệu tham chiếu cuối cùng. Lệnh bắt đầu ASTRA-1 vẫn chờ người dùng.
+
+24/11/2026 23:58 +07:00 · Người dùng đã bắt đầu ASTRA-1. Mã kiểm định ac53de8, chế độ Đầy đủ. Đang kiểm tra ẩn danh, phân quyền và chuẩn bị dữ liệu giả riêng.
+
+25/11/2026 00:03 +07:00 · Đã báo F-03 P0 và dừng hai container thử. Chờ lựa chọn **DUYỆT SỬA KHẨN F-03** hoặc **TIẾP TỤC ASTRA-1, ĐỂ F-03 ĐẾN G1**.
