@@ -576,3 +576,5 @@ FR-07 và BR-32 có kiểm thử mốc còn 50 và đúng 60 giây. Lượt API 
 ASTRA-0 ngày 24/11/2026 đối chiếu tag `truoc-chot` với bản cài sạch. F-01 ghi lỗi chặn build, F-02 ghi cảnh báo chuỗi phụ thuộc. [Lệnh, kết quả và phạm vi kiểm](astra/BASELINE.md).
 
 F-01 · Quyết định `DUYỆT SỬA BASELINE F-01` → commit `e850c97` → cài sạch Next.js 16.4.6, build mã 0, check và E2E qua. [Bằng chứng](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
+
+Phụ lục A của ASTRA dùng mục 3 trong [tài liệu gốc](goc/prompt_toi_thuong_chot_ban_cuoi.md) để đối chiếu CH-01–CH-16 và HN-01–HN-09 khi kiểm định.

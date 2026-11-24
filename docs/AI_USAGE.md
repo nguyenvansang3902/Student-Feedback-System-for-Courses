@@ -399,3 +399,5 @@ Trợ lý điều chỉnh điều kiện cấp QR ở cuối phiên thiết lậ
 Ngày 24/11/2026, trợ lý thực hiện ASTRA-0 của đợt kiểm định và chốt bản cuối. Tên model theo prompt người dùng gửi là ChatGPT-6.2 Astra. Xem [báo cáo đường cơ sở](astra/BASELINE.md).
 
 24/11/2026 · Theo quyết định `DUYỆT SỬA BASELINE F-01`, trợ lý cập nhật phụ thuộc Next.js và lockfile, đo lại trên MySQL giả riêng, ghi cả kết quả npm audit còn mở và kết quả 6 ca E2E. [Hồ sơ](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
+
+Trợ lý lưu tệp tiêu chí chốt bản cuối do người dùng cung cấp và đối chiếu SHA-256 với tệp đính kèm. [Hồ sơ nguồn](astra/BASELINE.md#hồ-sơ-nguồn-và-cách-chạy-lại).

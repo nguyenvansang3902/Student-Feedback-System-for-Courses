@@ -73,7 +73,8 @@ Git cung cấp thời điểm và phạm vi thay đổi. Chưa có căn cứ gá
 ## Hồ sơ nguồn và cách chạy lại
 
 - Đã đối chiếu SHA-256 giữa tệp nhận và [ASTRA_PROMPT.md](../ASTRA_PROMPT.md). Hai giá trị cùng là `FDCC39221A6F601E913E23879912BCD9B893C7F6A4C7C6F550FC2CC691611FB7`. Mục “Cách dùng” trong tệp là hướng dẫn chuẩn bị của người gửi.
-- Trong [thư mục gốc](../goc/) có prompt chính, bản bổ sung đúng tên `01_3_tac_nhan` và prompt giao diện. Cả ba bản sao khớp SHA-256 với tệp cùng tên trong Downloads. **Thiếu** `prompt_toi_thuong_chot_ban_cuoi.md`. Khi chưa có, dùng Phụ lục A–C theo mục 11. Chỉ đối chiếu tiêu chí chi tiết lấy từ tệp đó sau khi nhận bản gốc.
+- Khi đo lần đầu, [thư mục gốc](../goc/) có 3/4 tài liệu: prompt chính, bản bổ sung `01_3_tac_nhan` và prompt giao diện. Cả ba bản sao khớp SHA-256 với tệp cùng tên trong Downloads.
+- Sau G0, người dùng đã gửi [tệp tiêu chí chốt bản cuối](../goc/prompt_toi_thuong_chot_ban_cuoi.md). Hồ sơ đủ **4/4**. Đã đối chiếu nội dung bản lưu với tệp đính kèm bằng SHA-256 (`E4E9258276EDA757D5C77AB3D7DBA2A15F84BAC03D75B4B0D7AC81F409E53CFB`) và xác nhận mục 3 có CH-01 đến CH-16, HN-01 đến HN-09. Việc kiểm chứng từng tiêu chí thuộc các giai đoạn ASTRA tương ứng.
 - Để đo lại, dùng một bản clone sạch của tag, theo thứ tự cài, chuẩn bị DB, migrate, check, build và audit ở bảng trên. DB thử trên IPv6 loopback, DB dùng hằng ngày trên IPv4. Kiểm tra UUID bằng `db:prepare` trước khi migrate. Tên dự án Compose thử là `astra0-c597d6da`. E2E dùng cổng 3007 và cần DB tuần 12 do script tạo.
 - Sau phép đo, đã dừng hai container thử bằng Compose của riêng đợt kiểm định. Volume thử `astra0-c597d6da_mysql_data` được giữ để tiếp tục. `docker ps` vẫn ghi nhận MySQL và Mailpit của website chính ở các cổng thường dùng.
 

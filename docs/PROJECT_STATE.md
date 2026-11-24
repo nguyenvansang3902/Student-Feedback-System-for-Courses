@@ -29,3 +29,5 @@
 ASTRA-0 dừng ở G0. Bản dựng sạch tại tag `truoc-chot` kết thúc với lỗi cảnh báo phiên bản Next.js. [Kết quả và quyết định cần duyệt](astra/BASELINE.md).
 
 Sau khi duyệt F-01, bản sửa `e850c97` dùng Next.js 16.4.6 đã qua build, check và 6/6 ca E2E. G0 đang chờ lệnh tiếp theo. F-02 còn mở. [So sánh trước và sau](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
+
+Hồ sơ G0 đã đủ bốn tài liệu tham chiếu. [Tệp tiêu chí chốt bản cuối](goc/prompt_toi_thuong_chot_ban_cuoi.md).

@@ -258,3 +258,5 @@ Màn thiết lập TOTP giải thích thời hạn riêng của phiên và QR. M
 Mốc `truoc-chot` qua check với 2.252 ca đạt và 1 bỏ qua. Build trả mã 1. ASTRA-0 chờ duyệt sửa đường cơ sở. [Báo cáo](astra/BASELINE.md).
 
 24/11/2026 · Bản vá F-01 đã qua build và 6/6 E2E, bộ check giữ 2.252 đạt và 1 bỏ qua. Audit còn 3 gói mức cao của F-02. [Bảng so sánh ở G0](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
+
+Đã nhận tài liệu tham chiếu thứ tư ở G0. [Trạng thái ASTRA](ASTRA_TRANG_THAI.md).
