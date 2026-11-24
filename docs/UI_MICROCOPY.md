@@ -26,3 +26,10 @@
 
 - Danh sách khảo sát dùng “Chưa nộp”, “Đã nộp” và “Còn … ngày” theo trạng thái và lịch thực tế. Dùng “Giảng viên theo phân công hiện tại” trên thẻ có dữ liệu. Phiếu dùng “Đã trả lời” kèm số câu và “Bắt buộc” kèm số câu bắt buộc đã trả lời. Trạng thái xác nhận dùng “Đã nộp khảo sát”.
 - Phản hồi dùng tên loại có sẵn, một dòng mô tả khi chọn và “Lịch sử xử lý” cho các sự kiện thật. Giữ nguyên câu chữ giải thích danh tính và cảnh báo của luồng Thanh tra.
+
+## Quản lý và quản trị
+
+- Với hạn phản hồi, dùng “Còn hạn”, “Sắp đến hạn” hoặc “Quá hạn” kèm thời điểm và loại hạn. Dùng “Gần nhất” cho sự kiện cuối trong lịch sử.
+- Dùng “Chờ xác nhận dữ liệu” và giữ mã RS-01 đến RS-06 trong màn kiểm tra đợt. Với dữ liệu đã bị khóa, dùng “Chưa đủ mẫu để công bố” và biểu tượng khóa.
+- Dùng “TÀI LIỆU MẬT” trong màn hồ sơ Thanh tra. Danh sách chỉ trình bày thông tin phân loại và điều hướng được phép.
+- Các thao tác quản trị dùng “Khóa tài khoản”, “Đặt lại xác thực hai bước” và “Hủy”. Hộp thoại nêu tác động trước nút xác nhận. Công tắc hiển thị “Bật chế độ tối” hoặc “Bật chế độ sáng”. Trang báo cáo dùng “In báo cáo”.

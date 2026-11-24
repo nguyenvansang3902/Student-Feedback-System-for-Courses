@@ -1,0 +1,102 @@
+{
+  "source": "ee95bb6fb67753fd64d6f3f3305864af8ed459e0",
+  "date": "2026-11-23",
+  "browser": "Chromium 156.0.8078.4",
+  "viewport": {
+    "width": 1360,
+    "height": 1000
+  },
+  "evidence": "Ảnh chụp trên bản production cục bộ, dùng dữ liệu demo cô lập và đăng nhập theo từng vai trò.",
+  "captures": [
+    {
+      "role": "SINH_VIEN",
+      "route": "/khao-sat/[id]",
+      "heading": "Cơ sở dữ liệu",
+      "observed": "Phiếu khảo sát đang mở của sinh viên demo.",
+      "file": "01-sinh-vien.png",
+      "date": "2026-11-23",
+      "sha256": "113f567a34a9634ca8dceb1bc309579bd7b0fb4aec7b5647821295b9a417c333"
+    },
+    {
+      "role": "GIANG_VIEN",
+      "route": "/ket-qua/[id]/lop/[id]",
+      "heading": "DEMO · Kết quả khảo sát giữa kỳ",
+      "observed": "Kết quả lớp đã công bố trong phạm vi giảng viên.",
+      "file": "02-giang-vien.png",
+      "date": "2026-11-23",
+      "sha256": "4b5e00961df34b79dad1c3013e7102076ccbd541330fe2d2f3c4de769c924f7b"
+    },
+    {
+      "role": "TRUONG_BO_MON",
+      "route": "/bao-cao",
+      "heading": "Báo cáo",
+      "observed": "Báo cáo theo góc nhìn Trưởng bộ môn.",
+      "file": "03-truong-bo-mon.png",
+      "date": "2026-11-23",
+      "sha256": "9a0bf0ada1e9ef1227e2fce1bdcc29cf052eecff60a1ebda3c94202864cf5a33"
+    },
+    {
+      "role": "TRUONG_KHOA",
+      "route": "/bao-cao",
+      "heading": "Báo cáo",
+      "observed": "Báo cáo theo góc nhìn Trưởng khoa.",
+      "file": "04-truong-khoa.png",
+      "date": "2026-11-23",
+      "sha256": "3ecad8fd8b7ec28c616337f263eba0688135644699383c1535af4687c5c2c7ac"
+    },
+    {
+      "role": "CAN_BO_DBCL",
+      "route": "/dot-khao-sat",
+      "heading": "Đợt khảo sát môn học",
+      "observed": "Danh sách đợt khảo sát và trạng thái xử lý.",
+      "file": "05-can-bo-dbcl.png",
+      "date": "2026-11-23",
+      "sha256": "d3afcab8bedad5a6d5b8859e497995f02226a69b1da465b7e4d9713831bc37a0"
+    },
+    {
+      "role": "LANH_DAO",
+      "route": "/bao-cao",
+      "heading": "Báo cáo",
+      "observed": "Báo cáo của Lãnh đạo với các lựa chọn xuất tệp.",
+      "file": "06-lanh-dao.png",
+      "date": "2026-11-23",
+      "sha256": "051e72d1bc491ce5948e9a574de8cdebcd3f309d9964207365f4a075129b28bf"
+    },
+    {
+      "role": "ADMIN",
+      "route": "/quan-tri/cau-hinh-khao-sat",
+      "heading": "Cấu hình ngưỡng khảo sát",
+      "observed": "Cấu hình ngưỡng mặc định sau xác thực hai bước bằng tài khoản thử.",
+      "file": "07-quan-tri.png",
+      "date": "2026-11-23",
+      "sha256": "3744ebb4816197a28752a730026684701bc4ff4d910f5fa666ca2ae0e3493b5c"
+    },
+    {
+      "role": "PHONG_DAO_TAO",
+      "route": "/danh-muc/nhap-lieu",
+      "heading": "Nhập dữ liệu từ tệp",
+      "observed": "Màn nhập dữ liệu với nút chạy thử.",
+      "file": "08-phong-dao-tao.png",
+      "date": "2026-11-23",
+      "sha256": "ab100920d3c863ee00910c0cb9c69f1d88b849d40ffe520f29df4aab752ab5f7"
+    },
+    {
+      "role": "PHONG_KHAO_THI",
+      "route": "/ket-qua/[id]",
+      "heading": "DEMO · Kết quả khảo sát giữa kỳ",
+      "observed": "Kết quả nhóm kiểm tra, đánh giá gộp theo phạm vi Khảo thí.",
+      "file": "09-phong-khao-thi.png",
+      "date": "2026-11-23",
+      "sha256": "2df6a6aa70349c9f90e9236955db174949f5a4dff7ab17bc09d8895bec8a53ad"
+    },
+    {
+      "role": "THANH_TRA",
+      "route": "/thanh-tra",
+      "heading": "Hồ sơ Thanh tra",
+      "observed": "Hàng đợi hồ sơ Thanh tra dùng dữ liệu giả.",
+      "file": "10-phong-thanh-tra.png",
+      "date": "2026-11-23",
+      "sha256": "ddef0031d7b075f88bc196333379f06e94047f552ef520767d2b34344da07b70"
+    }
+  ]
+}

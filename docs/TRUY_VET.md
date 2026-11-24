@@ -545,4 +545,16 @@ Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi đ�
 | TC-UI-05 / 12 | Đo ở 360 px, viền thấp nhất 3,76:1 và chữ phụ thấp nhất 7,17:1. Chuyển tiếp của các điều khiển đo được tắt khi chọn giảm chuyển động. |
 | TC-UI-09 | Cả 56 route chung đạt ngưỡng JavaScript. Lighthouse mobile đạt 100/100 ở cả ba lượt, CLS 0 và LCP trung vị 771,75 ms. |
 
+## Kiểm thử UI-4 và UI-5
+
+| Mã | Bằng chứng |
+| --- | --- |
+| TC-UI-01 | UI-4 đạt 6/6 ca hồi quy Playwright. Bộ kiểm UI-5 báo số ca và phạm vi trong [báo cáo UI-5](UI_BAO_CAO_UI_5.md). |
+| TC-UI-02 / 03 / 14 | 411 lần đo axe và độ rộng trên bản production UI-5. Lượt có ảnh đều có một H1. Các lượt bổ sung dùng bản dựng cuối cho đường dẫn động và trạng thái 2FA. [Danh mục 58 mẫu route](ui/sau/UI-5/tuyen.json) |
+| TC-UI-04 / 07 / 08 / 16 / 19 | Bộ hồi quy kiểm mười vai trò, điều hướng bằng bàn phím, trang phiếu không thêm thông tin định danh, focus dưới thanh dính và mạng cùng nguồn. [Kiểm thử UI-5](UI_BAO_CAO_UI_5.md) |
+| TC-UI-05 / 12 / 13 | Đo nút chuyển chế độ 44×44, chuyển tiếp 0 giây khi giảm chuyển động, 66 cặp tương phản trên hai bảng màu và rà mã màu ở thành phần TSX. [Thiết kế](UI_THIET_KE.md) |
+| TC-UI-06 / 09 | Style guide production trả 404. Đo Lighthouse mobile và JavaScript của 56 route chung. [Số đo](UI_BAO_CAO_UI_5.md) |
+| TC-UI-17 | Điểm có dấu phẩy thập phân, thời điểm hiển thị năm bốn chữ số và theo giờ Việt Nam. Kiểm ngày xuất trong ba bản in A4. [Kết quả UI-4](UI_BAO_CAO_UI_4.md) · [Bản in UI-5](UI_BAO_CAO_UI_5.md) |
+| BR-57 / BR-67 | Biểu đồ, thay thế dạng bảng và in lọc theo ngưỡng. Thống kê của Khảo thí dùng nhóm gộp. [Kiểm riêng UI-4](UI_BAO_CAO_UI_4.md) |
+
 [Hồi quy](ui/sau/UI-3/current-lecturers-regression.json) · [Tương phản](ui/sau/UI-3/control-contrast.json) · [Hiệu năng](ui/sau/UI-3/current-lecturers-lighthouse.json)

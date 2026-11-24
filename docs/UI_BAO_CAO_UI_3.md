@@ -84,5 +84,5 @@ Các cột R1–R10 lần lượt là thứ bậc, khoảng cách, tương phả
 
 - Người dùng chọn kiểm trên iPhone thật sau. Khi kiểm với tài khoản demo, mở một phiếu, cuộn giữa các nhóm, chọn mức Likert, nhập tự luận để bàn phím hiện, rồi thử nộp và xem trang xác nhận. Trên luồng phản hồi, chọn một loại, kiểm cảnh báo và xem lịch sử sau khi có thông tin.
 - Thẻ hiển thị tất cả giảng viên theo phân công hiện tại, với giảng viên phụ trách đứng trước. Tên được trả ở danh sách nhiệm vụ của lớp sinh viên còn đăng ký. [Quyết định đã chốt](UI_DE_XUAT.md#tên-giảng-viên-trên-thẻ-khảo-sát-ở-ui-3)
-- Điều hướng dùng khung sẵn có. Sau khi người dùng nghiệm thu UI-3, UI-4 bắt đầu theo yêu cầu riêng.
+- Điều hướng dùng khung sẵn có. Người dùng đã yêu cầu tiếp tục đến hết nâng cấp, nên UI-4 và UI-5 tiến hành theo thứ tự trong khi phần kiểm iPhone thật chờ nhóm.
 - Lượt kiểm UI-3 dùng Chromium và Edge trên Windows. Firefox, Safari và thao tác bằng thiết bị thật còn chờ kiểm.

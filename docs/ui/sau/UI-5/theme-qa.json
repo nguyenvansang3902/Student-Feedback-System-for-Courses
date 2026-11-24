@@ -1,0 +1,246 @@
+{
+  "browser": "157.0.8103.79",
+  "violations": [],
+  "findings": [
+    {
+      "name": "home",
+      "theme": "light",
+      "width": 320,
+      "scroll": 320,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "light",
+        "background": "rgb(247, 250, 249)",
+        "theme": "light",
+        "saved": null
+      },
+      "issues": []
+    },
+    {
+      "name": "home",
+      "theme": "dark",
+      "width": 320,
+      "scroll": 320,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "home",
+      "theme": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 320,
+      "scroll": 320,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 360,
+      "scroll": 360,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "login",
+      "theme": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "office-dashboard",
+      "theme": "dark",
+      "width": 320,
+      "scroll": 320,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "office-dashboard",
+      "theme": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "office-readiness",
+      "theme": "dark",
+      "width": 360,
+      "scroll": 360,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "office-readiness",
+      "theme": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "office-semesters",
+      "theme": "dark",
+      "width": 320,
+      "scroll": 320,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    },
+    {
+      "name": "office-semesters",
+      "theme": "dark",
+      "width": 1440,
+      "scroll": 1440,
+      "toggles": [
+        {
+          "width": 44,
+          "height": 44,
+          "transition": "0s"
+        }
+      ],
+      "colors": {
+        "colorScheme": "dark",
+        "background": "rgb(16, 24, 32)",
+        "theme": "dark",
+        "saved": "dark"
+      },
+      "issues": []
+    }
+  ]
+}

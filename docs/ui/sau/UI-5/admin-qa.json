@@ -1,0 +1,68 @@
+{
+  "fixture": "isolated UI demo",
+  "origin": "https://127.0.0.1:3167",
+  "checks": [
+    "Search, active chip, remove status and restore focus",
+    "Khóa tài khoản: effects, safe focus and cancellation without a mutation",
+    "Đặt lại xác thực hai bước: effects, safe focus and cancellation without a mutation"
+  ],
+  "findings": [
+    {
+      "name": "nguoi-dung",
+      "width": 360,
+      "theme": "light",
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "khoa-tai-khoan",
+      "width": 360,
+      "theme": "light",
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "dat-lai-mfa",
+      "width": 360,
+      "theme": "dark",
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "nguoi-dung",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "nhat-ky",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "chinh-sach-mfa",
+      "width": 360,
+      "theme": "dark",
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "nguong-khao-sat",
+      "width": 360,
+      "theme": "dark",
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "cau-hinh-ket-qua",
+      "width": 360,
+      "theme": "dark",
+      "overflow": 0,
+      "violations": []
+    }
+  ],
+  "prohibited": []
+}

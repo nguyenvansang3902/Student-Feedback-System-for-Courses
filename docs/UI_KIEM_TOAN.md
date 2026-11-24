@@ -8,6 +8,8 @@ Thực hiện ngày 11–12/11/2026. Chế độ A sau Tuần 15. Baseline là m
 
 Dữ liệu minh họa đọc từ Docker demo. Các trạng thái cần mã bí mật chỉ ghi phạm vi quan sát hoặc chụp với vùng mã được che. Tài liệu dùng ảnh JPEG ở 390×844, 768×1024 và 1440×900. Mỗi route động dùng bản ghi đại diện có quyền truy cập. JSON ghi rõ lượt chuyển hướng, lỗi đo và trạng thái thiếu fixture. [Danh mục ảnh và số đo (JSON nén gzip)](ui/truoc/baseline-browser.json.gz) · [Backlog](UI_BACKLOG.md)
 
+Toàn bộ ảnh trước nâng cấp nằm trong mốc Git `ui-0-xong`. Nhánh giao diện giữ ảnh P0 và những ảnh được dẫn trong báo cáo để đáp ứng giới hạn 20 MB. Có thể đóng gói lại cả bộ ảnh nguyên gốc bằng `git archive --format=zip --output=ui0-anh-goc.zip ui-0-xong docs/ui/truoc`.
+
 ## Kết quả kỹ thuật
 
 ### Kiểm tra mã và các luồng hiện có
