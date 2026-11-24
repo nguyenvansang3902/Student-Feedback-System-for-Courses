@@ -17,7 +17,7 @@ Tiến độ theo ma trận yêu cầu là **213/219 điểm (97,3%), 79/84 FR**
 
 3. Khi lệnh in địa chỉ, mở [website demo](http://127.0.0.1:3014/dang-nhap). Lần đầu cần Internet để lấy image và thư viện theo lockfile. MySQL, dữ liệu giả và tệp đính kèm nằm trong các volume của project `sfs-week14-demo`. Lệnh tự tạo tệp cấu hình riêng, cài migration và dữ liệu minh họa. Lần sau chạy lại cùng lệnh để mở tiếp dữ liệu đã có.
 
-Đăng nhập **`DEMO-SV00001`** để xem khảo sát hoặc **`DBCL2026001`** để xem đợt khảo sát. Mật khẩu ban đầu của các tài khoản demo là **`Demo2026!HocTap`**. [Hộp thư Mailpit](http://127.0.0.1:8034) nhận email thử. ADMIN tạo riêng theo hướng dẫn vận hành và đăng ký TOTP.
+Đăng nhập **`SVKS`** để xem khảo sát hoặc **`DBCLKS`** để xem đợt khảo sát. Mật khẩu mẫu của các tài khoản đuôi `KS` là **`DemoKS`** cho demo cục bộ. [Hộp thư Mailpit](http://127.0.0.1:8034) nhận email thử. ADMIN của bản demo tạo riêng theo hướng dẫn vận hành và đăng ký TOTP.
 
 Để dừng demo và giữ volume:
 
@@ -59,6 +59,8 @@ Tiểu luận chuyên ngành HK1 2026–2027, kế hoạch 15 tuần từ **30/0
 2. Mở thư mục dự án và bấm đúp [KHOI_DONG_DU_AN.cmd](KHOI_DONG_DU_AN.cmd).
 3. Đợi cửa sổ báo **Website đã sẵn sàng: http://localhost:3000**, rồi mở [website](http://localhost:3000).
 
+Tệp khởi động tự bật MySQL (`db`) và Mailpit trong nhóm **`website-khao-sat-phan-hoi`**. Nhóm **`sfs-week14-demo`** chạy riêng ở cổng 3014. Các mục bắt đầu bằng `sfs-ui`, `sfs-restore`, `sfs-backup` và `sfs-week14-regression` phục vụ xem trước, kiểm thử hoặc kiểm tra sao lưu và phục hồi.
+
 Giữ cửa sổ khởi động mở trong lúc sử dụng. Khi muốn dừng, nhấn **Ctrl+C** trong cửa sổ đó; dữ liệu vẫn được giữ. Nếu cửa sổ báo website đã chạy ở cửa sổ khác, có thể đóng riêng cửa sổ thông báo này. Mở Docker rồi chỉ nhập localhost:3000 chưa đủ: Docker chạy MySQL/email, còn tệp khởi động mở máy chủ web và tác vụ lịch/email của dự án.
 
 Thư mục trên máy hiện tại: `C:\Users\nguye\Documents\Codex\2026-10-02\hay\outputs\website-khao-sat-phan-hoi`. Có thể tạo shortcut của tệp CMD ra Desktop để mở nhanh. Nếu đã mở PowerShell tại thư mục dự án, dùng `npm.cmd run local:start` cho cùng kết quả. Tệp khởi động nhận diện bản web đang chạy, không tự chuyển sang cổng khác và không đặt lại tài khoản, khóa 2FA hoặc dữ liệu.
@@ -71,7 +73,7 @@ Lần đầu tải dự án từ GitHub vẫn cần thiết lập Node.js, Docke
 
 Thực hiện **01–02/11/2026** theo yêu cầu: gửi phản hồi với tám loại, định tuyến, hàng đợi xử lý, trao đổi, chuyển tiếp/từ chối có lý do, lịch sử và đính kèm riêng tư. Có hàng đợi PĐT/Khảo thí và lời nhắc phúc khảo; khiếu nại nghiêm trọng tạo hồ sơ **TIEP_NHAN**, kiểm xung đột và mức tiết lộ danh tính. Quy trình xác minh/kết luận, SLA, hài lòng/mở lại theo Tuần 11. Tiến độ **165/219 = 75,3%, 58/84 FR**; xem [nghiệm thu Tuần 10](docs/NGHIEM_THU_TUAN_10.md), [báo cáo](docs/bao-cao-tien-do/tuan-10.md), [QA](docs/QA_GIAO_DIEN_TUAN_10.md) và [bằng chứng](docs/assets/tuan-10/verification.json).
 
-Mở [Phản hồi](http://localhost:3000/phan-hoi) sau đăng nhập. Sinh viên demo `DEMO-SV00001` có các lớp `W10-LHP01` đến `W10-LHP08`; `DEMO-GV00001` xử lý phản hồi giảng dạy, `PDT2026001` nhận tổ chức lớp, `KT2026001` nhận thi kết thúc học phần. `TT2026001` mở [Hồ sơ Thanh tra](http://localhost:3000/thanh-tra); `LD2026001` chỉ xem tóm tắt; `DBCL2026001` chỉnh [cấu hình phản hồi](http://localhost:3000/phan-hoi/cau-hinh). Mật khẩu demo ban đầu `Demo2026!HocTap`; seed giữ mật khẩu đã đổi. ADMIN không có quyền đọc nội dung phản hồi hoặc hồ sơ Thanh tra. Dữ liệu minh họa dùng tám lớp/chín phản hồi/hai hồ sơ tiếp nhận, chưa tạo trạng thái Thanh tra của tuần sau.
+Mở [Phản hồi](http://localhost:3000/phan-hoi) sau đăng nhập. Sinh viên demo `SVKS` có các lớp `W10-LHP01` đến `W10-LHP08`; `GVKS` xử lý phản hồi giảng dạy, `PDTKS` nhận tổ chức lớp, `KTKS` nhận thi kết thúc học phần. `TTKS` mở [Hồ sơ Thanh tra](http://localhost:3000/thanh-tra); `LDKS` chỉ xem tóm tắt; `DBCLKS` chỉnh [cấu hình phản hồi](http://localhost:3000/phan-hoi/cau-hinh). Mật khẩu demo ban đầu `DemoKS`; seed giữ mật khẩu đã đổi. ADMIN không có quyền đọc nội dung phản hồi hoặc hồ sơ Thanh tra. Dữ liệu minh họa dùng tám lớp/chín phản hồi/hai hồ sơ tiếp nhận, chưa tạo trạng thái Thanh tra của tuần sau.
 
 ## Mốc nghiệm thu Tuần 9: kết quả khảo sát
 
@@ -81,9 +83,9 @@ Bắt đầu và nghiệm thu **30/10/2026** theo yêu cầu người dùng: t�
 
 Đăng nhập tài khoản phù hợp rồi mở [Kết quả khảo sát](http://localhost:3000/ket-qua). Mật khẩu demo ban đầu theo bảng bên dưới; seed không đặt lại mật khẩu bạn đã đổi.
 
-- **ĐBCL (`DBCL2026001`)**: chọn đợt đã đóng, tổng hợp; mở **Kiểm duyệt góp ý** và chọn hiện/ẩn kèm lý do. Chỉ công bố khi không còn TEXT có nội dung chờ duyệt. Mặc định chờ của câu không phải TEXT không chặn công bố.
-- **Lãnh đạo (`LD2026001`)**: đọc kết quả từ khi đã tổng hợp. **Giảng viên/TBM/TK**: đọc sau công bố/lưu trữ, đúng lớp hoặc phạm vi được giao. Lớp thiếu số phiếu hoặc tỉ lệ hiện “Chưa đủ mẫu để công bố”, không có điểm/tự luận.
-- **Khảo thí (`KT2026001`)**: chỉ nhóm đánh giá gộp theo môn/bộ môn/khoa sau công bố; cần ít nhất hai giảng viên đóng góp và đủ mẫu. Không có lớp, giảng viên hay góp ý tự luận. Thiếu điều kiện hiện “Chưa đủ dữ liệu gộp”.
+- **ĐBCL (`DBCLKS`)**: chọn đợt đã đóng, tổng hợp; mở **Kiểm duyệt góp ý** và chọn hiện/ẩn kèm lý do. Chỉ công bố khi không còn TEXT có nội dung chờ duyệt. Mặc định chờ của câu không phải TEXT không chặn công bố.
+- **Lãnh đạo (`LDKS`)**: đọc kết quả từ khi đã tổng hợp. **Giảng viên/TBM/TK**: đọc sau công bố/lưu trữ, đúng lớp hoặc phạm vi được giao. Lớp thiếu số phiếu hoặc tỉ lệ hiện “Chưa đủ mẫu để công bố”, không có điểm/tự luận.
+- **Khảo thí (`KTKS`)**: chỉ nhóm đánh giá gộp theo môn/bộ môn/khoa sau công bố; cần ít nhất hai giảng viên đóng góp và đủ mẫu. Không có lớp, giảng viên hay góp ý tự luận. Thiếu điều kiện hiện “Chưa đủ dữ liệu gộp”.
 - **ĐBCL/TBM/TK**: từ đợt mở danh sách **Chưa hoàn thành** trong phạm vi. Mỗi lần đọc được ghi nhật ký; nhắc chỉ khi đợt còn mở/hạn, tối đa một lần/ngày/SV/đợt, dùng chung với scheduler.
 - **ADMIN đã MFA**: cấu hình xếp mức và từ khóa tại `/quan-tri/cau-hinh-ket-qua`, xác nhận mã TOTP mới khi lưu. Quyền cấu hình không cấp quyền đọc kết quả khảo sát.
 
@@ -109,9 +111,9 @@ Nghiệm thu G1 ngày **29/10/2026**: **346/346 test**, build qua; [CI 407506448
 
 ### Mở giao diện khảo sát sinh viên
 
-Để xem form có nhiệm vụ sẵn, đăng nhập sinh viên seed **`DEMO-SV00001`**, mật khẩu ban đầu **`Demo2026!HocTap`**, chọn **Khảo sát của tôi** từ trang tài khoản/không gian sinh viên hoặc mở [/khao-sat](http://localhost:3000/khao-sat). Tài khoản `SV2026001` phục vụ thử xác thực/bố cục, có thể chưa có nhiệm vụ khảo sát; không dùng tài khoản đó để kết luận form trống là lỗi.
+Để xem form có nhiệm vụ sẵn, đăng nhập sinh viên seed **`SVKS`**, mật khẩu ban đầu **`DemoKS`**, chọn **Khảo sát của tôi** từ trang tài khoản/không gian sinh viên hoặc mở [/khao-sat](http://localhost:3000/khao-sat). Tài khoản `SV2026001` phục vụ thử xác thực/bố cục, có thể chưa có nhiệm vụ khảo sát; không dùng tài khoản đó để kết luận form trống là lỗi.
 
-Trang có môn/lớp, hạn chót, trạng thái và nút làm nhiệm vụ đang nhận bài. Chỉ task đã chốt của tài khoản mới hiện; thay đăng ký sau mở không tự sinh quyền. Đối chiếu DB chính ngày 30/10 cho thấy `DEMO-SV00001` có ba nhiệm vụ PENDING trong đợt mở đến05/11/2026; chọn đợt còn nhận bài. Seed còn giữ nhiệm vụ lịch sử ở đợt đã công bố, các nhiệm vụ đó không được nộp. Nếu ngày thử đã ngoài hạn hoặc bạn đã hoàn thành, cần tạo/xác nhận/duyệt một đợt mới theo workflow Tuần 7; không đổi đồng hồ, mở lại đợt hoặc reset dữ liệu để xem form. Danh sách trống có nghĩa tài khoản chưa có nhiệm vụ, không phải trang kết quả.
+Trang có môn/lớp, hạn chót, trạng thái và nút làm nhiệm vụ đang nhận bài. Chỉ task đã chốt của tài khoản mới hiện; thay đăng ký sau mở không tự sinh quyền. Đối chiếu DB chính ngày 30/10 cho thấy `SVKS` có ba nhiệm vụ PENDING trong đợt mở đến05/11/2026; chọn đợt còn nhận bài. Seed còn giữ nhiệm vụ lịch sử ở đợt đã công bố, các nhiệm vụ đó không được nộp. Nếu ngày thử đã ngoài hạn hoặc bạn đã hoàn thành, cần tạo/xác nhận/duyệt một đợt mới theo workflow Tuần 7; không đổi đồng hồ, mở lại đợt hoặc reset dữ liệu để xem form. Danh sách trống có nghĩa tài khoản chưa có nhiệm vụ, không phải trang kết quả.
 
 Form lấy đúng mẫu đã khóa; mẫu lịch sử có thể chỉ ba câu, mẫu mặc định hiện hành có đủ năm loại. Điền câu bắt buộc hoặc chọn **Không áp dụng** khi câu cho phép; thanh tiến trình hỗ trợ theo dõi. Nháp lưu trên thiết bị theo tài khoản/nhiệm vụ/phiên bản, tối đa20 nháp và7 ngày, không có token. Có thể xóa nháp; hạn chế dùng máy chung. Khi server xác nhận DONE/hết hạn/kỳ khóa hoặc đăng xuất, nháp được dọn và các tab khác nhận tín hiệu xóa.
 
@@ -121,7 +123,7 @@ Bấm nộp trong khoảng thời gian server cho phép; server kiểm lại to�
 
 Tuần 6 bắt đầu **22/10**, tiếp tục **28/10/2026**, sớm hơn mốc giả định **04–10/11** theo lệnh người dùng. ĐBCL GLOBAL có trình soạn nhóm/câu/thứ tự, năm loại câu, trọng số, bắt buộc/Không áp dụng, khóa/phiên bản mới, nhân bản, mặc định và xem trước. Các vai trò khác vẫn được kiểm quyền; ADMIN đơn vai trò không có quyền nghiệp vụ ngầm.
 
-Mở [Mẫu phiếu khảo sát](http://localhost:3000/mau-phieu) bằng tài khoản demo `DBCL2026001`. Chọn **Dùng mẫu mặc định** để tạo bản nháp riêng, sửa và lưu, rồi **Xem trước**. Khóa mẫu là một chiều; muốn sửa nội dung đã khóa hãy tạo phiên bản mới. Xem trước chỉ thử trên trang hiện tại, không gửi phiếu hoặc tạo kết quả. Mỗi lần ghi kiểm tra lại quyền/trạng thái và phiên cập nhật; khi có người khác vừa sửa, tải lại bản mới trước khi lưu tiếp.
+Mở [Mẫu phiếu khảo sát](http://localhost:3000/mau-phieu) bằng tài khoản demo `DBCLKS`. Chọn **Dùng mẫu mặc định** để tạo bản nháp riêng, sửa và lưu, rồi **Xem trước**. Khóa mẫu là một chiều; muốn sửa nội dung đã khóa hãy tạo phiên bản mới. Xem trước chỉ thử trên trang hiện tại, không gửi phiếu hoặc tạo kết quả. Mỗi lần ghi kiểm tra lại quyền/trạng thái và phiên cập nhật; khi có người khác vừa sửa, tải lại bản mới trước khi lưu tiếp.
 
 Seed tại mốc Tuần 6 thêm một họ mẫu mặc định riêng có hai nhóm/sáu câu, đủ năm loại và cả Likert 1–4/1–5. Mẫu ba câu cũ, câu hỏi/phiếu/kết quả và lựa chọn mặc định tùy chỉnh được giữ. Migration Tuần 6 thêm `revision`/`updatedAt`; tại mốc đó runtime31/blueprint39. Các thông tin này mô tả phiên bản lịch sử, không thay phạm vi G1 hiện tại.
 
@@ -161,29 +163,30 @@ Mở **[http://localhost:3000](http://localhost:3000)** hoặc [đăng nhập](h
 
 ### Tài khoản demo dev
 
-Chạy `db:seed` trước. Tài khoản demo ACTIVE có mật khẩu ban đầu **`Demo2026!HocTap`**; tài khoản chờ kích hoạt chưa có mật khẩu. Chỉ dùng dữ liệu giả ở dev/demo:
+Chạy `db:seed` trước. Chín tài khoản demo đại diện có đuôi `KS` và mật khẩu ban đầu **`DemoKS`**. Các tài khoản xác thực mẫu còn lại ở trạng thái ACTIVE dùng **`Demo2026!HocTap`**. Tài khoản chờ kích hoạt chưa có mật khẩu.
 
 | Mã định danh | Email                    | Trạng thái và cách thử                                          |
 | ------------ | ------------------------ | --------------------------------------------------------------- |
 | SV2026001    | sinhvien@demo.invalid    | ACTIVE, sinh viên; đăng nhập xem bố cục                         |
-| DEMO-SV00001 | Đăng nhập bằng mã ở cột trái | Sinh viên trong dữ liệu seed, có nhiệm vụ đã chốt để thử form; chỉ làm đợt còn hạn |
+| SVKS | Đăng nhập bằng mã ở cột trái | Sinh viên trong dữ liệu seed, có nhiệm vụ đã chốt để thử form; chỉ làm đợt còn hạn |
+| GVKS | Đăng nhập bằng mã ở cột trái | Giảng viên trong dữ liệu seed, có lớp được phân công |
 | GV2026001    | giangvien@demo.invalid   | ACTIVE, giảng viên; đăng nhập xem bố cục                        |
 | TEMP2026001  | tam@demo.invalid         | ACTIVE, mật khẩu tạm; bắt buộc đổi trước khi vào tài khoản      |
 | NEW2026001   | moikichhoat@demo.invalid | PENDING_ACTIVATION; vào Kích hoạt, yêu cầu thư rồi đặt mật khẩu |
-| DBCL2026001 | dbcl2026001@seed.demo.invalid | Cán bộ ĐBCL; quản lý mẫu phiếu và đọc danh mục, không ghi/import |
-| TK2026001 | tk2026001@seed.demo.invalid | Trưởng khoa, phạm vi khoa minh họa 1 |
-| TBM2026001 | tbm2026001@seed.demo.invalid | Trưởng bộ môn, phạm vi bộ môn minh họa 1 |
-| LD2026001 | ld2026001@seed.demo.invalid | Lãnh đạo, phạm vi toàn trường |
-| PDT2026001 | pdt2026001@seed.demo.invalid | Phòng Đào tạo; dữ liệu đào tạo/import và khóa, mở khóa kỳ |
-| KT2026001 | kt2026001@seed.demo.invalid | Phòng Khảo thí; xem nhóm đánh giá gộp đã công bố; hàng đợi phản hồi thi theo Tuần 10 |
-| TT2026001 | tt2026001@seed.demo.invalid | Phòng Thanh tra; tài khoản giả thứ nhất, xử lý hồ sơ theo quyền được giao |
+| DBCLKS | dbcl2026001@seed.demo.invalid | Cán bộ ĐBCL; quản lý mẫu phiếu và đọc danh mục, không ghi/import |
+| TKKS | tk2026001@seed.demo.invalid | Trưởng khoa, phạm vi khoa minh họa 1 |
+| TBMKS | tbm2026001@seed.demo.invalid | Trưởng bộ môn, phạm vi bộ môn minh họa 1 |
+| LDKS | ld2026001@seed.demo.invalid | Lãnh đạo, phạm vi toàn trường |
+| PDTKS | pdt2026001@seed.demo.invalid | Phòng Đào tạo; dữ liệu đào tạo/import và khóa, mở khóa kỳ |
+| KTKS | kt2026001@seed.demo.invalid | Phòng Khảo thí; xem nhóm đánh giá gộp đã công bố; hàng đợi phản hồi thi theo Tuần 10 |
+| TTKS | tt2026001@seed.demo.invalid | Phòng Thanh tra; tài khoản giả thứ nhất, xử lý hồ sơ theo quyền được giao |
 | TT2026002 | tt2026002@seed.demo.invalid | Phòng Thanh tra; tài khoản giả thứ hai phục vụ kiểm quyền theo lộ trình |
 
-Seed chỉ tạo tài khoản demo còn thiếu, không phải công cụ đặt lại mật khẩu hoặc trạng thái đã đổi. Seed bị chặn production; không dùng ADMIN/demo cố định trong môi trường thật. Nếu thử đổi/reset/kích hoạt, giữ lại mật khẩu bạn vừa chọn để đăng nhập lần sau.
+Nếu bộ dữ liệu demo cũ còn mã đại diện có số, seed chuyển mã sang dạng `KS` và đổi mật khẩu mặc định cũ của đúng các tài khoản này. Mật khẩu đã đặt riêng được giữ. Trạng thái và quyền gắn với ID tài khoản hiện có. Seed chỉ chạy trong môi trường demo hoặc phát triển cục bộ.
 
 ### Dùng danh mục/import theo G1 và chạy demo riêng
 
-Đăng nhập `PDT2026001`, mở [Danh mục](http://localhost:3000/danh-muc) để quản lý học kỳ, môn, lớp và phân công. Khoa/bộ môn do ADMIN đã hoàn thành MFA tạo trước; PĐT chỉ đọc để chọn liên kết. ĐBCL cũng chỉ đọc danh mục. Tại **Nhập dữ liệu**, tải mẫu, thay dòng ví dụ bằng dữ liệu giả/mã danh mục đang có, chọn file, **Chạy thử**, xem lỗi từng dòng rồi mới **Xác nhận nhập**. Tài khoản nhập chờ kích hoạt; thư tới Mailpit. Xem [hướng dẫn nhập file](docs/HUONG_DAN_IMPORT.md).
+Đăng nhập `PDTKS`, mở [Danh mục](http://localhost:3000/danh-muc) để quản lý học kỳ, môn, lớp và phân công. Khoa/bộ môn do ADMIN đã hoàn thành MFA tạo trước; PĐT chỉ đọc để chọn liên kết. ĐBCL cũng chỉ đọc danh mục. Tại **Nhập dữ liệu**, tải mẫu, thay dòng ví dụ bằng dữ liệu giả/mã danh mục đang có, chọn file, **Chạy thử**, xem lỗi từng dòng rồi mới **Xác nhận nhập**. Tài khoản nhập chờ kích hoạt; thư tới Mailpit. Xem [hướng dẫn nhập file](docs/HUONG_DAN_IMPORT.md).
 
 PĐT khóa/mở khóa học kỳ tại danh sách học kỳ; cả hai cần lý do 10–500 ký tự. Khi mở khóa, hệ thống ghi audit rồi gửi email cho ĐBCL đang hoạt động. SMTP chạy sau commit: nếu gửi lỗi, học kỳ vẫn đã mở và giao diện báo thông báo chưa hoàn tất. Chưa có outbox hoặc tự gửi lại nền; kiểm trạng thái Mailpit/SMTP và biên nhận audit, không coi lỗi thư là đã rollback hoặc lặp thao tác mở khóa.
 
@@ -217,7 +220,7 @@ Chỉ chạy một máy chủ trên cổng3000. Dừng dev trước khi chạy g
 
 Mọi vai trò dùng cùng [trang đăng nhập](http://localhost:3000/dang-nhap), với nhãn **Tài khoản hoặc email**. Sau đăng nhập, menu và chức năng dựa trên quyền thực tế. Trang tài khoản chỉ ghi **Mã số sinh viên** khi tài khoản chỉ có vai trò sinh viên, **Mã giảng viên** khi chỉ có vai trò giảng viên; các vai trò còn lại và tài khoản nhiều vai trò dùng **Tài khoản**. Không cần chọn vai trò trước đăng nhập.
 
-Đã cấp một ADMIN riêng cho chủ dự án trên database cục bộ, kiểm đăng nhập và giữ bước đăng ký TOTP lần đầu. Thông tin đăng nhập bàn giao riêng trong cuộc trao đổi, không lưu trong GitHub. Đây là tài khoản trên máy hiện tại; tải mã nguồn về máy khác không tự sao chép tài khoản/database. [Bằng chứng kiểm ngữ cảnh và cấp ADMIN](docs/NGU_CANH_TAI_KHOAN_VA_ADMIN_2026_10_31.md).
+Trên dữ liệu cục bộ của máy đang dùng, tài khoản quản trị mẫu là `ADMINKS` và dùng mật khẩu demo được yêu cầu. Đăng nhập vẫn cần mã TOTP đã thiết lập. Trên máy mới hoặc bản demo tách riêng, cấp ADMIN riêng theo hướng dẫn dưới đây. [Bằng chứng kiểm ngữ cảnh và cấp ADMIN](docs/NGU_CANH_TAI_KHOAN_VA_ADMIN_2026_10_31.md).
 
 Để tạo ADMIN riêng trên máy khác, từ thư mục dự án chạy:
 
@@ -280,9 +283,9 @@ G1 thêm migration `20261028220000_amendment_01_roles_assessment`: ba enum vai t
 
 ## Vận hành đợt khảo sát Tuần 7
 
-1. Đăng nhập ĐBCL (demo DBCL2026001), chọn Đợt khảo sát → Tạo đợt. Chọn kỳ mở, mẫu, một trong bốn phạm vi, lịch theo giờ Việt Nam và ngưỡng; lưu/trình.
-2. Đăng nhập PĐT (PDT2026001), mở đợt đang chờ xác nhận. Sửa dữ liệu danh mục còn lỗi chặn trước, ghi chú nếu có cảnh báo rồi xác nhận; hoặc trả về kèm lý do.
-3. Đăng nhập lãnh đạo (LD2026001), duyệt hoặc từ chối có lý do. Duyệt khóa phiên bản mẫu. Nếu đã đến giờ mở thì mở ngay; nếu chưa thì chờ lịch.
+1. Đăng nhập ĐBCL (demo DBCLKS), chọn Đợt khảo sát → Tạo đợt. Chọn kỳ mở, mẫu, một trong bốn phạm vi, lịch theo giờ Việt Nam và ngưỡng; lưu/trình.
+2. Đăng nhập PĐT (PDTKS), mở đợt đang chờ xác nhận. Sửa dữ liệu danh mục còn lỗi chặn trước, ghi chú nếu có cảnh báo rồi xác nhận; hoặc trả về kèm lý do.
+3. Đăng nhập lãnh đạo (LDKS), duyệt hoặc từ chối có lý do. Duyệt khóa phiên bản mẫu. Nếu đã đến giờ mở thì mở ngay; nếu chưa thì chờ lịch.
 4. Mở terminal thứ hai ở cùng dự án và chạy scheduler. Giữ web và MySQL hoạt động. Mailpit tại http://localhost:8025 chỉ nhận thư giả cục bộ.
 
 ```powershell

@@ -1,5 +1,9 @@
 # Nhật ký sử dụng AI
 
+## Tài khoản mẫu và Docker cục bộ · 24/11/2026
+
+AI đối chiếu Docker engine và MySQL với hồ sơ kho dữ liệu, đổi đúng 10 tài khoản mẫu trong một giao dịch và thu hồi các phiên cũ. Đã kiểm đăng nhập qua HTTP ở cổng 3000, gồm việc `ADMINKS` đến bước xác minh đã thiết lập, và hai lượt seed trên MySQL thử riêng.
+
 ## UI-4 và UI-5 · 23–24/11/2026
 
 AI hỗ trợ triển khai giao diện quản lý, biểu đồ, hồ sơ Thanh tra, quản trị, chế độ tối và bố cục in. Rà trình duyệt bằng dữ liệu demo hoặc cơ sở dữ liệu hồi quy riêng. Chụp lại mười ảnh hướng dẫn và thay ba ảnh trong bản sao của slide bảo vệ. Kết quả tự động có mã nguồn và giới hạn trong báo cáo. Kịch bản nhiệm vụ, phiếu SUS và công cụ tính chỉ hỗ trợ cho lượt đánh giá do nhóm thực hiện. Chưa thu thập kết quả người dùng. [Báo cáo UI-4](UI_BAO_CAO_UI_4.md) · [Báo cáo UI-5](UI_BAO_CAO_UI_5.md) · [Chương thiết kế](UI_THIET_KE.md)

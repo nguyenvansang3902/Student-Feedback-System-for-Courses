@@ -2,7 +2,7 @@ import { seedWeek11WorkflowData } from "./week11-demo-seed";
 import { seedWeek12AnomalyData } from "./week12-demo-seed";
 import { createHash } from "node:crypto";
 import { fakerVI } from "@faker-js/faker";
-import { hash } from "bcryptjs";
+import { compare, hash } from "bcryptjs";
 import { getDb } from "../../lib/db";
 import { getAuthConfig } from "../../lib/env";
 import type { Role, ScopeType } from "../../generated/prisma/enums";
@@ -15,6 +15,7 @@ import { seedWeek9ResultsData } from "./week9-demo-seed";
 import { seedWeek10FeedbackData } from "./week10-demo-seed";
 import { seedUiDSurveyData } from "./ui-d-survey-seed";
 import { seedUiDFeedbackData } from "./ui-d-feedback-seed";
+import { demoRoleLoginCodes, demoRolePassword } from "./demo-login-codes";
 
 export const demoSizes = {
   small: {
@@ -64,7 +65,9 @@ export async function seedDemo(
       "Seed demo chỉ cho size hợp lệ trong môi trường cục bộ, không production.",
     );
   const counts = demoSizes[size];
-  const passwordHash = await hash("Demo2026!HocTap", config.bcryptCost);
+  const originalDemoPassword = "Demo2026!HocTap";
+  const passwordHash = await hash(originalDemoPassword, config.bcryptCost);
+  const rolePasswordHash = await hash(demoRolePassword, config.bcryptCost);
   fakerVI.seed(20261022);
   const facultyNames = ["Công nghệ thông tin", "Kinh tế", "Ngôn ngữ"];
   const departmentNames = [
@@ -130,15 +133,19 @@ export async function seedDemo(
     semesterId: semester.id,
   }));
   const people = (kind: "SV" | "GV", count: number) =>
-    Array.from({ length: count }, (_, i) => ({
-      id: demoId(`${kind}:${i}`),
-      loginCode: `DEMO-${kind}${String(i + 1).padStart(5, "0")}`,
-      email: `${kind.toLowerCase()}${i + 1}@seed.demo.invalid`,
-      displayName: fakerVI.person.fullName(),
-      passwordHash,
-      status: "ACTIVE" as const,
-      mustChangePassword: false,
-    }));
+    Array.from({ length: count }, (_, i) => {
+      const originalCode = `DEMO-${kind}${String(i + 1).padStart(5, "0")}`;
+      const roleCode = demoRoleLoginCodes.get(originalCode);
+      return {
+        id: demoId(`${kind}:${i}`),
+        loginCode: roleCode ?? originalCode,
+        email: `${kind.toLowerCase()}${i + 1}@seed.demo.invalid`,
+        displayName: fakerVI.person.fullName(),
+        passwordHash: roleCode ? rolePasswordHash : passwordHash,
+        status: "ACTIVE" as const,
+        mustChangePassword: false,
+      };
+    });
   const teachers = people("GV", counts.teachers),
     students = people("SV", counts.students);
   const operators = [
@@ -192,10 +199,12 @@ export async function seedDemo(
   ] as const;
   const operatorUsers = operators.map((p) => ({
     id: demoId(p.loginCode),
-    loginCode: p.loginCode,
+    loginCode: demoRoleLoginCodes.get(p.loginCode) ?? p.loginCode,
     email: `${p.loginCode.toLowerCase()}@seed.demo.invalid`,
     displayName: p.displayName,
-    passwordHash,
+    passwordHash: demoRoleLoginCodes.has(p.loginCode)
+      ? rolePasswordHash
+      : passwordHash,
     status: "ACTIVE" as const,
     mustChangePassword: false,
   }));
@@ -258,25 +267,60 @@ export async function seedDemo(
       const allUsers = [...teachers, ...students, ...operatorUsers];
       const wantedUsers = new Map(allUsers.map((r) => [r.loginCode, r]));
       const wantedEmails = new Map(allUsers.map((r) => [r.email, r.id]));
+      const previousUsers = new Map(
+        Array.from(demoRoleLoginCodes, ([previous, current]) => [
+          previous,
+          wantedUsers.get(current),
+        ]),
+      );
       const existingUsers = await tx.user.findMany({
         where: {
           OR: [
-            { loginCode: { in: [...wantedUsers.keys()] } },
+            {
+              loginCode: {
+                in: [...wantedUsers.keys(), ...previousUsers.keys()],
+              },
+            },
             { email: { in: [...wantedEmails.keys()] } },
           ],
         },
-        select: { id: true, loginCode: true, email: true },
+        select: { id: true, loginCode: true, email: true, passwordHash: true },
       });
       if (
         existingUsers.some(
           (r) =>
-            wantedUsers.get(r.loginCode)?.id !== r.id ||
-            wantedEmails.get(r.email) !== r.id,
+            (wantedUsers.get(r.loginCode) ?? previousUsers.get(r.loginCode))
+              ?.id !== r.id || wantedEmails.get(r.email) !== r.id,
         )
       )
         throw new Error(
           "Mã/email demo trùng hoặc đã đổi; giữ nguyên dữ liệu, hủy seed.",
         );
+      for (const user of existingUsers) {
+        const expected = previousUsers.get(user.loginCode);
+        if (!expected) continue;
+        const replacePassword =
+          !!user.passwordHash &&
+          (await compare(originalDemoPassword, user.passwordHash));
+        await tx.user.update({
+          where: { id: user.id },
+          data: {
+            loginCode: expected.loginCode,
+            ...(replacePassword ? { passwordHash: rolePasswordHash } : {}),
+          },
+        });
+        if (replacePassword) {
+          const now = new Date();
+          await tx.userSession.updateMany({
+            where: { userId: user.id, revokedAt: null },
+            data: { revokedAt: now },
+          });
+          await tx.authToken.updateMany({
+            where: { userId: user.id, usedAt: null },
+            data: { usedAt: now },
+          });
+        }
+      }
       const existingIds = new Set(existingUsers.map((u) => u.id));
       const newFaculties = await tx.faculty.createMany({
         data: faculties,
@@ -344,7 +388,8 @@ export async function seedDemo(
         await tx.user.updateMany({
           where: {
             id: demoId(operator.loginCode),
-            loginCode: operator.loginCode,
+            loginCode:
+              demoRoleLoginCodes.get(operator.loginCode) ?? operator.loginCode,
             email: `${operator.loginCode.toLowerCase()}@seed.demo.invalid`,
             displayName: `Tài khoản minh họa ${operator.role}`,
           },

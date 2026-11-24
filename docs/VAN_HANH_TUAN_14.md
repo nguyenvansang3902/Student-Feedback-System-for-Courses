@@ -10,7 +10,7 @@ Cài Node.js 24, bật Docker Linux containers rồi chạy tại thư mục mã
 node scripts/start-demo-compose.mjs
 ```
 
-Sau khi hiện địa chỉ, mở [đăng nhập](http://127.0.0.1:3014/dang-nhap). Thử `DEMO-SV00001` với mật khẩu giả `Demo2026!HocTap`, sau đó chọn **Khảo sát của tôi**. Nếu tài khoản đã đổi mật khẩu, dùng mật khẩu đang có. Có thể mở [Mailpit](http://127.0.0.1:8034) để xem thư kích hoạt và thông báo giả.
+Sau khi hiện địa chỉ, mở [đăng nhập](http://127.0.0.1:3014/dang-nhap). Thử `SVKS` với mật khẩu giả `DemoKS`, sau đó chọn **Khảo sát của tôi**. Nếu tài khoản đã đổi mật khẩu, dùng mật khẩu đang có. Có thể mở [Mailpit](http://127.0.0.1:8034) để xem thư kích hoạt và thông báo giả.
 
 ```powershell
 $demoCompose = @('--env-file', '.local/week14-demo/.env', '-f', 'compose.demo.yml', '-p', 'sfs-week14-demo')

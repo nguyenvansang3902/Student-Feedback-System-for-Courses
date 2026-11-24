@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+**Tài khoản mẫu, 24/11/2026.** Đã chuyển 10 mã cục bộ sang đuôi `KS` và kiểm đăng nhập đủ vai trò. Seed demo chuyển chín mã theo cùng quy ước. [Hướng dẫn sử dụng](HUONG_DAN_SU_DUNG.md)
+
 **Giao diện, 24/11/2026.** Đã triển khai 7/7 giai đoạn UI-0, UI-1, UI-D, UI-2, UI-3, UI-4 và UI-5. Mốc báo cáo lúc tiếp tục là khoảng 66%, dựa trên 9,5 trong 14,5 phiên ước lượng theo trung điểm của kế hoạch. Mốc triển khai sau UI-4 là khoảng 83%. Kiểm trên iPhone thật và SUS chờ người dùng. Điểm nghiệp vụ của đề tài là 213/219 và 79/84 FR. [Kế hoạch](KE_HOACH_15_TUAN.md#làm-việc-giao-diện) · [UI-3](UI_BAO_CAO_UI_3.md) · [UI-4](UI_BAO_CAO_UI_4.md) · [UI-5](UI_BAO_CAO_UI_5.md)
 
 **UI-2, 18/11/2026:** người dùng đã nghiệm thu UI-D. Trang công khai, xác thực, màn lỗi và hai phương án KS đã có hồ sơ kiểm thử và chờ nghiệm thu. Độ hoàn thành nghiệp vụ giữ 213/219 điểm, 79/84 FR. [Báo cáo UI-2](UI_BAO_CAO_UI_2.md)
