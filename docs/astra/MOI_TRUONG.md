@@ -1,0 +1,15 @@
+# Môi trường ASTRA-0
+
+Ngày 24/11/2026 (UTC+7). Chế độ **Đầy đủ**. Mốc mã nguồn là tag cục bộ `truoc-chot`, commit `d59c392`. Hồ sơ nằm trên nhánh `chot/ban-cuoi`. Bản chạy thử là bản clone từ Git bundle của tag, tách khỏi website đang dùng.
+
+| Kiểm tra | Lệnh hoặc bằng chứng | Quan sát |
+| --- | --- | --- |
+| Quyền ghi và shell | `node -e "require('fs').accessSync('.',2)"` và tạo hồ sơ trong docs | Đọc/ghi được trên Windows 11 10.0.26200 |
+| Node và npm | `node -v`, `npm -v` | v24.21.0 và 11.19.0 |
+| Docker | `docker context show`, `docker version`, `docker compose version --short` | desktop-linux, Engine 29.9.2, Compose 5.6.1 |
+| Trình duyệt tự động | Khởi chạy `chromium.launch()` của Playwright và đọc phiên bản | Chromium headless 156.0.8078.4. Chrome cài trên máy cũng mở được, phiên bản 157.0.8103.79 |
+| Máy chủ thử | `docker compose -p astra0-c597d6da -f compose.astra.local.yml port db 3306` | `[::1]:3306` thuộc MySQL 8.4.11 của dự án Compose thử. MySQL sử dụng hằng ngày ở địa chỉ IPv4 riêng. Script db:prepare đã đối chiếu UUID trước khi tạo shadow. |
+| Dữ liệu thử | Tên DB `astra0_c597d6da`. Script E2E dùng DB riêng có hậu tố ngẫu nhiên. | Cấu hình giả từ .env.example nằm trong thư mục tạm. Script gốc yêu cầu tên .env nên tên này trỏ tới cùng tệp thử .env.test. Mailpit thử ở cổng 35125/35825. |
+| Mạng | `npm ci --no-audit --no-fund`, `npm audit --omit=dev --json` | Cài theo lockfile và nhận kết quả kiểm thư viện từ npm. |
+
+Cách chạy lại được mô tả trong [báo cáo đường cơ sở](BASELINE.md). Mỗi phiên cần kiểm tra lại môi trường và dùng dữ liệu giả trước khi đo.

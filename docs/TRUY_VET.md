@@ -570,3 +570,7 @@ Kiểm thử kết xuất xác nhận “Quản trị dự án” hiển thị `
 FR-05 và FR-07 được kiểm tra bằng API với MySQL và Mailpit riêng. Quản trị viên đang thao tác xác nhận bằng TOTP mới để tạo ADMIN chờ kích hoạt. Yêu cầu kích hoạt trả phản hồi chung và chỉ gửi thư cho tài khoản đủ điều kiện. Tài khoản mới dùng liên kết để đặt mật khẩu, thiết lập QR, xác nhận TOTP và nhận 10 mã khôi phục. Lần đăng nhập kế tiếp yêu cầu mã TOTP mới. Chrome xác nhận trang kích hoạt ở cổng 3000 giữ liên kết Mailpit sau khi gửi yêu cầu giả lập ở độ rộng 360 px. `npm run check` chạy 98 tệp, 2.249 ca đạt và 1 ca bỏ qua.
 
 FR-07 và BR-32 có kiểm thử mốc còn 50 và đúng 60 giây. Lượt API trong MySQL riêng kiểm trường hợp cấp QR đầu tiên, yêu cầu cấp lại sau khi QR hết hạn, giữ hạn của QR còn hiệu lực và đăng nhập lại để nhận QR mới. Chrome với đồng hồ mô phỏng xác nhận thông báo phút cuối và nút **Đăng nhập lại**. `npm run check` chạy 98 tệp, 2.252 ca đạt và 1 ca bỏ qua.
+
+## Truy vết kiểm định cuối
+
+ASTRA-0 ngày 24/11/2026 đối chiếu tag `truoc-chot` với bản cài sạch. F-01 ghi lỗi chặn build, F-02 ghi cảnh báo chuỗi phụ thuộc. [Lệnh, kết quả và phạm vi kiểm](astra/BASELINE.md).

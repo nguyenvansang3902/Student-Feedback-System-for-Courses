@@ -395,3 +395,5 @@ Trợ lý sửa cách lấy chữ đại diện cho tên bắt đầu bằng c�
 Trợ lý bổ sung chỉ dẫn Mailpit và hướng dẫn trình diễn kích hoạt quản trị viên. Lượt kiểm tạo tài khoản, nhận thư và xác thực hai bước dùng MySQL, Mailpit và tài khoản giả trong môi trường riêng.
 
 Trợ lý điều chỉnh điều kiện cấp QR ở cuối phiên thiết lập TOTP và kiểm thử các mốc thời gian bằng tài khoản giả trong MySQL riêng.
+
+Ngày 24/11/2026, trợ lý thực hiện ASTRA-0 của đợt kiểm định và chốt bản cuối. Tên model theo prompt người dùng gửi là ChatGPT-6.2 Astra. Xem [báo cáo đường cơ sở](astra/BASELINE.md).

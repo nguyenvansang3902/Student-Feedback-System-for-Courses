@@ -23,3 +23,7 @@
 - Điền thông tin học vụ và đóng góp thực tế. Mỗi thành viên tập giải thích phần mình đã thực hiện. Lượt người ngoài nhóm tự cài theo README cần người thực hiện xác nhận. [Bảng thành viên](TEAM.md)
 - Lượt đo Tuần 13 có p95 3.595,91 ms, cao hơn mục tiêu 3.000 ms. Ẩn danh áp dụng ở mức ứng dụng. Các giới hạn kiểm thử, quét nguồn, khả năng tiếp cận và vận hành được ghi trong hồ sơ. [Giới hạn Tuần 13](LOI_CON_TON_TUAN_13.md)
 - Nâng cấp giao diện **chế độ A**, đã triển khai bảy giai đoạn. Biểu tượng B và luồng sinh viên được đưa vào UI-3. UI-4 hoàn thiện màn quản lý, kết quả và Thanh tra. UI-5 hoàn thiện quản trị, chế độ tối, in và hồ sơ đánh giá. Công việc ngày 23/11/2026 thực hiện theo yêu cầu tiếp tục đến hết nâng cấp. Nhóm sẽ kiểm trên iPhone thật sau và chưa thu thập SUS. [UI-3](UI_BAO_CAO_UI_3.md) · [UI-4](UI_BAO_CAO_UI_4.md) · [UI-5](UI_BAO_CAO_UI_5.md)
+
+## Kiểm định cuối ngày 24/11/2026
+
+ASTRA-0 dừng ở G0. Bản dựng sạch tại tag `truoc-chot` kết thúc với lỗi cảnh báo phiên bản Next.js. [Kết quả và quyết định cần duyệt](astra/BASELINE.md).

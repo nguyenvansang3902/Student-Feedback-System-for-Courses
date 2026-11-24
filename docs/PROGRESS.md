@@ -252,3 +252,7 @@ Chữ đại diện của “Quản trị dự án” lấy chữ đầu của h
 Trang kích hoạt có liên kết đến Mailpit cho bản chạy cục bộ và giải thích điều kiện gửi thư. Đã bổ sung các bước tạo quản trị viên, kích hoạt qua email và thiết lập TOTP để trình diễn.
 
 Màn thiết lập TOTP giải thích thời hạn riêng của phiên và QR. Mỗi mã QR mới dùng đủ 60 giây tính từ lúc máy chủ cấp. Khi phiên còn dưới 60 giây và cần QR mới, nút **Đăng nhập lại** đưa người dùng về bước nhập mật khẩu.
+
+## Kiểm định cuối ngày 24/11/2026
+
+Mốc `truoc-chot` qua check với 2.252 ca đạt và 1 bỏ qua. Build trả mã 1. ASTRA-0 chờ duyệt sửa đường cơ sở. [Báo cáo](astra/BASELINE.md).
