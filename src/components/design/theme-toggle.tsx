@@ -27,7 +27,11 @@ export const themeScript = `(() => {
   document.addEventListener("click", (event) => {
     if (!event.target.closest?.("[data-theme-toggle]")) return;
     const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.themeSwitching = "";
     root.dataset.theme = theme;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      delete root.dataset.themeSwitching;
+    }));
     try { localStorage.setItem(key, theme); } catch {}
   });
 })();`;

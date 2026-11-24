@@ -187,6 +187,10 @@ body {
   display: block;
 }
 
+:root[data-theme-switching] * {
+  transition: none !important;
+}
+
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
