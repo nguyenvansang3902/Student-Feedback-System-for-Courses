@@ -1,6 +1,6 @@
 # Báo cáo ASTRA-0 ngày 24/11/2026
 
-**G0 đang chờ quyết định.** Bản dựng đầu tiên từ bản cài sạch tại `d59c392` kết thúc với mã 1. Next.js 16.4.3 đã biên dịch, kiểm tra TypeScript và sinh trang xong rồi dừng vì cảnh báo bảo mật của chính công cụ. Bộ kiểm tự động của dự án đã qua. Theo mục 4.2, dừng ở đây trước E2E và trước khi sửa.
+**Lượt đo ban đầu, trước khi duyệt F-01.** Bản dựng đầu tiên từ bản cài sạch tại `d59c392` kết thúc với mã 1. Next.js 16.4.3 đã biên dịch, kiểm tra TypeScript và sinh trang xong rồi dừng vì cảnh báo bảo mật của chính công cụ. Bộ kiểm tự động của dự án đã qua. Theo mục 4.2, dừng ở đây trước E2E và trước khi sửa.
 
 ## Phiên bản được đo
 
@@ -77,10 +77,37 @@ Git cung cấp thời điểm và phạm vi thay đổi. Chưa có căn cứ gá
 - Để đo lại, dùng một bản clone sạch của tag, theo thứ tự cài, chuẩn bị DB, migrate, check, build và audit ở bảng trên. DB thử trên IPv6 loopback, DB dùng hằng ngày trên IPv4. Kiểm tra UUID bằng `db:prepare` trước khi migrate. Tên dự án Compose thử là `astra0-c597d6da`. E2E dùng cổng 3007 và cần DB tuần 12 do script tạo.
 - Sau phép đo, đã dừng hai container thử bằng Compose của riêng đợt kiểm định. Volume thử `astra0-c597d6da_mysql_data` được giữ để tiếp tục. `docker ps` vẫn ghi nhận MySQL và Mailpit của website chính ở các cổng thường dùng.
 
-## Phiếu đối chiếu G0
+## Phiếu đối chiếu G0 trước khi vá
 
 1. Thành viên phụ trách dự án mở terminal trong thư mục website và chạy `git show -s --oneline truoc-chot`. Kết quả mong đợi bắt đầu bằng `d59c392`.
 2. Mở báo cáo này, đối chiếu kết quả build và check ở hai hàng riêng. Trạng thái G0 là **chờ duyệt sửa baseline**. Bước thử các màn hình nghiệp vụ sẽ có phiếu riêng sau khi chạy được E2E.
 3. Quyết định có cho phép áp dụng bản vá Next.js ở F-01 và chạy lại đường cơ sở hay không. Câu trả lời đề xuất là **DUYỆT SỬA BASELINE F-01**. Việc thẩm định sâu F-02 và mọi thay đổi ở Prisma cần quyết định theo phạm vi riêng.
 
-Hạn nộp, hạn bảo vệ, phần GVHD yêu cầu giữ nguyên và lịch model theo tuần hiện chưa được cung cấp cho đợt kiểm định. Lệnh `BẮT ĐẦU GIAI ĐOẠN ASTRA-1` dành cho sau khi khép lại G0.
+Tại lượt đo trước vá, nhóm chưa trả lời ba câu ở G0. Lệnh `BẮT ĐẦU GIAI ĐOẠN ASTRA-1` dành cho sau khi khép lại G0.
+
+## Kết quả sau khi duyệt F-01 ngày 24/11/2026
+
+**F-01 đã sửa và kiểm tra tại commit `e850c97`.** Người dùng đã trả lời `DUYỆT SỬA BASELINE F-01`. Bản vá đổi phụ thuộc trực tiếp Next.js từ 16.4.3 lên 16.4.6. Lockfile đồng bộ gói đọc cấu hình môi trường và tám gói biên dịch SWC theo nền tảng. Mã ứng dụng và các bài test có cùng nội dung với mốc trước khi vá.
+
+| Phép đo | Mốc ban đầu | Sau F-01 |
+| --- | --- | --- |
+| `npm ci --no-audit --no-fund` | 678 gói, mã 0 | 678 gói, mã 0 trong 41,9 giây. `npm ls next --all` cho một bản `next@16.4.6`. |
+| `npm run db:prepare`, `npm run db:deploy`, `prisma migrate status` | 11 migration đồng bộ | 11 migration đồng bộ trên MySQL mới, cả ba lệnh trả mã 0. |
+| `npm run check` | 2.252 đạt, 1 bỏ qua | 98/98 tệp đạt, 2.252 ca đạt, 1 bỏ qua. Mã 0 trong 56,5 giây, độ phủ dòng 80,06%. Lệnh gồm Prisma validate, ESLint và TypeScript. |
+| `npm run build` | Mã 1, `SecurityFatalError` | **Mã 0** trong 50,7 giây. Next.js 16.4.6 biên dịch, qua TypeScript, sinh 4/4 trang tĩnh. |
+| `npm run test:e2e`, Chromium | Chưa chạy | **6/6 đạt** trong 222,3 giây tính cả chuẩn bị. Playwright báo `6 passed (3.2m)`, 0 bỏ qua và 0 flaky. |
+| `npm audit --omit=dev --json` | 1 vừa và 3 cao | **0 vừa, 3 cao, 0 nghiêm trọng**. Danh sách còn `@prisma/config`, `effect`, `prisma` thuộc F-02 nên audit tổng thể vẫn trả mã 1. |
+
+**Kiểm tra bằng bản dựng.** Đã khởi chạy `next start` trên cổng loopback riêng. Với `APP_URL` dùng HTTPS theo cấu hình production, `GET /api/health` trả 200 và `status=ok`, `GET /dang-nhap` trả 200 cùng nội dung biểu mẫu. Lần thử đầu với origin HTTP chưa lấy được phản hồi health hợp lệ. Phép thử thành công dùng cấu hình production được quy định tại [src/lib/env.ts](../../src/lib/env.ts) dòng 54. Sáu ca Playwright chạy qua script E2E của kho, gồm luồng từ lập đợt đến báo cáo, dashboard mười vai trò, luồng sinh viên và kiểm tra bàn phím, độ rộng nhỏ, axe.
+
+**Dấu vết phiên bản.** Cặp tệp được đo là [package.json](../../package.json) và [package-lock.json](../../package-lock.json) ở commit `e850c97`. Git blob của lockfile trước/sau lần lượt là `758dc14fdfc505706eb95f63d97b8657236fcf18` và `698e5bb14215e60cb7c488d61b201f12edacb567`. SHA-256 của lockfile đã dùng để cài sạch và của tệp bản vá trong thư mục dự án cùng là `AC162C26F09077478B60216CA0B1623939278F96B736772D948C768FAE60B887`. Trong báo cáo npm ban đầu, gói Next trực tiếp mang mức vừa. Kết quả npm sau vá đã bỏ mục `next`. Phát hiện còn mở là F-02.
+
+**Phạm vi vận hành.** Bản kiểm riêng dùng dự án Compose `astra-f01-52d00975` và DB `astra_f01_52d00975`. Script E2E tạo DB riêng cho các ca thử. Đã dừng 2 container kiểm định và giữ volume thử theo quy ước của đợt. Bản đang phục vụ cổng 3000 thuộc môi trường dùng hằng ngày. Khi kiểm, thư mục cài thư viện ở đó còn `next@16.4.3`. Lần cập nhật môi trường này cần dừng tiến trình website, chạy `npm ci` trong thư mục dự án rồi mở lại bằng launcher.
+
+**Phiếu đối chiếu G0 sau vá.**
+
+1. Trong thư mục dự án, chạy `git show e850c97 --stat` để đối chiếu commit thay đổi hai tệp khai báo và khóa thư viện.
+2. Trong bản đã cài theo lockfile mới, chạy `npm ls next --all`. Kết quả mong đợi có một dòng `next@16.4.6`.
+3. Khi sẵn sàng cho kiểm định sâu, gửi `BẮT ĐẦU GIAI ĐOẠN ASTRA-1`. Đã ghi nhận đủ ba câu trả lời của nhóm bên dưới.
+
+**Trả lời G0 của nhóm.** Hạn nộp và ngày bảo vệ: “Chưa xác định”. Phạm vi GVHD yêu cầu giữ nguyên: “Chưa có phần nào cần giữ nguyên”. Lịch model theo tuần: “Chưa rõ mốc chuyển model”. Khi phân tích lịch sử ở giai đoạn sau, dùng ngày và commit làm bằng chứng, để trống tên model nếu chưa có xác nhận.
