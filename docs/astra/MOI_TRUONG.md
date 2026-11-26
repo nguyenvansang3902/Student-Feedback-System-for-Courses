@@ -19,3 +19,5 @@ Cách chạy lại được mô tả trong [báo cáo đường cơ sở](BASELI
 24/11/2026 23:58 +07:00 · Nhánh chot/ban-cuoi, mốc ac53de8. Đã xác minh Node 24.21.0, Docker 29.9.2 và Chromium 156.0.8078.4. Bản clone và Compose astra1-6f9d682d dành riêng cho kiểm định.
 
 25/11/2026 00:03 +07:00 · Cài sạch và triển khai 11 migration thành công. Seed medium tạo 1.500 sinh viên giả và 120 lớp học phần. Sau khi dừng tại F-03, db và mailpit thuộc Compose astra1-6f9d682d đều ở trạng thái exited.
+
+26/11/2026 · ASTRA-1 dùng chế độ **Đầy đủ**. Dùng checkout kiểm định, Compose, DB và Mailpit riêng, phiên Chromium với dữ liệu giả. Đã dừng hai container thử khi kết thúc. [Cấu hình, phép đo và các giới hạn](PHEP_DO_ASTRA_1.md).
