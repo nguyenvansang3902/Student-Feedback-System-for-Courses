@@ -109,20 +109,13 @@ UI: **chưa bắt đầu, chờ nghiệm thu tuần 11**. Prompt nâng cấp đ�
 * Nghiệm thu: `npm run check` và `test:e2e` xanh; báo cáo kiểm thử có số liệu thật; danh sách lỗi còn tồn đọng trung thực.
 * Tài liệu: Chương kiểm thử và đánh giá (nháp).
 
-**Tuần 14. Triển khai và tài liệu sử dụng.**
+**Tuần 14. Triển khai và khôi phục dữ liệu.**
 
-* Điều chỉnh số01: hướng dẫn sử dụng từng vai trò mới bằng ảnh chạy thật.
+Đóng gói website bằng Docker Compose, thử đăng nhập quản trị qua HTTPS và khôi phục cơ sở dữ liệu cùng tệp đính kèm. Bản phục hồi thử khớp 46 bảng, 811 dòng và một tệp. [Kết quả tuần 14](bao-cao-tien-do/tuan-14.md)
 
-* Làm: Dockerfile nhiều giai đoạn, compose cho demo/triển khai, biến môi trường production, script sao lưu/khôi phục, README, hướng dẫn sử dụng cho từng vai trò (có ảnh), kịch bản demo, video demo dự phòng. Chỉ deploy công khai khi người dùng đồng ý và duyệt chi phí; nếu không thì đảm bảo chạy được cục bộ bằng một lệnh.
-* Nghiệm thu: người ngoài nhóm làm theo README chạy được hệ thống.
-* Tài liệu: hướng dẫn cài đặt, vận hành, sao lưu.
+**Tuần 15. Hoàn thiện luồng khảo sát, giao diện và phân quyền.**
 
-**Tuần 15. Báo cáo, bảo vệ, đóng băng.**
-
-* Điều chỉnh số01: báo cáo/use case/slide đủ10tác nhân; ghi giới hạn Thanh tra chỉ quản lý, Khảo thí không thay phúc khảo, ẩn danh ở mức ứng dụng.
-
-* Làm: ghép và hoàn thiện báo cáo tiểu luận từ `docs/`, slide, kịch bản demo 7-10 phút, bộ câu hỏi phản biện kèm đáp án ngắn cho cả nhóm, đóng băng phiên bản v1.0 (git tag), tổng kết tiến độ và hạn chế.
-* Nghiệm thu: demo trọn UC-GOLD không lỗi; mỗi thành viên giải thích được phần mình.
+Kiểm tra quy trình khảo sát từ lúc mở đợt đến khi xuất kết quả. Hoàn thiện giao diện theo vai trò và sửa quyền xem phản hồi khi bộ môn ngừng hoạt động. Các lần cập nhật trong tháng 11 được ghi theo ngày thực hiện. [Kết quả tuần 15](bao-cao-tien-do/tuan-15.md)
 
 ## Điều chỉnh số01 — việc bù sau Tuần6, trước khi bắt đầu Tuần7
 
