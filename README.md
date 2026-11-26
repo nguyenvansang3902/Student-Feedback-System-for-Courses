@@ -1,10 +1,13 @@
 # Website quản lý khảo sát và phản hồi sinh viên về môn học
 
-## Hồ sơ bảo vệ phiên bản 1.0
+## Tiến độ 15 tuần
 
-[Báo cáo tiểu luận](docs/bao-cao-tieu-luan/bao-cao-tong-hop-tuan-15.md) · [Sơ đồ 10 tác nhân](docs/SO_DO_CA_SU_DUNG_TUAN_15.md) · [Kịch bản bảo vệ 9 phút 15 giây](docs/KICH_BAN_BAO_VE_TUAN_15.md) · [20 câu hỏi phản biện](docs/CAU_HOI_PHAN_BIEN_TUAN_15.md) · [Hồ sơ nghiệm thu](docs/NGHIEM_THU_TUAN_15.md)
+| Tuần | Công việc |
+| --- | --- |
+| [14](docs/bao-cao-tien-do/tuan-14.md) | Đóng gói website bằng Docker Compose, thử đăng nhập quản trị qua HTTPS và khôi phục cơ sở dữ liệu cùng tệp đính kèm. |
+| [15](docs/bao-cao-tien-do/tuan-15.md) | Kiểm tra quy trình khảo sát từ lúc mở đợt đến khi xuất kết quả. Hoàn thiện giao diện theo vai trò và sửa quyền xem phản hồi khi bộ môn ngừng hoạt động. |
 
-Tiến độ theo ma trận yêu cầu là **213/219 điểm (97,3%), 79/84 FR**. Lượt đo 200 nhiệm vụ nộp phiếu đạt 200/200, p95 **3.595,91 ms** so với mục tiêu 3.000 ms. [Tiến độ](docs/PROGRESS.md) · [Điều kiện đo](docs/HIEU_NANG_TUAN_13.md)
+Tuần 15 gộp các cập nhật kỹ thuật đến ngày 27/11/2026. [Kế hoạch 15 tuần](docs/KE_HOACH_15_TUAN.md) · [Tiến độ yêu cầu](docs/PROGRESS.md)
 
 ## Chạy bản demo trên máy mới
 

@@ -582,3 +582,5 @@ Phụ lục A của ASTRA dùng mục 3 trong [tài liệu gốc](goc/prompt_toi
 BR-62, BR-63, BR-68 và FR-12 → `listAuditLogs` → ca F-03 trong `scripts/verify-week11-inspection.ts` → kiểm tra trước và sau bản sửa `64fcb4b`. [Báo cáo](KIEM_DINH_ASTRA.md).
 
 26/11/2026 · [Kiểm kê độc lập ASTRA-1](astra/DOI_CHIEU_ASTRA_1.md) đối chiếu 130 mã BR/FR P0/P1, 44 route và 58 trang. [Phụ lục G1](astra/PHU_LUC_ASTRA_1.md) phân tích thêm 16 FR P0 thiếu nhãn test trực tiếp. Các phát hiện và giới hạn đã kiểm được ghi ở [báo cáo](KIEM_DINH_ASTRA.md).
+
+27/11/2026 · F-04 → phạm vi danh sách, tổng và chi tiết phản hồi → `src/server/services/feedback.ts` → [kiểm thử khi bộ môn tắt và mở lại](../scripts/verify-week10.ts).

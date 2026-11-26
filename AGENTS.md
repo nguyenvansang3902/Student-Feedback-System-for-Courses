@@ -4,6 +4,8 @@
 
 Tiểu luận chuyên ngành HK1 2026-2027, 15 tuần, nhóm tối đa 3 sinh viên, GVHD chấm. Trọng tâm: NGHIỆP VỤ rõ ràng, bảo mật (bcrypt, JWT, 2FA cho ADMIN, phân quyền), tiến độ báo cáo trung thực mỗi tuần.
 
+Khi cập nhật GitHub, ghi ngắn gọn việc đã làm và kết quả kiểm tra. Gộp phần hoàn thiện vào tổng kết 15 tuần và ghi đúng ngày thực hiện.
+
 ## Đầu mỗi phiên
 
 1. Đọc docs/PROJECT\_STATE.md và tuần hiện tại trong docs/KE\_HOACH\_15\_TUAN.md; đọc docs/DAC\_TA\_NGHIEP\_VU.md khi đụng nghiệp vụ.

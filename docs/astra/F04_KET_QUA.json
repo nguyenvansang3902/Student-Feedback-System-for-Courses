@@ -1,0 +1,29 @@
+{
+  "commit": "7c73280",
+  "date": "2026-11-27",
+  "environment": "Windows, MySQL riêng với dữ liệu giả",
+  "week10": {
+    "status": "passed",
+    "passed": 20,
+    "cleaned": true
+  },
+  "regression": "Trưởng khoa: danh sách, tổng số và chi tiết theo trạng thái bộ môn",
+  "check": {
+    "testFiles": 98,
+    "passed": 2252,
+    "skipped": 1,
+    "lineCoveragePercent": 80.06
+  },
+  "e2e": {
+    "passed": 6,
+    "failed": 0
+  },
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 3,
+    "critical": 0,
+    "total": 3
+  }
+}

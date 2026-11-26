@@ -1,7 +1,8 @@
 # Trạng thái dự án
 
-- Tuần hiện tại: Tuần 15, thực hiện 11/11/2026.
-- Bản bảo vệ dùng mốc Git `v1.0` và phiên bản gói `1.0.0`. [Hồ sơ nghiệm thu](NGHIEM_THU_TUAN_15.md) · [Báo cáo tuần](bao-cao-tien-do/tuan-15.md)
+- Tuần hiện tại: Tuần 15. Tổng kết kỹ thuật cập nhật đến 27/11/2026.
+- [Tuần 14 · Docker và khôi phục dữ liệu](bao-cao-tien-do/tuan-14.md) · [Tuần 15 · Khảo sát, giao diện và phân quyền](bao-cao-tien-do/tuan-15.md)
+
 - Tiến độ **213/219 điểm (97,3%), 79/84 FR**. Kế hoạch lũy kế 215/219. FR-145 và bốn FR P2 còn mở. [Ma trận FR](PROGRESS.md)
 
 ## Chạy và kiểm tra
@@ -16,11 +17,9 @@
 - Check Windows trên gói 1.0.0 qua 93 tệp, 2.155 passed và 1 skipped do quyền symlink. [Kết quả](assets/tuan-15/check.json)
 - CI trên commit ứng dụng `e53d083` qua cả check, smoke và e2e. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/42982583192) · [Kết quả](assets/tuan-15/ci-e53d083.json)
 - Hồi quy UC-GOLD qua 6/6 ca ngày 11/11 trên mã ứng dụng nền `d39d4cc`. Lượt kiểm tay trọn chuỗi ngày 04–05/11 lưu riêng. [UC-GOLD Tuần 15](UC_GOLD_TUAN_15.md)
-- [Sơ đồ 10 tác nhân](SO_DO_CA_SU_DUNG_TUAN_15.md), [kịch bản bảo vệ](KICH_BAN_BAO_VE_TUAN_15.md), [câu hỏi phản biện](CAU_HOI_PHAN_BIEN_TUAN_15.md) và [hướng dẫn sử dụng](HUONG_DAN_SU_DUNG.md).
 
 ## Việc nhóm cần xác nhận
 
-- Điền thông tin học vụ và đóng góp thực tế. Mỗi thành viên tập giải thích phần mình đã thực hiện. Lượt người ngoài nhóm tự cài theo README cần người thực hiện xác nhận. [Bảng thành viên](TEAM.md)
 - Lượt đo Tuần 13 có p95 3.595,91 ms, cao hơn mục tiêu 3.000 ms. Ẩn danh áp dụng ở mức ứng dụng. Các giới hạn kiểm thử, quét nguồn, khả năng tiếp cận và vận hành được ghi trong hồ sơ. [Giới hạn Tuần 13](LOI_CON_TON_TUAN_13.md)
 - Nâng cấp giao diện **chế độ A**, đã triển khai bảy giai đoạn. Biểu tượng B và luồng sinh viên được đưa vào UI-3. UI-4 hoàn thiện màn quản lý, kết quả và Thanh tra. UI-5 hoàn thiện quản trị, chế độ tối, in và hồ sơ đánh giá. Công việc ngày 23/11/2026 thực hiện theo yêu cầu tiếp tục đến hết nâng cấp. Nhóm sẽ kiểm trên iPhone thật sau và chưa thu thập SUS. [UI-3](UI_BAO_CAO_UI_3.md) · [UI-4](UI_BAO_CAO_UI_4.md) · [UI-5](UI_BAO_CAO_UI_5.md)
 
@@ -35,3 +34,5 @@ Hồ sơ G0 đã đủ bốn tài liệu tham chiếu. [Tệp tiêu chí chốt 
 Kiểm định cuối trên nhánh `chot/ban-cuoi`. F-03 đã sửa tại `64fcb4b`. Các quyết định sửa tiếp theo xem [trạng thái ASTRA](ASTRA_TRANG_THAI.md).
 
 26/11/2026 · **Chờ duyệt G1.** Đã có [báo cáo kiểm định](KIEM_DINH_ASTRA.md). F-03 đã vá và kiểm lại. F-04 về phạm vi đọc phản hồi là việc cần xử lý trước. ASTRA-2 chờ quyết định của nhóm.
+
+27/11/2026 · Đã sửa F-04. Danh sách, tổng và chi tiết phản hồi của Trưởng khoa cùng xét trạng thái khoa và bộ môn. [Kiểm định](KIEM_DINH_ASTRA.md)

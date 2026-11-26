@@ -1,6 +1,6 @@
 # Kiểm định cuối dự án · ASTRA-1
 
-**Ngày 26/11/2026 · Cổng G1 chờ nhóm duyệt.** Kiểm định trên nhánh `chot/ban-cuoi`, bắt đầu tại `ac53de8`, kiểm lại sau bản vá `64fcb4b`. Quyết định cần ưu tiên là F-04. Khi bộ môn đã ngừng hoạt động, danh sách phản hồi của Trưởng khoa vẫn có thể hiển thị thông tin mà trang chi tiết đã chặn. Chưa có bằng chứng về một lượt xem dữ liệu thật.
+**Kết quả kiểm định ngày 26/11/2026.** Kiểm định trên nhánh `chot/ban-cuoi`, bắt đầu tại `ac53de8`, kiểm lại sau bản vá `64fcb4b`. Ngày 27/11, nhóm duyệt riêng F-04. Bản sửa `7c73280` đã đồng bộ quyền đọc danh sách và chi tiết. Các bảng G1 dưới đây ghi nhận tình trạng trước khi sửa. Chưa có bằng chứng về một lượt xem dữ liệu thật.
 
 | Lĩnh vực | Kết luận tại G1 | Phát hiện liên quan |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 | Vai trò và nơi mở | Thao tác | Kết quả cần thấy |
 | --- | --- | --- |
 | Trưởng khoa · `/phan-hoi` | Mở hàng đợi với một phản hồi thường có tên thuộc khoa, khi khoa và bộ môn đều hoạt động. Ghi số đếm và mở chi tiết. | Phản hồi xuất hiện đúng phạm vi và mở được. |
-| Trưởng khoa · `/phan-hoi` và `/tai-khoan` | Với cùng dữ liệu giả, cho bộ môn ngừng hoạt động, tải lại danh sách và mục việc cần làm. | Phản hồi ra khỏi hàng đợi và số đếm tương ứng. Các lớp hợp lệ khác vẫn xem được. |
+| Trưởng khoa · `/phan-hoi` | Cho bộ môn thử ngừng hoạt động, tải lại hàng đợi và mở chi tiết phản hồi đã ghi nhận. | Phản hồi biến mất khỏi danh sách, tổng giảm tương ứng và trang chi tiết từ chối truy cập. Khi kích hoạt lại bộ môn, quyền đọc được khôi phục. |
 | ADMIN · Quản trị hệ thống → Nhật ký kiểm toán | Kiểm một sự kiện quản lý tài khoản, sau đó lọc loại đối tượng hồ sơ nhạy cảm. | Sự kiện tài khoản vẫn có. Bộ lọc nhạy cảm trả danh sách rỗng và tổng 0. |
 | Sinh viên và Thanh tra · Phản hồi → Hồ sơ Thanh tra | Tạo một khiếu nại thử, chọn ẩn danh, mở hồ sơ bằng tài khoản Thanh tra có thẩm quyền. | Thanh tra nhận nội dung được phép và có thể trao đổi, danh tính người gửi được ẩn. |
 | Sinh viên · `/khao-sat` | Nộp một phiếu, mở lại nhiệm vụ, sau đó kiểm kết quả bằng vai trò có quyền. | Nhiệm vụ đã hoàn tất, có đúng một phiếu. Kết quả theo lớp chỉ xuất hiện khi đủ ngưỡng và đúng trạng thái công bố. |
@@ -109,7 +109,7 @@ So với baseline sau F-01, build, 2.252 test đạt/1 bỏ qua và E2E 6/6 gi�
 
 ## F-04 · Danh sách phản hồi vẫn hiển thị dữ liệu sau khi bộ môn ngừng hoạt động
 
-**P0 · Đọc dữ liệu ngoài phạm vi · Đang mở.** Phát hiện khi tiếp tục ASTRA-1 sau bản sửa F-03. Khi khoa còn hoạt động, bộ môn của lớp đã ngừng hoạt động và Trưởng khoa vẫn nằm trong danh sách người nhận, trang chi tiết từ chối quyền đọc theo vai trò này. Danh sách vẫn có thể trả tiêu đề phản hồi, thông tin lớp và tên người gửi đối với phản hồi thường có tên. Tình huống này cũng ảnh hưởng số đếm dùng chung điều kiện lọc. Chưa có bằng chứng về một lần xem dữ liệu thật.
+**P0 · Đã sửa ngày 27/11/2026 tại `7c73280`.** Phát hiện khi tiếp tục ASTRA-1 sau bản sửa F-03. Khi khoa còn hoạt động, bộ môn của lớp đã ngừng hoạt động và Trưởng khoa vẫn nằm trong danh sách người nhận, trang chi tiết từ chối quyền đọc theo vai trò này. Danh sách vẫn có thể trả tiêu đề phản hồi, thông tin lớp và tên người gửi đối với phản hồi thường có tên. Tình huống này cũng ảnh hưởng số đếm dùng chung điều kiện lọc. Chưa có bằng chứng về một lần xem dữ liệu thật.
 
 | Đối chiếu tại `64fcb4b` | Bằng chứng |
 | --- | --- |
@@ -117,4 +117,8 @@ So với baseline sau F-01, build, 2.252 test đạt/1 bỏ qua và E2E 6/6 gi�
 | Quyền đọc chi tiết | `src/server/policies/feedback.ts:69` yêu cầu khoa và bộ môn còn hoạt động. `src/server/services/feedback.ts:156` và `:216` dùng điều kiện này để quyết định quyền đọc. |
 | Phạm vi danh sách và dữ liệu đầu ra | `src/server/services/feedback.ts:645` chỉ đối chiếu khoa trong nhánh dành cho Trưởng khoa. `:720` và `:726` dùng phạm vi đó để lấy danh sách. `:485`, `:496` và `:737` xác định tiêu đề và tên hiển thị. `src/server/services/account-work-summary.ts:101` cũng dùng phạm vi danh sách. |
 
-**Đề xuất SỬA · bậc A · công sức S.** Đưa điều kiện đơn vị còn hoạt động của nhánh Trưởng khoa vào truy vấn chung của danh sách và số đếm. Đối chiếu các vai trò theo đơn vị với chính sách mở chi tiết. Kiểm thử cả trường hợp bộ môn ngừng hoạt động và trường hợp Trưởng khoa vẫn có quyền hợp lệ. Rủi ro khi sửa là áp điều kiện của một vai trò cho vai trò khác. Kết luận hiện dựa trên đối chiếu mã nguồn. Đã báo theo mục 1.10. Ngày 26/11 nhóm yêu cầu tiếp tục công việc chính. Việc sửa F-04 chờ quyết định tại G1.
+**Đề xuất SỬA · bậc A · công sức S.** Đưa điều kiện đơn vị còn hoạt động của nhánh Trưởng khoa vào truy vấn chung của danh sách và số đếm. Đối chiếu các vai trò theo đơn vị với chính sách mở chi tiết. Kiểm thử cả trường hợp bộ môn ngừng hoạt động và trường hợp Trưởng khoa vẫn có quyền hợp lệ. Rủi ro khi sửa là áp điều kiện của một vai trò cho vai trò khác. Kết luận hiện dựa trên đối chiếu mã nguồn. Đã báo theo mục 1.10. Ngày 26/11 nhóm yêu cầu tiếp tục công việc chính. Ngày 27/11 nhóm duyệt riêng F-04.
+
+**Kiểm tra sau sửa.** Trên MySQL riêng, cùng một phản hồi thử cho kết quả 1 → 0 → 1 khi bộ môn đang hoạt động, ngừng hoạt động rồi mở lại. Danh sách, tổng và trang chi tiết của Trưởng khoa khớp ở cả ba trạng thái. Giảng viên được phân công vẫn thấy phản hồi khi bộ môn ngừng hoạt động. Tổng được kiểm là tổng của hàng đợi `/phan-hoi`. Trang `/tai-khoan` hiện không có bộ đếm hàng đợi dành cho Trưởng khoa. [Ca kiểm HTTP](../scripts/verify-week10.ts)
+
+**Kết quả ngày 27/11.** HTTP 20/20, check 2.252 đạt và 1 bỏ qua trên Windows, Playwright 6/6. Ba cảnh báo phụ thuộc mức cao ở F-02 giữ nguyên so với lần đo trước. [Số liệu](astra/F04_KET_QUA.json)

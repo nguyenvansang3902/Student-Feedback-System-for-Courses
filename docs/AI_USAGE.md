@@ -405,3 +405,5 @@ Trợ lý lưu tệp tiêu chí chốt bản cuối do người dùng cung cấp
 Trợ lý sửa F-03 sau khi nhóm duyệt, bổ sung ca hồi quy MySQL, đối chiếu danh sách và chi tiết phản hồi rồi ghi nhận F-04. [Báo cáo ASTRA-1](KIEM_DINH_ASTRA.md).
 
 26/11/2026 · Kiểm định ASTRA-1 trên dữ liệu giả. Trợ lý đối chiếu đặc tả, quyền và mã, đo 5 API, kiểm 30 giao diện theo vai trò/chiều rộng, thử restore và ghi nhận giới hạn bằng chứng. Nhóm quyết định phạm vi sửa ở [G1](KIEM_DINH_ASTRA.md).
+
+27/11/2026 · Trợ lý sửa F-04 theo quyết định của nhóm, bổ sung kiểm thử HTTP và rút gọn tổng kết công việc tuần 14–15.

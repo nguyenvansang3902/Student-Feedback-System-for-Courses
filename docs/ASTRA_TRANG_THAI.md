@@ -1,6 +1,6 @@
 # Trạng thái kiểm định cuối
 
-**ASTRA-1 đã lập báo cáo G1 ngày 26/11/2026, chờ nhóm duyệt.** F-03 đã sửa tại `64fcb4b`. Đề nghị ưu tiên F-04. F-02 và các mục còn mở được phân loại trong báo cáo. [Báo cáo](KIEM_DINH_ASTRA.md).
+**G1 ngày 27/11/2026 · Nhóm duyệt riêng F-04.** Đã sửa phạm vi hàng đợi tại `7c73280`. F-03 đã sửa tại `64fcb4b`. F-02 và các mục khác tiếp tục theo quyết định riêng. [Báo cáo](KIEM_DINH_ASTRA.md).
 
 | Bước ngày 24/11/2026 (UTC+7) | Kết quả |
 | --- | --- |
@@ -30,3 +30,5 @@ G0 đã nhận đủ ba câu trả lời. Nhóm chưa xác định ngày nộp v
 26/11/2026 · Tiếp tục ASTRA-1 theo lệnh của nhóm. F-03 đạt 8/8 ca Thanh tra, check 2.252 đạt và 1 bỏ qua, E2E 6/6. F-04 chờ G1. Đang đối chiếu cơ sở dữ liệu, route, quy ước và truy vết bằng bản sao thử.
 
 26/11/2026 · G1 đã có báo cáo, bảng 130 BR/FR, hồ sơ các giả thuyết, số đo và 30 ảnh giả lập. F-04 chưa sửa. Nhóm chọn phạm vi và trả lời Q1–Q5 trước ASTRA-2. [Cổng quyết định](KIEM_DINH_ASTRA.md#quyết-định-g1).
+
+27/11/2026 · F-04 đủ điều kiện nghiệm thu kỹ thuật. HTTP 20/20, check 2.252 đạt và 1 bỏ qua, Playwright 6/6. Audit vẫn ghi nhận ba cảnh báo mức cao thuộc F-02. [Kết quả](astra/F04_KET_QUA.json) · [Phiếu kiểm tay](KIEM_DINH_ASTRA.md#phiếu-nghiệm-thu-thủ-công-sau-khi-sửa).
