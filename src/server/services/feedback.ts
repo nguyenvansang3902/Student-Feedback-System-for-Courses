@@ -634,16 +634,20 @@ export function feedbackQueueWhere(
         ...recipient,
         section: { teaching: { some: { teacherId: actor.userId } } },
       });
-    if (grant.role === "TRUONG_BO_MON")
+    if (grant.role === "TRUONG_BO_MON" || grant.role === "TRUONG_KHOA") {
+      const scope =
+        grant.role === "TRUONG_BO_MON"
+          ? { id: grant.departmentId! }
+          : { facultyId: grant.facultyId! };
       OR.push({
         ...recipient,
-        section: { course: { departmentId: grant.departmentId! } },
+        section: {
+          course: {
+            department: { ...scope, isActive: true, faculty: { isActive: true } },
+          },
+        },
       });
-    if (grant.role === "TRUONG_KHOA")
-      OR.push({
-        ...recipient,
-        section: { course: { department: { facultyId: grant.facultyId! } } },
-      });
+    }
     if (
       ["CAN_BO_DBCL", "PHONG_DAO_TAO", "PHONG_KHAO_THI", "LANH_DAO"].includes(
         grant.role,

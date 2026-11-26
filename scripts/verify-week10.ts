@@ -613,6 +613,55 @@ try {
   pass(
     "BR-24/34: hàng đợi năm vai trò không chứa định danh; không đổi view để vượt quyền",
   );
+  // Phản hồi đã chuyển cho Trưởng khoa khi bộ môn còn hoạt động.
+  await db.feedbackRecipient.create({
+    data: {
+      feedbackId: feedback.id,
+      userId: facultyHead.id,
+      accessRole: "TRUONG_KHOA",
+      isPrimary: false,
+    },
+  });
+  const queueUrl = "/api/feedback?view=queue&page=1&pageSize=1";
+  async function checkDeanQueue(visible: boolean) {
+    const page = ok(await request(queueUrl, facultyHead));
+    assert.equal(page.total, visible ? 1 : 0);
+    assert.deepEqual(
+      (page.items as Item[]).map((row) => row.id),
+      visible ? [feedback.id] : [],
+    );
+    assert.equal(
+      (await request(`/api/feedback/${feedback.id}`, facultyHead)).status,
+      visible ? 200 : 404,
+    );
+  }
+  await checkDeanQueue(true);
+  const teacherQueueUrl = "/api/feedback?view=queue&page=1&pageSize=50";
+  const teacherQueue = ok(await request(teacherQueueUrl, teacher));
+  assert((teacherQueue.items as Item[]).some((row) => row.id === feedback.id));
+  try {
+    await db.department.update({
+      where: { id: departments[0] },
+      data: { isActive: false },
+    });
+    await checkDeanQueue(false);
+    const currentQueue = ok(await request(teacherQueueUrl, teacher));
+    assert.equal(currentQueue.total, teacherQueue.total);
+    assert((currentQueue.items as Item[]).some((row) => row.id === feedback.id));
+    ok(await request(`/api/feedback/${feedback.id}`, teacher));
+  } finally {
+    await db.department.update({
+      where: { id: departments[0] },
+      data: { isActive: true },
+    });
+  }
+  await checkDeanQueue(true);
+  await db.feedbackRecipient.delete({
+    where: {
+      feedbackId_userId: { feedbackId: feedback.id, userId: facultyHead.id },
+    },
+  });
+  pass("Trưởng khoa: danh sách, tổng số và chi tiết theo trạng thái bộ môn");
   const action = {
     action: "accept",
     revision: feedback.revision,
