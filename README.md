@@ -4,6 +4,10 @@
 
 | Tuần | Công việc |
 | --- | --- |
+| 1–2 | Xác định các vai trò, quy trình khảo sát và mô hình dữ liệu. |
+| 3–5 | Làm đăng nhập, xác thực hai bước, phân quyền và nhập danh mục đào tạo. |
+| 6–9 | Tạo mẫu phiếu, duyệt đợt khảo sát, nhận phiếu ẩn danh và công bố kết quả. |
+| 10–13 | Xử lý phản hồi, gửi thông báo, xuất báo cáo và kiểm tra quyền truy cập, hiệu năng nộp phiếu. |
 | [14](docs/bao-cao-tien-do/tuan-14.md) | Đóng gói website bằng Docker Compose, thử đăng nhập quản trị qua HTTPS và khôi phục cơ sở dữ liệu cùng tệp đính kèm. |
 | [15](docs/bao-cao-tien-do/tuan-15.md) | Kiểm tra quy trình khảo sát từ lúc mở đợt đến khi xuất kết quả. Hoàn thiện giao diện theo vai trò và sửa quyền xem phản hồi khi bộ môn ngừng hoạt động. |
 
