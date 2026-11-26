@@ -1,6 +1,6 @@
 # Trạng thái kiểm định cuối
 
-**ASTRA-1 đang tạm dừng tại F-03 theo mục 1.10. Chưa tới G1.** [Báo cáo và điểm tiếp tục](KIEM_DINH_ASTRA.md). F-01 đã xử lý ở baseline, F-02 còn mở.
+**ASTRA-1 đã lập báo cáo G1 ngày 26/11/2026, chờ nhóm duyệt.** F-03 đã sửa tại `64fcb4b`. Đề nghị ưu tiên F-04. F-02 và các mục còn mở được phân loại trong báo cáo. [Báo cáo](KIEM_DINH_ASTRA.md).
 
 | Bước ngày 24/11/2026 (UTC+7) | Kết quả |
 | --- | --- |
@@ -26,3 +26,7 @@ G0 đã nhận đủ ba câu trả lời. Nhóm chưa xác định ngày nộp v
 24/11/2026 23:58 +07:00 · Người dùng đã bắt đầu ASTRA-1. Mã kiểm định ac53de8, chế độ Đầy đủ. Đang kiểm tra ẩn danh, phân quyền và chuẩn bị dữ liệu giả riêng.
 
 25/11/2026 00:03 +07:00 · Đã báo F-03 P0 và dừng hai container thử. Chờ lựa chọn **DUYỆT SỬA KHẨN F-03** hoặc **TIẾP TỤC ASTRA-1, ĐỂ F-03 ĐẾN G1**.
+
+26/11/2026 · Tiếp tục ASTRA-1 theo lệnh của nhóm. F-03 đạt 8/8 ca Thanh tra, check 2.252 đạt và 1 bỏ qua, E2E 6/6. F-04 chờ G1. Đang đối chiếu cơ sở dữ liệu, route, quy ước và truy vết bằng bản sao thử.
+
+26/11/2026 · G1 đã có báo cáo, bảng 130 BR/FR, hồ sơ các giả thuyết, số đo và 30 ảnh giả lập. F-04 chưa sửa. Nhóm chọn phạm vi và trả lời Q1–Q5 trước ASTRA-2. [Cổng quyết định](KIEM_DINH_ASTRA.md#quyết-định-g1).

@@ -1,10 +1,93 @@
-# Báo cáo ASTRA-1 · Tạm dừng tại F-03
+# Kiểm định cuối dự án · ASTRA-1
 
-Mốc kiểm định `ac53de8` trên nhánh `chot/ban-cuoi`. **Chưa tới cổng G1.** Mục 1.10 của prompt kiểm định yêu cầu dừng và báo ngay khi có bằng chứng về khả năng đọc dữ liệu của người khác.
+**Ngày 26/11/2026 · Cổng G1 chờ nhóm duyệt.** Kiểm định trên nhánh `chot/ban-cuoi`, bắt đầu tại `ac53de8`, kiểm lại sau bản vá `64fcb4b`. Quyết định cần ưu tiên là F-04. Khi bộ môn đã ngừng hoạt động, danh sách phản hồi của Trưởng khoa vẫn có thể hiển thị thông tin mà trang chi tiết đã chặn. Chưa có bằng chứng về một lượt xem dữ liệu thật.
 
-## F-03 · Nhật ký quản trị có thể tiết lộ người gửi khiếu nại ẩn danh
+| Lĩnh vực | Kết luận tại G1 | Phát hiện liên quan |
+| --- | --- | --- |
+| Cơ sở dữ liệu | Đạt trên bản thử. Cả 11 migration khớp schema và bảy bảng chính khớp số dòng sau khôi phục. Việc bỏ ngày nộp và giới hạn quyền ghi nhật ký cần quyết định riêng. | 2 · F-08, F-14 |
+| Backend | Cần sửa phạm vi đọc của Trưởng khoa. Hàng đợi phản hồi là tuyến tốn nhiều truy vấn nhất trong năm tuyến đã đo. | 2 · F-04, F-12 |
+| Frontend | Cần sửa câu chữ về ẩn danh. Dashboard mười vai trò qua axe, kiểm focus và tràn ngang tại ba chiều rộng. | 1 · F-10 |
+| Bảo mật | Nghiêm trọng do F-04 còn mở. F-03 đã vá. Còn một chuỗi cảnh báo thư viện và ba chính sách tăng cường được đề nghị. | 6 · F-02–07 |
+| Ẩn danh | Cần quyết định về ngày nộp và cách mô tả quyền xem. Thử trên 200 phiếu giả cho 0 nhóm ghép duy nhất theo đợt, lớp và ngày. | 3 · F-03, F-08, F-10 |
+| Nhất quán | Mức lệch vừa. Chênh lệch đáng sửa nhất nằm ở điều kiện đọc danh sách và chi tiết. | 2 · F-04, F-16 |
+| Kiểm thử | Cần bổ sung kiểm chứng giá trị đã lưu và liên kết route với ca thử. Bộ kiểm lịch gửi thư còn cố định cổng Mailpit. | 3 · F-09, F-11, F-13 |
+| Tài liệu và đặc tả | Cần phân biệt tiêu chí tham chiếu với chức năng đã triển khai. Hoàn tác lô nhập dữ liệu vẫn thuộc phần còn thiếu. | 3 · F-10, F-15, F-17 |
 
-**P0 · Riêng tư và phân quyền.** Quản trị viên đã xác thực hai bước có thể thấy tài khoản nào gửi một khiếu nại nghiêm trọng dù sinh viên chọn ẩn danh. Bảng nhật ký hiển thị thông tin này ngay trong ứng dụng. Phát hiện liên quan đến khiếu nại. Việc bảo vệ người nộp phiếu khảo sát môn học cần được kiểm tra riêng.
+Một phát hiện có thể ảnh hưởng nhiều lĩnh vực. [Số liệu chạy và ảnh](astra/PHEP_DO_ASTRA_1.md) · [44 route, 58 trang, 130 BR/FR và 17 quy ước](astra/DOI_CHIEU_ASTRA_1.md) · [Phụ lục A–C](astra/PHU_LUC_ASTRA_1.md) · [Đường cơ sở](astra/BASELINE.md).
+
+## Những phần nhóm có thể trình bày khi bảo vệ
+
+1. **Một nhiệm vụ chỉ sinh một phiếu.** Hai mươi lần nộp đồng thời cùng nhiệm vụ có đúng một lần thắng. Lỗi khi ghi đáp án làm giao dịch quay lại trạng thái trước đó, lần thử sau thành công. Bộ khóa MySQL qua 8/8 nhóm.
+2. **Danh sách sinh viên chốt đúng lúc mở đợt.** Hai mươi lượt xử lý đồng thời chỉ mở một đợt, kể cả khi dữ liệu đào tạo đã đổi sau xác nhận. Kiểm tra khi bỏ lỡ cả cửa sổ mở và đóng vẫn thu được đúng thứ tự. Bộ Tuần 7 qua 19/19 nhóm khi trỏ đúng Mailpit của bản thử.
+3. **Quyền có hiệu lực theo phiên hiện hành.** Dịch vụ kiểm người dùng, phiên, thời hạn và vai trò từ DB. Bộ Tuần 7 ghi nhận việc thu hồi quyền có hiệu lực dù token cũ còn hạn. Xem `src/server/services/access.ts:24` và nhóm W7-HTTP-18.
+4. **Có số đo cho cam kết ẩn danh của phiếu.** Schema tách nhiệm vụ có danh tính khỏi phiếu và đáp án. ID phiếu do `randomUUID()` tạo. DB thử không có trigger hoặc view. Giới hạn liên quan đến ngày nộp được ghi tại F-08. Xem `prisma/schema.prisma:535` và `src/server/services/student-surveys.ts:447`.
+5. **Bản sao lưu dùng được trong phép thử.** Đã phục hồi dump MySQL sang một DB khác. Các bảng tài khoản, lớp, nhiệm vụ, phiếu, đáp án, phản hồi và nhật ký có cùng số dòng với nguồn. Phép đối chiếu này chỉ kiểm số lượng.
+6. **Có luồng kiểm thử từ lập đợt đến xem báo cáo.** Playwright chạy đủ 6/6 ca, gồm UC-GOLD, khảo sát sinh viên, xử lý hồ sơ, xuất báo cáo và góc nhìn của mười vai trò. Kiểm tra giao diện bổ sung tạo 30 ảnh từ dữ liệu giả.
+7. **Bản sửa nhật ký có hồi quy trước và sau.** Trước F-03, ca bảo vệ người gửi thất bại. Sau vá, bộ lọc, tổng và phân trang đều loại bản ghi nhạy cảm. Cả 8 nhóm kiểm tra Thanh tra đạt. Bằng chứng chi tiết ở cuối báo cáo.
+
+## Quyết định đề xuất cho từng phát hiện
+
+P0 ưu tiên cho đợt sửa thứ nhất. Các tiêu chí CH mới chỉ trở thành yêu cầu thay đổi khi nhóm duyệt. Công sức S là thay đổi hẹp trong một luồng, M liên quan nhiều lớp, L cần phối hợp nghiệp vụ hoặc dữ liệu. “Sửa” dưới đây là đề xuất ở G1, trừ hai dòng đã có commit.
+
+| Mã · mức · lĩnh vực | Phát hiện và ảnh hưởng | Bằng chứng | Cách xử lý · bậc/công sức · rủi ro |
+| --- | --- | --- | --- |
+| F-01 · P0 · build | Build ban đầu thất bại. Bản đã vá dựng được bằng lockfile mới. | `e850c97`, [baseline](astra/BASELINE.md) | **Đã sửa** A/S. Giữ kiểm tra build sạch. |
+| F-02 · P1 · thư viện | npm đánh dấu cao ba gói cùng chuỗi Prisma. Lockfile dùng Effect 3.20.0. Nhà phát hành xếp advisory mức vừa và công bố bản sửa 3.22.1. Chưa chứng minh dữ liệu do người dùng nhập đi tới hàm ảnh hưởng trong ứng dụng. | `npm audit --omit=dev`, `package-lock.json`, [thông báo của Effect](https://github.com/Effect-TS/effect/security/advisories/GHSA-7589-6fvf-x4pw) | **SỬA** B/M nếu có bản vá tương thích. Kiểm migrate, build, seed và E2E. npm đề xuất thay major Prisma, cần duyệt C riêng nếu phải đi hướng này. |
+| F-03 · P0 · nhật ký | Nhật ký từng cho phép ghép người gửi với khiếu nại ẩn danh. Đã chặn trước phép đếm và phân trang. | `64fcb4b`, phần chi tiết bên dưới | **Đã sửa** A/S. Nhật ký vận hành của ADMIN ít chi tiết hơn với các đối tượng được bảo vệ. |
+| F-04 · P0 · phạm vi | Danh sách và số đếm phản hồi cho Trưởng khoa bỏ qua trạng thái hoạt động của bộ môn. | `feedback.ts:645`, `account-work-summary.ts:101`, phần chi tiết bên dưới | **SỬA trước** A/S. Áp đúng nhánh quyền, kiểm cả lớp còn và hết quyền. |
+| F-05 · P0 theo CH-04 · 2FA | ADMIN luôn phải bật 2FA. THANH_TRA phụ thuộc cấu hình, nên chưa đạt chính sách mới yêu cầu bắt buộc. | `src/server/auth/mfa-policy.ts:7`, `src/server/services/access.ts:24` | **SỬA sau duyệt chính sách** C/M. Cần lối thiết lập 2FA cho tài khoản Thanh tra cũ, tránh tự khóa ngoài. |
+| F-06 · P0 theo CH-02 · phê duyệt | Có kiểm trạng thái và bản xác nhận PĐT. Chưa thấy đối chiếu người lập với người duyệt trong nhánh phê duyệt đợt cho tài khoản kiêm nhiệm. | `src/server/services/campaigns.ts:825–884` | **SỬA sau duyệt BR-69** C/M. Kiểm riêng lập, trình, xác nhận, duyệt và các luồng giải trình để tránh chặn người độc lập hợp lệ. |
+| F-07 · P0 theo CH-03 · cấp quyền | Đã chặn tự sửa vai trò và bảo vệ ADMIN cuối. Khi gán quyền, hợp đồng dữ liệu chưa có lý do bắt buộc như CH-03. | `src/server/services/users.ts:48,87,139`, `src/app/api/admin/[[...path]]/route.ts:99` | **SỬA sau duyệt BR-71** C/M. Đối chiếu cả tạo tài khoản mới, bước xác thực lại, thông báo và kiểm toán. Thay đổi biểu mẫu có thể ảnh hưởng script cũ. |
+| F-08 · P0 theo CH-05 · suy luận danh tính | Phiếu lưu ngày nộp. Ngày là một khóa ghép gián tiếp dù seed medium không tạo nhóm duy nhất. Hai schema đầu vào đang chấp nhận ngưỡng 1. | `prisma/schema.prisma:553`, `student-surveys.ts:447,456`, `campaign-input.ts:26`, `survey-settings.ts:11` | **SỬA theo Q1/Q3** C/M. Tách nâng sàn 3 khỏi bỏ cột. Đánh giá tác động lên đợt cũ và chỉ tiến hành bỏ cột khi có phê duyệt riêng, backup và thử khôi phục. |
+| F-09 · P1 · test | Test kiểm tra đầu vào vẫn xanh khi bản thử làm mất lựa chọn cuối của câu trả lời, nên kiểm số lượng hàng chưa đủ. | `src/server/services/student-survey-input.ts:127`, `tests/student-survey-input.test.ts`, [thử đột biến](astra/PHEP_DO_ASTRA_1.md) | **SỬA** A/S. So sánh chính xác tập lựa chọn hợp lệ và giá trị thực đã lưu. Rủi ro thấp. |
+| F-10 · P1 · cách mô tả ẩn danh | Form ghi “Ẩn danh hoàn toàn với người xử lý”. Phần P2 của BR-24 còn mô tả quyền tiết lộ của ĐBCL, trong khi BR-63 giới hạn việc xem danh tính tự nguyện của khiếu nại cho Thanh tra. | `src/components/feedback/feedback-create.tsx:350`, `docs/DAC_TA_NGHIEP_VU.md:166,216` | **SỬA** A/S cho câu chữ (CH-14). Bãi bỏ quy tắc P2 cần duyệt C riêng (CH-09). Dùng cách gọi riêng cho phiếu khảo sát, phản hồi và khiếu nại. |
+| F-11 · P1 · kiểm quyền và truy vết | Có test theo vai trò và tài nguyên. Lệnh check chưa có cổng phát hiện route mới thiếu ca kiểm quyền. 16 FR P0 chưa được nhận diện bằng nhãn đầy đủ trong tên hoặc nội dung test. | `package.json` mục `check`, [phụ lục đối chiếu](astra/DOI_CHIEU_ASTRA_1.md) | **SỬA** B/M. Khai báo nhánh công khai, route bảo vệ và ca tương ứng, kiểm trong CI. Tránh đánh dấu “đạt” chỉ vì có chuỗi tên helper. |
+| F-12 · P1 · hiệu năng | GET hàng đợi phản hồi mất 187,6 ms ở p95, với 58 SELECT trong một request đã làm nóng. Phần xử lý hạn chạy khi đọc. | `src/app/api/feedback/route.ts:21`, [số đo năm tuyến](astra/PHEP_DO_ASTRA_1.md) | **GHI HẠN CHẾ** B/M nếu tối ưu. Đo lại theo khối lượng thực, tách chi phí xử lý hạn và tải danh sách trước khi thêm index. Cần giữ mở ứng dụng sau mất điện vẫn cập nhật được hạn. |
+| F-13 · P1 · cô lập phép thử | Script Tuần 7 đọc Mailpit ở cổng 8025 ghi cố định. Chạy song song hai stack có thể kiểm nhầm hộp thư và báo đỏ. | `scripts/verify-week7.ts:1111`. Bản gốc dừng sau 11 nhóm, đổi riêng URL trong bản thử thì 19/19 đạt. | **SỬA** A/S. Lấy cổng của đúng Compose đang kiểm, xác nhận đích trước khi gọi. Duy trì cổng mặc định cho CI hiện hành. |
+| F-14 · P1 theo CH-10 · nhật ký | Ứng dụng ghi thêm sự kiện. Grant của tài khoản DB thử cho phép nhiều thao tác hơn chỉ thêm, nên chưa có bằng chứng bất biến trước người có quyền DB. | `scripts/prepare-database.mjs`, `prisma/schema.prisma:809`, F-03 | **GHI HẠN CHẾ**. Nếu cần tách DB role ghi log khỏi role migration, trình phương án C/M riêng. Phân quyền DB sai có thể chặn cả migration hoặc restore. |
+| F-15 · P1 · lô nhập | Import có kiểm dữ liệu và dấu vết chống áp dụng lặp. Chưa có vòng đời lưu và hoàn tác lô như FR-145. | `src/server/services/imports.ts:181,200`, schema, `docs/PROGRESS.md:15` | **GHI HẠN CHẾ**. Triển khai hoàn tác sau này thuộc C/L, có nguy cơ thay đổi danh sách đã chốt. |
+| F-16 · P0 theo CH-01 · tác nhân tự động | Sự kiện tự động dùng `actorId: null`. Nhật ký chưa có trường chỉ rõ tác nhân hệ thống theo tiêu chí mới. | `src/server/services/campaign-lifecycle.ts:122,135`, `prisma/schema.prisma:809` | **SỬA sau duyệt** B/M bằng mở rộng tương thích. Không quy người truy cập đầu tiên thành người thực hiện tác vụ. Giữ rõ giới hạn phân loại dữ liệu cũ. |
+| F-17 · P1 · đặc tả | Endpoint kết quả dành cho sinh viên trả trực tiếp trạng thái nội bộ của hồ sơ, trong khi tiêu chí mới CH-08 yêu cầu ánh xạ. | `src/server/services/inspection-workflow.ts:1184,1197` | **GHI HẠN CHẾ** theo lựa chọn Q1. Đổi DTO hoặc ngữ nghĩa trạng thái cần duyệt C/M và đối chiếu với luồng đang dùng. |
+
+## Mức độ nhất quán
+
+**Vừa.** Trong 333 tệp TypeScript/TSX có 172 dòng gọi `requireCan` và 35 dòng kiểm `roles.includes`. Hai cách này phục vụ cả trình bày và nghiệp vụ. F-04 là một trường hợp cụ thể nơi điều kiện có hậu quả. Có 77 dòng tạo AuditLog và 11 dòng gọi mẫu helper được đo. jscpd ghi 3,54% dòng trùng trong tập đo. Ba vòng import đều nối các mô-đun seed qua hàm `demoId` thực thi. Chạy lại cả ba cỡ seed đều thành công. Giữ cấu trúc hiện tại, ưu tiên thống nhất điều kiện có sai khác đã thấy.
+
+[Bảng 17 mối quan tâm, số đếm, ví dụ và mốc Git](astra/DOI_CHIEU_ASTRA_1.md). T1–T4 có lần lượt 43, 19, 30 và 11 commit ở bản kiểm. Nhóm chưa xác định được mốc chuyển model nên không quy lỗi cho một model hoặc người viết. Việc sửa F-04 thuộc bậc A. Chuẩn hóa nhiều mô-đun hoặc thêm cổng CI thuộc bậc B.
+
+## Quyết định G1
+
+| Câu hỏi | Đề xuất để nhóm duyệt |
+| --- | --- |
+| Q1. Mục nào làm trong đợt sửa? | F-04 trước. Áp dụng các CH P0 (01–07) theo chỗ còn thiếu và CH-11 đến CH-14. Thêm test F-09 và sửa cổng Mailpit F-13. Tạm ghi hạn chế CH-08–10, CH-15–16 ngoài phần F-03 đã vá. Thay đổi quy tắc và hợp đồng theo các dòng bậc C cần được nêu rõ trong quyết định. |
+| Q2. Giải trình quá hạn có gửi Trưởng khoa theo BR-70? | Có nếu nhóm dành được ít nhất một phiên. Hiện thông báo gửi giảng viên và Trưởng bộ môn. Xem `src/server/services/improvements.ts:515–552`. |
+| Q3. Có bỏ cột ngày nộp `SurveyResponse.submittedDate`? | Đề nghị chỉ xét **trên DB demo** khi đã rõ toàn bộ nơi dùng, có bản sao và đã khôi phục thử. Cần trả lời riêng bằng văn bản về môi trường và việc bỏ cột. Trong khi chờ, giữ cột và ghi giới hạn suy luận. |
+| Q4. Vai trò nào bắt buộc 2FA? | Bắt buộc ADMIN và THANH_TRA. Với tám vai trò còn lại, khuyến nghị bật, giữ khả năng cấu hình. Chuẩn bị luồng đăng ký cho tài khoản Thanh tra cũ. |
+| Q5. Có mở ASTRA-3U để tinh chỉnh giao diện? | Nếu đồng ý, thí điểm ba trang và đưa ảnh trước/sau cho nhóm duyệt trước khi nhân rộng. Dùng bộ màu, font, logo và điều hướng đã có. Có thể bỏ qua toàn đợt này để ưu tiên bảo vệ. |
+
+**Ước lượng.** ASTRA-2 khoảng 2–3 phiên cho F-04, các chính sách P0 đã duyệt, kiểm hồi quy và nghiệm thu G2. ASTRA-3 khoảng 1–2 phiên cho test, truy vết, câu chữ và F-02 nếu có bản tương thích. Xem lại F-12 sau khi có dữ liệu tải đại diện. FR-145 giữ trong danh sách hạn chế. Hợp nhất tài liệu ở ASTRA-5. Nhóm chưa chốt ngày bảo vệ.
+
+**Cách trả lời.** Nhóm có thể ghi `DUYỆT: F-04` để chỉ sửa lỗi phạm vi, hoặc `DUYỆT THEO ĐỀ XUẤT` kèm Q1–Q5 và các thay đổi bậc C đồng ý. Chỉ quyết định rõ ràng cho từng thay đổi bậc C mới cho phép thực hiện phần tương ứng.
+
+### Phiếu nghiệm thu thủ công sau khi sửa
+
+Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay đổi trạng thái bộ môn trong dữ liệu đang sử dụng.
+
+| Vai trò và nơi mở | Thao tác | Kết quả cần thấy |
+| --- | --- | --- |
+| Trưởng khoa · `/phan-hoi` | Mở hàng đợi với một phản hồi thường có tên thuộc khoa, khi khoa và bộ môn đều hoạt động. Ghi số đếm và mở chi tiết. | Phản hồi xuất hiện đúng phạm vi và mở được. |
+| Trưởng khoa · `/phan-hoi` và `/tai-khoan` | Với cùng dữ liệu giả, cho bộ môn ngừng hoạt động, tải lại danh sách và mục việc cần làm. | Phản hồi ra khỏi hàng đợi và số đếm tương ứng. Các lớp hợp lệ khác vẫn xem được. |
+| ADMIN · Quản trị hệ thống → Nhật ký kiểm toán | Kiểm một sự kiện quản lý tài khoản, sau đó lọc loại đối tượng hồ sơ nhạy cảm. | Sự kiện tài khoản vẫn có. Bộ lọc nhạy cảm trả danh sách rỗng và tổng 0. |
+| Sinh viên và Thanh tra · Phản hồi → Hồ sơ Thanh tra | Tạo một khiếu nại thử, chọn ẩn danh, mở hồ sơ bằng tài khoản Thanh tra có thẩm quyền. | Thanh tra nhận nội dung được phép và có thể trao đổi, danh tính người gửi được ẩn. |
+| Sinh viên · `/khao-sat` | Nộp một phiếu, mở lại nhiệm vụ, sau đó kiểm kết quả bằng vai trò có quyền. | Nhiệm vụ đã hoàn tất, có đúng một phiếu. Kết quả theo lớp chỉ xuất hiện khi đủ ngưỡng và đúng trạng thái công bố. |
+
+So với baseline sau F-01, build, 2.252 test đạt/1 bỏ qua và E2E 6/6 giữ cùng kết quả. Audit vẫn ghi ba gói mức cao thuộc F-02. Lượt đọc nhầm cổng Mailpit (F-13) và đột biến lọt qua bộ Vitest (F-09) là hai giới hạn kiểm thử đã xác định. Phần thử iPhone thật và thao tác nghiệm thu của nhóm đang chờ.
+
+## Hồ sơ hai phát hiện khẩn
+
+## F-03 · Đã sửa lỗi lộ người gửi khiếu nại ẩn danh qua nhật ký quản trị
+
+**P0 · Riêng tư và phân quyền.** Trước bản sửa, quản trị viên đã xác thực hai bước có thể thấy tài khoản nào gửi một khiếu nại nghiêm trọng dù sinh viên chọn ẩn danh. Bảng nhật ký hiển thị thông tin này ngay trong ứng dụng.
 
 | Bằng chứng tại mốc kiểm định | Kết quả |
 | --- | --- |
@@ -14,9 +97,9 @@ Mốc kiểm định `ac53de8` trên nhánh `chot/ban-cuoi`. **Chưa tới cổn
 | `src/server/services/audit.ts:251`, `:265`, `:282` và `src/app/api/admin/[[...path]]/route.ts:81` | Dữ liệu gửi đến trình duyệt gồm cả hai trường. Bước che thông tin chỉ xử lý phần tóm tắt. |
 | `src/components/admin/audit.tsx:126` và `:132` | Hai trường được hiển thị trên cùng một dòng nhật ký. |
 
-**Giới hạn bằng chứng.** Đã xác nhận bằng cách đối chiếu mã ghi sự kiện, phân quyền, dữ liệu trả về và giao diện. Chưa chạy lại luồng này trên trình duyệt với tài khoản thử. Chưa có bằng chứng ai đã xem dữ liệu thực.
+**Quyết định và kết quả.** Ngày 25/11/2026, nhóm duyệt `DUYỆT SỬA KHẨN F-03`. Ngay trong truy vấn MySQL do Prisma tạo, máy chủ loại các sự kiện gắn với từng phản hồi, hồ sơ Thanh tra và tệp đính kèm trước khi lọc, đếm hoặc phân trang. Bản ghi lịch sử có thể thiếu thông tin về lựa chọn ẩn danh, nên quy tắc áp dụng cho cả ba loại đối tượng, kể cả phản hồi có tên. Nhật ký tài khoản và cấu hình tiếp tục dùng được. Dữ liệu kiểm toán gốc được giữ nguyên.
 
-**Đề xuất SỬA · bậc A · công sức M.** Áp dụng quy tắc che sự kiện nhạy cảm ở máy chủ trước khi lọc, đếm và phân trang. Bảo vệ cả bản ghi cũ và các sự kiện tiếp theo của cùng khiếu nại. Khi sửa, cần tránh hai rủi ro là để lộ qua bộ lọc hoặc làm mất thông tin kiểm toán quản trị hợp lệ.
+**Kiểm chứng bản sửa.** [Ca hồi quy với MySQL](../scripts/verify-week11-inspection.ts) tạo khiếu nại giả qua nghiệp vụ thật. Trước sửa, phép đếm trả 1 và kiểm thử thất bại vì mong đợi 0. Sau sửa, danh sách rỗng và tổng bằng 0. Bộ dữ liệu lịch sử riêng còn đúng một sự kiện tài khoản hợp lệ ở trang đầu, trang hai rỗng và cả ba bộ lọc đối tượng nhạy cảm đều trả 0. Cả 8 ca Thanh tra đạt, gồm tiếp nhận, xử lý tệp, trao đổi kết quả và giới hạn quyền. Đây là kiểm tra tại service trên DB giả. Chưa có bằng chứng dữ liệu thật đã bị đọc.
 
 ### Phiếu kiểm tra sau khi sửa
 
@@ -24,13 +107,14 @@ Mốc kiểm định `ac53de8` trên nhánh `chot/ban-cuoi`. **Chưa tới cổn
 2. Với quản trị viên thử nghiệm, kiểm tra kết quả nhật ký, bộ lọc và số đếm. Cả sự kiện mới lẫn sự kiện trước bản sửa đều phải bảo vệ liên hệ giữa người gửi và khiếu nại.
 3. Kiểm tra một sự kiện quản trị thông thường. Nhật ký vẫn cung cấp thông tin cần thiết cho công việc quản trị.
 
-## Phần đã làm và điểm tiếp tục
+## F-04 · Danh sách phản hồi vẫn hiển thị dữ liệu sau khi bộ môn ngừng hoạt động
 
-- Đã cài sạch theo lockfile trên bản sao riêng. `npm run db:prepare`, `npm run db:deploy` và `npm run db:seed` thành công. Có 11 migration đã áp dụng. Seed medium tạo 1.500 sinh viên giả và 120 lớp học phần. Hai container thử đã dừng.
-- Đã đọc schema nhiệm vụ, phiếu và đường ghi ngày nộp. Chưa chạy phép đếm nhóm có thể suy ra một người nộp duy nhất trên dữ liệu giả.
-- Ở ASTRA-0 sau F-01, 2.252 test đạt, 1 bỏ qua và E2E đạt 6/6. Cảnh báo phụ thuộc F-02 còn mở. Trong ASTRA-1 chưa chạy lại `npm run check`, `test:e2e` hoặc `npm audit --omit=dev` trước điểm dừng. Chưa có kết quả hồi quy mới.
-- Khi tiếp tục ASTRA-1, bắt đầu từ phép đo ẩn danh trên dữ liệu giả, sau đó hoàn tất các mục 5–9, bảng nhất quán, truy vết BR/FR, phụ lục A–C và các câu hỏi G1. Chưa kết luận toàn dự án đạt kiểm định.
+**P0 · Đọc dữ liệu ngoài phạm vi · Đang mở.** Phát hiện khi tiếp tục ASTRA-1 sau bản sửa F-03. Khi khoa còn hoạt động, bộ môn của lớp đã ngừng hoạt động và Trưởng khoa vẫn nằm trong danh sách người nhận, trang chi tiết từ chối quyền đọc theo vai trò này. Danh sách vẫn có thể trả tiêu đề phản hồi, thông tin lớp và tên người gửi đối với phản hồi thường có tên. Tình huống này cũng ảnh hưởng số đếm dùng chung điều kiện lọc. Chưa có bằng chứng về một lần xem dữ liệu thật.
 
-**Quyết định cần nhóm xác nhận.** Đề xuất duyệt sửa khẩn riêng F-03 rồi tiếp tục kiểm định. Nhóm cũng có thể yêu cầu tiếp tục ASTRA-1 và quyết định việc sửa F-03 tại G1.
+| Đối chiếu tại `64fcb4b` | Bằng chứng |
+| --- | --- |
+| Quyền của Trưởng khoa khi khoa còn hoạt động | `src/server/services/access.ts:66` kiểm tra khoa của vai trò. Bộ môn của từng lớp cần được kiểm tra tại nơi truy vấn phản hồi. |
+| Quyền đọc chi tiết | `src/server/policies/feedback.ts:69` yêu cầu khoa và bộ môn còn hoạt động. `src/server/services/feedback.ts:156` và `:216` dùng điều kiện này để quyết định quyền đọc. |
+| Phạm vi danh sách và dữ liệu đầu ra | `src/server/services/feedback.ts:645` chỉ đối chiếu khoa trong nhánh dành cho Trưởng khoa. `:720` và `:726` dùng phạm vi đó để lấy danh sách. `:485`, `:496` và `:737` xác định tiêu đề và tên hiển thị. `src/server/services/account-work-summary.ts:101` cũng dùng phạm vi danh sách. |
 
-[Trạng thái](ASTRA_TRANG_THAI.md) · [Môi trường](astra/MOI_TRUONG.md) · [Đường cơ sở](astra/BASELINE.md)
+**Đề xuất SỬA · bậc A · công sức S.** Đưa điều kiện đơn vị còn hoạt động của nhánh Trưởng khoa vào truy vấn chung của danh sách và số đếm. Đối chiếu các vai trò theo đơn vị với chính sách mở chi tiết. Kiểm thử cả trường hợp bộ môn ngừng hoạt động và trường hợp Trưởng khoa vẫn có quyền hợp lệ. Rủi ro khi sửa là áp điều kiện của một vai trò cho vai trò khác. Kết luận hiện dựa trên đối chiếu mã nguồn. Đã báo theo mục 1.10. Ngày 26/11 nhóm yêu cầu tiếp tục công việc chính. Việc sửa F-04 chờ quyết định tại G1.

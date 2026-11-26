@@ -578,3 +578,7 @@ ASTRA-0 ngày 24/11/2026 đối chiếu tag `truoc-chot` với bản cài sạch
 F-01 · Quyết định `DUYỆT SỬA BASELINE F-01` → commit `e850c97` → cài sạch Next.js 16.4.6, build mã 0, check và E2E qua. [Bằng chứng](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
 
 Phụ lục A của ASTRA dùng mục 3 trong [tài liệu gốc](goc/prompt_toi_thuong_chot_ban_cuoi.md) để đối chiếu CH-01–CH-16 và HN-01–HN-09 khi kiểm định.
+
+BR-62, BR-63, BR-68 và FR-12 → `listAuditLogs` → ca F-03 trong `scripts/verify-week11-inspection.ts` → kiểm tra trước và sau bản sửa `64fcb4b`. [Báo cáo](KIEM_DINH_ASTRA.md).
+
+26/11/2026 · [Kiểm kê độc lập ASTRA-1](astra/DOI_CHIEU_ASTRA_1.md) đối chiếu 130 mã BR/FR P0/P1, 44 route và 58 trang. [Phụ lục G1](astra/PHU_LUC_ASTRA_1.md) phân tích thêm 16 FR P0 thiếu nhãn test trực tiếp. Các phát hiện và giới hạn đã kiểm được ghi ở [báo cáo](KIEM_DINH_ASTRA.md).

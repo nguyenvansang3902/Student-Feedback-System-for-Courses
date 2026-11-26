@@ -401,3 +401,7 @@ Ngày 24/11/2026, trợ lý thực hiện ASTRA-0 của đợt kiểm định v�
 24/11/2026 · Theo quyết định `DUYỆT SỬA BASELINE F-01`, trợ lý cập nhật phụ thuộc Next.js và lockfile, đo lại trên MySQL giả riêng, ghi cả kết quả npm audit còn mở và kết quả 6 ca E2E. [Hồ sơ](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
 
 Trợ lý lưu tệp tiêu chí chốt bản cuối do người dùng cung cấp và đối chiếu SHA-256 với tệp đính kèm. [Hồ sơ nguồn](astra/BASELINE.md#hồ-sơ-nguồn-và-cách-chạy-lại).
+
+Trợ lý sửa F-03 sau khi nhóm duyệt, bổ sung ca hồi quy MySQL, đối chiếu danh sách và chi tiết phản hồi rồi ghi nhận F-04. [Báo cáo ASTRA-1](KIEM_DINH_ASTRA.md).
+
+26/11/2026 · Kiểm định ASTRA-1 trên dữ liệu giả. Trợ lý đối chiếu đặc tả, quyền và mã, đo 5 API, kiểm 30 giao diện theo vai trò/chiều rộng, thử restore và ghi nhận giới hạn bằng chứng. Nhóm quyết định phạm vi sửa ở [G1](KIEM_DINH_ASTRA.md).

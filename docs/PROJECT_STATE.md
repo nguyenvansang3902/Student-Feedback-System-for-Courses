@@ -31,3 +31,7 @@ ASTRA-0 dừng ở G0. Bản dựng sạch tại tag `truoc-chot` kết thúc v�
 Sau khi duyệt F-01, bản sửa `e850c97` dùng Next.js 16.4.6 đã qua build, check và 6/6 ca E2E. G0 đang chờ lệnh tiếp theo. F-02 còn mở. [So sánh trước và sau](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
 
 Hồ sơ G0 đã đủ bốn tài liệu tham chiếu. [Tệp tiêu chí chốt bản cuối](goc/prompt_toi_thuong_chot_ban_cuoi.md).
+
+Kiểm định cuối trên nhánh `chot/ban-cuoi`. F-03 đã sửa tại `64fcb4b`. Các quyết định sửa tiếp theo xem [trạng thái ASTRA](ASTRA_TRANG_THAI.md).
+
+26/11/2026 · **Chờ duyệt G1.** Đã có [báo cáo kiểm định](KIEM_DINH_ASTRA.md). F-03 đã vá và kiểm lại. F-04 về phạm vi đọc phản hồi là việc cần xử lý trước. ASTRA-2 chờ quyết định của nhóm.
