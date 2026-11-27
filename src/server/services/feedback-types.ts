@@ -174,6 +174,7 @@ export interface FeedbackListItem {
   acceptDueAt?: string;
   replyDueAt?: string;
   escalationLevel?: number;
+  escalationExhausted?: boolean;
   id: string;
   category: FeedbackCategory;
   severity: FeedbackSeverity;

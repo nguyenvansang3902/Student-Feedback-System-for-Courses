@@ -284,6 +284,10 @@ try {
     "BR-23 sáu job đồng thời chỉ leo thang một cấp, quá hạn là cờ và thu hồi người nhận cũ",
   );
   let escalationAt = now;
+  await db.roleAssignment.createMany({ data: [head, teacher].map((account) => ({
+    userId: account.userId, role: "TRUONG_KHOA", scopeType: "FACULTY",
+    scopeKey: `FACULTY:${facultyId}`, facultyId,
+  })) });
   for (const expected of [dean.userId, quality.userId]) {
     escalationAt = afterEscalationDeadline(escalationAt);
     await ensureDueFeedback(consoleActor, {
@@ -294,7 +298,15 @@ try {
       where: { id: first.id },
     });
     assert.equal(escalated.assigneeId, expected);
+    assert.equal(await db.feedbackRecipient.count({ where: {
+      feedbackId: first.id, isPrimary: true, isActive: true, userId: { in: [head.userId, teacher.userId] },
+    } }), 0);
   }
+  assert.equal(escalated.escalationExhausted, true);
+  const finalRevision = escalated.revision;
+  await ensureDueFeedback(consoleActor, { now: afterEscalationDeadline(escalationAt), limit: 100 });
+  assert.equal((await db.feedback.findUniqueOrThrow({ where: { id: first.id } })).revision, finalRevision);
+  await db.roleAssignment.deleteMany({ where: { userId: { in: [head.userId, teacher.userId] }, role: "TRUONG_KHOA" } });
   pass("BR-23 chuỗi GV→TBM→TK→ĐBCL đúng theo thời hạn giữa các cấp");
   const office = await create(other, "TO_CHUC_LOP_HOC");
   assert(await getFeedback(training, office.id));

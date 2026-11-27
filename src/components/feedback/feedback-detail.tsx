@@ -241,6 +241,12 @@ export function FeedbackContent({
                   <dd>{item.escalationLevel}</dd>
                 </div>
               )}
+              {item.escalationExhausted && (
+                <div>
+                  <dt className="text-xs text-slate-500">Chuyển cấp</dt>
+                  <dd>Đã leo thang tối đa</dd>
+                </div>
+              )}
               <div>
                 <dt className="text-xs text-slate-500">Thời điểm gửi</dt>
                 <dd>{vietnamTime(item.createdAt)}</dd>

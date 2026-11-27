@@ -2,7 +2,9 @@ import type { Prisma } from "../../generated/prisma/client";
 import type { Role } from "../../generated/prisma/enums";
 import { getDb } from "../../lib/db";
 import { actorGrants, isValidGrant } from "../policies/can";
+import { hasSelfReviewConflict } from "../policies/self-review";
 import {
+  initialFeedbackRoles,
   isInspectionOfficer,
   roleMatchesActiveFeedbackSection,
 } from "../policies/feedback";
@@ -81,6 +83,10 @@ export async function ensureDueFeedback(
         include: {
           section: { include: sectionInclude },
           recipients: true,
+          history: {
+            where: { event: { in: ["TIEP_NHAN", "CHUYEN_TIEP", "LEO_THANG"] } },
+            select: { fromAssigneeId: true, toAssigneeId: true },
+          },
           inspectionCase: true,
           escalations: { orderBy: { level: "desc" }, take: 1 },
         },
@@ -139,6 +145,7 @@ export async function ensureDueFeedback(
           where: { id: row.id, revision: row.revision },
           data: { isOverdue: true },
         });
+        if (row.escalationExhausted) continue;
         const previous = row.escalations[0];
         if (
           previous &&
@@ -153,8 +160,6 @@ export async function ensureDueFeedback(
           -1,
           ...currentRoles.map((r) => chain.indexOf(r as Role)),
         );
-        const next = chain[current + 1];
-        if (!next) continue;
         const context = {
           departmentId: row.section.course.departmentId,
           facultyId: row.section.course.department.facultyId,
@@ -162,20 +167,56 @@ export async function ensureDueFeedback(
           departmentActive: row.section.course.department.isActive,
           facultyActive: row.section.course.department.faculty.isActive,
         };
-        const targets = users
-          .filter((u) => u.id !== row.authorId)
-          .filter((u) => {
-            const a = identity(u);
+        const initialRoles = initialFeedbackRoles(
+          row.category,
+          row.severity,
+        ).primary;
+        const involvedIds = [
+          row.authorId,
+          row.assigneeId,
+          ...row.recipients
+            .filter(
+              (r) =>
+                r.isPrimary ||
+                (r.accessRole && initialRoles.includes(r.accessRole)),
+            )
+            .map((r) => r.userId),
+          ...row.history.flatMap((h) => [h.fromAssigneeId, h.toAssigneeId]),
+          ...(initialRoles.includes("GIANG_VIEN") ? context.teacherIds : []),
+        ];
+        let nextIndex = current + 1;
+        let targets: typeof users = [];
+        for (; nextIndex < chain.length; nextIndex++) {
+          const candidates = users.filter((user) => {
+            const a = identity(user);
             return (
               !a.roles.includes("ADMIN") &&
               actorGrants(a).some(
                 (g) =>
-                  g.role === next &&
-                  roleMatchesActiveFeedbackSection(g, u.id, context),
+                  g.role === chain[nextIndex] &&
+                  roleMatchesActiveFeedbackSection(g, user.id, context),
               )
             );
           });
+          targets = candidates.filter(
+            (user) => !hasSelfReviewConflict(user.id, involvedIds),
+          );
+          // Nếu cấp này chưa có cán bộ, giữ hồ sơ để job thử lại sau khi có phân công.
+          if (targets.length || !candidates.length) break;
+        }
+        if (nextIndex >= chain.length) {
+          await tx.feedback.updateMany({
+            where: {
+              id: row.id,
+              revision: row.revision,
+              escalationExhausted: false,
+            },
+            data: { escalationExhausted: true, revision: { increment: 1 } },
+          });
+          continue;
+        }
         if (!targets.length) continue;
+        const next = chain[nextIndex];
         const level = row.escalationLevel + 1;
         const marker = await tx.slaEscalation.createMany({
           data: [{ feedbackId: row.id, level, processedAt: now }],
@@ -205,6 +246,7 @@ export async function ensureDueFeedback(
           data: {
             assigneeId: targets[0].id,
             escalationLevel: level,
+            escalationExhausted: nextIndex === chain.length - 1,
             revision: { increment: 1 },
           },
         });

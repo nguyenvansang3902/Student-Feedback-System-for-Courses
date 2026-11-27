@@ -41,6 +41,7 @@ function row(
     authorId: randomUUID(),
     assigneeId: randomUUID(),
     category: "GIANG_DAY",
+    severity: "KIEN_NGHI",
     status: "DANG_XU_LY",
     revision: 3,
     escalationLevel: 0,
@@ -48,6 +49,10 @@ function row(
     replyDueAt: new Date("2026-10-29T03:00:00Z"),
     inspectionCase: null,
     escalations: [],
+    history: [] as {
+      fromAssigneeId: string | null;
+      toAssigneeId: string | null;
+    }[],
     recipients: [
       {
         isPrimary: true,
@@ -58,7 +63,7 @@ function row(
     ],
     section: {
       semester: { lockedAt: null },
-      teaching: [],
+      teaching: [] as { teacherId: string }[],
       course: {
         departmentId,
         department: {
@@ -108,6 +113,54 @@ beforeEach(() => {
   mocks.notice.mockResolvedValue({ queued: 1 });
 });
 describe("BR-23/34 — SLA không giao trưởng khoa vào phản hồi ngoài quyền đọc", () => {
+  it("TC-CH-02: bỏ qua người kiêm hai cấp, đi thẳng tới ĐBCL và đánh dấu cấp cuối", async () => {
+    const feedback = row();
+    feedback.assigneeId = newAssignee;
+    const quality = { ...candidate("CAN_BO_DBCL"), id: randomUUID() };
+    mocks.db.feedback.findMany.mockResolvedValue([feedback]);
+    mocks.db.user.findMany.mockResolvedValue([candidate(), quality]);
+    expect(await ensureDueFeedback(actor, { now })).toMatchObject({
+      escalated: 1,
+    });
+    expect(mocks.db.feedbackRecipient.upsert).toHaveBeenCalledTimes(1);
+    expect(
+      mocks.db.feedbackRecipient.upsert.mock.calls[0][0].create.userId,
+    ).toBe(quality.id);
+    expect(
+      mocks.db.feedback.update.mock.calls[0][0].data.escalationExhausted,
+    ).toBe(true);
+  });
+  it("TC-CH-02: hết cấp độc lập thì giữ người xử lý, không tạo lượt chuyển", async () => {
+    const feedback = row(true, true, "TRUONG_KHOA");
+    feedback.history.push({
+      fromAssigneeId: newAssignee,
+      toAssigneeId: feedback.assigneeId,
+    });
+    mocks.db.feedback.findMany.mockResolvedValue([feedback]);
+    mocks.db.user.findMany.mockResolvedValue([candidate("CAN_BO_DBCL")]);
+    expect(await ensureDueFeedback(actor, { now })).toMatchObject({
+      escalated: 0,
+    });
+    expect(mocks.db.feedback.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: { escalationExhausted: true, revision: { increment: 1 } },
+      }),
+    );
+    expect(mocks.db.feedbackRecipient.updateMany).not.toHaveBeenCalled();
+    expect(mocks.db.slaEscalation.createMany).not.toHaveBeenCalled();
+  });
+  it("BR-69: trưởng khoa có dạy lớp vẫn nhận phản hồi đề cương do bộ môn phụ trách", async () => {
+    const feedback = row();
+    feedback.category = "NOI_DUNG_DE_CUONG";
+    feedback.section.teaching.push({ teacherId: newAssignee });
+    mocks.db.feedback.findMany.mockResolvedValue([feedback]);
+    expect(await ensureDueFeedback(actor, { now })).toMatchObject({
+      escalated: 1,
+    });
+    expect(
+      mocks.db.feedbackRecipient.upsert.mock.calls[0][0].create.userId,
+    ).toBe(newAssignee);
+  });
   it("bộ môn lớp ngừng hoạt động không giao TK dù khoa và grant TK còn hoạt động", async () => {
     mocks.db.feedback.findMany.mockResolvedValue([row(false, true)]);
     expect(await ensureDueFeedback(actor, { now })).toMatchObject({

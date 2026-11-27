@@ -488,6 +488,7 @@ function listItem(access: FeedbackAccess): FeedbackListItem {
     acceptDueAt: row.acceptDueAt.toISOString(),
     replyDueAt: row.replyDueAt.toISOString(),
     escalationLevel: row.escalationLevel,
+    escalationExhausted: row.escalationExhausted,
     revision: row.revision,
     isAnonymous: serious(row)
       ? row.identityLevel !== "CHO_THANH_TRA_BIET"
@@ -1190,6 +1191,7 @@ export async function transitionFeedback(
         assigneeId,
         revision: { increment: 1 },
         ...(data.action === "accept" ? { acceptedAt: new Date() } : {}),
+        ...(data.action === "forward" ? { escalationExhausted: false } : {}),
         ...(data.action === "answer"
           ? { answeredAt: new Date(), isOverdue: false }
           : {}),

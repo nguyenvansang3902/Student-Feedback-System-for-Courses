@@ -640,6 +640,7 @@ model Feedback {
   isLocked         Boolean                @default(false)
   moderationReason String?                @db.VarChar(500)
   escalationLevel  Int                    @default(0)
+  escalationExhausted Boolean              @default(false)
   reopenCount      Int                    @default(0)
   createdAt        DateTime               @default(now()) @db.DateTime(3)
   acceptDueAt      DateTime               @db.DateTime(3)
