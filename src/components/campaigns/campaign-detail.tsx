@@ -51,10 +51,14 @@ function actionsFor(
   if (item.semesterLocked) return [];
   const result: CampaignAction[] = [];
   if (access.submit && item.status === "NHAP") result.push("submit");
-  if (access.confirm && item.status === "CHO_XAC_NHAN_DL")
-    result.push("confirm", "return");
-  if (access.approve && item.status === "CHO_DUYET")
-    result.push("approve", "reject");
+  if (access.confirm && item.status === "CHO_XAC_NHAN_DL" && item.reviewRestriction !== "SELF") {
+    if (!item.reviewRestriction) result.push("confirm");
+    result.push("return");
+  }
+  if (access.approve && item.status === "CHO_DUYET" && item.reviewRestriction !== "SELF") {
+    if (!item.reviewRestriction) result.push("approve");
+    result.push("reject");
+  }
   if (access.operate && item.status === "DA_DUYET") result.push("withdraw");
   if (
     access.operate &&
@@ -512,6 +516,12 @@ export function CampaignDetail({
               </p>
             </details>
           </section>
+        )}
+        {item.reviewRestriction === "SELF" && (
+          <Notice message="Đợt này cần một người khác xác nhận hoặc xét duyệt." />
+        )}
+        {item.reviewRestriction === "UNKNOWN_SUBMITTER" && (
+          <Notice message="Thiếu lịch sử người trình. Cần trả đợt về bản nháp để trình lại." />
         )}
         <ActionPanel
           key={`actions:${item.id}:${item.revision}`}

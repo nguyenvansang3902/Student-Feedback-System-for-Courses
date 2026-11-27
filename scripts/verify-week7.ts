@@ -718,6 +718,13 @@ try {
 
   let primary = await action(dbcl, scopes[3], "submit");
   assert.equal(primary.status, "CHO_XAC_NHAN_DL");
+  await db.roleAssignment.createMany({ data: (["PHONG_DAO_TAO", "LANH_DAO"] as const).map((role) => ({
+    userId: dbcl.id, role, scopeType: "GLOBAL", scopeKey: "GLOBAL",
+  })) });
+  assert.equal((await detail(dbcl, primary.id)).reviewRestriction, "SELF");
+  assert.equal((await req(`/api/campaigns/${primary.id}/confirm`, dbcl, {
+    expectedRevision: primary.revision, requestId: randomUUID(), reason,
+  })).data.code, "SELF_REVIEW");
   const noNote = await req(`/api/campaigns/${primary.id}/confirm`, pdt, {
     expectedRevision: primary.revision,
     requestId: randomUUID(),
@@ -734,6 +741,10 @@ try {
   );
   primary = await action(pdt, primary, "confirm", { reason });
   assert.equal(primary.status, "CHO_DUYET");
+  assert.equal((await req(`/api/campaigns/${primary.id}/approve`, dbcl, {
+    expectedRevision: primary.revision, requestId: randomUUID(),
+  })).data.code, "SELF_REVIEW");
+  await db.roleAssignment.deleteMany({ where: { userId: dbcl.id, role: { in: ["PHONG_DAO_TAO", "LANH_DAO"] } } });
   assert.equal(primary.latestConfirmation?.pairCount, 3);
   assert.equal(
     primary.latestConfirmation?.confirmedByName,
