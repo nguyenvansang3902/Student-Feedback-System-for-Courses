@@ -32,3 +32,5 @@ G0 đã nhận đủ ba câu trả lời. Nhóm chưa xác định ngày nộp v
 26/11/2026 · G1 đã có báo cáo, bảng 130 BR/FR, hồ sơ các giả thuyết, số đo và 30 ảnh giả lập. F-04 chưa sửa. Nhóm chọn phạm vi và trả lời Q1–Q5 trước ASTRA-2. [Cổng quyết định](KIEM_DINH_ASTRA.md#quyết-định-g1).
 
 27/11/2026 · F-04 đủ điều kiện nghiệm thu kỹ thuật. HTTP 20/20, check 2.252 đạt và 1 bỏ qua, Playwright 6/6. Audit vẫn ghi nhận ba cảnh báo mức cao thuộc F-02. [Kết quả](astra/F04_KET_QUA.json) · [Phiếu kiểm tay](KIEM_DINH_ASTRA.md#phiếu-nghiệm-thu-thủ-công-sau-khi-sửa).
+
+GitHub `main` tại `c8baccd` đã nhận F-04, bản cập nhật Next.js 16.4.6 và tổng kết 15 tuần. Cả ba job check, e2e và smoke đều đạt. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/45874189380).
