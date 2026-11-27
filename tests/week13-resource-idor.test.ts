@@ -81,12 +81,14 @@ const other = {
   teacherIds: [foreignUserId],
 };
 const ownImprovement = {
+  reviewerRole: "TRUONG_BO_MON" as const,
   teacherId,
   departmentId,
   facultyId,
   currentTeacherIds: [teacherId],
 };
 const otherImprovement = {
+  reviewerRole: "TRUONG_BO_MON" as const,
   teacherId: foreignUserId,
   departmentId: foreignDepartmentId,
   facultyId: foreignFacultyId,

@@ -249,7 +249,7 @@ export function can(
       ? action === "improvements:submit"
         ? ["GIANG_VIEN"]
         : action === "improvements:review"
-          ? ["TRUONG_BO_MON"]
+          ? ["TRUONG_BO_MON", "TRUONG_KHOA", "LANH_DAO"]
           : [
               "GIANG_VIEN",
               "TRUONG_BO_MON",

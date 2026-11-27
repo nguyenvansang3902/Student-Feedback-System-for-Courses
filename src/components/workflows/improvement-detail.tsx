@@ -103,7 +103,7 @@ export function ImprovementDetailPanel({ id }: { id: string }) {
               )}
               {row.reviewComment && (
                 <div className="rounded-xl bg-slate-50 p-4">
-                  <h3 className="font-semibold">Nhận xét của trưởng bộ môn</h3>
+                  <h3 className="font-semibold">Nhận xét của người xét duyệt</h3>
                   <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7">
                     {row.reviewComment}
                   </p>

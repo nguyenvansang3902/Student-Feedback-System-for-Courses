@@ -589,6 +589,28 @@ try {
   pass(
     "BR-58: tiếp thu/không tiếp thu có lý do, retry cùng nội dung và CAS đúng",
   );
+  const leadership = await identity("LANH_DAO", 0, passwordHash);
+  await db.roleAssignment.create({ data: {
+    userId: teacher2.userId, role: "TRUONG_BO_MON", scopeType: "DEPARTMENT",
+    scopeKey: `DEPARTMENT:${departments[0]}`, departmentId: departments[0],
+  } });
+  const independentReview = await mutateImprovement(teacher2, other.id, {
+    ...first, revision: other.revision, requestId: randomUUID(),
+  });
+  assert.equal((await getImprovement(dean, other.id)).canReview, true);
+  assert.equal((await getImprovement(head, other.id)).canReview, false);
+  assert.equal((await getImprovement(teacher2, other.id)).canReview, false);
+  assert(await db.notification.findFirst({ where: { userId: dean.userId, targetId: other.id, title: "Giải trình cần xem xét" } }));
+  await db.roleAssignment.create({ data: {
+    userId: teacher2.userId, role: "TRUONG_KHOA", scopeType: "FACULTY",
+    scopeKey: `FACULTY:${faculties[0]}`, facultyId: faculties[0],
+  } });
+  assert.equal((await getImprovement(dean, other.id)).canReview, false);
+  assert.equal((await getImprovement(leadership, other.id)).canReview, true);
+  assert.equal((await mutateImprovement(leadership, other.id, {
+    ...confirm, revision: independentReview.revision, requestId: randomUUID(),
+  })).status, "DA_XAC_NHAN");
+  pass("BR-69: giải trình của trưởng bộ môn đến trưởng khoa, kiêm cả hai chức vụ thì lãnh đạo độc lập xác nhận");
   await db.roleAssignment.deleteMany({
     where: { userId: head.userId, role: "TRUONG_BO_MON" },
   });

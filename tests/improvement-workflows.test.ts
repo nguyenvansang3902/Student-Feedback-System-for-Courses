@@ -9,6 +9,7 @@ import {
   canReadRecommendation,
   canRespondRecommendation,
   improvementTarget,
+  improvementReviewerRole,
 } from "../src/server/policies/improvement-workflows";
 import {
   improvementMutationSchema,
@@ -61,6 +62,7 @@ function actor(role: Role, userId = reviewerId, scopeId?: string): AuthActor {
   };
 }
 const resource = {
+  reviewerRole: "TRUONG_BO_MON" as const,
   teacherId,
   departmentId,
   facultyId,
@@ -125,6 +127,22 @@ describe("BR-10/18/34 — giải trình đúng giảng viên và phạm vi", () 
       departmentId: null,
     });
     expect(canReadImprovement(identity, resource)).toBe(false);
+  });
+  it("TC-CH-02: chuyển đúng cấp khi giảng viên kiêm trưởng bộ môn hoặc cả trưởng khoa", () => {
+    const head = actor("TRUONG_BO_MON", teacherId).assignments!;
+    const dean = actor("TRUONG_KHOA", teacherId).assignments!;
+    const reviewerRole = improvementReviewerRole(head, departmentId, facultyId);
+    expect(reviewerRole).toBe("TRUONG_KHOA");
+    const plan = { ...resource, reviewerRole };
+    expect(canReviewImprovement(actor("TRUONG_KHOA"), plan)).toBe(true);
+    expect(canReviewImprovement(actor("TRUONG_KHOA", teacherId), plan)).toBe(false);
+    expect(canReviewImprovement(actor("TRUONG_KHOA", reviewerId, randomUUID()), plan)).toBe(false);
+    expect(canReviewImprovement(actor("TRUONG_BO_MON"), plan)).toBe(false);
+    expect(canReviewImprovement(actor("LANH_DAO"), plan)).toBe(false);
+    const higherRole = improvementReviewerRole([...head, ...dean], departmentId, facultyId);
+    expect(higherRole).toBe("LANH_DAO");
+    expect(canReviewImprovement(actor("LANH_DAO"), { ...plan, reviewerRole: higherRole })).toBe(true);
+    expect(improvementReviewerRole(head, randomUUID(), facultyId)).toBe("TRUONG_BO_MON");
   });
   it.each([
     ["CAN_GIAI_TRINH", "submit", "DA_GUI"],

@@ -79,7 +79,7 @@ const expectedRoles = {
   "improvements:list": resultReaders,
   "improvements:read": resultReaders,
   "improvements:submit": teacher,
-  "improvements:review": department,
+  "improvements:review": ["TRUONG_BO_MON", "TRUONG_KHOA", "LANH_DAO"],
   "exam-recommendations:list": recommendationReaders,
   "exam-recommendations:read": recommendationReaders,
   "exam-recommendations:create": exam,
