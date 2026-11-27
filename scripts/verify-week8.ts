@@ -353,6 +353,7 @@ async function createTemplate(creator: Client, name: string, locked = true) {
                   create: [
                     { label: "Nhiều A", position: 1 },
                     { label: "Nhiều B", position: 2 },
+                    { label: "Nhiều C", position: 3 },
                   ],
                 },
               },
@@ -679,13 +680,14 @@ try {
     foreignTemplate = await createTemplate(creator, "Mẫu khác"),
     q = template.groups[0].questions,
     foreignQ = foreignTemplate.groups[0].questions;
+  const selectedOptions = [q[3].options[2].id, q[3].options[0].id];
   const answers = (): StudentSurveyAnswerInput[] => [
     { questionId: q[0].id, valueNumber: 5 },
     { questionId: q[1].id, valueNumber: 4 },
     { questionId: q[2].id, valueOptionIds: [q[2].options[0].id] },
     {
       questionId: q[3].id,
-      valueOptionIds: q[3].options.map((option) => option.id),
+      valueOptionIds: [...selectedOptions],
     },
     { questionId: q[4].id, valueText: privateText },
     { questionId: q[5].id, valueBoolean: false },
@@ -913,6 +915,9 @@ try {
   });
   assert(uuid.test(response.id));
   assert.equal(response.answers.length, 6);
+  const storedOptions = response.answers.find((answer) => answer.questionId === q[3].id)?.valueOptionIds;
+  assert(Array.isArray(storedOptions), "Câu chọn nhiều phải lưu một danh sách lựa chọn");
+  assert.deepEqual(storedOptions.toSorted(), selectedOptions.toSorted(), "Phương án đã lưu phải khớp với phiếu đã nộp");
   assert.equal(response.sectionId, own.sectionId);
   assert.equal(
     response.submittedDate.toISOString(),
