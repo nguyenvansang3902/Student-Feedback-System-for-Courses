@@ -136,6 +136,7 @@ export interface CampaignSummary {
   sectionCount: number;
 }
 export interface CampaignDetail extends CampaignSummary {
+  reviewRestriction: "SELF" | "UNKNOWN_SUBMITTER" | null;
   sectionIds: string[];
   history: CampaignHistoryItem[];
   latestConfirmation: CampaignConfirmation | null;

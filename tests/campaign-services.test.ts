@@ -146,6 +146,7 @@ const campaignInput = (extra: Record<string, unknown> = {}) => ({
 function fixture(overrides: Record<string, unknown> = {}) {
   const row = {
     id: ids[0],
+    createdById: ids[7],
     title: "Khảo sát giả",
     semesterId: ids[4],
     templateId: ids[5],
@@ -266,6 +267,7 @@ beforeEach(() => {
   db.faculty.findFirst.mockResolvedValue({ id: ids[8] });
   db.department.findFirst.mockResolvedValue({ id: ids[7] });
   db.campaignHistory.findUnique.mockResolvedValue(null);
+  db.campaignHistory.findFirst.mockResolvedValue({ actorId: ids[6] });
   db.campaignHistory.create.mockResolvedValue({});
   db.auditLog.create.mockResolvedValue({});
   db.campaignDataConfirmation.create.mockResolvedValue({});
@@ -396,6 +398,30 @@ describe("FR-40–46 / TC-ALL-01 — quyền và phiên ở public campaign serv
     });
     expect(db.surveyTask.groupBy).not.toHaveBeenCalled();
     expect((await getCampaignReadiness(current, ids[0])).sectionCount).toBe(2);
+  });
+  it.each(["confirm", "return", "approve", "reject"] as const)(
+    "TC-CH-02: %s kiểm cả người lập lẫn người trình trong lần trình hiện tại", async (action) => {
+      const confirmation = action === "confirm" || action === "return";
+      const current = actor(confirmation ? "PHONG_DAO_TAO" : "LANH_DAO");
+      current.roles.push("CAN_BO_DBCL");
+      current.assignments!.push(...actor("CAN_BO_DBCL").assignments!);
+      useActor(current);
+      const status = confirmation ? "CHO_XAC_NHAN_DL" : "CHO_DUYET";
+      for (const isCreator of [true, false]) {
+        fixture({ status, createdById: isCreator ? current.userId : ids[7] });
+        db.campaignHistory.findFirst.mockResolvedValue({ actorId: isCreator ? ids[6] : current.userId });
+        await expect(performCampaignAction(current, ids[0], action, command())).rejects.toMatchObject({ code: "SELF_REVIEW" });
+        expect(db.surveyCampaign.updateMany).not.toHaveBeenCalled();
+        expect(db.campaignDataConfirmation.create).not.toHaveBeenCalled();
+      }
+    },
+  );
+  it("TC-CH-02: hồ sơ cũ thiếu người trình chỉ có thể trả về để trình lại", async () => {
+    const current = useActor(actor("LANH_DAO"));
+    fixture({ status: "CHO_DUYET" });
+    db.campaignHistory.findFirst.mockResolvedValue(null);
+    await expect(performCampaignAction(current, ids[0], "approve", command())).rejects.toMatchObject({ code: "MISSING_SUBMITTER" });
+    expect((await performCampaignAction(current, ids[0], "reject", { ...command(), reason: "Cần trình lại đợt." })).status).toBe("NHAP");
   });
 });
 

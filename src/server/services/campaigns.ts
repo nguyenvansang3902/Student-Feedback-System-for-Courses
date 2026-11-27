@@ -3,6 +3,7 @@ import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
 import { AuthError, type AuthActor } from "../auth/types";
 import { requireCan, type PolicyAction } from "../policies/can";
+import { hasSelfReviewConflict } from "../policies/self-review";
 import {
   assertFreshActor,
   lockAdminMutations,
@@ -223,9 +224,25 @@ async function countsForSummaries(
     );
   return counts;
 }
+async function reviewRestriction(
+  tx: Prisma.TransactionClient,
+  campaign: Pick<SummaryRow, "id" | "createdById" | "status">,
+  userId: string,
+): Promise<CampaignDetail["reviewRestriction"]> {
+  if (campaign.status !== "CHO_XAC_NHAN_DL" && campaign.status !== "CHO_DUYET") return null;
+  const submission = await tx.campaignHistory.findFirst({
+    where: { campaignId: campaign.id, fromStatus: "NHAP", toStatus: "CHO_XAC_NHAN_DL" },
+    orderBy: [{ occurredAt: "desc" }, { campaignRevision: "desc" }, { id: "desc" }],
+    select: { actorId: true },
+  });
+  if (hasSelfReviewConflict(userId, [campaign.createdById, submission?.actorId ?? null])) return "SELF";
+  return submission?.actorId ? null : "UNKNOWN_SUBMITTER";
+}
+
 async function detail(
   tx: Prisma.TransactionClient,
   id: string,
+  userId: string,
 ): Promise<CampaignDetail> {
   const row = await tx.surveyCampaign.findUnique({
     where: { id },
@@ -235,6 +252,7 @@ async function detail(
   const counts = await countsForSummaries(tx, [row]);
   return {
     ...summary(row, counts.get(id)),
+    reviewRestriction: await reviewRestriction(tx, row, userId),
     sectionIds: row.sections.map((section) => section.sectionId),
     selectedSections:
       row.scope === "SECTIONS"
@@ -443,7 +461,7 @@ export async function getCampaign(
 ): Promise<CampaignDetail> {
   requireCan(actor, "campaigns:read");
   const key = parseInput(objectId, id);
-  return authorized(actor, "campaigns:read", (tx) => detail(tx, key), key);
+  return authorized(actor, "campaigns:read", (tx, fresh) => detail(tx, key, fresh.userId), key);
 }
 export async function getCampaignReadiness(actor: AuthActor, id: string) {
   requireCan(actor, "campaigns:read");
@@ -617,7 +635,7 @@ export async function createCampaign(
       revision: row.revision,
       status: row.status,
     });
-    return detail(tx, row.id);
+    return detail(tx, row.id, fresh.userId);
   });
 }
 export async function updateCampaign(
@@ -642,7 +660,7 @@ export async function updateCampaign(
       requestId &&
       (await replay(tx, key, fresh, "UPDATE", requestId, requestHash))
     )
-      return detail(tx, key);
+      return detail(tx, key, fresh.userId);
     const previous = await readRow(tx, key);
     if (previous.revision !== expectedRevision) conflict();
     if (previous.status !== "NHAP") invalidState();
@@ -683,7 +701,7 @@ export async function updateCampaign(
       revision: expectedRevision + 1,
       status: "NHAP",
     });
-    return detail(tx, key);
+    return detail(tx, key, fresh.userId);
   });
 }
 
@@ -802,12 +820,19 @@ export async function performCampaignAction(
       const code = action.toUpperCase(),
         requestHash = digest({ action, ...parsed });
       if (await replay(tx, key, fresh, code, parsed.requestId, requestHash))
-        return detail(tx, key);
+        return detail(tx, key, fresh.userId);
       const previous = await readRow(tx, key),
         now = new Date();
       if (previous.revision !== parsed.expectedRevision) conflict();
       requireOpenSemester(previous.semester.lockedAt);
       let target = previous.status;
+      if (["confirm", "return", "approve", "reject"].includes(action)) {
+        const restriction = await reviewRestriction(tx, previous, fresh.userId);
+        if (restriction === "SELF")
+          throw new AuthError("Người lập hoặc trình đợt không thể xác nhận hay xét duyệt đợt này.", 403, "SELF_REVIEW");
+        if (restriction === "UNKNOWN_SUBMITTER" && (action === "confirm" || action === "approve"))
+          throw new AuthError("Thiếu lịch sử người trình. Hãy trả đợt về bản nháp để trình lại.", 409, "MISSING_SUBMITTER");
+      }
       const extra: Prisma.SurveyCampaignUncheckedUpdateManyInput = {};
       let reason = parsed.reason;
       if (action === "submit") {
@@ -949,7 +974,7 @@ export async function performCampaignAction(
       // A late approval is itself the first access after startsAt. Open immediately
       // under the same lock, after preserving the approval transition in history.
       if (action === "approve") await advanceCampaignState(tx, key, now);
-      return detail(tx, key);
+      return detail(tx, key, fresh.userId);
     },
     key,
   );

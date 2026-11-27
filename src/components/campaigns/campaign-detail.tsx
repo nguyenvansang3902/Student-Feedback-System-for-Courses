@@ -51,10 +51,14 @@ function actionsFor(
   if (item.semesterLocked) return [];
   const result: CampaignAction[] = [];
   if (access.submit && item.status === "NHAP") result.push("submit");
-  if (access.confirm && item.status === "CHO_XAC_NHAN_DL")
-    result.push("confirm", "return");
-  if (access.approve && item.status === "CHO_DUYET")
-    result.push("approve", "reject");
+  if (access.confirm && item.status === "CHO_XAC_NHAN_DL" && item.reviewRestriction !== "SELF") {
+    if (!item.reviewRestriction) result.push("confirm");
+    result.push("return");
+  }
+  if (access.approve && item.status === "CHO_DUYET" && item.reviewRestriction !== "SELF") {
+    if (!item.reviewRestriction) result.push("approve");
+    result.push("reject");
+  }
   if (access.operate && item.status === "DA_DUYET") result.push("withdraw");
   if (
     access.operate &&
@@ -100,7 +104,7 @@ function ActionPanel({
         );
   const confirmBlocked =
     selected === "confirm" && (!ready || !ready.canConfirm);
-  const dataConfirmation = item.status === "CHO_XAC_NHAN_DL" && access.confirm;
+  const dataConfirmation = item.status === "CHO_XAC_NHAN_DL" && actions.includes("confirm");
   function selectAction(action: CampaignAction) {
     setSelected(action);
     setReason("");
@@ -511,6 +515,12 @@ export function CampaignDetail({
           error={ready.error}
           reload={ready.reload}
         />
+        {item.reviewRestriction === "SELF" && (
+          <Notice message="Đợt này cần một người khác xác nhận hoặc xét duyệt." />
+        )}
+        {item.reviewRestriction === "UNKNOWN_SUBMITTER" && (
+          <Notice message="Thiếu lịch sử người trình. Cần trả đợt về bản nháp để trình lại." />
+        )}
         <ActionPanel
           key={`actions:${item.id}:${item.revision}`}
           item={item}
