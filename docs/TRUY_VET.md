@@ -586,3 +586,5 @@ BR-62, BR-63, BR-68 và FR-12 → `listAuditLogs` → ca F-03 trong `scripts/ver
 27/11/2026 · F-04 → phạm vi danh sách, tổng và chi tiết phản hồi → `src/server/services/feedback.ts` → [kiểm thử khi bộ môn tắt và mở lại](../scripts/verify-week10.ts).
 
 27/11/2026 · F-02 → package.json và lockfile → bản cài sạch, 11 migration, seed, build và 6 ca E2E. F-03 → hai tệp vá trên main khớp bản đã kiểm ở nhánh phát triển. [Bằng chứng](astra/XAC_MINH_SAU_F02.md).
+
+27/11/2026 · BR-32, FR-07 và FR-08 → [chính sách xác thực](../src/server/auth/mfa-policy.ts) → [kiểm thử vai trò mặc định](../tests/mfa-crypto.test.ts) → [quyết định F-05](KIEM_DINH_ASTRA.md#quyết-định-g1).

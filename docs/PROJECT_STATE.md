@@ -38,3 +38,5 @@ Kiểm định cuối trên nhánh `chot/ban-cuoi`. F-03 đã sửa tại `64fcb
 27/11/2026 · Đã sửa F-04. Danh sách, tổng và chi tiết phản hồi của Trưởng khoa cùng xét trạng thái khoa và bộ môn. [Kiểm định](KIEM_DINH_ASTRA.md)
 
 27/11/2026 · Nhánh chính đã nhận F-03 và bản sửa phụ thuộc npm của F-02. Cài sạch giữ Prisma 7.10.1. Phần CLI nhúng theo dõi tại [hạn chế](HAN_CHE.md).
+
+27/11/2026 · Nhóm chốt chính sách đăng nhập ở [G1, câu 4](KIEM_DINH_ASTRA.md#quyết-định-g1). Chính sách trên máy hiện chỉ bắt buộc xác thực hai bước với Quản trị viên.

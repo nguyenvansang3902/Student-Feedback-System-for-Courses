@@ -1,6 +1,6 @@
 # Trạng thái kiểm định cuối
 
-**27/11/2026 · Đã kiểm F-03, F-04 và bản vá npm của F-02.** Nhóm đã duyệt riêng F-02 và giữ Prisma 7. Bản nhúng trong CLI còn mở. Các mục thay đổi nghiệp vụ và cổng nghiệm thu cuối vẫn chờ quyết định. [Kết quả mới nhất](astra/XAC_MINH_SAU_F02.md)
+**27/11/2026 · Đã chốt F-05.** Quản trị viên dùng xác thực hai bước. Thanh tra đăng nhập thông thường. Đã đối chiếu mã đăng nhập và chính sách mặc định trên MySQL của dự án. [Quyết định G1](KIEM_DINH_ASTRA.md#quyết-định-g1) · [Kết quả F-02](astra/XAC_MINH_SAU_F02.md)
 
 | Bước ngày 24/11/2026 (UTC+7) | Kết quả |
 | --- | --- |
@@ -38,3 +38,5 @@ GitHub `main` tại `c8baccd` đã nhận F-04, bản cập nhật Next.js 16.4.
 27/11/2026 · F-03 đã lên main tại ac794d0. F-02 đã lên main tại 1e341bf. Đã dựng và chạy bản sạch qua HTTPS, nộp phiếu đến xuất kết quả, sao lưu và khôi phục 46 bảng. [Đối chiếu](astra/XAC_MINH_SAU_F02.md). Bước tiếp theo là đối chiếu các mục còn mở ở G1 với quyết định của nhóm trước khi sửa tiếp hoặc chốt G3.
 
 27/11/2026 12:36 (UTC+7) · Ba nhóm CI đều đạt trên `main`. G1 còn chờ quyết định F-05 về yêu cầu xác thực hai bước của vai trò Thanh tra. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/45945459468)
+
+27/11/2026 · G1 đã nhận quyết định F-05. MySQL dùng danh sách vai trò mặc định của ứng dụng, gồm duy nhất ADMIN. Lần đầu Vitest gặp lỗi nạp thư viện Rolldown trên Windows. Chạy lại `npm run check` đạt 2.252 ca, một ca bỏ qua. Các mục F-06–F-08 và F-16 còn chờ quyết định.

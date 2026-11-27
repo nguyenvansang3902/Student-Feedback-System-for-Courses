@@ -62,12 +62,14 @@ P0 ưu tiên cho đợt sửa thứ nhất. Các tiêu chí CH mới chỉ trở
 | Q1. Mục nào làm trong đợt sửa? | F-04 trước. Áp dụng các CH P0 (01–07) theo chỗ còn thiếu và CH-11 đến CH-14. Thêm test F-09 và sửa cổng Mailpit F-13. Tạm ghi hạn chế CH-08–10, CH-15–16 ngoài phần F-03 đã vá. Thay đổi quy tắc và hợp đồng theo các dòng bậc C cần được nêu rõ trong quyết định. |
 | Q2. Giải trình quá hạn có gửi Trưởng khoa theo BR-70? | Có nếu nhóm dành được ít nhất một phiên. Hiện thông báo gửi giảng viên và Trưởng bộ môn. Xem `src/server/services/improvements.ts:515–552`. |
 | Q3. Có bỏ cột ngày nộp `SurveyResponse.submittedDate`? | Đề nghị chỉ xét **trên DB demo** khi đã rõ toàn bộ nơi dùng, có bản sao và đã khôi phục thử. Cần trả lời riêng bằng văn bản về môi trường và việc bỏ cột. Trong khi chờ, giữ cột và ghi giới hạn suy luận. |
-| Q4. Vai trò nào bắt buộc 2FA? | Bắt buộc ADMIN và THANH_TRA. Với tám vai trò còn lại, khuyến nghị bật, giữ khả năng cấu hình. Chuẩn bị luồng đăng ký cho tài khoản Thanh tra cũ. |
+| Q4. Vai trò nào bắt buộc 2FA? | **Đã chốt ngày 27/11/2026.** Quản trị viên luôn xác thực hai bước. Thanh tra đăng nhập bằng tài khoản và mật khẩu như các vai trò thông thường. Nhóm bỏ đề xuất F-05 về việc buộc mọi Thanh tra đăng ký TOTP. |
 | Q5. Có mở ASTRA-3U để tinh chỉnh giao diện? | Nếu đồng ý, thí điểm ba trang và đưa ảnh trước/sau cho nhóm duyệt trước khi nhân rộng. Dùng bộ màu, font, logo và điều hướng đã có. Có thể bỏ qua toàn đợt này để ưu tiên bảo vệ. |
 
 **Ước lượng.** ASTRA-2 khoảng 2–3 phiên cho F-04, các chính sách P0 đã duyệt, kiểm hồi quy và nghiệm thu G2. ASTRA-3 khoảng 1–2 phiên cho test, truy vết, câu chữ và F-02 nếu có bản tương thích. Xem lại F-12 sau khi có dữ liệu tải đại diện. FR-145 giữ trong danh sách hạn chế. Hợp nhất tài liệu ở ASTRA-5. Nhóm chưa chốt ngày bảo vệ.
 
 **Cách trả lời.** Nhóm có thể ghi `DUYỆT: F-04` để chỉ sửa lỗi phạm vi, hoặc `DUYỆT THEO ĐỀ XUẤT` kèm Q1–Q5 và các thay đổi bậc C đồng ý. Chỉ quyết định rõ ràng cho từng thay đổi bậc C mới cho phép thực hiện phần tương ứng.
+
+**Đối chiếu F-05.** Cơ sở dữ liệu của dự án đang chạy dùng chính sách mặc định, chỉ bắt buộc 2FA với ADMIN. Tài khoản kiêm ADMIN vẫn phải dùng 2FA. FR-08 cho phép Quản trị viên cấu hình thêm vai trò. [Chính sách](../src/server/auth/mfa-policy.ts) · [Luồng đăng nhập](../src/server/services/auth.ts)
 
 ### Phiếu nghiệm thu thủ công sau khi sửa
 

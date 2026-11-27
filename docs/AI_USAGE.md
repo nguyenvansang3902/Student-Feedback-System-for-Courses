@@ -409,3 +409,5 @@ Trợ lý sửa F-03 sau khi nhóm duyệt, bổ sung ca hồi quy MySQL, đối
 27/11/2026 · Trợ lý sửa F-04 theo quyết định của nhóm, bổ sung kiểm thử HTTP và rút gọn tổng kết công việc tuần 14–15.
 
 27/11/2026 · Trợ lý thực hiện quyết định «DUYỆT: F-02», kiểm tra lại bản sửa F-03 trên GitHub và ghi riêng giới hạn của thư viện nhúng trong Prisma CLI.
+
+27/11/2026 · Nhóm quyết định giữ cách đăng nhập hiện tại của Thanh tra. Trợ lý đối chiếu mã và đọc cấu hình MySQL để xác nhận.
