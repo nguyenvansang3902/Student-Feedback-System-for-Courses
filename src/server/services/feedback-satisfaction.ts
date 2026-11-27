@@ -102,6 +102,7 @@ export async function updateFeedbackSatisfaction(
         ...(reopen
           ? {
               reopenCount: { increment: 1 },
+              escalationExhausted: false,
               closedAt: null,
               answeredAt: null,
               acceptedAt: now,

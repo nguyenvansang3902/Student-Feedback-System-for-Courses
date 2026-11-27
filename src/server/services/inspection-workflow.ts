@@ -703,6 +703,7 @@ export async function transitionInspectionCase(
           where: { id: row.feedbackId },
           data: {
             category: data.returnCategory,
+            escalationExhausted: false,
             identityLevel: null,
             isAnonymous: true,
             assigneeId: primary.userId,

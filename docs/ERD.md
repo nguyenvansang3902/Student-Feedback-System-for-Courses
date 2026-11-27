@@ -4,7 +4,7 @@
 
 Thiết kế khởi tạo **21/10/2026**, cập nhật Tuần 12 ngày **03/11/2026** theo yêu cầu người dùng. Bổ sung dashboard, thống kê và xuất báo cáo theo quyền, cờ bất thường khảo sát cùng lịch sử xem xét của Thanh tra. Phiếu ẩn danh vẫn không có liên kết người dùng. ERD thể hiện cấu trúc và phạm vi mã nguồn; nghiệm thu chức năng và bằng chứng chạy thật được kiểm riêng, không suy từ hình.
 
-Nguồn: DMMF thật được Prisma sinh từ `prisma/design.prisma` (**47 model thiết kế**), đối chiếu `prisma/schema.prisma` runtime (**45 model**, gồm 7 model chức năng phản hồi/tệp/hồ sơ tiếp nhận của Tuần 10). **2 model còn chỉ thiết kế**, chưa migrate. Tuần 10 thêm Attachment/InspectionCase/InspectionCaseEvent và hiện thực bốn bảng Feedback trước đây chỉ seed; không còn model chỉ seed. SHA-256 DMMF thiết kế: `92eb97755e3819f168ceb199d2aba1033c93a14455cfe3ce070877e6629c9235`.
+Nguồn: DMMF thật được Prisma sinh từ `prisma/design.prisma` (**47 model thiết kế**), đối chiếu `prisma/schema.prisma` runtime (**45 model**, gồm 7 model chức năng phản hồi/tệp/hồ sơ tiếp nhận của Tuần 10). **2 model còn chỉ thiết kế**, chưa migrate. Tuần 10 thêm Attachment/InspectionCase/InspectionCaseEvent và hiện thực bốn bảng Feedback trước đây chỉ seed; không còn model chỉ seed. SHA-256 DMMF thiết kế: `ecf68f0b662d6792671b0943faee1e6ea415303629d3d9a3a5ca5e4193bebdc0`.
 
 ## Cách đọc và tái tạo
 
@@ -595,6 +595,7 @@ erDiagram
     Boolean isLocked "NOT NULL; default false"
     String moderationReason "NULL; VarChar(500)"
     Int escalationLevel "NOT NULL; default 0"
+    Boolean escalationExhausted "NOT NULL; default false"
     Int reopenCount "NOT NULL; default 0"
     DateTime createdAt "NOT NULL; DateTime(3); default now()"
     DateTime acceptDueAt "NOT NULL; DateTime(3)"
