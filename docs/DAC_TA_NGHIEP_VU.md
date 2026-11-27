@@ -147,7 +147,7 @@ Mỗi quy tắc phải có ít nhất một test tên gắn mã quy tắc (ví d
 * BR-07 \[P0] Chỉ công bố kết quả của một lớp khi số phiếu ≥ minResponses (mặc định 5) **và** tỉ lệ tham gia ≥ minRate (mặc định 30%), cấu hình theo đợt. Không đủ mẫu thì hiển thị "Chưa đủ mẫu để công bố"; số liệu chỉ được xem ở dạng gộp cấp bộ môn/khoa bởi vai trò có quyền.
 * BR-08 [P0] Giảng viên/trưởng đơn vị chỉ xem kết quả sau DA_CONG_BO và đủ mẫu; ĐBCL/Lãnh đạo xem từ DA_TONG_HOP. Khảo thí chỉ xem dữ liệu gộp theo BR-57 từ DA_CONG_BO; Thanh tra chỉ xem chỉ số bất thường theo BR-65 từ DA_TONG_HOP.
 * BR-09 \[P1] Góp ý tự luận phải qua kiểm duyệt trước khi giảng viên/trưởng đơn vị thấy: CHO\_KIEM\_DUYET → HIEN\_THI hoặc DA\_AN; từ khóa nhạy cảm (danh sách cấu hình) tự gắn cờ; ghi người kiểm duyệt và lý do.
-* BR-10 \[P1] Lớp có điểm tổng < ngưỡng cảnh báo thì tự tạo yêu cầu giải trình bắt buộc cho giảng viên trong N ngày (mặc định 14); trưởng bộ môn xác nhận hoặc yêu cầu bổ sung.
+* BR-10 \[P1] Khi điểm tổng của lớp dưới ngưỡng cảnh báo, hệ thống yêu cầu giảng viên giải trình trong N ngày (mặc định 14). Trưởng bộ môn xác nhận hoặc yêu cầu bổ sung. Nếu giảng viên kiêm nhiệm, áp dụng BR-69.
 * BR-11 \[P0] Công thức tính điểm theo Mục 5.7.
 * BR-12 \[P0] Tỉ lệ tham gia theo Mục 5.7.
 * BR-13 \[P1] CAN\_BO\_DBCL, trưởng khoa, trưởng bộ môn xem được **danh sách sinh viên chưa hoàn thành** (chỉ trạng thái, không có nội dung trả lời) để nhắc nhở; mỗi lần xem/xuất đều ghi nhật ký; nhắc tự động tối đa 1 lần/ngày/sinh viên/đợt.
@@ -224,6 +224,12 @@ Mỗi quy tắc phải có ít nhất một test tên gắn mã quy tắc (ví d
 * **BR-67 [P0]** Mọi thống kê, dashboard và tệp xuất của 3 vai trò mới **không chứa định danh sinh viên** và áp dụng ngưỡng mẫu tối thiểu khi gộp. Test kiểm tra tệp xuất.
 
 * **BR-68 [P0]** ADMIN không xem kết quả khảo sát, nội dung phản hồi và hồ sơ Thanh tra (mở rộng BR-18).
+
+**BR-69 [P0] · Tách người thực hiện và người xét duyệt**
+
+* Người lập đợt và người trình ở vòng hiện tại đều không được xác nhận dữ liệu hay xét duyệt đợt đó, kể cả khi kiêm nhiệm. Nếu hồ sơ cũ thiếu người trình, một người có thẩm quyền độc lập có thể trả về nháp để trình lại.
+* Nếu giảng viên giải trình cũng là trưởng bộ môn phụ trách lớp, trưởng khoa xét duyệt. Nếu giảng viên kiêm cả hai chức vụ tại đơn vị đó, một lãnh đạo khác xét duyệt.
+* Khi chuyển cấp phản hồi quá hạn, hệ thống tìm người đủ thẩm quyền và độc lập ở cấp kế tiếp, bỏ qua cấp chỉ có người trùng. Khi hết cấp độc lập, hệ thống giữ người đang xử lý và hiển thị “Đã leo thang tối đa”. Cấp chưa được phân công cán bộ sẽ được kiểm lại ở lượt sau.
 
 ## 7\. YÊU CẦU CHỨC NĂNG (FR) THEO MODULE
 

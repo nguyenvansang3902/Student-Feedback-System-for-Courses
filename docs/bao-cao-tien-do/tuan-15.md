@@ -4,4 +4,6 @@
 - **12–24/11.** Trên bản phát triển, cập nhật giao diện cho 10 vai trò, từ màn sinh viên trả lời khảo sát trên điện thoại đến màn quản lý và xem kết quả. Bổ sung chế độ tối và bố cục in. Đã kiểm giao diện ở ba độ rộng màn hình. Lượt thử trên iPhone thật còn chờ.
 - **25–27/11.** Giới hạn dữ liệu phản hồi trong nhật ký quản trị và ẩn phản hồi của bộ môn đã ngừng hoạt động khỏi hàng đợi Trưởng khoa. Cập nhật thư viện Effect mà Prisma dùng để đọc cấu hình. Đã chạy lại migration, nạp dữ liệu mẫu và kiểm tra luồng khảo sát.
 
+- **27/11.** Tách người trình đợt khỏi người xét duyệt, chuyển giải trình của trưởng bộ môn lên cấp trên và bỏ qua người trùng khi chuyển cấp phản hồi. Kiểm tra từng lựa chọn lưu trong phiếu khảo sát.
+
 Tiến độ chức năng đạt 79/84 yêu cầu, tương ứng 213/219 điểm. [Ma trận yêu cầu](../PROGRESS.md)
