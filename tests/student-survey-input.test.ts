@@ -35,6 +35,16 @@ describe("BR-03/04 — kiểm tra phiếu động và không phản chiếu dữ
     expect(result[2]).toEqual({ questionId: questions[4].id, isNotApplicable: false, valueBoolean: false });
     expect(result[4]).toEqual({ questionId: questions[3].id, isNotApplicable: false, valueText: "Góp ý giả\nDòng hai" });
   });
+  it("BR-04: giữ đúng hai phương án đã chọn trong câu có ba phương án", () => {
+    const { template, questions, input } = fixture();
+    const question = questions[2];
+    question.options.push({ id: randomUUID(), label: "E", position: 3 });
+    const selected = [question.options[2].id, question.options[0].id];
+    input.answers.push({ questionId: question.id, valueOptionIds: [...selected] });
+
+    const answer = parseStudentSurveyAnswers(input, template).find((row) => row.questionId === question.id);
+    expect(answer?.valueOptionIds?.toSorted()).toEqual(selected.toSorted());
+  });
   it.each([4, 5])("Likert chỉ nhận nguyên 1..%s và nhận hai biên", (max) => {
     const { template, questions, input } = fixture();
     questions[0].scaleMax = max;
