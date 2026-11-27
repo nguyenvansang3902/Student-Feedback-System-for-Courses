@@ -7,6 +7,7 @@ import { getDb } from "../src/lib/db";
 import type { Role } from "../src/generated/prisma/enums";
 import type { AuthActor } from "../src/server/auth/types";
 import { createAuthenticatedSession } from "../src/server/services/auth";
+import { listAuditLogs } from "../src/server/services/audit";
 import { createFeedback, getFeedback } from "../src/server/services/feedback";
 import {
   addInspectionNote,
@@ -255,6 +256,65 @@ try {
   const native = await create(student),
     caseId = native.inspectionId!;
   assert(caseId);
+  const created = await listAuditLogs(admin, {
+    actorId: student.userId,
+    action: "FEEDBACK_CREATED",
+  });
+  assert.equal(created.total, 0);
+  assert.equal(created.items.length, 0);
+
+  // Bản ghi lịch sử không cần có tóm tắt hoặc liên kết nghiệp vụ còn tồn tại.
+  const occurredAt = new Date("2020-01-01T00:00:00Z");
+  const historic = { actorId: student.userId, occurredAt };
+  const visibleId = randomUUID();
+  await db.auditLog.createMany({
+    data: [
+      { ...historic, action: "FEEDBACK_MESSAGE_SENT", objectType: "Feedback" },
+      {
+        ...historic,
+        action: "INSPECTION_CASE_VIEWED",
+        objectType: "InspectionCase",
+      },
+      {
+        ...historic,
+        action: "FEEDBACK_ATTACHMENT_DOWNLOADED",
+        objectType: "Attachment",
+      },
+      {
+        ...historic,
+        id: visibleId,
+        action: "PASSWORD_CHANGED",
+        objectType: "User",
+      },
+    ],
+  });
+  const filters = {
+    actorId: student.userId,
+    from: occurredAt.toISOString(),
+    to: occurredAt.toISOString(),
+    pageSize: 1,
+  };
+  const first = await listAuditLogs(admin, filters);
+  assert.equal(first.total, 1);
+  assert.deepEqual(
+    first.items.map((row) => row.id),
+    [visibleId],
+  );
+  const second = await listAuditLogs(admin, { ...filters, page: 2 });
+  assert.equal(second.total, 1);
+  assert.equal(second.items.length, 0);
+  for (const objectType of ["Feedback", "InspectionCase", "Attachment"]) {
+    const filtered = await listAuditLogs(admin, { ...filters, objectType });
+    assert.equal(filtered.total, 0);
+    assert.equal(filtered.items.length, 0);
+  }
+  assert.equal(
+    (await listAuditLogs(admin, { ...filters, objectType: "User" })).total,
+    1,
+  );
+  pass(
+    "F-03/BR-63/68: nhật ký quản trị bảo vệ người gửi cả trong dữ liệu cũ, bộ lọc và số trang",
+  );
   for (const actor of [teacher, head])
     await assert.rejects(getInspectionCase(actor, caseId), status(404));
   for (const actor of [quality, admin])

@@ -249,9 +249,14 @@ export async function listAuditLogs(
   return getDb().$transaction(async (tx) => {
     requireCan(await assertFreshActor(tx, actor), "audit:list");
     const where: Prisma.AuditLogWhereInput = {
+      // Nhật ký cũ có thể thiếu mức ẩn danh. Ẩn sự kiện từng phản hồi,
+      // hồ sơ và tệp đính kèm ngay trong truy vấn dùng chung cho cả số đếm.
+      objectType: {
+        notIn: ["Feedback", "InspectionCase", "Attachment"],
+        ...(objectType ? { equals: objectType } : {}),
+      },
       ...(action ? { action } : {}),
       ...(actorId ? { actorId } : {}),
-      ...(objectType ? { objectType } : {}),
       ...(from || to
         ? {
             occurredAt: {
