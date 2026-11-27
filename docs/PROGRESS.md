@@ -252,3 +252,5 @@ Mốc `truoc-chot` qua check với 2.252 ca đạt và 1 bỏ qua. Build trả m
 F-03 đã qua 8/8 ca MySQL Thanh tra, 2.252 test đạt và 1 bỏ qua trong check, cùng 6/6 ca E2E. [Báo cáo kiểm định](KIEM_DINH_ASTRA.md).
 
 26/11/2026 · ASTRA-1 đã lập hồ sơ G1. Check 2.252 đạt/1 bỏ qua, E2E 6/6, HTTP Tuần 7 19/19 trên Mailpit đúng stack, Tuần 8 17/17, khóa khảo sát 8/8, Thanh tra 8/8. Bản thử đã chụp dashboard của 10 vai trò ở 3 chiều rộng. [Bằng chứng](astra/PHEP_DO_ASTRA_1.md).
+
+27/11/2026 · F-02 giữ Prisma 7 và vá Effect của bộ đọc cấu hình. Đã chạy lại toàn bộ luồng khảo sát. Điểm chức năng giữ 213/219. [Kết quả](astra/XAC_MINH_SAU_F02.md).

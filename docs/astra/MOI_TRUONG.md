@@ -21,3 +21,5 @@ Cách chạy lại được mô tả trong [báo cáo đường cơ sở](BASELI
 25/11/2026 00:03 +07:00 · Cài sạch và triển khai 11 migration thành công. Seed medium tạo 1.500 sinh viên giả và 120 lớp học phần. Sau khi dừng tại F-03, db và mailpit thuộc Compose astra1-6f9d682d đều ở trạng thái exited.
 
 26/11/2026 · ASTRA-1 dùng chế độ **Đầy đủ**. Dùng checkout kiểm định, Compose, DB và Mailpit riêng, phiên Chromium với dữ liệu giả. Đã dừng hai container thử khi kết thúc. [Cấu hình, phép đo và các giới hạn](PHEP_DO_ASTRA_1.md).
+
+27/11/2026 · Chế độ Đầy đủ. Cài sạch từ Git bundle trong thư mục tạm, dùng MySQL và Mailpit riêng, Chromium và HTTPS trên loopback. Đã dỡ các container của lượt kiểm này. [Kết quả](XAC_MINH_SAU_F02.md).

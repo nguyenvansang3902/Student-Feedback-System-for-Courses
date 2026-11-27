@@ -1,0 +1,156 @@
+{
+  "revision": "b9a93c2f04baa7144bbfcd2cff96c58ae16957bd",
+  "publicRevision": "1e341bfb13271797c93c34f2f3e93eef8024b0a1",
+  "githubActions": {
+    "url": "https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/45945459468",
+    "conclusion": "success",
+    "jobs": { "check": "success", "smoke": "success", "e2e": "success" },
+    "week11Unmodified": "success"
+  },
+  "date": "2026-11-27",
+  "lockfileSHA256": "ed53603741ff9df4a9bcd84ed447faffb391541e78170e1a23120a92c850997f",
+  "cliSHA256": "4ab8a95f0072dfa7c3db869a5ff8f775499f22c346a4556991c0ae28eb1220fd",
+  "npmBefore": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 3,
+    "critical": 0,
+    "total": 3
+  },
+  "npmAfter": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "npmIncludingDev": {
+    "info": 0,
+    "low": 0,
+    "moderate": 7,
+    "high": 0,
+    "critical": 0,
+    "total": 7
+  },
+  "prisma": "7.10.1",
+  "effect": "3.22.1",
+  "bundledEffectInPrismaCLI": "3.20.0",
+  "check": {
+    "passed": 2252,
+    "skipped": 1,
+    "files": 98
+  },
+  "e2e": {
+    "passed": 6
+  },
+  "timing": {
+    "db:prepare": {
+      "exit": 0,
+      "seconds": 4
+    },
+    "db:deploy": {
+      "exit": 0,
+      "seconds": 20
+    },
+    "db:seed": {
+      "exit": 0,
+      "seconds": 8
+    },
+    "check": {
+      "exit": 0,
+      "seconds": 45
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 15
+    },
+    "https-smoke": {
+      "exit": 0,
+      "seconds": 3
+    },
+    "test:e2e": {
+      "exit": 0,
+      "seconds": 164
+    },
+    "test:week10": {
+      "exit": 0,
+      "seconds": 55
+    },
+    "test:week11": {
+      "exit": 1,
+      "seconds": 43
+    },
+    "test:week11-local-mailpit": {
+      "exit": 0,
+      "seconds": 23
+    },
+    "build-clean": {
+      "exit": 0,
+      "seconds": 29
+    }
+  },
+  "week10": 20,
+  "week11AfterMailpitPortCorrection": {
+    "feedback": 14,
+    "inspection": 8,
+    "workflows": 12,
+    "notifications": 10
+  },
+  "https": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/dang-nhap",
+      "status": 200
+    },
+    {
+      "path": "/kich-hoat",
+      "status": 200
+    },
+    {
+      "path": "/duong-dan-khong-ton-tai-tuan13",
+      "status": 404
+    },
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "path": "/api/reports",
+      "status": 401
+    }
+  ],
+  "singleClientTimings": {
+    "/": {
+      "n": 20,
+      "p95Ms": 11.09
+    },
+    "/dang-nhap": {
+      "n": 20,
+      "p95Ms": 9.27
+    },
+    "/api/health": {
+      "n": 20,
+      "p95Ms": 3.98
+    }
+  },
+  "restore": {
+    "tables": 46,
+    "rows": 1717,
+    "attachments": 0
+  },
+  "inventory": {
+    "routes": 44,
+    "pages": 58,
+    "requirements": 130,
+    "p0WithoutDirectLabel": 16
+  }
+}

@@ -122,3 +122,5 @@ So với baseline sau F-01, build, 2.252 test đạt/1 bỏ qua và E2E 6/6 gi�
 **Kiểm tra sau sửa.** Trên MySQL riêng, cùng một phản hồi thử cho kết quả 1 → 0 → 1 khi bộ môn đang hoạt động, ngừng hoạt động rồi mở lại. Danh sách, tổng và trang chi tiết của Trưởng khoa khớp ở cả ba trạng thái. Giảng viên được phân công vẫn thấy phản hồi khi bộ môn ngừng hoạt động. Tổng được kiểm là tổng của hàng đợi `/phan-hoi`. Trang `/tai-khoan` hiện không có bộ đếm hàng đợi dành cho Trưởng khoa. [Ca kiểm HTTP](../scripts/verify-week10.ts)
 
 **Kết quả ngày 27/11.** HTTP 20/20, check 2.252 đạt và 1 bỏ qua trên Windows, Playwright 6/6. Ba cảnh báo phụ thuộc mức cao ở F-02 giữ nguyên so với lần đo trước. [Số liệu](astra/F04_KET_QUA.json)
+
+27/11/2026 · Nhóm duyệt F-02. Bản sửa giữ nguyên Prisma 7.10.1, cập nhật Effect dùng cho cấu hình và đưa audit production từ ba cảnh báo mức cao về 0. Bản Effect nhúng sẵn trong CLI vẫn cần theo dõi riêng. [So sánh và phạm vi đã kiểm](astra/XAC_MINH_SAU_F02.md).

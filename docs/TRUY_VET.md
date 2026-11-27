@@ -584,3 +584,5 @@ BR-62, BR-63, BR-68 và FR-12 → `listAuditLogs` → ca F-03 trong `scripts/ver
 26/11/2026 · [Kiểm kê độc lập ASTRA-1](astra/DOI_CHIEU_ASTRA_1.md) đối chiếu 130 mã BR/FR P0/P1, 44 route và 58 trang. [Phụ lục G1](astra/PHU_LUC_ASTRA_1.md) phân tích thêm 16 FR P0 thiếu nhãn test trực tiếp. Các phát hiện và giới hạn đã kiểm được ghi ở [báo cáo](KIEM_DINH_ASTRA.md).
 
 27/11/2026 · F-04 → phạm vi danh sách, tổng và chi tiết phản hồi → `src/server/services/feedback.ts` → [kiểm thử khi bộ môn tắt và mở lại](../scripts/verify-week10.ts).
+
+27/11/2026 · F-02 → package.json và lockfile → bản cài sạch, 11 migration, seed, build và 6 ca E2E. F-03 → hai tệp vá trên main khớp bản đã kiểm ở nhánh phát triển. [Bằng chứng](astra/XAC_MINH_SAU_F02.md).

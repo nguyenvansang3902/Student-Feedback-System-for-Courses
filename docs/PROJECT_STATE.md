@@ -36,3 +36,5 @@ Kiểm định cuối trên nhánh `chot/ban-cuoi`. F-03 đã sửa tại `64fcb
 26/11/2026 · **Chờ duyệt G1.** Đã có [báo cáo kiểm định](KIEM_DINH_ASTRA.md). F-03 đã vá và kiểm lại. F-04 về phạm vi đọc phản hồi là việc cần xử lý trước. ASTRA-2 chờ quyết định của nhóm.
 
 27/11/2026 · Đã sửa F-04. Danh sách, tổng và chi tiết phản hồi của Trưởng khoa cùng xét trạng thái khoa và bộ môn. [Kiểm định](KIEM_DINH_ASTRA.md)
+
+27/11/2026 · Nhánh chính đã nhận F-03 và bản sửa phụ thuộc npm của F-02. Cài sạch giữ Prisma 7.10.1. Phần CLI nhúng theo dõi tại [hạn chế](HAN_CHE.md).

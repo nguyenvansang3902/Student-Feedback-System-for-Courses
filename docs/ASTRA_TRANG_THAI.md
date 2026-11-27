@@ -1,6 +1,6 @@
 # Trạng thái kiểm định cuối
 
-**G1 ngày 27/11/2026 · Nhóm duyệt riêng F-04.** Đã sửa phạm vi hàng đợi tại `7c73280`. F-03 đã sửa tại `64fcb4b`. F-02 và các mục khác tiếp tục theo quyết định riêng. [Báo cáo](KIEM_DINH_ASTRA.md).
+**27/11/2026 · Đã kiểm F-03, F-04 và bản vá npm của F-02.** Nhóm đã duyệt riêng F-02 và giữ Prisma 7. Bản nhúng trong CLI còn mở. Các mục thay đổi nghiệp vụ và cổng nghiệm thu cuối vẫn chờ quyết định. [Kết quả mới nhất](astra/XAC_MINH_SAU_F02.md)
 
 | Bước ngày 24/11/2026 (UTC+7) | Kết quả |
 | --- | --- |
@@ -34,3 +34,7 @@ G0 đã nhận đủ ba câu trả lời. Nhóm chưa xác định ngày nộp v
 27/11/2026 · F-04 đủ điều kiện nghiệm thu kỹ thuật. HTTP 20/20, check 2.252 đạt và 1 bỏ qua, Playwright 6/6. Audit vẫn ghi nhận ba cảnh báo mức cao thuộc F-02. [Kết quả](astra/F04_KET_QUA.json) · [Phiếu kiểm tay](KIEM_DINH_ASTRA.md#phiếu-nghiệm-thu-thủ-công-sau-khi-sửa).
 
 GitHub `main` tại `c8baccd` đã nhận F-04, bản cập nhật Next.js 16.4.6 và tổng kết 15 tuần. Cả ba job check, e2e và smoke đều đạt. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/45874189380).
+
+27/11/2026 · F-03 đã lên main tại ac794d0. F-02 đã lên main tại 1e341bf. Đã dựng và chạy bản sạch qua HTTPS, nộp phiếu đến xuất kết quả, sao lưu và khôi phục 46 bảng. [Đối chiếu](astra/XAC_MINH_SAU_F02.md). Bước tiếp theo là đối chiếu các mục còn mở ở G1 với quyết định của nhóm trước khi sửa tiếp hoặc chốt G3.
+
+27/11/2026 12:36 (UTC+7) · Ba nhóm CI đều đạt trên `main`. G1 còn chờ quyết định F-05 về yêu cầu xác thực hai bước của vai trò Thanh tra. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/45945459468)
