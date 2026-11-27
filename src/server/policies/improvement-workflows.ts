@@ -1,13 +1,40 @@
 import type { AuthActor } from "../auth/types";
-import { actorGrants, can } from "./can";
+import { actorGrants, can, isValidGrant, type RoleGrant } from "./can";
+import { hasSelfReviewConflict } from "./self-review";
+
+export type ImprovementReviewerRole =
+  "TRUONG_BO_MON" | "TRUONG_KHOA" | "LANH_DAO";
+
+export function improvementReviewerRole(
+  grants: readonly RoleGrant[],
+  departmentId: string,
+  facultyId: string,
+): ImprovementReviewerRole {
+  const valid = grants.filter(isValidGrant);
+  if (
+    !valid.some(
+      (g) => g.role === "TRUONG_BO_MON" && g.departmentId === departmentId,
+    )
+  )
+    return "TRUONG_BO_MON";
+  return valid.some(
+    (g) => g.role === "TRUONG_KHOA" && g.facultyId === facultyId,
+  )
+    ? "LANH_DAO"
+    : "TRUONG_KHOA";
+}
 
 export interface ImprovementResource {
   teacherId: string;
   departmentId: string;
   facultyId: string;
   currentTeacherIds: readonly string[];
+  reviewerRole: ImprovementReviewerRole;
 }
-export function canReadImprovement(actor: AuthActor, row: ImprovementResource) {
+export function canReadImprovement(
+  actor: AuthActor,
+  row: Omit<ImprovementResource, "reviewerRole">,
+) {
   if (!can(actor, "improvements:read") || actor.roles.includes("ADMIN"))
     return false;
   return actorGrants(actor).some((grant) => {
@@ -40,12 +67,15 @@ export function canReviewImprovement(
   return (
     canReadImprovement(actor, row) &&
     can(actor, "improvements:review") &&
-    actor.userId !== row.teacherId &&
-    actorGrants(actor).some(
-      (grant) =>
-        grant.role === "TRUONG_BO_MON" &&
-        grant.departmentId === row.departmentId,
-    )
+    !hasSelfReviewConflict(actor.userId, [row.teacherId]) &&
+    actorGrants(actor).some((grant) => {
+      if (grant.role !== row.reviewerRole) return false;
+      if (grant.role === "TRUONG_BO_MON")
+        return grant.departmentId === row.departmentId;
+      if (grant.role === "TRUONG_KHOA")
+        return grant.facultyId === row.facultyId;
+      return grant.role === "LANH_DAO";
+    })
   );
 }
 export function improvementTarget(

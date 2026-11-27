@@ -74,8 +74,9 @@ beforeEach(() => {
     page(query).map((id) => ({
       id,
       teacherId: "teacher",
+      teacher: { roles: [] },
       dueAt: new Date("2026-10-01Z"),
-      cohort: { section: { course: { department } } },
+      cohort: { section: { teaching: [], course: { departmentId: department.id, department } } },
     })),
   );
   db.examReviewRecommendation.findMany.mockImplementation(

@@ -9,6 +9,8 @@ import {
   canSubmitImprovement,
   canReviewImprovement,
   improvementTarget,
+  improvementReviewerRole,
+  type ImprovementReviewerRole,
   type ImprovementResource,
 } from "../policies/improvement-workflows";
 import { lockAdminMutations, objectId, parseInput } from "./access";
@@ -30,7 +32,7 @@ import {
 } from "./workflow-access";
 
 const include = {
-  teacher: { select: { displayName: true } },
+  teacher: { select: { displayName: true, roles: true } },
   cohort: {
     include: {
       campaign: { include: { semester: true } },
@@ -49,6 +51,11 @@ const awaitingTeacher = ["CAN_GIAI_TRINH", "CAN_BO_SUNG"] as const;
 function resource(row: PlanRow): ImprovementResource {
   return {
     teacherId: row.teacherId,
+    reviewerRole: improvementReviewerRole(
+      row.teacher.roles,
+      row.cohort.section.course.departmentId,
+      row.cohort.section.course.department.facultyId,
+    ),
     departmentId: row.cohort.section.course.departmentId,
     facultyId: row.cohort.section.course.department.facultyId,
     currentTeacherIds: row.cohort.section.teaching.map((t) => t.teacherId),
@@ -128,18 +135,23 @@ async function officers(
   tx: Prisma.TransactionClient,
   departmentId: string,
   facultyId: string,
-  role: "TRUONG_BO_MON" | "TRUONG_KHOA",
+  role: ImprovementReviewerRole,
+  excludeId?: string,
 ) {
   return (
     await tx.user.findMany({
       where: {
         status: "ACTIVE",
+        ...(excludeId ? { id: { not: excludeId } } : {}),
         roles: {
+          ...(excludeId ? { none: { role: "ADMIN" } } : {}),
           some: {
             role,
             ...(role === "TRUONG_BO_MON"
               ? { scopeType: "DEPARTMENT", departmentId, facultyId: null }
-              : { scopeType: "FACULTY", facultyId, departmentId: null }),
+              : role === "TRUONG_KHOA"
+                ? { scopeType: "FACULTY", facultyId, departmentId: null }
+                : { scopeType: "GLOBAL", facultyId: null, departmentId: null }),
           },
         },
       },
@@ -236,7 +248,12 @@ export async function ensureRequiredImprovements(
           tx,
           department.id,
           department.facultyId,
-          "TRUONG_BO_MON",
+          improvementReviewerRole(
+            teaching.teacher.roles,
+            department.id,
+            department.facultyId,
+          ),
+          teaching.teacherId,
         )),
       ];
       await enqueueDomainNotice(tx, {
@@ -455,7 +472,13 @@ export async function mutateImprovement(
       const dept = row.cohort.section.course.department;
       const userIds =
         data.action === "submit"
-          ? await officers(tx, dept.id, dept.facultyId, "TRUONG_BO_MON")
+          ? await officers(
+              tx,
+              dept.id,
+              dept.facultyId,
+              context.reviewerRole,
+              row.teacherId,
+            )
           : [row.teacherId];
       await enqueueDomainNotice(tx, {
         key: `improvement:${key}:${data.requestId}`,
@@ -527,7 +550,13 @@ export async function ensureWorkflowReminders(
     const dept = row.cohort.section.course.department;
     const userIds = [
       row.teacherId,
-      ...(await officers(tx, dept.id, dept.facultyId, "TRUONG_BO_MON")),
+      ...(await officers(
+        tx,
+        dept.id,
+        dept.facultyId,
+        resource(row).reviewerRole,
+        row.teacherId,
+      )),
     ];
     const notice = await enqueueDomainNotice(tx, {
       key: `improvement-due:${row.id}:${day}`,
