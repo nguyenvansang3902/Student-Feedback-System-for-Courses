@@ -4,7 +4,7 @@
 
 Thiết kế khởi tạo **21/10/2026**, cập nhật Tuần 12 ngày **03/11/2026** theo yêu cầu người dùng. Bổ sung dashboard, thống kê và xuất báo cáo theo quyền, cờ bất thường khảo sát cùng lịch sử xem xét của Thanh tra. Phiếu ẩn danh vẫn không có liên kết người dùng. ERD thể hiện cấu trúc và phạm vi mã nguồn; nghiệm thu chức năng và bằng chứng chạy thật được kiểm riêng, không suy từ hình.
 
-Nguồn: DMMF thật được Prisma sinh từ `prisma/design.prisma` (**47 model thiết kế**), đối chiếu `prisma/schema.prisma` runtime (**45 model**, gồm 7 model chức năng phản hồi/tệp/hồ sơ tiếp nhận của Tuần 10). **2 model còn chỉ thiết kế**, chưa migrate. Tuần 10 thêm Attachment/InspectionCase/InspectionCaseEvent và hiện thực bốn bảng Feedback trước đây chỉ seed; không còn model chỉ seed. SHA-256 DMMF thiết kế: `ecf68f0b662d6792671b0943faee1e6ea415303629d3d9a3a5ca5e4193bebdc0`.
+Nguồn: DMMF thật được Prisma sinh từ `prisma/design.prisma` (**47 model thiết kế**), đối chiếu `prisma/schema.prisma` runtime (**45 model**, gồm 7 model chức năng phản hồi/tệp/hồ sơ tiếp nhận của Tuần 10). **2 model còn chỉ thiết kế**, chưa migrate. Tuần 10 thêm Attachment/InspectionCase/InspectionCaseEvent và hiện thực bốn bảng Feedback trước đây chỉ seed; không còn model chỉ seed. SHA-256 DMMF thiết kế: `0c67d0cf56dbb5e17573d1e5ae49c8cfc5148e2cb8b87cc7f632131d926d084d`.
 
 ## Cách đọc và tái tạo
 
@@ -934,6 +934,7 @@ erDiagram
     String objectType "NOT NULL; VarChar(64)"
     String objectId "NULL; Char(36)"
     Json redactedSummary "NULL"
+    String roleGrantReason "NULL; VarChar(500)"
     DateTime occurredAt "NOT NULL; DateTime(3); default now()"
   }
   %% User: model ngữ cảnh lặp; chỉ FK từ nhóm chính được vẽ

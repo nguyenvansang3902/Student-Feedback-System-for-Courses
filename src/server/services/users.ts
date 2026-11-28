@@ -1,7 +1,9 @@
 import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
-import { AuthError, type AuthActor } from "../auth/types";
+import { addsSensitiveGrant } from "../../lib/sensitive-grants";
+import { AuthError, type AuthActor, type AuthContext } from "../auth/types";
+import { assertStepUp } from "./mfa";
 import { isValidGrant, requireCan, type RoleGrant } from "../policies/can";
 import { assertFreshActor, lockAdminMutations, objectId, pageInput, parseInput, revokeUserAccess } from "./access";
 
@@ -18,6 +20,7 @@ const userInput = z.object({
   loginCode: z.string().trim().min(2).max(32).regex(/^[A-Za-z0-9_.-]+$/),
   email: z.email().max(254).transform((value) => value.toLowerCase()),
   displayName: z.string().trim().min(1).max(160), roles: grantsInput,
+  reason: z.string().trim().max(500).optional(),
 }).strict();
 const listInput = pageInput.extend({
   search: z.string().trim().max(100).optional(), status: z.enum(["ACTIVE", "DISABLED", "PENDING_ACTIVATION"]).optional(),
@@ -56,6 +59,31 @@ function safeRoles(grants: RoleGrant[]): Prisma.InputJsonValue {
   return grants.map((grant) => ({ role: grant.role, scopeType: grant.scopeType, facultyId: grant.facultyId ?? null, departmentId: grant.departmentId ?? null }));
 }
 
+type StepUp = { code: string; context: AuthContext };
+
+function grantReason(before: RoleGrant[], after: RoleGrant[], reason?: string) {
+  if (!addsSensitiveGrant(before, after)) return null;
+  if (!reason || reason.length < 10)
+    throw new AuthError("Nhập lý do cấp quyền từ 10 đến 500 ký tự.", 400, "GRANT_REASON_REQUIRED");
+  return reason;
+}
+
+async function notifyRoleGrant(tx: Prisma.TransactionClient, actorId: string, targetId: string) {
+  const admins = await tx.user.findMany({
+    where: { id: { not: actorId }, status: "ACTIVE", roles: { some: {
+      role: "ADMIN", scopeType: "GLOBAL", scopeKey: "GLOBAL", facultyId: null, departmentId: null,
+    } } },
+    select: { id: true },
+  });
+  const recipients = new Set([targetId, ...admins.map(({ id }) => id)]);
+  await tx.notification.createMany({ data: [...recipients].map((userId) => ({
+    userId, targetType: "UserRoleGrant", targetId,
+    title: "Đã cấp quyền cho tài khoản",
+    body: userId === targetId ? "Quyền của tài khoản đã được cập nhật. Mở tổng quan tài khoản để xem vai trò."
+      : "Một tài khoản vừa được cấp thêm quyền. Mở hồ sơ người dùng để kiểm tra.",
+  })) });
+}
+
 export async function listUsers(actor: AuthActor, input: { page?: number; pageSize?: number; search?: string; status?: string } = {}) {
   requireCan(actor, "users:list");
   const { page, pageSize, search, status } = parseInput(listInput, input);
@@ -84,9 +112,11 @@ export async function getUser(actor: AuthActor, id: string): Promise<UserDTO> {
   });
 }
 
-export async function createUser(actor: AuthActor, input: { loginCode: string; email: string; displayName: string; roles: RoleGrant[] }): Promise<UserDTO> {
+export async function createUser(actor: AuthActor, input: { loginCode: string; email: string; displayName: string; roles: RoleGrant[]; reason?: string }, proof: StepUp): Promise<UserDTO> {
   requireCan(actor, "users:create");
   const parsed = parseInput(userInput, input);
+  const reason = grantReason([], parsed.roles, parsed.reason);
+  await assertStepUp(actor, proof.code, proof.context);
   try {
     return await getDb().$transaction(async (tx) => {
       await lockAdminMutations(tx);
@@ -99,7 +129,9 @@ export async function createUser(actor: AuthActor, input: { loginCode: string; e
         roles: { create: grants },
       }, select: userSelect });
       await tx.auditLog.create({ data: { actorId: fresh.userId, action: "USER_CREATED", objectType: "User", objectId: user.id,
+        roleGrantReason: reason,
         redactedSummary: { status: "PENDING_ACTIVATION", roles: safeRoles(parsed.roles) } } });
+      if (reason) await notifyRoleGrant(tx, fresh.userId, user.id);
       return user;
     });
   } catch (error) {
@@ -132,11 +164,12 @@ export async function setUserStatus(actor: AuthActor, id: string, input: { statu
   });
 }
 
-export async function replaceUserRoles(actor: AuthActor, id: string, input: { roles: RoleGrant[] }): Promise<UserDTO> {
+export async function replaceUserRoles(actor: AuthActor, id: string, input: { roles: RoleGrant[]; reason?: string }, proof: StepUp): Promise<UserDTO> {
   requireCan(actor, "users:roles");
   const userId = parseInput(objectId, id);
-  const { roles: grants } = parseInput(z.object({ roles: grantsInput }).strict(), input);
+  const { roles: grants, reason } = parseInput(z.object({ roles: grantsInput, reason: userInput.shape.reason }).strict(), input);
   if (userId === actor.userId) throw new AuthError("Cần quản trị viên khác thay đổi vai trò của tài khoản đang đăng nhập.", 409, "SELF_MUTATION");
+  await assertStepUp(actor, proof.code, proof.context);
   return getDb().$transaction(async (tx) => {
     await lockAdminMutations(tx);
     const fresh = await assertFreshActor(tx, actor);
@@ -144,13 +177,16 @@ export async function replaceUserRoles(actor: AuthActor, id: string, input: { ro
     const user = await tx.user.findUnique({ where: { id: userId }, select: { status: true, roles: true } });
     if (!user) throw new AuthError("Không tìm thấy tài khoản.", 404, "NOT_FOUND");
     const normalized = await validateGrants(tx, grants);
+    const justification = grantReason(user.roles, grants, reason);
     if (user.status === "ACTIVE" && user.roles.some((grant) => grant.role === "ADMIN" && isValidGrant(grant)) && !grants.some((grant) => grant.role === "ADMIN"))
       await ensureAnotherAdmin(tx, userId);
     await tx.roleAssignment.deleteMany({ where: { userId } });
     await tx.roleAssignment.createMany({ data: normalized.map((grant) => ({ ...grant, userId })) });
     await revokeUserAccess(tx, userId);
     await tx.auditLog.create({ data: { actorId: fresh.userId, action: "USER_ROLES_CHANGED", objectType: "User", objectId: userId,
+      roleGrantReason: justification,
       redactedSummary: { before: { roles: safeRoles(user.roles) }, after: { roles: safeRoles(grants) } } } });
+    if (justification) await notifyRoleGrant(tx, fresh.userId, userId);
     return tx.user.findUniqueOrThrow({ where: { id: userId }, select: userSelect });
   });
 }

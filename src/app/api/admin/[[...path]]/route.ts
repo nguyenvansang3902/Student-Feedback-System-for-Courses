@@ -102,12 +102,12 @@ export async function POST(request: NextRequest, context: Context) {
           email: z.email().max(254),
           displayName: z.string().trim().min(1).max(160),
           roles: grants,
+          reason: z.string().trim().max(500).optional(),
           stepUpCode: stepUp,
         })
         .strict()
         .parse(input);
-      await assertStepUp(actor, stepUpCode, client);
-      return authJson({ ok: true, user: await createUser(actor, data) }, 201);
+      return authJson({ ok: true, user: await createUser(actor, data, { code: stepUpCode, context: client }) }, 201);
     }
     if (path.length === 1 && path[0] === "mfa-policy") {
       const { stepUpCode, requiredRoles } = z
@@ -136,14 +136,13 @@ export async function POST(request: NextRequest, context: Context) {
         });
       }
       if (path[2] === "roles") {
-        const { stepUpCode, roles } = z
-          .object({ roles: grants, stepUpCode: stepUp })
+        const { stepUpCode, ...data } = z
+          .object({ roles: grants, reason: z.string().trim().max(500).optional(), stepUpCode: stepUp })
           .strict()
           .parse(input);
-        await assertStepUp(actor, stepUpCode, client);
         return authJson({
           ok: true,
-          user: await replaceUserRoles(actor, id, { roles }),
+          user: await replaceUserRoles(actor, id, data, { code: stepUpCode, context: client }),
         });
       }
       if (path[2] === "reset-mfa") {

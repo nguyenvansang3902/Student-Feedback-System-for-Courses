@@ -3,10 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AuthActor } from "../src/server/auth/types";
 import type { Role } from "../src/generated/prisma/enums";
 import {
-  createUser,
+  createUser as createWithProof,
   getUser,
   listUsers,
-  replaceUserRoles,
+  replaceUserRoles as replaceWithProof,
   setUserStatus,
 } from "../src/server/services/users";
 import {
@@ -18,6 +18,14 @@ import {
   redactAuditSummary,
 } from "../src/server/services/audit";
 import { getMfaPolicy, setMfaPolicy } from "../src/server/services/mfa-policy";
+import { assertStepUp } from "../src/server/services/mfa";
+
+vi.mock("../src/server/services/mfa", () => ({ assertStepUp: vi.fn() }));
+const proof = { code: "123456", context: { ip: "127.0.0.1" } };
+const createUser = (who: AuthActor, data: Parameters<typeof createWithProof>[1]) =>
+  createWithProof(who, data, proof);
+const replaceUserRoles = (who: AuthActor, id: string, data: Parameters<typeof replaceWithProof>[2]) =>
+  replaceWithProof(who, id, data, proof);
 
 const { db } = vi.hoisted(() => ({
   db: {
@@ -32,6 +40,7 @@ const { db } = vi.hoisted(() => ({
     userSession: { findUnique: vi.fn(), updateMany: vi.fn() },
     authToken: { updateMany: vi.fn() },
     roleAssignment: { deleteMany: vi.fn(), createMany: vi.fn() },
+    notification: { createMany: vi.fn() },
     systemSetting: { findUnique: vi.fn(), upsert: vi.fn() },
     department: { findFirst: vi.fn(), findMany: vi.fn() },
     faculty: { findFirst: vi.fn(), findMany: vi.fn() },
@@ -104,11 +113,32 @@ beforeEach(() => {
   db.userSession.updateMany.mockResolvedValue({ count: 1 });
   db.authToken.updateMany.mockResolvedValue({ count: 1 });
   db.auditLog.create.mockResolvedValue({});
+  db.user.findMany.mockResolvedValue([]);
   db.department.findFirst.mockResolvedValue({ id: randomUUID() });
   db.faculty.findFirst.mockResolvedValue({ id: randomUUID() });
 });
 
 describe("FR-10/11/12, BR-30/32/34 — chặn tại service trước dữ liệu", () => {
+  it("BR-71: cần lý do khi cấp khoa khác cho trưởng khoa", async () => {
+    const current = actor(), id = randomUUID();
+    db.userSession.findUnique.mockResolvedValue(session(current));
+    db.user.findUnique.mockResolvedValue({ status: "ACTIVE", roles: [
+      { role: "TRUONG_KHOA", scopeType: "FACULTY", facultyId: randomUUID() },
+    ] });
+    await expect(replaceUserRoles(current, id, { roles: [
+      { role: "TRUONG_KHOA", scopeType: "FACULTY", facultyId: randomUUID() },
+    ], reason: "   " })).rejects.toMatchObject({ code: "GRANT_REASON_REQUIRED" });
+    expect(db.roleAssignment.deleteMany).not.toHaveBeenCalled();
+    expect(db.notification.createMany).not.toHaveBeenCalled();
+  });
+  it("BR-71: mã xác thực bị từ chối thì cả hai thao tác dừng trước khi ghi", async () => {
+    const current = actor(), id = randomUUID();
+    const grant = { roles: [{ role: "THANH_TRA" as const, scopeType: "GLOBAL" as const }], reason: "Phân công thanh tra học kỳ" };
+    vi.mocked(assertStepUp).mockRejectedValue(new Error("Mã không hợp lệ"));
+    await expect(createUser(current, { ...grant, loginCode: "TESTTT", displayName: "Thanh tra", email: "tt@example.invalid" })).rejects.toThrow("Mã không hợp lệ");
+    await expect(replaceUserRoles(current, id, grant)).rejects.toThrow("Mã không hợp lệ");
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
   it.each<Role>([
     "SINH_VIEN",
     "GIANG_VIEN",
@@ -330,6 +360,7 @@ describe("FR-10/11/12, BR-30/32/34 — chặn tại service trước dữ liệu
     db.user.create.mockResolvedValue({ id, status: "PENDING_ACTIVATION" });
     await createUser(current, {
       loginCode: "NEW_FAKE",
+      reason: "Phân công phụ trách bộ môn",
       email: "New@example.invalid",
       displayName: "Giả",
       roles: [{ role: "TRUONG_BO_MON", scopeType: "DEPARTMENT", departmentId }],
@@ -356,6 +387,9 @@ describe("FR-10/11/12, BR-30/32/34 — chặn tại service trước dữ liệu
     expect(JSON.stringify(db.auditLog.create.mock.calls)).not.toContain(
       "New@example.invalid",
     );
+    expect(assertStepUp).toHaveBeenCalledWith(current, proof.code, proof.context);
+    expect(db.auditLog.create.mock.calls[0][0].data.roleGrantReason).toBe("Phân công phụ trách bộ môn");
+    expect(db.notification.createMany.mock.calls[0][0].data[0].userId).toBe(id);
     expect(JSON.stringify(db.auditLog.create.mock.calls)).not.toContain(
       "password",
     );
@@ -367,6 +401,7 @@ describe("FR-10/11/12, BR-30/32/34 — chặn tại service trước dữ liệu
       loginCode: "FAKE",
       email: "fake@example.invalid",
       displayName: "Giả",
+      reason: "Phân công tài khoản kiểm thử",
     };
     await expect(
       createUser(current, {
@@ -498,6 +533,7 @@ describe("FR-10/11/12, BR-30/32/34 — chặn tại service trước dữ liệu
     await expect(
       replaceUserRoles(current, id, {
         roles: [{ role: "TRUONG_KHOA", scopeType: "FACULTY", facultyId }],
+        reason: "Phân công phụ trách khoa",
       }),
     ).resolves.toMatchObject({ id });
     expect(db.roleAssignment.createMany).toHaveBeenCalledWith({

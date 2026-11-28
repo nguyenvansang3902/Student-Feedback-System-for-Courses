@@ -263,6 +263,20 @@ async function scan(page: Page, info: TestInfo, name: string) {
   ).toEqual([]);
 }
 
+test("BR-71 — biểu mẫu cấp quyền yêu cầu lý do theo vai trò", async ({ page }) => {
+  await openGoldPage(page, fixture, fixture.admin, "/quan-tri/nguoi-dung/tao");
+  const role = page.getByLabel("Vai trò 1", { exact: true });
+  const reason = page.getByLabel("Lý do cấp quyền", { exact: true });
+  await expect(role).toHaveValue("SINH_VIEN");
+  await expect(reason).toHaveCount(0);
+  await role.selectOption("THANH_TRA");
+  await expect(reason).toBeVisible();
+  await expect(reason).toHaveAttribute("required", "");
+  await expect(page.getByLabel("Mã TOTP của quản trị viên đang đăng nhập")).toBeVisible();
+  await role.selectOption("GIANG_VIEN");
+  await expect(reason).toHaveCount(0);
+});
+
 test("W13 NFR-15 — trang tài khoản công khai, bàn phím và axe ở desktop/360px", async ({
   page,
 }, info) => {

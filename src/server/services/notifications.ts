@@ -90,7 +90,7 @@ export async function listNotifications(
             body: row.body,
             createdAt: row.createdAt.toISOString(),
             readAt: row.readAt?.toISOString() ?? null,
-            href: notificationTargetHref(row.targetType, row.targetId),
+            href: notificationTargetHref(row.targetType, row.targetId, fresh.userId),
           })),
         total: filtered.length,
         unreadCount,

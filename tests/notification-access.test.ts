@@ -68,6 +68,14 @@ beforeEach(() => {
   tx.faculty.findFirst.mockResolvedValue({ id: facultyId });
 });
 describe("FR-80/81, BR-18/24/34/61/62 — thông báo không vượt quyền tài nguyên", () => {
+  it("BR-71: người được cấp quyền xem tài khoản của mình, quản trị viên xem hồ sơ người nhận", async () => {
+    const owner = actor("THANH_TRA"), admin = actor("ADMIN"), other = actor("THANH_TRA");
+    expect(await canReadNoticeTarget(client, owner, "UserRoleGrant", owner.userId)).toBe(true);
+    expect(await canReadNoticeTarget(client, admin, "UserRoleGrant", owner.userId)).toBe(true);
+    expect(await canReadNoticeTarget(client, other, "UserRoleGrant", owner.userId)).toBe(false);
+    expect(notificationTargetHref("UserRoleGrant", owner.userId, owner.userId)).toBe("/tai-khoan");
+    expect(notificationTargetHref("UserRoleGrant", owner.userId, admin.userId)).toBe(`/quan-tri/nguoi-dung/${owner.userId}`);
+  });
   it("BR-65 thông báo chỉ số chỉ TT khôngxungđột nhận; ĐBCL/LĐ khôngđược hưởng quyền qua notice", async () => {
     const flagId = randomUUID();
     tx.surveyAnomalyFlag.findUnique.mockResolvedValue({

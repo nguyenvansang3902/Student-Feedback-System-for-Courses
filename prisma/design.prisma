@@ -807,6 +807,7 @@ model AuditLog {
   objectType      String   @db.VarChar(64)
   objectId        String?  @db.Char(36)
   redactedSummary Json?
+  roleGrantReason String?  @db.VarChar(500)
   occurredAt      DateTime @default(now()) @db.DateTime(3)
   actor           User?    @relation(fields: [actorId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 
