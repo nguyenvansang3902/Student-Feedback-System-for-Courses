@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+27/11/2026 · Đã bổ sung BR-69 và kiểm từng đáp án trong phiếu nhiều lựa chọn. Hai việc này hoàn thiện các chức năng hiện có, giữ tổng 79/84 FR. [Tuần 15](bao-cao-tien-do/tuan-15.md)
+
 **Tuần 15 · Cập nhật đến 27/11/2026.** Luồng khảo sát qua 6/6 ca Playwright ngày 11/11. Các cập nhật tiếp theo gồm giao diện theo vai trò, chế độ tối và quyền xem phản hồi theo đơn vị. Tiến độ chức năng đạt **213/219 điểm, 79/84 yêu cầu**. [Chi tiết tuần 15](bao-cao-tien-do/tuan-15.md)
 
 **Tuần 14 · 10–11/11/2026.** Đã đóng gói website bằng Docker và hoàn tất FR-103. Bản khôi phục khớp 46 bảng, 811 dòng và một tệp đính kèm. [Chi tiết tuần 14](bao-cao-tien-do/tuan-14.md)

@@ -34,4 +34,6 @@ Tệp `prisma/build/cli.js` do Prisma đóng gói sẵn vẫn chứa mã Effect 
 
 ## Phần kiểm định còn lại
 
+Đây là tình trạng ngay sau F-02. Nhóm đã duyệt F-06 trong lượt sau và đã có [kết quả kiểm F-06, F-09](../KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09).
+
 Kiểm kê lại được 44 route, 58 trang và 130 yêu cầu P0/P1. Có 16 yêu cầu P0 chưa thấy mã yêu cầu ghi trực tiếp trong test. Kiểm kê nhãn chưa đủ để nghiệm thu đầy đủ quyền của từng route. Nhóm đã bỏ đề xuất F-05. Các mục F-06–F-08 và F-16 vẫn chờ quyết định ở G1. Lượt kiểm tay của nhóm, hợp nhất tài liệu kỹ thuật và nghiệm thu bản cuối ở G3 còn mở. [Quyết định G1](../KIEM_DINH_ASTRA.md#quyết-định-g1)

@@ -1,6 +1,8 @@
 # Trạng thái kiểm định cuối
 
-**27/11/2026 · Đã chốt F-05.** Quản trị viên dùng xác thực hai bước. Thanh tra đăng nhập thông thường. Đã đối chiếu mã đăng nhập và chính sách mặc định trên MySQL của dự án. [Quyết định G1](KIEM_DINH_ASTRA.md#quyết-định-g1) · [Kết quả F-02](astra/XAC_MINH_SAU_F02.md)
+**27/11/2026 · Đã sửa và kiểm F-06, F-09.** Ba luồng đợt khảo sát, giải trình và chuyển cấp phản hồi đã áp dụng BR-69. Phiếu nhiều lựa chọn có kiểm thử đối chiếu từng đáp án đã lưu. F-07, F-08 và F-16 còn chờ quyết định. F-05 đã chốt xác thực hai bước cho Quản trị viên và đăng nhập thông thường cho Thanh tra. [Kết quả kiểm](KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09)
+
+GitHub `main` tại `cdb577b` đã qua cả ba nhóm check, e2e và smoke. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46029894068)
 
 | Bước ngày 24/11/2026 (UTC+7) | Kết quả |
 | --- | --- |

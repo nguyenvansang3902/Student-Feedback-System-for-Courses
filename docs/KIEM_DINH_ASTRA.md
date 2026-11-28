@@ -57,6 +57,19 @@ P0 ưu tiên cho đợt sửa thứ nhất. Các tiêu chí CH mới chỉ trở
 
 ## Quyết định G1
 
+Ngày 27/11/2026, nhóm duyệt cả ba luồng F-06 của BR-69. Khi được hỏi về việc tách người lập/trình khỏi người xác nhận/duyệt đợt, chuyển giải trình tự duyệt lên cấp trên và bỏ qua người trùng khi chuyển cấp phản hồi, nhóm trả lời “Cứ theo đề xuất của bạn, miễn là kết quả cho ra được tốt nhất và hợp tính logic nhất của dự án này”.
+
+### Kết quả F-06 và F-09
+
+| Luồng | Cách kiểm tra và kết quả |
+| --- | --- |
+| Đợt khảo sát | Người tạo hoặc trình ở vòng hiện tại bị chặn khi xác nhận, trả lại, duyệt hoặc từ chối. Người độc lập vẫn có thể thực hiện bước đúng vai trò. Đợt cũ thiếu lịch sử được trả về nháp để trình lại. [Ca theo từng thao tác](../tests/campaign-services.test.ts) · [HTTP và MySQL](../scripts/verify-week7.ts) |
+| Giải trình | Giảng viên kiêm trưởng bộ môn của lớp gửi giải trình lên trưởng khoa. Khi người gửi kiêm cả hai chức vụ, lãnh đạo khác nhận thông báo và xác nhận. [Kiểm quyền](../tests/improvement-workflows.test.ts) · [Kiểm hồ sơ và thông báo](../scripts/verify-week11-workflows.ts) |
+| Chuyển cấp phản hồi | Tác vụ bỏ qua người xử lý trùng hoặc người thuộc diện bị phản ánh theo phân công. Cấp trống được kiểm lại sau. Khi hết cấp độc lập, người đang xử lý vẫn giữ hồ sơ với cờ “Đã leo thang tối đa”. Chạy lại tác vụ không tạo lượt chuyển trùng. [Kiểm chuyển cấp](../scripts/verify-week11-feedback.ts) · [Ca đối chứng theo loại phản hồi](../tests/feedback-sla-access.test.ts) |
+| Phiếu chọn nhiều đáp án | Chọn hai trong ba đáp án, nộp qua HTTP rồi so sánh tập đã lưu trên MySQL. Trên bản thử, cố ý bỏ lựa chọn cuối làm bài kiểm thử thất bại. Khôi phục hàm và chạy lại đạt 11/11 ca kiểm đầu vào. [Kiểm đầu vào](../tests/student-survey-input.test.ts) · [Kiểm giá trị đã lưu](../scripts/verify-week8.ts) |
+
+Trên nhánh kiểm định, `npm run check` đạt 2.262 ca, một ca bỏ qua. Tuần 7 đạt 19/19 nhóm, tuần 8 đạt 17/17, tuần 11 đạt 45/45. Playwright đạt 6/6 và bản production build thành công. MySQL thử đã áp dụng đủ 12 migration và khớp schema. Hai bộ kiểm gửi thư tuần 7 và 11 chạy với cổng Mailpit của bản thử. F-13 vẫn chờ xử lý ở bộ kiểm chung.
+
 | Câu hỏi | Đề xuất để nhóm duyệt |
 | --- | --- |
 | Q1. Mục nào làm trong đợt sửa? | F-04 trước. Áp dụng các CH P0 (01–07) theo chỗ còn thiếu và CH-11 đến CH-14. Thêm test F-09 và sửa cổng Mailpit F-13. Tạm ghi hạn chế CH-08–10, CH-15–16 ngoài phần F-03 đã vá. Thay đổi quy tắc và hợp đồng theo các dòng bậc C cần được nêu rõ trong quyết định. |
@@ -77,6 +90,9 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 
 | Vai trò và nơi mở | Thao tác | Kết quả cần thấy |
 | --- | --- | --- |
+| ĐBCL kiêm PĐT hoặc lãnh đạo · chi tiết đợt | Trình đợt thử bằng tài khoản kiêm nhiệm rồi mở bước xác nhận hoặc xét duyệt. Đăng nhập lại với tài khoản độc lập có đúng vai trò. | Người trình thấy yêu cầu người khác xét duyệt. Người độc lập thực hiện được bước tương ứng. |
+| Giảng viên kiêm trưởng bộ môn · Giải trình cải tiến | Gửi giải trình cho lớp thuộc bộ môn mình phụ trách. Mở cùng hồ sơ ở tài khoản trưởng khoa. | Người gửi theo dõi được hồ sơ. Trưởng khoa có thể yêu cầu bổ sung hoặc xác nhận. Nếu người gửi cũng là trưởng khoa, thao tác thuộc về lãnh đạo khác. |
+| Cán bộ xử lý · chi tiết phản hồi | Mở phản hồi thử đã quá hạn, có người kiêm hai cấp xử lý. Cho tác vụ xử lý thời hạn chạy lại và xem lịch sử. | Lượt chuyển đến người khác đủ thẩm quyền. Khi hết cấp độc lập, hồ sơ hiển thị “Đã leo thang tối đa” và lịch sử không lặp lượt chuyển. |
 | Trưởng khoa · `/phan-hoi` | Mở hàng đợi với một phản hồi thường có tên thuộc khoa, khi khoa và bộ môn đều hoạt động. Ghi số đếm và mở chi tiết. | Phản hồi xuất hiện đúng phạm vi và mở được. |
 | Trưởng khoa · `/phan-hoi` | Cho bộ môn thử ngừng hoạt động, tải lại hàng đợi và mở chi tiết phản hồi đã ghi nhận. | Phản hồi biến mất khỏi danh sách, tổng giảm tương ứng và trang chi tiết từ chối truy cập. Khi kích hoạt lại bộ môn, quyền đọc được khôi phục. |
 | ADMIN · Quản trị hệ thống → Nhật ký kiểm toán | Kiểm một sự kiện quản lý tài khoản, sau đó lọc loại đối tượng hồ sơ nhạy cảm. | Sự kiện tài khoản vẫn có. Bộ lọc nhạy cảm trả danh sách rỗng và tổng 0. |

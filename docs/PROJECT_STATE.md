@@ -1,6 +1,7 @@
 # Trạng thái dự án
 
 - Tuần hiện tại: Tuần 15. Tổng kết kỹ thuật cập nhật đến 27/11/2026.
+- Ngày 27/11 đã kiểm xong quy tắc tách người xét duyệt ở ba luồng và cách lưu câu trả lời nhiều lựa chọn. [Kiểm định F-06, F-09](KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09)
 - [Tuần 14 · Docker và khôi phục dữ liệu](bao-cao-tien-do/tuan-14.md) · [Tuần 15 · Khảo sát, giao diện và phân quyền](bao-cao-tien-do/tuan-15.md)
 
 - Tiến độ **213/219 điểm (97,3%), 79/84 FR**. Kế hoạch lũy kế 215/219. FR-145 và bốn FR P2 còn mở. [Ma trận FR](PROGRESS.md)

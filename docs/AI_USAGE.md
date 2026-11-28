@@ -1,5 +1,7 @@
 # Nhật ký sử dụng AI
 
+27/11/2026 · Nhóm chốt cách xử lý người kiêm nhiệm ở ba luồng. Codex cập nhật chính sách xét duyệt, giao diện, migration và kiểm thử. Ca phiếu nhiều lựa chọn được đối chiếu trực tiếp trên MySQL thử. [Kết quả F-06, F-09](KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09)
+
 ## Tài khoản mẫu và Docker cục bộ · 24/11/2026
 
 AI đối chiếu Docker engine và MySQL với hồ sơ kho dữ liệu, đổi đúng 10 tài khoản mẫu trong một giao dịch và thu hồi các phiên cũ. Đã kiểm đăng nhập qua HTTP ở cổng 3000, gồm việc `ADMINKS` đến bước xác minh đã thiết lập, và hai lượt seed trên MySQL thử riêng.
