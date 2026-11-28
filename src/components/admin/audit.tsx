@@ -16,6 +16,7 @@ type AuditDTO = {
   objectType: string;
   objectId: string | null;
   redactedSummary: unknown;
+  roleGrantReason: string | null;
   occurredAt: string;
 };
 export function AuditList() {
@@ -120,6 +121,9 @@ export function AuditList() {
                     </dd>
                   </div>
                 </dl>
+                {item.roleGrantReason && (
+                  <p className="mt-2 break-words">Lý do cấp quyền · {item.roleGrantReason}</p>
+                )}
                 {item.redactedSummary != null && (
                   <details className="mt-3 text-xs text-slate-600">
                     <summary className="cursor-pointer font-semibold">

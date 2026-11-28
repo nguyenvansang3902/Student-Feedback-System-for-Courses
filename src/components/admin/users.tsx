@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { roleLabels } from "../auth/destination";
+import { addsSensitiveGrant } from "@/lib/sensitive-grants";
 import { adminRequest, useAdminResource } from "./admin-client";
 import {
   cleanRoles,
@@ -260,6 +261,7 @@ function UserEditorForm({
   const [roles, setRoles] = useState<RoleGrant[]>(
     user?.roles ?? [{ role: "SINH_VIEN", scopeType: "GLOBAL" }],
   );
+  const needsReason = addsSensitiveGrant(user?.roles ?? [], cleanRoles(roles));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function mutate(
@@ -291,6 +293,7 @@ function UserEditorForm({
     const data = new FormData(form);
     const body = {
       roles: cleanRoles(roles),
+      ...(needsReason ? { reason: String(data.get("grantReason") ?? "").trim() } : {}),
       stepUpCode: String(data.get("stepUpCode") ?? ""),
     };
     if (user)
@@ -387,10 +390,16 @@ function UserEditorForm({
           scopes={scopes}
           disabled={busy || user?.id === currentUserId}
         />
+        {needsReason && (
+          <Field id="grantReason" label="Lý do cấp quyền" hint="Ghi căn cứ phân công trong 10 đến 500 ký tự. Tránh nhập mật khẩu, mã xác thực hoặc thông tin riêng tư.">
+            <textarea id="grantReason" name="grantReason" required minLength={10} maxLength={500} rows={2}
+              disabled={busy || user?.id === currentUserId} className={inputStyle} />
+          </Field>
+        )}
         <Field
           id="stepUpCode"
-          label="Mã TOTP hiện tại"
-          hint="Thay đổi vai trò yêu cầu xác thực lại. Nếu mã vừa được dùng, đợi mã mới."
+          label="Mã TOTP của quản trị viên đang đăng nhập"
+          hint="Nhập mã hiện tại từ ứng dụng xác thực của quản trị viên thực hiện thao tác."
         >
           <input
             id="stepUpCode"

@@ -76,6 +76,8 @@ export async function canReadNoticeTarget(
   targetId: string | null,
 ): Promise<boolean> {
   if (!targetId) return false;
+  if (targetType === "UserRoleGrant")
+    return actor.userId === targetId || can(actor, "users:read");
   const grants = actorGrants(actor);
   if (targetType === "SurveyAnomalyAttention") {
     if (!can(actor, "anomalies:settings:read")) return false;
@@ -223,9 +225,12 @@ export async function canReadNoticeTarget(
 export function notificationTargetHref(
   targetType: string,
   targetId: string | null,
+  viewerId?: string,
 ): string | null {
   if (!targetId || !/^[0-9a-f-]{36}$/i.test(targetId)) return null;
   switch (targetType) {
+    case "UserRoleGrant":
+      return viewerId === targetId ? "/tai-khoan" : `/quan-tri/nguoi-dung/${targetId}`;
     case "SurveyAnomalyAttention":
       return "/ket-qua";
     case "SurveyAnomalyFlag":

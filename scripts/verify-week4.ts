@@ -973,9 +973,14 @@ try {
     400,
     "Stepupthiếumãhợplệ",
   );
+  const createCode = await freshCode(enrolled1.secret, admin1.id);
+  const sensitiveBody = { ...createdBody, loginCode: `W4-${prefix}-tt`, email: `${prefix}-tt@example.invalid`,
+    roles: [{ role: "THANH_TRA", scopeType: "GLOBAL" }] };
+  const missingReason = await request("/api/admin/users", adminJar1, { ...sensitiveBody, stepUpCode: createCode });
+  ensure(missingReason.status === 400 && missingReason.data.code === "GRANT_REASON_REQUIRED", "BR-71 thiếu lý do lúc tạo");
   const created = await request("/api/admin/users", adminJar1, {
     ...createdBody,
-    stepUpCode: await freshCode(enrolled1.secret, admin1.id),
+    stepUpCode: createCode,
   });
   expectStatus(created, 201, "Tạongườidùng");
   ensure(
@@ -993,11 +998,30 @@ try {
   pass(
     "ADMIN tạo tài khoản chờ kích hoạt bằng step-up TOTP mới, không cấp mật khẩu",
   );
+  const grantReason = "Phân công theo quyết định thử nghiệm";
+  const reused = await request("/api/admin/users", adminJar1, { ...sensitiveBody, reason: grantReason, stepUpCode: createCode });
+  ensure(reused.status === 400 && reused.data.code === "INVALID_MFA_CODE", "BR-71 từ chối mã TOTP đã dùng");
+  ensure(await db.user.count({ where: { loginCode: sensitiveBody.loginCode } }) === 0, "BR-71 tạo tài khoản sau lỗi");
+  const inspector = await request("/api/admin/users", adminJar2, { ...sensitiveBody, reason: grantReason,
+    stepUpCode: await freshCode(enrolled2.secret, admin2.id) });
+  expectStatus(inspector, 201, "BR-71 tạo Thanh tra có lý do và mã của quản trị viên");
+  ensure(inspector.data.user?.id, "Thiếu tài khoản Thanh tra thử");
+  ids.push(inspector.data.user.id);
+  async function checkGrantNotice(targetId: string, actorId: string, otherAdminId: string, action: string) {
+    const where = { targetType: "UserRoleGrant", targetId };
+    const notices = await db.notification.findMany({ where });
+    ensure(notices.some((n) => n.userId === targetId) && notices.some((n) => n.userId === otherAdminId) &&
+      notices.every((n) => n.userId !== actorId && n.userId !== student.id && !n.body.includes(grantReason)), "BR-71 sai người nhận hoặc lộ lý do");
+    const audit = await db.auditLog.findFirst({ where: { actorId, action, objectType: "User", objectId: targetId } });
+    ensure(audit?.roleGrantReason === grantReason, "BR-71 thiếu căn cứ cấp quyền trong nhật ký");
+  }
+  await checkGrantNotice(inspector.data.user.id, admin2.id, admin1.id, "USER_CREATED");
   expectStatus(
     await request(`/api/admin/users/${createdRow.id}/roles`, adminJar1, {
       roles: [
         { role: "TRUONG_KHOA", scopeType: "FACULTY", facultyId: randomUUID() },
       ],
+      reason: grantReason,
       stepUpCode: await freshCode(enrolled1.secret, admin1.id),
     }),
     400,
@@ -1015,10 +1039,12 @@ try {
           departmentId: departmentIds[0],
         },
       ],
+      reason: grantReason,
       stepUpCode: await freshCode(enrolled1.secret, admin1.id),
     },
   );
   expectStatus(roleChange, 200, "Gánvaitròphạmvi");
+  await checkGrantNotice(createdRow.id, admin1.id, admin2.id, "USER_ROLES_CHANGED");
   pass("Gán vai trò và bộ môn hợp lệ thành công qua HTTP và step-up");
   expectStatus(
     await request("/api/admin/mfa-policy", adminJar1, {
@@ -1212,6 +1238,7 @@ try {
   if (fd !== undefined) closeSync(fd);
   if (ids.length || facultyIds.length) {
     await db.$transaction(async (tx) => {
+      await tx.notification.deleteMany({ where: { targetType: "UserRoleGrant", targetId: { in: ids } } });
       await tx.auditLog.deleteMany({
         where: { OR: [{ actorId: { in: ids } }, { objectId: { in: ids } }] },
       });

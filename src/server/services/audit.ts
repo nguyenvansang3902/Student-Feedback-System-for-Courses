@@ -276,6 +276,7 @@ export async function listAuditLogs(
           objectType: true,
           objectId: true,
           redactedSummary: true,
+          roleGrantReason: true,
           occurredAt: true,
         },
         orderBy: [{ occurredAt: "desc" }, { id: "desc" }],
@@ -286,6 +287,9 @@ export async function listAuditLogs(
     ]);
     const items = records.map((record) => ({
       ...record,
+      roleGrantReason: record.objectType === "User" &&
+        (record.action === "USER_CREATED" || record.action === "USER_ROLES_CHANGED")
+        ? record.roleGrantReason : null,
       redactedSummary: redactAuditSummary(record.redactedSummary),
       occurredAt: record.occurredAt.toISOString(),
     }));
