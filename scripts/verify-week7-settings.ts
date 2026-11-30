@@ -552,6 +552,8 @@ try {
 
   const invalid: Record<string, unknown>[] = [
     { minResponses: 0 },
+    { minResponses: 1 },
+    { minResponses: 2 },
     { minResponses: 1001 },
     { minResponses: 1.5 },
     { minRate: -0.1 },

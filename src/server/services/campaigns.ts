@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
+import { publicationMinimum } from "../../lib/survey-publication";
 import { AuthError, type AuthActor } from "../auth/types";
 import { requireCan, type PolicyAction } from "../policies/can";
 import { hasSelfReviewConflict } from "../policies/self-review";
@@ -151,7 +152,7 @@ function summary(
     departmentName: row.department?.name ?? null,
     startsAt: row.startsAt.toISOString(),
     endsAt: row.endsAt.toISOString(),
-    minResponses: row.minResponses,
+    minResponses: publicationMinimum(row.minResponses),
     minRate: Number(row.minRate),
     warningScore: Number(row.warningScore),
     explanationDays: row.explanationDays,

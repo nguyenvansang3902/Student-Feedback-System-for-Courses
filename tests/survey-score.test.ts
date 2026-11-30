@@ -92,6 +92,29 @@ function details(
 }
 
 describe("FR-60/61 — BR-07/11/12 tổng hợp chính xác", () => {
+  it.each([
+    { n: 2, configured: 1, rate: 0, visible: false },
+    { n: 2, configured: 2, rate: 0, visible: false },
+    { n: 3, configured: 1, rate: 0.3, visible: true },
+    { n: 3, configured: 1, rate: 0.4, visible: false },
+    { n: 3, configured: 5, rate: 0, visible: false },
+  ])(
+    "BR-73 kiểm sàn và tỷ lệ khi tính mới hoặc đọc kết quả lưu cũ $n/$configured/$rate",
+    ({ n, configured, rate, visible }) => {
+      const threshold = { minResponses: configured, minRate: rate };
+      const score = calculateSurveyScore(template, [], {
+        ...threshold,
+        taskCount: 10,
+        doneTaskCount: n,
+        responseCount: n,
+      });
+      expect(score.eligibleToPublish).toBe(visible);
+      const legacy = details({ score: { ...score, eligibleToPublish: true } });
+      expect(poolSurveyScores([legacy], threshold)?.eligibleToPublish).toBe(
+        visible,
+      );
+    },
+  );
   it("TC-AGG-01 tính tay Q1=4.50, Q2=4.00, A=4.17, B=4.00, tổng=4.11, tỷ lệ=40%", () => {
     const result = calculateSurveyScore(template, answers, counts);
     expect(result.groups[0].questions.map((question) => question.mean)).toEqual(

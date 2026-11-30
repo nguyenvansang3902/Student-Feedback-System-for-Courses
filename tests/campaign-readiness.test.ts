@@ -86,6 +86,8 @@ describe("Tuần7 FR-40/41/100 — đầu vào đợt theo phạm vi, giờ UTC 
   it.each([
     { minResponses: 0 },
     { minResponses: 1.2 },
+    { minResponses: 1 },
+    { minResponses: 2 },
     { minRate: -0.1 },
     { minRate: 1.01 },
     { minRate: "0.3" },
@@ -120,6 +122,16 @@ describe("Tuần7 FR-40/41/100 — đầu vào đợt theo phạm vi, giờ UTC 
     ).toBe(false);
   });
   it("update và action cần revision hợp lệ; action cần UUID requestId", () => {
+    expect(
+      campaignInputSchema.safeParse({ ...input(), minResponses: 3 }).success,
+    ).toBe(true);
+    expect(
+      campaignUpdateSchema.safeParse({
+        ...input(),
+        minResponses: 2,
+        expectedRevision: 1,
+      }).success,
+    ).toBe(false);
     expect(
       campaignUpdateSchema.safeParse({ ...input(), expectedRevision: 1 })
         .success,
@@ -245,13 +257,20 @@ describe("TC-PDT-02 / BR-52 — readiness có đủ RS-01 đến RS-06", () => {
       cohort([sections[2]]),
       3,
     );
-    expect(result.warnings.map((issue) => issue.code)).toEqual(["RS-06"]);
+    expect(result.warnings.map((issue) => issue.code)).toEqual([
+      "RS-05",
+      "RS-06",
+    ]);
   });
   it("dữ liệu đủ, kỳ mở không tạo cảnh báo hoặc yêu cầu ghi chú giả", () => {
     const result = evaluateCampaignReadiness(
-      { ...campaign, minResponses: 1 },
+      { ...campaign, minResponses: 3 },
       cohort([
-        { ...sections[0], teacherIds: [ids[7]], students: [student(ids[4])] },
+        {
+          ...sections[0],
+          teacherIds: [ids[7]],
+          students: [student(ids[4]), student(ids[5]), student(ids[6])],
+        },
       ]),
       2,
     );

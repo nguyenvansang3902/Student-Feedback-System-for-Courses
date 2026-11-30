@@ -1,4 +1,5 @@
 import type { Prisma } from "../../generated/prisma/client";
+import { publicationMinimum } from "../../lib/survey-publication";
 import type { AuthActor } from "../auth/types";
 import { actorGrants } from "../policies/can";
 import {
@@ -111,7 +112,7 @@ export function hasRecommendationEvidence(
   }
   return (
     assessmentContributingTeachers(contributing).size >= 2 &&
-    count >= minResponses
+    count >= publicationMinimum(minResponses)
   );
 }
 async function publishedCourses(

@@ -1,4 +1,5 @@
 "use client";
+import { MIN_PUBLICATION_RESPONSES } from "../../lib/survey-publication";
 import { useState, type FormEvent } from "react";
 import type {
   SurveySettings,
@@ -25,8 +26,8 @@ const fields: {
   {
     key: "minResponses",
     label: "Số phiếu tối thiểu mặc định",
-    hint: "Dùng làm ngưỡng của đợt mới và cảnh báo lớp quá ít sinh viên.",
-    min: 1,
+    hint: `Mỗi đợt cần ít nhất ${MIN_PUBLICATION_RESPONSES} phiếu để công bố kết quả.`,
+    min: MIN_PUBLICATION_RESPONSES,
     max: 1000,
     step: "1",
   },

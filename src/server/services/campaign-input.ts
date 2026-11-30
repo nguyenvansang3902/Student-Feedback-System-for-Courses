@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MIN_PUBLICATION_RESPONSES } from "../../lib/survey-publication";
 import { CampaignScope, CampaignStatus } from "../../generated/prisma/enums";
 import { AuthError } from "../auth/types";
 import { objectId, pageInput, parseInput } from "./access";
@@ -23,7 +24,7 @@ const scopeFields = {
     .default([]),
   startsAt: timestamp,
   endsAt: timestamp,
-  minResponses: z.number().int().min(1).max(10000),
+  minResponses: z.number().int().min(MIN_PUBLICATION_RESPONSES).max(10000),
   minRate: z.number().min(0).max(1),
   warningScore: z.number().min(1).max(5),
   explanationDays: z.number().int().min(1).max(365),

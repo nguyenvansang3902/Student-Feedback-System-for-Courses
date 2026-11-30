@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
+import { publicationMinimum } from "../../lib/survey-publication";
 import { AuthError, type AuthActor } from "../auth/types";
 import { actorGrants, isValidGrant } from "../policies/can";
 import { authorizeConsole, type ServerConsoleActor } from "../policies/console";
@@ -188,6 +189,7 @@ export async function ensureRequiredImprovements(
     where: {
       campaignId,
       eligibleToPublish: true,
+      responseCount: { gte: publicationMinimum(campaign.minResponses) },
       overallScore: { lt: campaign.warningScore },
     },
     include: {
