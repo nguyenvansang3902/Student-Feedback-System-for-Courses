@@ -231,6 +231,12 @@ Mỗi quy tắc phải có ít nhất một test tên gắn mã quy tắc (ví d
 * Nếu giảng viên giải trình cũng là trưởng bộ môn phụ trách lớp, trưởng khoa xét duyệt. Nếu giảng viên kiêm cả hai chức vụ tại đơn vị đó, một lãnh đạo khác xét duyệt.
 * Khi chuyển cấp phản hồi quá hạn, hệ thống tìm người đủ thẩm quyền và độc lập ở cấp kế tiếp, bỏ qua cấp chỉ có người trùng. Khi hết cấp độc lập, hệ thống giữ người đang xử lý và hiển thị “Đã leo thang tối đa”. Cấp chưa được phân công cán bộ sẽ được kiểm lại ở lượt sau.
 
+**BR-71 [P0] · Cấp vai trò nhạy cảm**
+
+* Khi tạo tài khoản hoặc thay đổi vai trò, quản trị viên xác thực lại bằng mã TOTP của chính mình. Nếu cấp vai trò ngoài Sinh viên và Giảng viên, kể cả cấp thêm một khoa hay bộ môn khác, quản trị viên phải nhập lý do từ 10 đến 500 ký tự.
+* Nhật ký quản trị lưu người thực hiện, tài khoản được cấp quyền, vai trò, phạm vi và lý do. Người được cấp quyền và các quản trị viên đang hoạt động khác nhận thông báo trên website. Với tài khoản chờ kích hoạt, thông báo có sẵn khi người dùng đăng nhập sau kích hoạt.
+* Quản trị viên không được tự sửa vai trò của mình. Hệ thống phải giữ ít nhất một quản trị viên đang hoạt động. Chính sách đăng nhập mặc định chỉ bắt buộc xác thực hai bước với Quản trị viên.
+
 ## 7\. YÊU CẦU CHỨC NĂNG (FR) THEO MODULE
 
 Dùng danh sách này để tạo `docs/PROGRESS.md` (mỗi FR một dòng checkbox, kèm mức ưu tiên và tuần dự kiến). Chỉ tick khi đã có test qua và đã nghiệm thu được.
