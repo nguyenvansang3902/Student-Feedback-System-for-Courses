@@ -6,4 +6,6 @@
 
 - **27/11.** Tách người trình đợt khỏi người xét duyệt, chuyển giải trình của trưởng bộ môn lên cấp trên và bỏ qua người trùng khi chuyển cấp phản hồi. Kiểm tra từng lựa chọn lưu trong phiếu khảo sát.
 
+- **30/11.** Bổ sung lý do cấp quyền cho tài khoản và thông báo đến người nhận cùng các quản trị viên còn lại. Lý do được lưu trong nhật ký quản trị.
+
 Tiến độ chức năng đạt 79/84 yêu cầu, tương ứng 213/219 điểm. [Ma trận yêu cầu](../PROGRESS.md)
