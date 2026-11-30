@@ -999,7 +999,7 @@ try {
     "ADMIN tạo tài khoản chờ kích hoạt bằng step-up TOTP mới, không cấp mật khẩu",
   );
   const grantReason = "Phân công theo quyết định thử nghiệm";
-  const reused = await request("/api/admin/users", adminJar1, { ...sensitiveBody, reason: grantReason, stepUpCode: createCode });
+  const reused = await request("/api/admin/users", adminJar2, { ...sensitiveBody, reason: grantReason, stepUpCode: sharedOtp });
   ensure(reused.status === 400 && reused.data.code === "INVALID_MFA_CODE", "BR-71 từ chối mã TOTP đã dùng");
   ensure(await db.user.count({ where: { loginCode: sensitiveBody.loginCode } }) === 0, "BR-71 tạo tài khoản sau lỗi");
   const inspector = await request("/api/admin/users", adminJar2, { ...sensitiveBody, reason: grantReason,
