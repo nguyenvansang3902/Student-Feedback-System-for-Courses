@@ -643,13 +643,15 @@ try {
     clipped.count === 1,
     "Không tìm thấy phiên setup của fixture cần rút hạn.",
   );
-  const initialSetup = setupMetadata(
-    await request("/api/auth/mfa-setup", expired.jar, {}),
-  );
+  const shortWindow = await request("/api/auth/mfa-setup", expired.jar, {});
+  ensure(shortWindow.status === 409 && shortWindow.data.code === "MFA_SETUP_WINDOW_TOO_SHORT",
+    "Phiên còn 45 giây phải yêu cầu đăng nhập lại trước khi cấp QR mới.");
+  const requestedAt = Date.now();
+  const initialSetup = setupMetadata(await request("/api/auth/mfa-setup", adminJar1, {}));
   ensure(
-    initialSetup.expiresAt === clippedExpiry.toISOString() &&
-      initialSetup.sessionExpiresAt === clippedExpiry.toISOString(),
-    "QR phải bị cắt đúng hạn phiên khi phiên còn dưới60giây.",
+    Date.parse(initialSetup.expiresAt) >= requestedAt + 60000 &&
+      initialSetup.sessionExpiresAt === pendingRow.expiresAt.toISOString(),
+    "Phiên đủ thời gian phải cấp QR đủ 60 giây và giữ nguyên hạn phiên.",
   );
   const repeatedSetup = setupMetadata(
     await request("/api/auth/mfa-setup", adminJar1, {}),
@@ -999,7 +1001,7 @@ try {
     "ADMIN tạo tài khoản chờ kích hoạt bằng step-up TOTP mới, không cấp mật khẩu",
   );
   const grantReason = "Phân công theo quyết định thử nghiệm";
-  const reused = await request("/api/admin/users", adminJar1, { ...sensitiveBody, reason: grantReason, stepUpCode: createCode });
+  const reused = await request("/api/admin/users", adminJar2, { ...sensitiveBody, reason: grantReason, stepUpCode: sharedOtp });
   ensure(reused.status === 400 && reused.data.code === "INVALID_MFA_CODE", "BR-71 từ chối mã TOTP đã dùng");
   ensure(await db.user.count({ where: { loginCode: sensitiveBody.loginCode } }) === 0, "BR-71 tạo tài khoản sau lỗi");
   const inspector = await request("/api/admin/users", adminJar2, { ...sensitiveBody, reason: grantReason,
