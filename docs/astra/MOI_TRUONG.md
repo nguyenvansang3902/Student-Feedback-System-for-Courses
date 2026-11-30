@@ -23,3 +23,7 @@ Cách chạy lại được mô tả trong [báo cáo đường cơ sở](BASELI
 26/11/2026 · ASTRA-1 dùng chế độ **Đầy đủ**. Dùng checkout kiểm định, Compose, DB và Mailpit riêng, phiên Chromium với dữ liệu giả. Đã dừng hai container thử khi kết thúc. [Cấu hình, phép đo và các giới hạn](PHEP_DO_ASTRA_1.md).
 
 27/11/2026 · Chế độ Đầy đủ. Cài sạch từ Git bundle trong thư mục tạm, dùng MySQL và Mailpit riêng, Chromium và HTTPS trên loopback. Đã dỡ các container của lượt kiểm này. [Kết quả](XAC_MINH_SAU_F02.md).
+
+## ASTRA-2
+
+30/11/2026 · Chế độ **Đầy đủ**. F-07 được kiểm trong bản sao riêng trên Windows bằng MySQL, Mailpit và Chromium. Các ca cấp quyền dùng tài khoản giả. GitHub Actions chạy độc lập trên bản công khai. [Kết quả F-07](../KIEM_DINH_ASTRA.md#kết-quả-f-07)

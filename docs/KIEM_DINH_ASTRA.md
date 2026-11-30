@@ -57,7 +57,23 @@ P0 ưu tiên cho đợt sửa thứ nhất. Các tiêu chí CH mới chỉ trở
 
 ## Quyết định G1
 
+Ngày 28/11/2026, nhóm trả lời “Duyệt F-07 như đề xuất”. Quyết định áp dụng cho việc cấp vai trò nhạy cảm khi tạo hoặc sửa tài khoản. Mã TOTP thuộc về quản trị viên cấp quyền. Chính sách đăng nhập của Thanh tra theo quyết định F-05.
+
 Ngày 27/11/2026, nhóm duyệt cả ba luồng F-06 của BR-69. Khi được hỏi về việc tách người lập/trình khỏi người xác nhận/duyệt đợt, chuyển giải trình tự duyệt lên cấp trên và bỏ qua người trùng khi chuyển cấp phản hồi, nhóm trả lời “Cứ theo đề xuất của bạn, miễn là kết quả cho ra được tốt nhất và hợp tính logic nhất của dự án này”.
+
+### Kết quả F-07
+
+Đã kiểm cả tạo tài khoản chờ kích hoạt và cấp quyền cho tài khoản đã có. Khi cấp vai trò nhạy cảm mới hoặc thêm phạm vi, quản trị viên phải nhập lý do và mã TOTP của mình. Nhật ký lưu căn cứ cấp quyền. Người nhận và các quản trị viên đang hoạt động khác có thông báo trên website. Mã xác thực, mật khẩu và lý do cấp quyền không nằm trong nội dung thông báo.
+
+MySQL thử ghi đúng người cấp, người nhận và lý do. Tạo tài khoản thiếu lý do hoặc dùng lại mã đã tiêu thụ đều bị từ chối. Khi cấp quyền trên tài khoản đã có, bộ kiểm thử đối chiếu cả quyền cũ, phạm vi mới và danh sách người được thông báo. Tuần 4 đạt 29/29 tình huống HTTP và 5/5 tình huống CLI. [Kiểm quyền](../tests/rbac-services.test.ts) · [HTTP và MySQL](../scripts/verify-week4.ts) · [Kiểm biểu mẫu trong trình duyệt](../tests/e2e/accessibility.spec.ts)
+
+Trên Windows, `npm run check` có 2.265 ca đạt, 1 ca bỏ qua. Build thành công và cả 7 ca Playwright đạt, gồm ca đổi vai trò trên biểu mẫu. Sau khi cập nhật MySQL thử, Prisma đối chiếu với schema và báo không có khác biệt. Bộ kiểm trên máy cũng xác nhận phiên còn 45 giây phải đăng nhập lại trước khi cấp QR mới đủ 60 giây.
+
+### Đối chiếu trước khi quyết định F-08
+
+Mức mặc định hiện tại là 5 phiếu. Cả cấu hình chung và biểu mẫu tạo đợt đều cho phép hạ xuống 1. Khi tính kết quả hoặc lập báo cáo, ứng dụng còn đọc ngưỡng đã lưu trên từng đợt. Đổi riêng biểu mẫu sẽ bỏ sót các đợt cũ có ngưỡng 1 hoặc 2. Ca cần kiểm khi nhóm duyệt gồm lớp có 2 và 3 phiếu, đợt cũ từng đặt ngưỡng 1, và lớp đủ số phiếu nhưng thiếu tỷ lệ tham gia. [Cấu hình chung](../src/server/services/survey-settings.ts) · [Đầu vào đợt](../src/server/services/campaign-input.ts) · [Kết quả](../src/server/services/survey-results.ts) · [Báo cáo](../src/server/services/reports.ts)
+
+Việc gỡ ngày nộp trên phiếu có phạm vi riêng. Luồng nộp hiện vẫn ghi trường này và bộ dữ liệu mẫu, kiểm thử cũng dùng nó. Quyết định về ngưỡng công bố và quyết định thay đổi dữ liệu được ghi riêng tại G1. [Luồng nộp phiếu](../src/server/services/student-surveys.ts)
 
 ### Kết quả F-06 và F-09
 
@@ -90,6 +106,8 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 
 | Vai trò và nơi mở | Thao tác | Kết quả cần thấy |
 | --- | --- | --- |
+| Quản trị viên · Người dùng → Tạo tài khoản | Chọn Giảng viên, sau đó chọn Thanh tra. Thử cấp vai trò Thanh tra trên tài khoản thử với lý do và mã TOTP của quản trị viên. | Ô lý do xuất hiện khi chọn Thanh tra. Sau khi tạo, tài khoản chờ kích hoạt có thông báo. Quản trị viên khác thấy thông báo và nhật ký ghi người cấp, phạm vi và lý do. |
+| Quản trị viên · Người dùng → Vai trò và phạm vi | Thêm quyền quản lý khoa khác cho tài khoản đã có quyền quản lý một khoa. Thử bỏ trống lý do hoặc dùng lại mã TOTP rồi kiểm tra vai trò hiện có. | Yêu cầu bị từ chối và quyền cũ được giữ. Chỉ cấp thêm quyền sau khi nhập đủ lý do và một mã hợp lệ. |
 | ĐBCL kiêm PĐT hoặc lãnh đạo · chi tiết đợt | Trình đợt thử bằng tài khoản kiêm nhiệm rồi mở bước xác nhận hoặc xét duyệt. Đăng nhập lại với tài khoản độc lập có đúng vai trò. | Người trình thấy yêu cầu người khác xét duyệt. Người độc lập thực hiện được bước tương ứng. |
 | Giảng viên kiêm trưởng bộ môn · Giải trình cải tiến | Gửi giải trình cho lớp thuộc bộ môn mình phụ trách. Mở cùng hồ sơ ở tài khoản trưởng khoa. | Người gửi theo dõi được hồ sơ. Trưởng khoa có thể yêu cầu bổ sung hoặc xác nhận. Nếu người gửi cũng là trưởng khoa, thao tác thuộc về lãnh đạo khác. |
 | Cán bộ xử lý · chi tiết phản hồi | Mở phản hồi thử đã quá hạn, có người kiêm hai cấp xử lý. Cho tác vụ xử lý thời hạn chạy lại và xem lịch sử. | Lượt chuyển đến người khác đủ thẩm quyền. Khi hết cấp độc lập, hồ sơ hiển thị “Đã leo thang tối đa” và lịch sử không lặp lượt chuyển. |

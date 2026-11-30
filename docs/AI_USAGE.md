@@ -1,5 +1,7 @@
 # Nhật ký sử dụng AI
 
+30/11/2026 · Nhóm duyệt F-07. Codex cập nhật biểu mẫu cấp quyền, xác minh TOTP tại service, nhật ký, thông báo và bộ kiểm thử. Đã kiểm bằng tài khoản giả trên MySQL riêng. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-07)
+
 27/11/2026 · Nhóm chốt cách xử lý người kiêm nhiệm ở ba luồng. Codex cập nhật chính sách xét duyệt, giao diện, migration và kiểm thử. Ca phiếu nhiều lựa chọn được đối chiếu trực tiếp trên MySQL thử. [Kết quả F-06, F-09](KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09)
 
 ## Tài khoản mẫu và Docker cục bộ · 24/11/2026

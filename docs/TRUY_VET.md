@@ -1,8 +1,9 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
-| Quy tắc bổ sung ngày 27/11 | Cài đặt | Kiểm thử |
+| Quy tắc bổ sung | Cài đặt | Kiểm thử |
 | --- | --- | --- |
 | BR-69 · Người xét duyệt độc lập | [Đợt khảo sát](../src/server/services/campaigns.ts), [giải trình](../src/server/policies/improvement-workflows.ts), [chuyển cấp phản hồi](../src/server/services/feedback-sla.ts) | [Tuần 7](../scripts/verify-week7.ts), [giải trình](../scripts/verify-week11-workflows.ts), [phản hồi](../scripts/verify-week11-feedback.ts) |
+| BR-71 · Cấp quyền nhạy cảm | [Phân biệt vai trò và phạm vi mới](../src/lib/sensitive-grants.ts), [kiểm TOTP, lưu lý do và gửi thông báo](../src/server/services/users.ts) | [Kiểm quyền](../tests/rbac-services.test.ts), [HTTP và MySQL](../scripts/verify-week4.ts), [biểu mẫu](../tests/e2e/accessibility.spec.ts) |
 | BR-04 · Lưu đủ đáp án đã chọn | [Xử lý đầu vào](../src/server/services/student-survey-input.ts) | [So sánh tập lựa chọn](../tests/student-survey-input.test.ts), [đọc lại phiếu từ MySQL](../scripts/verify-week8.ts) |
 
 Ngày 24/11/2026, kiểm 10/10 tài khoản mẫu đuôi `KS` trên cổng 3000. HTTP đăng nhập, đọc vai trò và đăng xuất đều trả 200. ADMIN yêu cầu TOTP sau mật khẩu. Hai lượt seed riêng giữ nguyên ID và mật khẩu của các tài khoản đã chuyển mã. `npm run check` đạt 2.243 ca trong 97 tệp và bỏ qua một ca cần quyền tạo symlink trên Windows. [Hướng dẫn](HUONG_DAN_SU_DUNG.md)

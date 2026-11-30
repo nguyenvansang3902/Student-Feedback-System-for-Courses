@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+30/11/2026 · Đã bổ sung kiểm soát cấp vai trò nhạy cảm theo BR-71. Tiến độ chức năng vẫn là 79/84 FR. [Tiến độ kiểm định riêng](ASTRA_TRANG_THAI.md)
+
 27/11/2026 · Đã bổ sung BR-69 và kiểm từng đáp án trong phiếu nhiều lựa chọn. Hai việc này hoàn thiện các chức năng hiện có, giữ tổng 79/84 FR. [Tuần 15](bao-cao-tien-do/tuan-15.md)
 
 **Tuần 15 · Cập nhật đến 27/11/2026.** Luồng khảo sát qua 6/6 ca Playwright ngày 11/11. Các cập nhật tiếp theo gồm giao diện theo vai trò, chế độ tối và quyền xem phản hồi theo đơn vị. Tiến độ chức năng đạt **213/219 điểm, 79/84 yêu cầu**. [Chi tiết tuần 15](bao-cao-tien-do/tuan-15.md)

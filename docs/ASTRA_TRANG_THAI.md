@@ -1,8 +1,12 @@
 # Trạng thái kiểm định cuối
 
-**27/11/2026 · Đã sửa và kiểm F-06, F-09.** Ba luồng đợt khảo sát, giải trình và chuyển cấp phản hồi đã áp dụng BR-69. Phiếu nhiều lựa chọn có kiểm thử đối chiếu từng đáp án đã lưu. F-07, F-08 và F-16 còn chờ quyết định. F-05 đã chốt xác thực hai bước cho Quản trị viên và đăng nhập thông thường cho Thanh tra. [Kết quả kiểm](KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09)
+**30/11/2026 · Đang ở ASTRA-2.** Đã xong ASTRA-0 (đo đường cơ sở) và ASTRA-1 (kiểm định, lập danh sách phát hiện). Trong tám mục ưu tiên cao của G1, F-01, F-03, F-04, F-06 và F-07 đã có bản sửa và kết quả kiểm. F-05 đã chốt chính sách đăng nhập theo quyết định của nhóm. Hai mục còn mở là F-08 (ẩn danh phiếu khảo sát) và F-16 (nhận diện tác vụ tự động trong nhật ký). [Kết quả F-07](KIEM_DINH_ASTRA.md#kết-quả-f-07)
 
-GitHub `main` tại `cdb577b` đã qua cả ba nhóm check, e2e và smoke. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46029894068)
+Tiến độ ước tính **39%** nếu tính đều bảy giai đoạn bắt buộc và lấy số mục ưu tiên cao đã xử lý làm thước đo cho ASTRA-2 (hai giai đoạn trọn vẹn cộng 6/8 của giai đoạn thứ ba). Chưa tính đợt giao diện tùy chọn. G2 còn phần nghiệm thu thủ công của nhóm.
+
+30/11/2026 18:31 (UTC+7) · Bản F-07 trên GitHub `main` tại `f8727c4` đạt cả ba nhóm check, e2e và smoke. Nhóm đã duyệt sàn 3 phiếu cho F-08, bao gồm đợt cũ. Giữ mặc định 5 phiếu và giữ ngày nộp để xét riêng. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46408355465)
+
+Ngày 27/11, bản F-06 và F-09 trên GitHub `main` tại `cdb577b` đã qua cả ba nhóm check, e2e và smoke. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46029894068)
 
 | Bước ngày 24/11/2026 (UTC+7) | Kết quả |
 | --- | --- |
