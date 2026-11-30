@@ -1,4 +1,5 @@
 import type { QuestionType } from "../../generated/prisma/enums";
+import { MIN_PUBLICATION_RESPONSES, publicationMinimum } from "../../lib/survey-publication";
 
 type Fraction = { numerator: bigint; denominator: bigint };
 const ZERO: Fraction = { numerator: BigInt(0), denominator: BigInt(1) };
@@ -486,7 +487,7 @@ export function calculateSurveyScore(
     doneTaskCount,
     participationRate: rounded(rate, 4),
     eligibleToPublish:
-      responseCount >= minResponses &&
+      responseCount >= publicationMinimum(minResponses) &&
       taskCount > 0 &&
       compare(rate, minRate) >= 0,
     overallScore: overall ? rounded(overall) : null,
@@ -533,14 +534,14 @@ export function parseSurveyAggregateDetails(
         responseCount: 0,
         taskCount: 0,
         doneTaskCount: 0,
-        minResponses: 1,
+        minResponses: MIN_PUBLICATION_RESPONSES,
         minRate: 0,
       },
       details.bands,
     );
     const complete = details as SurveyAggregateDetails;
     const checked = poolSurveyScores([complete], {
-      minResponses: 1,
+      minResponses: MIN_PUBLICATION_RESPONSES,
       minRate: 0,
     });
     if (!checked) return null;
@@ -582,7 +583,7 @@ export function poolSurveyScores(
       responseCount: 0,
       taskCount: 0,
       doneTaskCount: 0,
-      minResponses: 1,
+      minResponses: MIN_PUBLICATION_RESPONSES,
       minRate: 0,
     },
     first.bands,
@@ -774,7 +775,7 @@ export function poolSurveyScores(
     doneTaskCount,
     participationRate: rounded(rate, 4),
     eligibleToPublish:
-      responseCount >= thresholds.minResponses &&
+      responseCount >= publicationMinimum(thresholds.minResponses) &&
       taskCount > 0 &&
       compare(rate, minRate) >= 0,
     overallScore: overall ? rounded(overall) : null,

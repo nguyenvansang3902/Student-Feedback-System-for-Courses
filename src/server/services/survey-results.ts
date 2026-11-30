@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
 import type { CampaignStatus } from "../../generated/prisma/enums";
 import { getDb } from "../../lib/db";
+import { publicationMinimum } from "../../lib/survey-publication";
 import { AuthError, type AuthActor } from "../auth/types";
 import {
   actorGrants,
@@ -184,7 +185,7 @@ function campaignDto(
     templateId: row.templateId,
     templateName: row.template.name,
     semesterLocked: !!row.semester.lockedAt,
-    minResponses: row.minResponses,
+    minResponses: publicationMinimum(row.minResponses),
     minRate: Number(row.minRate),
     capabilities,
   };

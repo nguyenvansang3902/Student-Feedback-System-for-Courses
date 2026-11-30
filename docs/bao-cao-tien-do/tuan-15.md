@@ -8,4 +8,6 @@
 
 - **30/11.** Bổ sung lý do cấp quyền cho tài khoản và thông báo đến người nhận cùng các quản trị viên còn lại. Lý do được lưu trong nhật ký quản trị.
 
+- **30/11.** Đặt sàn công bố kết quả là 3 phiếu cho cả đợt mới và đợt cũ. Kiểm tra điểm trên màn hình kết quả, báo cáo và tệp CSV ở hai mức 2 và 3 phiếu.
+
 Tiến độ chức năng đạt 79/84 yêu cầu, tương ứng 213/219 điểm. [Ma trận yêu cầu](../PROGRESS.md)

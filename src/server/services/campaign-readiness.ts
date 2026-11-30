@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { publicationMinimum } from "../../lib/survey-publication";
 import type { Prisma } from "../../generated/prisma/client";
 import type { CampaignScope } from "../../generated/prisma/enums";
 import { AuthError } from "../auth/types";
@@ -151,7 +152,7 @@ export function evaluateCampaignReadiness(
         "Lớp có nhiều giảng viên; khảo sát đánh giá ở mức lớp.",
         section.teacherIds.length,
       );
-    if (section.students.length < campaign.minResponses)
+    if (section.students.length < publicationMinimum(campaign.minResponses))
       issue(
         "RS-05",
         "WARNING",

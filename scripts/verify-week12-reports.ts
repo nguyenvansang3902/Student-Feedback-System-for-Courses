@@ -8,6 +8,11 @@ import type { Prisma } from "../src/generated/prisma/client";
 import type { Role } from "../src/generated/prisma/enums";
 import type { AuthActor } from "../src/server/auth/types";
 import { createAuthenticatedSession } from "../src/server/services/auth";
+import { getSurveyClassResults } from "../src/server/services/survey-results";
+import {
+  INSUFFICIENT_REPORT_DATA,
+  renderReportExport,
+} from "../src/server/services/reports-export";
 import {
   getReportOptions,
   getReportsDashboard,
@@ -351,7 +356,7 @@ try {
         startsAt: new Date(Date.now() - 5 * 86400000),
         endsAt: new Date(Date.now() - 3 * 86400000),
         status,
-        minResponses: 5,
+        minResponses: status === "DA_CONG_BO" ? 1 : 5,
         minRate: 0.3,
         createdById: quality.userId,
       },
@@ -361,7 +366,8 @@ try {
       await db.campaignSection.create({
         data: { campaignId: campaign.id, sectionId: sections[i] },
       });
-      const n = i === 0 ? 5 : i === 3 ? 1 : 10,
+      const counts = status === "DA_CONG_BO" ? [5, 10, 3, 2] : [5, 10, 10, 1];
+      const n = counts[i],
         owner = i === 0 ? teacher : teacher2;
       const score = calculateSurveyScore(
         scoreTemplate,
@@ -389,7 +395,8 @@ try {
           taskCount: n,
           participationRate: 1,
           overallScore: score.overallScore!,
-          eligibleToPublish: score.eligibleToPublish,
+          // Mô phỏng cờ đã lưu trước khi áp dụng sàn 3 phiếu.
+          eligibleToPublish: status === "DA_CONG_BO" || score.eligibleToPublish,
           aggregatedAt: new Date(),
           details: {
             version: 2,
@@ -397,7 +404,11 @@ try {
             template: scoreTemplate,
             teacherIds: [owner.userId],
             bands: [...DEFAULT_SURVEY_RATING_BANDS],
-            score,
+            score: {
+              ...score,
+              eligibleToPublish:
+                status === "DA_CONG_BO" || score.eligibleToPublish,
+            },
           } as unknown as Prisma.InputJsonValue,
         },
       });
@@ -536,6 +547,59 @@ try {
     semesterId,
     campaignId: campaigns[0],
   });
+  const legacyQuery = {
+    role: "GIANG_VIEN" as const,
+    semesterId,
+    campaignId: campaigns[0],
+  };
+  const teacherReport = await getReportsDashboard(teacher2, legacyQuery);
+  const exportData = await prepareReportsExport(teacher2, {
+    ...legacyQuery,
+    format: "csv",
+  });
+  const csvFile = await renderReportExport(exportData, "csv");
+  const csvLines = Buffer.from(csvFile.bytes).toString("utf8").split("\r\n");
+  for (const [index, visible] of [
+    [2, true],
+    [3, false],
+  ] as const) {
+    const detail = await getSurveyClassResults(
+      teacher2,
+      campaigns[0],
+      sections[index],
+    );
+    assert.equal(detail.campaign.minResponses, 3);
+    assert.equal(detail.result.available, visible);
+    const row = teacherReport.sections
+      .find((s) => s.key === "survey-class")!
+      .rows.find((r) => r.key.endsWith(sections[index]))!;
+    assert.equal(row.suppressed, !visible);
+    assert.equal(row.cells.responseCount, visible ? 3 : null);
+    assert.equal(row.cells.overallScore, detail.result.overallScore);
+    const csvRow = csvLines.find((line) => line.startsWith(`"${row.label}",`));
+    assert(csvRow);
+    if (visible) {
+      assert(csvRow.startsWith(`"${row.label}","3","100%",`));
+    } else {
+      assert.deepEqual(detail.comments, []);
+      assert.deepEqual(detail.result.groups, []);
+      assert.equal(detail.result.overallScore, null);
+      assert.equal(
+        csvRow,
+        [row.label, ...Array(3).fill(INSUFFICIENT_REPORT_DATA)]
+          .map((cell) => `"${cell}"`)
+          .join(","),
+      );
+    }
+  }
+  assert.equal(
+    (await db.surveyCampaign.findUniqueOrThrow({ where: { id: campaigns[0] } }))
+      .minResponses,
+    1,
+  );
+  pass(
+    "BR-73 đợt cũ lưu ngưỡng 1: lớp 2 phiếu bị che, lớp 3 phiếu đủ tỷ lệ có kết quả trên trang chi tiết, báo cáo và CSV",
+  );
   assert(
     headReport.sections
       .find((section) => section.key === "survey-class")!

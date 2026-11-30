@@ -1,4 +1,5 @@
 "use client";
+import { MIN_PUBLICATION_RESPONSES } from "../../lib/survey-publication";
 import { useId, useState, type FormEvent } from "react";
 import {
   buttonStyle,
@@ -442,7 +443,7 @@ export function CampaignForm({
                 name="minResponses"
                 className={inputStyle}
                 type="number"
-                min={1}
+                min={MIN_PUBLICATION_RESPONSES}
                 max={10000}
                 step={1}
                 defaultValue={initial?.minResponses ?? defaults.minResponses}

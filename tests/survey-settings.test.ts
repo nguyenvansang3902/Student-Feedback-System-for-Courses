@@ -118,6 +118,16 @@ beforeEach(() => {
 });
 
 describe("FR-100 / BR-30/32/34 — cấu hình ngưỡng khảo sát", () => {
+  it.each([1, 2])(
+    "BR-73 đọc cấu hình cũ %i thành 3 phiếu và giữ dữ liệu gốc",
+    async (minResponses) => {
+      stored = { value: { minResponses }, updatedAt: new Date() };
+      expect((await readSurveySettings(db as never)).minResponses).toBe(3);
+      expect(stored.value).toEqual({ minResponses });
+      expect(db.systemSetting.upsert).not.toHaveBeenCalled();
+      expect(DEFAULT_SURVEY_SETTINGS.minResponses).toBe(5);
+    },
+  );
   it.each(roles)(
     "TC-ALL-01 phần Tuần7: %s đọc mặc định đúng quyền hoặc bị chặn trước DB",
     async (role) => {
@@ -234,6 +244,8 @@ describe("FR-100 / BR-30/32/34 — cấu hình ngưỡng khảo sát", () => {
   it.each([
     { minResponses: 0 },
     { minResponses: 1.1 },
+    { minResponses: 1 },
+    { minResponses: 2 },
     { minResponses: 1001 },
     { minRate: -0.1 },
     { minRate: 1.01 },

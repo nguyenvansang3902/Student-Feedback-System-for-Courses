@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MIN_PUBLICATION_RESPONSES, publicationMinimum } from "../../lib/survey-publication";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
 import { AuthError, type AuthActor } from "../auth/types";
@@ -8,13 +9,16 @@ import { assertFreshActor, lockAdminMutations, parseInput } from "./access";
 export const SURVEY_SETTINGS_KEY = "SURVEY_DEFAULTS";
 export const surveySettingsSchema = z
   .object({
-    minResponses: z.number().int().min(1).max(1000),
+    minResponses: z.number().int().min(MIN_PUBLICATION_RESPONSES).max(1000),
     minRate: z.number().min(0).max(1),
     warningScore: z.number().min(1).max(5),
     explanationDays: z.number().int().min(1).max(365),
     multiTeacherWarningThreshold: z.number().int().min(2).max(20),
   })
   .strict();
+const storedSettingsSchema = surveySettingsSchema.extend({
+  minResponses: z.number().int().min(1).max(1000),
+});
 export type SurveySettings = z.infer<typeof surveySettingsSchema>;
 export interface SurveySettingsDTO extends SurveySettings {
   updatedAt: string | null;
@@ -47,7 +51,7 @@ export async function readSurveySettings(
       503,
       "INVALID_SURVEY_SETTINGS",
     );
-  const parsed = surveySettingsSchema.safeParse({
+  const parsed = storedSettingsSchema.safeParse({
     ...DEFAULT_SURVEY_SETTINGS,
     ...row.value,
   });
@@ -57,7 +61,11 @@ export async function readSurveySettings(
       503,
       "INVALID_SURVEY_SETTINGS",
     );
-  return { ...parsed.data, updatedAt: row.updatedAt.toISOString() };
+  return {
+    ...parsed.data,
+    minResponses: publicationMinimum(parsed.data.minResponses),
+    updatedAt: row.updatedAt.toISOString(),
+  };
 }
 
 export async function getSurveySettings(
