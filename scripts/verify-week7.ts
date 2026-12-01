@@ -1206,6 +1206,10 @@ try {
 
   let onAccess = await approved(dbcl, pdt, leader);
   await due(onAccess.id);
+  assert.equal((await req("/api/student-surveys", student)).status, 200);
+  assert.equal(await db.campaignHistory.count({ where: {
+    campaignId: onAccess.id, action: "AUTO_OPEN", actorType: "SYSTEM", jobName: "campaign.open", actorId: null,
+  } }), 1);
   onAccess = await detail(dbcl, onAccess.id);
   assert.equal(onAccess.status, "DANG_MO");
   assert.equal(
@@ -1230,6 +1234,13 @@ try {
     autoHistory.map((item) => item.action),
     ["AUTO_OPEN", "AUTO_CLOSE"],
   );
+  assert.deepEqual(autoHistory.map((h) => [h.actorType, h.actorId, h.jobName]), [
+    ["SYSTEM", null, "campaign.open"],
+    ["SYSTEM", null, "campaign.close"],
+  ]);
+  assert.equal(await db.auditLog.count({ where: {
+    objectId: catchup.id, action: "CAMPAIGN_CLOSED", actorType: "SYSTEM", actorId: null, jobName: "campaign.close",
+  } }), 1);
   assert(autoHistory.every((item) => item.occurredAt.getTime() >= catchupNow));
   await ensureCampaignState(consoleActor, catchup.id);
   assert.equal(

@@ -1,3 +1,4 @@
+import { systemEvent } from "../policies/event-actor";
 import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
@@ -285,6 +286,7 @@ export async function ensureRequiredImprovements(
       });
       await tx.auditLog.create({
         data: {
+          ...systemEvent("improvement.required"),
           action: "IMPROVEMENT_REQUIRED",
           objectType: "ImprovementPlan",
           objectId: plan.id,

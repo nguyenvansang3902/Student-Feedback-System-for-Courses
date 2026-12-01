@@ -240,6 +240,7 @@ export async function seedWeek12AnomalyData(
   });
   await tx.auditLog.create({
     data: {
+      actorType: null,
       action: "WEEK12_DEMO_SEEDED",
       objectType: "System",
       redactedSummary: {

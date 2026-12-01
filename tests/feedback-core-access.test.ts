@@ -149,6 +149,7 @@ function feedback(serious = false) {
     history: [
       {
         id: randomUUID(),
+        actorType: "USER",
         actorId: authorId,
         actor: { displayName: privateAuthor.displayName },
         event: "GUI",

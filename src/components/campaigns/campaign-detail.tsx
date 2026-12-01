@@ -610,7 +610,7 @@ export function CampaignDetail({
                 </p>
                 <p className="ui-wrap mt-1 text-xs text-app-muted">
                   {formatVietnameseDateTime(event.occurredAt)} ·{" "}
-                  {event.actorName ?? "Hệ thống"}
+                  {event.actorName ?? "Chưa xác định"}
                 </p>
                 {event.reason && (
                   <p className="ui-wrap mt-2 whitespace-pre-wrap text-sm leading-6 text-app-text">

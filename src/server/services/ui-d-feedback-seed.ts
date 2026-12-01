@@ -1,3 +1,4 @@
+import { systemEvent } from "../policies/event-actor";
 import type { Prisma } from "../../generated/prisma/client";
 import type {
   FeedbackCategory,
@@ -207,6 +208,7 @@ async function seedOfficeExamples(
               ? [
                   {
                     id: id(`feedback-history:${example.key}:escalate`),
+                    ...systemEvent("feedback.escalate"),
                     event: "LEO_THANG" as const,
                     fromStatus: example.status,
                     toStatus: example.status,

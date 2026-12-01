@@ -4,7 +4,7 @@
 
 Thiết kế khởi tạo **21/10/2026**, cập nhật Tuần 12 ngày **03/11/2026** theo yêu cầu người dùng. Bổ sung dashboard, thống kê và xuất báo cáo theo quyền, cờ bất thường khảo sát cùng lịch sử xem xét của Thanh tra. Phiếu ẩn danh vẫn không có liên kết người dùng. ERD thể hiện cấu trúc và phạm vi mã nguồn; nghiệm thu chức năng và bằng chứng chạy thật được kiểm riêng, không suy từ hình.
 
-Nguồn: DMMF thật được Prisma sinh từ `prisma/design.prisma` (**47 model thiết kế**), đối chiếu `prisma/schema.prisma` runtime (**45 model**, gồm 7 model chức năng phản hồi/tệp/hồ sơ tiếp nhận của Tuần 10). **2 model còn chỉ thiết kế**, chưa migrate. Tuần 10 thêm Attachment/InspectionCase/InspectionCaseEvent và hiện thực bốn bảng Feedback trước đây chỉ seed; không còn model chỉ seed. SHA-256 DMMF thiết kế: `0c67d0cf56dbb5e17573d1e5ae49c8cfc5148e2cb8b87cc7f632131d926d084d`.
+Nguồn: DMMF thật được Prisma sinh từ `prisma/design.prisma` (**47 model thiết kế**), đối chiếu `prisma/schema.prisma` runtime (**45 model**, gồm 7 model chức năng phản hồi/tệp/hồ sơ tiếp nhận của Tuần 10). **2 model còn chỉ thiết kế**, chưa migrate. Tuần 10 thêm Attachment/InspectionCase/InspectionCaseEvent và hiện thực bốn bảng Feedback trước đây chỉ seed; không còn model chỉ seed. SHA-256 DMMF thiết kế: `6dc8189d1dd420e64c8944eb97d6ca9ed651623b28f09b551d59f288a421e050`.
 
 ## Cách đọc và tái tạo
 
@@ -262,6 +262,8 @@ erDiagram
   }
   %% CampaignHistory: model chính
   CampaignHistory {
+    EventActorType actorType "NULL; enum; default USER"
+    String jobName "NULL; VarChar(64)"
     String action "NULL; VarChar(50)"
     String requestId UK "NULL; Char(36)"
     String requestHash "NULL; Char(64)"
@@ -334,6 +336,8 @@ erDiagram
   }
   %% ImprovementHistory: model chính
   ImprovementHistory {
+    EventActorType actorType "NULL; enum; default USER"
+    String jobName "NULL; VarChar(64)"
     String requestHash "NULL; Char(64)"
     String requestId UK "NULL; Char(36)"
     String id PK "NOT NULL; Char(36); default uuid(4)"
@@ -381,6 +385,8 @@ erDiagram
   }
   %% SurveyAnomalyReviewEvent: model chính
   SurveyAnomalyReviewEvent {
+    EventActorType actorType "NULL; enum; default USER"
+    String jobName "NULL; VarChar(64)"
     String id PK "NOT NULL; Char(36); default uuid(4)"
     String flagId FK, UK "NOT NULL; Char(36)"
     String actorId FK "NOT NULL; Char(36)"
@@ -624,6 +630,8 @@ erDiagram
   }
   %% FeedbackHistory: model chính
   FeedbackHistory {
+    EventActorType actorType "NULL; enum; default USER"
+    String jobName "NULL; VarChar(64)"
     String requestId UK "NULL; Char(36)"
     String requestHash "NULL; Char(64)"
     String id PK "NOT NULL; Char(36); default uuid(4)"
@@ -697,6 +705,8 @@ erDiagram
   }
   %% InspectionCaseEvent: model chính
   InspectionCaseEvent {
+    EventActorType actorType "NULL; enum; default USER"
+    String jobName "NULL; VarChar(64)"
     String event "NOT NULL; VarChar(32); default CREATED"
     String requestId UK "NULL; Char(36)"
     String requestHash "NULL; Char(64)"
@@ -928,6 +938,8 @@ erDiagram
   }
   %% AuditLog: model chính
   AuditLog {
+    EventActorType actorType "NULL; enum; default USER"
+    String jobName "NULL; VarChar(64)"
     String id PK "NOT NULL; Char(36); default uuid(4)"
     String actorId FK "NULL; Char(36)"
     String action "NOT NULL; VarChar(100)"
@@ -989,6 +1001,7 @@ erDiagram
 | Enum                      | Giá trị                                                                                                                         |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | UserStatus                | PENDING_ACTIVATION, ACTIVE, DISABLED                                                                                            |
+| EventActorType            | USER, SYSTEM                                                                                                                    |
 | Role                      | SINH_VIEN, GIANG_VIEN, TRUONG_BO_MON, TRUONG_KHOA, CAN_BO_DBCL, LANH_DAO, ADMIN, PHONG_DAO_TAO, PHONG_KHAO_THI, THANH_TRA       |
 | ScopeType                 | GLOBAL, FACULTY, DEPARTMENT                                                                                                     |
 | AuthTokenKind             | ACTIVATION, PASSWORD_RESET                                                                                                      |

@@ -1,3 +1,4 @@
+import { systemEvent } from "../policies/event-actor";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
@@ -119,9 +120,9 @@ export async function advanceCampaignState(
     await tx.campaignHistory.create({
       data: {
         campaignId: id,
-        actorId: null,
         fromStatus: "DA_DUYET",
         toStatus: "DANG_MO",
+        ...systemEvent("campaign.open"),
         action: "AUTO_OPEN",
         campaignRevision: nextRevision,
         occurredAt: now,
@@ -132,7 +133,7 @@ export async function advanceCampaignState(
     });
     await tx.auditLog.create({
       data: {
-        actorId: null,
+        ...systemEvent("campaign.open"),
         action: "CAMPAIGN_OPENED",
         objectType: "SurveyCampaign",
         objectId: id,
@@ -149,7 +150,7 @@ export async function advanceCampaignState(
     if (driftDetected) {
       await tx.auditLog.create({
         data: {
-          actorId: null,
+          ...systemEvent("campaign.open"),
           action: "CAMPAIGN_DATA_DRIFT",
           objectType: "SurveyCampaign",
           objectId: id,
@@ -210,9 +211,9 @@ export async function advanceCampaignState(
       await tx.campaignHistory.create({
         data: {
           campaignId: id,
-          actorId: null,
           fromStatus: "DANG_MO",
           toStatus: "DA_DONG",
+          ...systemEvent("campaign.close"),
           action: "AUTO_CLOSE",
           campaignRevision: campaign.revision + 1,
           occurredAt: now,
@@ -221,7 +222,7 @@ export async function advanceCampaignState(
       });
       await tx.auditLog.create({
         data: {
-          actorId: null,
+          ...systemEvent("campaign.close"),
           action: "CAMPAIGN_CLOSED",
           objectType: "SurveyCampaign",
           objectId: id,

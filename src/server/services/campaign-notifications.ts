@@ -1,3 +1,4 @@
+import { systemEvent } from "../policies/event-actor";
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
@@ -197,6 +198,7 @@ export async function processCampaignMailOutbox(
   if (claimed.length)
     await db.auditLog.create({
       data: {
+        ...systemEvent("campaign.email"),
         action: "CAMPAIGN_EMAIL_DISPATCH",
         objectType: "EmailOutbox",
         redactedSummary: {

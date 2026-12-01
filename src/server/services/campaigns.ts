@@ -1,3 +1,4 @@
+import { eventActorLabel } from "../policies/event-actor";
 import { createHash } from "node:crypto";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
@@ -271,7 +272,7 @@ async function detail(
       reason: history.reason,
       occurredAt: history.occurredAt.toISOString(),
       campaignRevision: history.campaignRevision,
-      actorName: history.actor?.displayName ?? null,
+      actorName: eventActorLabel(history.actorType, history.actor?.displayName),
     })),
     latestConfirmation: row.dataConfirmations[0]
       ? confirmation(row.dataConfirmations[0])

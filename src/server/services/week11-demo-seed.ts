@@ -266,6 +266,7 @@ export async function seedWeek11WorkflowData(
   });
   await tx.auditLog.create({
     data: {
+      actorType: null,
       action: "WEEK11_DEMO_SEEDED",
       objectType: "System",
       redactedSummary: {

@@ -6,6 +6,7 @@ import { Field, inputStyle, Notice, Pager, secondaryStyle } from "./ui";
 type AuditDTO = {
   id: string;
   actorId: string | null;
+  actorLabel: string;
   action: string;
   objectType: string;
   objectId: string | null;
@@ -124,7 +125,7 @@ export function AuditList() {
                   <div>
                     <dt className="text-app-muted">Người thực hiện</dt>
                     <dd className="wrap-anywhere font-mono text-app-text">
-                      {item.actorId ?? "Hệ thống / chưa xác thực"}
+                      {item.actorLabel}
                     </dd>
                   </div>
                   <div>

@@ -1,3 +1,4 @@
+import { systemEvent } from "../policies/event-actor";
 import { randomUUID } from "node:crypto";
 import type { Prisma } from "../../generated/prisma/client";
 import type { CampaignStatus } from "../../generated/prisma/enums";
@@ -347,6 +348,8 @@ export async function seedUiDSurveyData(
         id: id(`history:${key}:${index}`),
         campaignId,
         actorId: by,
+        ...(action === "AUTO_OPEN" && systemEvent("campaign.open")),
+        ...(action === "AUTO_CLOSE" && systemEvent("campaign.close")),
         fromStatus: from,
         toStatus: to,
         action,

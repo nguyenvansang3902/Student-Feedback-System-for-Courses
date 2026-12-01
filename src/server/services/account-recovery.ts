@@ -89,6 +89,7 @@ async function requestAccountToken(
       });
       await tx.auditLog.create({
         data: {
+          actorType: null,
           actorId: null,
           action: `${actionName(kind)}_REQUESTED`,
           objectType: "User",
@@ -110,6 +111,7 @@ async function requestAccountToken(
         });
         await tx.auditLog.create({
           data: {
+            actorType: null,
             actorId: null,
             action: `${actionName(kind)}_DELIVERY_FAILED`,
             objectType: "User",

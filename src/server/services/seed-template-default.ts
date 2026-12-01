@@ -185,6 +185,7 @@ export async function seedDefaultTemplate(
   });
   await tx.auditLog.create({
     data: {
+      actorType: null,
       actorId: null,
       action: "DEFAULT_TEMPLATE_SEEDED",
       objectType: "SurveyTemplate",
