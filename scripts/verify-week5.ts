@@ -211,11 +211,14 @@ async function create(kind: string, data: unknown, client: Client) {
   map[kind]?.push(result.data.item.id);
   return result.data.item;
 }
-function upload(content: Buffer | string, fileName: string, token?: string) {
+function upload(content: Buffer | string, fileName: string, token?: string, mime?: string) {
+  const type = mime ?? (fileName.endsWith(".xlsx")
+    ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    : "text/csv");
   const form = new FormData();
   form.append(
     "file",
-    new Blob([typeof content === "string" ? content : new Uint8Array(content)]),
+    new Blob([typeof content === "string" ? content : new Uint8Array(content)], { type }),
     fileName,
   );
   if (token) {
@@ -733,6 +736,11 @@ try {
   );
   pass("Nhập file: từ chối công thức Excel, XLSX giả và tệp vượt 2 MiB");
   const sectionCsv = `code,courseCode,semesterCode\n${prefix}-IMP,${course.code},${semester.code}\n`;
+  for (const action of ["preview", "commit"]) {
+    const mismatch = await req(`/api/catalog/import/sections/${action}`, quality,
+      upload(sectionCsv, "data.csv", undefined, "application/pdf"));
+    assert.equal(mismatch.status, 415);
+  }
   const sp = await preview("sections", sectionCsv, quality);
   assert.deepEqual(sp.errors, []);
   assert.equal(

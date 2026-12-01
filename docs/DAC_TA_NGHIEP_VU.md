@@ -328,6 +328,8 @@ Quy tắc: **logic nghiệp vụ nằm trong `services`, không nằm trong comp
 
 ### 8.7 Dữ liệu và MySQL
 
+**BR-74 · Tệp nhập và xuất.** Khi chạy thử hoặc xác nhận nhập, hệ thống đối chiếu đuôi tệp, kiểu MIME và nội dung CSV UTF-8 hoặc XLSX. Mặc định mỗi tệp tối đa 2 MiB, gồm tối đa 500 dòng tài khoản hoặc 2.000 dòng danh mục. Có thể đặt lại trong cấu hình máy chủ, đến 5.000.000 byte và 20.000 dòng. Mỗi mục nén trong XLSX có tỷ lệ giải nén tối đa 200:1 và dung lượng tối đa 8 MiB, tổng cộng tối đa 16 MiB. Khi xuất báo cáo CSV hoặc XLSX, văn bản mở đầu như công thức hoặc mở đầu bằng tab, CR được thêm dấu nháy đơn. Ô số trong XLSX giữ kiểu số.
+
 Trong nhật ký và lịch sử nghiệp vụ, thao tác thủ công ghi người thực hiện. Tác vụ tự động ghi “Hệ thống” cùng tên tác vụ, kể cả khi lượt truy cập đầu tiên kích hoạt việc mở hoặc đóng đợt. Sự kiện cũ thiếu căn cứ xác định người thực hiện hiển thị “Chưa xác định”.
 
 * Tạo database với `utf8mb4` và collation hỗ trợ tiếng Việt. Dùng InnoDB, khóa ngoại, unique và index cho mọi truy vấn chính; phân trang mọi danh sách; tránh N+1.

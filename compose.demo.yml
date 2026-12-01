@@ -8,6 +8,9 @@ x-app: &app
   init: true
 
 x-demo-env: &demo-env
+  IMPORT_MAX_BYTES: ${IMPORT_MAX_BYTES:-2097152}
+  IMPORT_MAX_ROWS: ${IMPORT_MAX_ROWS:-2000}
+  IMPORT_MAX_ACCOUNT_ROWS: ${IMPORT_MAX_ACCOUNT_ROWS:-500}
   NODE_ENV: development
   APP_URL: http://127.0.0.1:3014
   JWT_SECRET: ${SFS_DEMO_JWT_SECRET:?Run node scripts/start-demo-compose.mjs}

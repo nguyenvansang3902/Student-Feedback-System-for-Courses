@@ -51,6 +51,18 @@ describe("FR-92/93, BR-67 xuất báo cáo", () => {
   ])("chặn công thức trong ô chuỗi %j", (value) => {
     expect(neutralizeSpreadsheetText(value)).toMatch(/^'/);
   });
+  it.each(["\tMôn học", "\rMôn học"])("TC-CH-06 · ghi tiền tố an toàn vào CSV và XLSX cho %j", async (label) => {
+    const dto = report();
+    dto.sections[0].rows[0].label = label;
+    const csv = await renderReportExport(dto, "csv");
+    expect(Buffer.from(csv.bytes).toString("utf8")).toContain('"' + "'" + label + '"');
+    const xlsx = await renderReportExport(dto, "xlsx");
+    const book = new ExcelJS.Workbook();
+    await book.xlsx.load(Buffer.from(xlsx.bytes) as never);
+    const labels = book.worksheets[0].getColumn(1).values;
+    // Khi đọc lại XML trong XLSX, ký tự CR được chuẩn hóa thành LF.
+    expect(labels).toContain("'" + label.replace("\r", "\n"));
+  });
   it("CSV có BOM, tiếng Việt, escape dấu nháy và che cả ô số nhỏ", async () => {
     const dto = report();
     dto.scopeLabel = "Học kỳ giả - Khoa Công nghệ thông tin";
