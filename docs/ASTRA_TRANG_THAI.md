@@ -1,8 +1,8 @@
 # Trạng thái kiểm định cuối
 
-**30/11/2026 · Đang ở ASTRA-2.** Đã xong ASTRA-0 (đo đường cơ sở) và ASTRA-1 (kiểm định, lập danh sách phát hiện). Trong tám mục ưu tiên cao của G1, F-01, F-03, F-04, F-06 và F-07 đã có bản sửa và kết quả kiểm. F-05 đã chốt chính sách đăng nhập theo quyết định của nhóm. Hai mục còn mở là F-08 (ẩn danh phiếu khảo sát) và F-16 (nhận diện tác vụ tự động trong nhật ký). [Kết quả F-07](KIEM_DINH_ASTRA.md#kết-quả-f-07)
+**30/11/2026 · Đang ở ASTRA-2.** Đã xong ASTRA-0 (đo đường cơ sở) và ASTRA-1 (kiểm định, lập danh sách phát hiện). Trong tám mục ưu tiên cao của G1, F-01, F-03, F-04, F-06 và F-07 đã có bản sửa và kết quả kiểm. F-05 đã chốt chính sách đăng nhập theo quyết định của nhóm. F-08 đã sửa phần ngưỡng công bố, phần ngày nộp được nhóm giữ lại để xét riêng. F-16 là mục kế tiếp, về cách ghi người thực hiện tác vụ tự động. [Kết quả F-07](KIEM_DINH_ASTRA.md#kết-quả-f-07) · [Kết quả F-08](KIEM_DINH_ASTRA.md#kết-quả-f-08-về-ngưỡng-công-bố)
 
-Tiến độ ước tính **39%** nếu tính đều bảy giai đoạn bắt buộc và lấy số mục ưu tiên cao đã xử lý làm thước đo cho ASTRA-2 (hai giai đoạn trọn vẹn cộng 6/8 của giai đoạn thứ ba). Chưa tính đợt giao diện tùy chọn. G2 còn phần nghiệm thu thủ công của nhóm.
+Tiến độ ước tính **40%**. Tính đều bảy giai đoạn bắt buộc. Hai giai đoạn đã xong. Ở ASTRA-2, sáu trong tám mục ưu tiên cao đã xử lý trọn vẹn và F-08 đã xử lý một trong hai phần. Cách tính là (2 + 6,5/8) / 7. G2 còn phần nghiệm thu thủ công của nhóm.
 
 30/11/2026 18:31 (UTC+7) · Bản F-07 trên GitHub `main` tại `f8727c4` đạt cả ba nhóm check, e2e và smoke. Nhóm đã duyệt sàn 3 phiếu cho F-08, bao gồm đợt cũ. Giữ mặc định 5 phiếu và giữ ngày nộp để xét riêng. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46408355465)
 
@@ -46,3 +46,5 @@ GitHub `main` tại `c8baccd` đã nhận F-04, bản cập nhật Next.js 16.4.
 27/11/2026 12:36 (UTC+7) · Ba nhóm CI đều đạt trên `main`. G1 còn chờ quyết định F-05 về yêu cầu xác thực hai bước của vai trò Thanh tra. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/45945459468)
 
 27/11/2026 · G1 đã nhận quyết định F-05. MySQL dùng danh sách vai trò mặc định của ứng dụng, gồm duy nhất ADMIN. Lần đầu Vitest gặp lỗi nạp thư viện Rolldown trên Windows. Chạy lại `npm run check` đạt 2.252 ca, một ca bỏ qua. Các mục F-06–F-08 và F-16 còn chờ quyết định.
+
+30/11/2026 · F-08 về ngưỡng công bố đạt cả ba nhóm check, e2e và smoke trên GitHub main tại 23f67ef. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46463548153)

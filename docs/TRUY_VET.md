@@ -2,6 +2,7 @@
 
 | Quy tắc bổ sung | Cài đặt | Kiểm thử |
 | --- | --- | --- |
+| BR-73 · Sàn công bố 3 phiếu | [Ngưỡng chung](../src/lib/survey-publication.ts), [tính lại từ số phiếu, kể cả đợt cũ](../src/server/services/survey-score.ts) | [Biên 2–3 phiếu và tỷ lệ](../tests/survey-score.test.ts), [màn hình kết quả, báo cáo và CSV](../scripts/verify-week12-reports.ts) |
 | BR-69 · Người xét duyệt độc lập | [Đợt khảo sát](../src/server/services/campaigns.ts), [giải trình](../src/server/policies/improvement-workflows.ts), [chuyển cấp phản hồi](../src/server/services/feedback-sla.ts) | [Tuần 7](../scripts/verify-week7.ts), [giải trình](../scripts/verify-week11-workflows.ts), [phản hồi](../scripts/verify-week11-feedback.ts) |
 | BR-71 · Cấp quyền nhạy cảm | [Phân biệt vai trò và phạm vi mới](../src/lib/sensitive-grants.ts), [kiểm TOTP, lưu lý do và gửi thông báo](../src/server/services/users.ts) | [Kiểm quyền](../tests/rbac-services.test.ts), [HTTP và MySQL](../scripts/verify-week4.ts), [biểu mẫu](../tests/e2e/accessibility.spec.ts) |
 | BR-04 · Lưu đủ đáp án đã chọn | [Xử lý đầu vào](../src/server/services/student-survey-input.ts) | [So sánh tập lựa chọn](../tests/student-survey-input.test.ts), [đọc lại phiếu từ MySQL](../scripts/verify-week8.ts) |

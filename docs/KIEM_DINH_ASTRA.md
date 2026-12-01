@@ -57,6 +57,8 @@ P0 ưu tiên cho đợt sửa thứ nhất. Các tiêu chí CH mới chỉ trở
 
 ## Quyết định G1
 
+Ngày 30/11/2026, nhóm duyệt sàn 3 phiếu cho cả đợt mới và đợt cũ. Mức mặc định là 5 phiếu. Nhóm giữ ngày nộp trên phiếu để xét riêng.
+
 Ngày 28/11/2026, nhóm trả lời “Duyệt F-07 như đề xuất”. Quyết định áp dụng cho việc cấp vai trò nhạy cảm khi tạo hoặc sửa tài khoản. Mã TOTP thuộc về quản trị viên cấp quyền. Chính sách đăng nhập của Thanh tra theo quyết định F-05.
 
 Ngày 27/11/2026, nhóm duyệt cả ba luồng F-06 của BR-69. Khi được hỏi về việc tách người lập/trình khỏi người xác nhận/duyệt đợt, chuyển giải trình tự duyệt lên cấp trên và bỏ qua người trùng khi chuyển cấp phản hồi, nhóm trả lời “Cứ theo đề xuất của bạn, miễn là kết quả cho ra được tốt nhất và hợp tính logic nhất của dự án này”.
@@ -69,11 +71,23 @@ MySQL thử ghi đúng người cấp, người nhận và lý do. Tạo tài kh
 
 Trên Windows, `npm run check` có 2.265 ca đạt, 1 ca bỏ qua. Build thành công và cả 7 ca Playwright đạt, gồm ca đổi vai trò trên biểu mẫu. Sau khi cập nhật MySQL thử, Prisma đối chiếu với schema và báo không có khác biệt. Bộ kiểm trên máy cũng xác nhận phiên còn 45 giây phải đăng nhập lại trước khi cấp QR mới đủ 60 giây.
 
-### Đối chiếu trước khi quyết định F-08
+### Kết quả F-08 về ngưỡng công bố
 
-Mức mặc định hiện tại là 5 phiếu. Cả cấu hình chung và biểu mẫu tạo đợt đều cho phép hạ xuống 1. Khi tính kết quả hoặc lập báo cáo, ứng dụng còn đọc ngưỡng đã lưu trên từng đợt. Đổi riêng biểu mẫu sẽ bỏ sót các đợt cũ có ngưỡng 1 hoặc 2. Ca cần kiểm khi nhóm duyệt gồm lớp có 2 và 3 phiếu, đợt cũ từng đặt ngưỡng 1, và lớp đủ số phiếu nhưng thiếu tỷ lệ tham gia. [Cấu hình chung](../src/server/services/survey-settings.ts) · [Đầu vào đợt](../src/server/services/campaign-input.ts) · [Kết quả](../src/server/services/survey-results.ts) · [Báo cáo](../src/server/services/reports.ts)
+Ca MySQL dùng đợt đã công bố, còn lưu ngưỡng 1 và cờ đủ điều kiện từ trước. Giảng viên phụ trách hai lớp xem được điểm của lớp 3 phiếu đủ tỷ lệ. Lớp 2 phiếu bị ẩn cả điểm, phân bố và góp ý ở màn chi tiết. Báo cáo và tệp CSV xuất từ cùng tài khoản cũng che lớp này. Đọc lại DB sau phép thử vẫn thấy ngưỡng gốc bằng 1. Ca riêng xác nhận lớp 3 phiếu trên 10 sinh viên vẫn bị ẩn khi đợt yêu cầu tham gia 40%. [Kết quả lớp, báo cáo, CSV](../scripts/verify-week12-reports.ts) · [Kiểm hai ngưỡng](../tests/survey-score.test.ts)
+
+Cấu hình cũ lưu 1 hoặc 2 được đọc thành 3. API từ chối lưu mới các giá trị 1 và 2, biểu mẫu đặt mức thấp nhất là 3. Mặc định vẫn là 5 và có thể chọn cao hơn. Giữ ngày nộp theo quyết định G1. [Cấu hình](../src/server/services/survey-settings.ts) · [Ca kiểm đợt](../tests/campaign-readiness.test.ts)
+
+Kiểm tra trên bản Windows ngày 30/11 đạt 2.276 ca, 1 ca bỏ qua, build thành công và Playwright đạt 7/7. Trên MySQL thử, phần cấu hình đạt 13/13, phần kết quả đạt 12/12 và phần báo cáo đạt 14/14 nhóm. Bộ kiểm xuất và đọc lại tệp CSV, Excel, PDF đạt 10/10. [Luồng kiểm tra trên GitHub](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46463548153)
+
+#### Đối chiếu trước khi quyết định F-08
+
+Trước bản sửa, mặc định là 5 phiếu nhưng cấu hình chung và biểu mẫu tạo đợt đều cho phép hạ xuống 1. Phần tính kết quả và lập báo cáo đọc ngưỡng đã lưu trên từng đợt. Các vị trí này đều cần được đối chiếu với đợt cũ có ngưỡng 1 hoặc 2. [Cấu hình chung](../src/server/services/survey-settings.ts) · [Đầu vào đợt](../src/server/services/campaign-input.ts) · [Kết quả](../src/server/services/survey-results.ts) · [Báo cáo](../src/server/services/reports.ts)
 
 Việc gỡ ngày nộp trên phiếu có phạm vi riêng. Luồng nộp hiện vẫn ghi trường này và bộ dữ liệu mẫu, kiểm thử cũng dùng nó. Quyết định về ngưỡng công bố và quyết định thay đổi dữ liệu được ghi riêng tại G1. [Luồng nộp phiếu](../src/server/services/student-surveys.ts)
+
+### Đối chiếu trước khi quyết định F-16
+
+Khi đợt khảo sát tự mở hoặc đóng, lịch sử và nhật ký ghi sự kiện với người thực hiện để trống. Tác vụ chuyển cấp phản hồi quá hạn cũng ghi lịch sử theo cách này. Tuy nhiên, một lần đăng nhập thất bại cũng có thể để trống trường người thực hiện. Riêng tên tài khoản được nhập khi đăng nhập thất bại không xác nhận được danh tính người thao tác. Phân loại bản ghi cũ cần căn cứ vào loại sự kiện. [Lịch đợt](../src/server/services/campaign-lifecycle.ts) · [Chuyển cấp phản hồi](../src/server/services/feedback-sla.ts) · [Đăng nhập](../src/server/services/auth.ts)
 
 ### Kết quả F-06 và F-09
 
@@ -106,6 +120,8 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 
 | Vai trò và nơi mở | Thao tác | Kết quả cần thấy |
 | --- | --- | --- |
+| Quản trị viên · Ngưỡng khảo sát | Trên bản thử, nhập 2 ở ô số phiếu tối thiểu, sau đó nhập 3. | Biểu mẫu từ chối 2 và chấp nhận 3. Mặc định của hệ thống mới là 5. |
+| Giảng viên · Kết quả và Báo cáo | Chọn đợt thử đã công bố có hai lớp được phân công, một lớp 2 phiếu và một lớp 3 phiếu đủ tỷ lệ. Xem chi tiết và xuất CSV. | Lớp 2 phiếu bị che điểm. Lớp 3 phiếu hiển thị cùng điểm trên màn hình và báo cáo. |
 | Quản trị viên · Người dùng → Tạo tài khoản | Chọn Giảng viên, sau đó chọn Thanh tra. Thử cấp vai trò Thanh tra trên tài khoản thử với lý do và mã TOTP của quản trị viên. | Ô lý do xuất hiện khi chọn Thanh tra. Sau khi tạo, tài khoản chờ kích hoạt có thông báo. Quản trị viên khác thấy thông báo và nhật ký ghi người cấp, phạm vi và lý do. |
 | Quản trị viên · Người dùng → Vai trò và phạm vi | Thêm quyền quản lý khoa khác cho tài khoản đã có quyền quản lý một khoa. Thử bỏ trống lý do hoặc dùng lại mã TOTP rồi kiểm tra vai trò hiện có. | Yêu cầu bị từ chối và quyền cũ được giữ. Chỉ cấp thêm quyền sau khi nhập đủ lý do và một mã hợp lệ. |
 | ĐBCL kiêm PĐT hoặc lãnh đạo · chi tiết đợt | Trình đợt thử bằng tài khoản kiêm nhiệm rồi mở bước xác nhận hoặc xét duyệt. Đăng nhập lại với tài khoản độc lập có đúng vai trò. | Người trình thấy yêu cầu người khác xét duyệt. Người độc lập thực hiện được bước tương ứng. |

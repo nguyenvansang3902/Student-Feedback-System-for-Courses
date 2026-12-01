@@ -1,6 +1,7 @@
 # Trạng thái dự án
 
 - Tuần hiện tại: Tuần 15. Tổng kết kỹ thuật cập nhật đến 30/11/2026.
+- Đã kiểm ngưỡng công bố 3 phiếu trên các đợt cũ và mới. [Kết quả F-08](KIEM_DINH_ASTRA.md#kết-quả-f-08-về-ngưỡng-công-bố)
 - Đã kiểm luồng cấp quyền nhạy cảm khi tạo và sửa tài khoản, gồm lý do, mã TOTP, nhật ký và thông báo. [Kết quả F-07](KIEM_DINH_ASTRA.md#kết-quả-f-07)
 - Ngày 27/11 đã kiểm xong quy tắc tách người xét duyệt ở ba luồng và cách lưu câu trả lời nhiều lựa chọn. [Kiểm định F-06, F-09](KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09)
 - [Tuần 14 · Docker và khôi phục dữ liệu](bao-cao-tien-do/tuan-14.md) · [Tuần 15 · Khảo sát, giao diện và phân quyền](bao-cao-tien-do/tuan-15.md)
