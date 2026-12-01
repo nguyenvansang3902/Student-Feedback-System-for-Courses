@@ -57,6 +57,8 @@ P0 ưu tiên cho đợt sửa thứ nhất. Các tiêu chí CH mới chỉ trở
 
 ## Quyết định G1
 
+Ngày 01/12/2026, nhóm duyệt F-16. Ghi “Hệ thống” cho việc tự động, ghi người thực hiện cho thao tác thủ công và ghi “Chưa xác định” khi dữ liệu cũ thiếu căn cứ.
+
 Ngày 30/11/2026, nhóm duyệt sàn 3 phiếu cho cả đợt mới và đợt cũ. Mức mặc định là 5 phiếu. Nhóm giữ ngày nộp trên phiếu để xét riêng.
 
 Ngày 28/11/2026, nhóm trả lời “Duyệt F-07 như đề xuất”. Quyết định áp dụng cho việc cấp vai trò nhạy cảm khi tạo hoặc sửa tài khoản. Mã TOTP thuộc về quản trị viên cấp quyền. Chính sách đăng nhập của Thanh tra theo quyết định F-05.
@@ -89,6 +91,12 @@ Việc gỡ ngày nộp trên phiếu có phạm vi riêng. Luồng nộp hiện
 
 Khi đợt khảo sát tự mở hoặc đóng, lịch sử và nhật ký ghi sự kiện với người thực hiện để trống. Tác vụ chuyển cấp phản hồi quá hạn cũng ghi lịch sử theo cách này. Tuy nhiên, một lần đăng nhập thất bại cũng có thể để trống trường người thực hiện. Riêng tên tài khoản được nhập khi đăng nhập thất bại không xác nhận được danh tính người thao tác. Phân loại bản ghi cũ cần căn cứ vào loại sự kiện. [Lịch đợt](../src/server/services/campaign-lifecycle.ts) · [Chuyển cấp phản hồi](../src/server/services/feedback-sla.ts) · [Đăng nhập](../src/server/services/auth.ts)
 
+### Kết quả F-16
+
+Trên MySQL thử, một sinh viên mở danh sách khảo sát đúng lúc đợt đến hạn. Lịch sử mở đợt ghi “Hệ thống” với tác vụ `campaign.open`. Kiểm tra đóng đợt và chuyển cấp phản hồi cho cùng kết quả với tác vụ tương ứng. Người trình hoặc duyệt đợt vẫn có tên trong lịch sử. Đã rà 44 tệp route API. Các route kiểm hạn gọi hàm cố định trong mã máy chủ. Không có tham số cho phép người dùng chọn tác vụ theo tên. [Kiểm đợt khảo sát](../scripts/verify-week7.ts) · [Kiểm chuyển cấp](../scripts/verify-week11-feedback.ts)
+
+Đã chạy migration trên sáu bảng tạm bằng tám đối chiếu. Sự kiện tự động nhận đúng loại và tên tác vụ, thao tác có người xác định giữ tên, sự kiện thiếu căn cứ giữ trạng thái chưa xác định. Nhật ký đăng nhập sai có thể lưu đối tượng là tài khoản được nhập. Danh sách và bộ lọc người thực hiện đều loại liên hệ chưa xác minh này. [Migration](../prisma/migrations/20261201000100_event_actor/migration.sql) · [Kiểm nhật ký và bộ lọc](../scripts/verify-week11-inspection.ts)
+
 ### Kết quả F-06 và F-09
 
 | Luồng | Cách kiểm tra và kết quả |
@@ -120,6 +128,8 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 
 | Vai trò và nơi mở | Thao tác | Kết quả cần thấy |
 | --- | --- | --- |
+| Sinh viên, sau đó cán bộ ĐBCL · Khảo sát và lịch sử đợt | Sau giờ mở của một đợt thử đã duyệt, dùng tài khoản sinh viên mở danh sách khảo sát. Vào chi tiết đợt bằng tài khoản ĐBCL và xem lịch sử. | Dòng tự mở ghi “Hệ thống”. Dòng duyệt trước đó ghi tên người duyệt. |
+| Quản trị viên · Nhật ký kiểm toán | Trong môi trường thử, xem một lần đăng nhập sai bằng tên tài khoản có thật, rồi lọc theo ID người thực hiện của tài khoản đó. | Dòng đăng nhập sai ghi “Chưa xác định” và không xuất hiện khi lọc người thực hiện theo tài khoản vừa nhập. |
 | Quản trị viên · Ngưỡng khảo sát | Trên bản thử, nhập 2 ở ô số phiếu tối thiểu, sau đó nhập 3. | Biểu mẫu từ chối 2 và chấp nhận 3. Mặc định của hệ thống mới là 5. |
 | Giảng viên · Kết quả và Báo cáo | Chọn đợt thử đã công bố có hai lớp được phân công, một lớp 2 phiếu và một lớp 3 phiếu đủ tỷ lệ. Xem chi tiết và xuất CSV. | Lớp 2 phiếu bị che điểm. Lớp 3 phiếu hiển thị cùng điểm trên màn hình và báo cáo. |
 | Quản trị viên · Người dùng → Tạo tài khoản | Chọn Giảng viên, sau đó chọn Thanh tra. Thử cấp vai trò Thanh tra trên tài khoản thử với lý do và mã TOTP của quản trị viên. | Ô lý do xuất hiện khi chọn Thanh tra. Sau khi tạo, tài khoản chờ kích hoạt có thông báo. Quản trị viên khác thấy thông báo và nhật ký ghi người cấp, phạm vi và lý do. |
@@ -133,7 +143,22 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 | Sinh viên và Thanh tra · Phản hồi → Hồ sơ Thanh tra | Tạo một khiếu nại thử, chọn ẩn danh, mở hồ sơ bằng tài khoản Thanh tra có thẩm quyền. | Thanh tra nhận nội dung được phép và có thể trao đổi, danh tính người gửi được ẩn. |
 | Sinh viên · `/khao-sat` | Nộp một phiếu, mở lại nhiệm vụ, sau đó kiểm kết quả bằng vai trò có quyền. | Nhiệm vụ đã hoàn tất, có đúng một phiếu. Kết quả theo lớp chỉ xuất hiện khi đủ ngưỡng và đúng trạng thái công bố. |
 
-So với baseline sau F-01, build, 2.252 test đạt/1 bỏ qua và E2E 6/6 giữ cùng kết quả. Audit vẫn ghi ba gói mức cao thuộc F-02. Lượt đọc nhầm cổng Mailpit (F-13) và đột biến lọt qua bộ Vitest (F-09) là hai giới hạn kiểm thử đã xác định. Phần thử iPhone thật và thao tác nghiệm thu của nhóm đang chờ.
+### Báo cáo ASTRA-2 · 01/12/2026
+
+| Phép kiểm | Đường cơ sở sau F-01 | Sau F-16 trên bản thử |
+| --- | --- | --- |
+| `npm run check` | 2.252 đạt, 1 bỏ qua | 2.278 đạt, 1 bỏ qua trên Windows |
+| `npm run build` | Thành công | Thành công |
+| `npm run test:e2e` với Chromium | 6/6 | 7/7 |
+| `npm audit --omit=dev` | 3 cảnh báo mức cao | 0 cảnh báo |
+
+MySQL đạt 19/19 nhóm về đợt khảo sát, 14/14 về phản hồi và 8/8 về Thanh tra. Đối với dữ liệu cũ, tám kết quả chuyển đổi khớp kỳ vọng. Khi chạy lại trên nhánh kiểm định, hai ca kiểm từng dùng dữ liệu giả thiếu loại tác nhân đã được cập nhật và chạy đạt. Không quan sát thấy hồi quy trong các luồng đã kiểm. [Đường cơ sở](astra/BASELINE.md) · [Bản trên GitHub](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/commit/66894ac90e78c109e5531c1be90cc8947815f34b)
+
+Nhóm còn nghiệm thu thủ công G2. Dùng dữ liệu thử cho các bước ở bảng trên. Việc thử trên iPhone thật và quyết định về ngày nộp ở F-08 còn mở. Bộ kiểm Tuần 7 vẫn dùng cổng Mailpit cố định trong kho (F-13), bản chạy trên máy đã trỏ đến Mailpit riêng của môi trường thử.
+
+**Giới hạn ngoài phạm vi đã duyệt.** CH-06 (nhập, xuất tệp) vẫn đạt một phần so với tài liệu tham chiếu. Ứng dụng kiểm phần mở rộng, nội dung và mức trần giải nén, còn giới hạn dung lượng và số dòng là hằng số. Route nhập kiểm kiểu của biểu mẫu nhưng chưa đối chiếu MIME do trình duyệt khai cho từng tệp. CSV trung hòa tiền tố công thức, còn tab hoặc CR đứng riêng ở đầu văn bản chưa có quy tắc tương đương. Hai luồng tải tệp đính kèm đều dùng header tải xuống và `nosniff`. Chỗ duy nhất dùng `dangerouslySetInnerHTML` trong mã giao diện là đoạn khởi tạo chủ đề cố định. Chưa có quyết định thay đổi hợp đồng nhập tệp ở G1. [Đọc tệp nhập](../src/server/services/import-file.ts) · [Xuất báo cáo](../src/server/services/reports-export.ts) · [Tải tệp](../src/server/feedback/attachment-files.ts)
+
+GitHub `main` tại `66894ac` đã đạt cả ba job check, e2e và smoke. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46550832696)
 
 ## Hồ sơ hai phát hiện khẩn
 

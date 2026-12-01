@@ -1,8 +1,10 @@
 # Trạng thái kiểm định cuối
 
-**30/11/2026 · Đang ở ASTRA-2.** Đã xong ASTRA-0 (đo đường cơ sở) và ASTRA-1 (kiểm định, lập danh sách phát hiện). Trong tám mục ưu tiên cao của G1, F-01, F-03, F-04, F-06 và F-07 đã có bản sửa và kết quả kiểm. F-05 đã chốt chính sách đăng nhập theo quyết định của nhóm. F-08 đã sửa phần ngưỡng công bố, phần ngày nộp được nhóm giữ lại để xét riêng. F-16 là mục kế tiếp, về cách ghi người thực hiện tác vụ tự động. [Kết quả F-07](KIEM_DINH_ASTRA.md#kết-quả-f-07) · [Kết quả F-08](KIEM_DINH_ASTRA.md#kết-quả-f-08-về-ngưỡng-công-bố)
+01/12/2026 13:06 (UTC+7) · Đã chốt phần kỹ thuật trong phạm vi duyệt tại G1. CI của `66894ac` đạt 3/3. Nhóm còn tự kiểm G2. CH-06 được ghi riêng là đạt một phần theo đối chiếu tài liệu tham chiếu. [Báo cáo đợt sửa](KIEM_DINH_ASTRA.md#báo-cáo-astra-2--01122026)
 
-Tiến độ ước tính **40%**. Tính đều bảy giai đoạn bắt buộc. Hai giai đoạn đã xong. Ở ASTRA-2, sáu trong tám mục ưu tiên cao đã xử lý trọn vẹn và F-08 đã xử lý một trong hai phần. Cách tính là (2 + 6,5/8) / 7. G2 còn phần nghiệm thu thủ công của nhóm.
+**01/12/2026 · ASTRA-2, chờ nhóm nghiệm thu G2.** Đã hoàn thành ASTRA-0 (đo đường cơ sở) và ASTRA-1 (kiểm định và lập danh sách phát hiện). Đã xử lý F-01, F-03, F-04, F-05, F-06, F-07 và F-16. F-08 đã áp dụng ngưỡng công bố. Nhóm giữ ngày nộp để xét riêng. [Kết quả F-16](KIEM_DINH_ASTRA.md#kết-quả-f-16)
+
+Tiến độ kiểm định ước tính **42%** theo bảy giai đoạn bắt buộc. Cách tính là (2 + 7,5/8) / 7. ASTRA-3U là giai đoạn tùy chọn. Bước tiếp theo của nhóm là chạy [phiếu nghiệm thu G2](KIEM_DINH_ASTRA.md#phiếu-nghiệm-thu-thủ-công-sau-khi-sửa). Khi đạt, nhóm xác nhận `NGHIỆM THU ASTRA-2`.
 
 30/11/2026 18:31 (UTC+7) · Bản F-07 trên GitHub `main` tại `f8727c4` đạt cả ba nhóm check, e2e và smoke. Nhóm đã duyệt sàn 3 phiếu cho F-08, bao gồm đợt cũ. Giữ mặc định 5 phiếu và giữ ngày nộp để xét riêng. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46408355465)
 
