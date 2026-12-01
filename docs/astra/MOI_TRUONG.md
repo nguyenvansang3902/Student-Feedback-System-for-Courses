@@ -26,6 +26,8 @@ Cách chạy lại được mô tả trong [báo cáo đường cơ sở](BASELI
 
 ## ASTRA-2
 
+01/12/2026 · CH-06 chạy ở chế độ Đầy đủ trên cùng MySQL/Mailpit thử và Chromium. Bản sao script kiểm Tuần 5 dùng cổng Mailpit 38025, đúng stack cô lập.
+
 01/12/2026 · Chế độ **Đầy đủ**. Dùng MySQL, Mailpit, Chromium và tài khoản thử riêng cho F-16. Phép kiểm chuyển đổi dữ liệu cũ chạy trên sáu bảng tạm trong một kết nối MySQL. [Kết quả](../KIEM_DINH_ASTRA.md#kết-quả-f-16)
 
 30/11/2026 · Chế độ **Đầy đủ**. F-07 được kiểm trong bản sao riêng trên Windows bằng MySQL, Mailpit và Chromium. Các ca cấp quyền dùng tài khoản giả. GitHub Actions chạy độc lập trên bản công khai. [Kết quả F-07](../KIEM_DINH_ASTRA.md#kết-quả-f-07)

@@ -2,6 +2,7 @@
 
 | Quy tắc bổ sung | Cài đặt | Kiểm thử |
 | --- | --- | --- |
+| BR-74 · Tệp nhập và xuất | [Đọc CSV/XLSX](../src/server/services/import-file.ts), [giới hạn](../src/server/services/import-limits.ts), [xuất báo cáo](../src/server/services/reports-export.ts) | [TC-CH-06 nhập](../tests/import-file.test.ts), [TC-CH-06 xuất](../tests/reports-export.test.ts), [hai bước nhập qua HTTP](../scripts/verify-week5.ts) |
 | CH-01 · Người thực hiện trong lịch sử | [Phân loại tác nhân](../src/server/policies/event-actor.ts), [nhật ký](../src/server/services/audit.ts) | [TC-CH-01](../tests/event-actor.test.ts), [mở đợt khi sinh viên truy cập](../scripts/verify-week7.ts), [chuyển cấp](../scripts/verify-week11-feedback.ts), [lọc nhật ký](../scripts/verify-week11-inspection.ts) |
 | BR-73 · Sàn công bố 3 phiếu | [Ngưỡng chung](../src/lib/survey-publication.ts), [tính lại từ số phiếu, kể cả đợt cũ](../src/server/services/survey-score.ts) | [Biên 2–3 phiếu và tỷ lệ](../tests/survey-score.test.ts), [màn hình kết quả, báo cáo và CSV](../scripts/verify-week12-reports.ts) |
 | BR-69 · Người xét duyệt độc lập | [Đợt khảo sát](../src/server/services/campaigns.ts), [giải trình](../src/server/policies/improvement-workflows.ts), [chuyển cấp phản hồi](../src/server/services/feedback-sla.ts) | [Tuần 7](../scripts/verify-week7.ts), [giải trình](../scripts/verify-week11-workflows.ts), [phản hồi](../scripts/verify-week11-feedback.ts) |

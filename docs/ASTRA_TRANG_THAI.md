@@ -1,5 +1,7 @@
 # Trạng thái kiểm định cuối
 
+01/12/2026 · Nhóm duyệt và đã kiểm xong CH-06. Trên Windows, `npm run check` đạt 2.282 ca, 1 bỏ qua. Build đạt, Playwright đạt 7/7, luồng nhập liệu HTTP đạt 23/23. CI trên `main` tại `d455f6d` đạt cả ba job. Phiếu G2 hiện có 15 tình huống. Đã gửi nhóm lựa chọn về F-18, cảnh báo thư viện mới phát hiện trong lần kiểm này. [Kết quả và phạm vi](KIEM_DINH_ASTRA.md#kết-quả-ch-06)
+
 01/12/2026 13:06 (UTC+7) · Đã chốt phần kỹ thuật trong phạm vi duyệt tại G1. CI của `66894ac` đạt 3/3. Nhóm còn tự kiểm G2. CH-06 được ghi riêng là đạt một phần theo đối chiếu tài liệu tham chiếu. [Báo cáo đợt sửa](KIEM_DINH_ASTRA.md#báo-cáo-astra-2--01122026)
 
 **01/12/2026 · ASTRA-2, chờ nhóm nghiệm thu G2.** Đã hoàn thành ASTRA-0 (đo đường cơ sở) và ASTRA-1 (kiểm định và lập danh sách phát hiện). Đã xử lý F-01, F-03, F-04, F-05, F-06, F-07 và F-16. F-08 đã áp dụng ngưỡng công bố. Nhóm giữ ngày nộp để xét riêng. [Kết quả F-16](KIEM_DINH_ASTRA.md#kết-quả-f-16)

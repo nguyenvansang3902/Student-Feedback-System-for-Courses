@@ -57,6 +57,8 @@ P0 ưu tiên cho đợt sửa thứ nhất. Các tiêu chí CH mới chỉ trở
 
 ## Quyết định G1
 
+Ngày 01/12/2026, sau lượt kiểm F-16, nhóm duyệt bổ sung CH-06 cho các tệp nhập và báo cáo xuất.
+
 Ngày 01/12/2026, nhóm duyệt F-16. Ghi “Hệ thống” cho việc tự động, ghi người thực hiện cho thao tác thủ công và ghi “Chưa xác định” khi dữ liệu cũ thiếu căn cứ.
 
 Ngày 30/11/2026, nhóm duyệt sàn 3 phiếu cho cả đợt mới và đợt cũ. Mức mặc định là 5 phiếu. Nhóm giữ ngày nộp trên phiếu để xét riêng.
@@ -128,6 +130,7 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 
 | Vai trò và nơi mở | Thao tác | Kết quả cần thấy |
 | --- | --- | --- |
+| Phòng Đào tạo · Danh mục đào tạo → Nhập liệu | Tải mẫu CSV cho lớp học phần. Dùng dữ liệu giả có sẵn trong danh mục để chạy thử. Thử lại với một bản sao CSV đổi đuôi thành XLSX. | Mẫu đúng định dạng có bản xem trước. Bản đổi đuôi bị từ chối. Bước chạy thử giữ nguyên dữ liệu của lớp. |
 | Sinh viên, sau đó cán bộ ĐBCL · Khảo sát và lịch sử đợt | Sau giờ mở của một đợt thử đã duyệt, dùng tài khoản sinh viên mở danh sách khảo sát. Vào chi tiết đợt bằng tài khoản ĐBCL và xem lịch sử. | Dòng tự mở ghi “Hệ thống”. Dòng duyệt trước đó ghi tên người duyệt. |
 | Quản trị viên · Nhật ký kiểm toán | Trong môi trường thử, xem một lần đăng nhập sai bằng tên tài khoản có thật, rồi lọc theo ID người thực hiện của tài khoản đó. | Dòng đăng nhập sai ghi “Chưa xác định” và không xuất hiện khi lọc người thực hiện theo tài khoản vừa nhập. |
 | Quản trị viên · Ngưỡng khảo sát | Trên bản thử, nhập 2 ở ô số phiếu tối thiểu, sau đó nhập 3. | Biểu mẫu từ chối 2 và chấp nhận 3. Mặc định của hệ thống mới là 5. |
@@ -156,7 +159,15 @@ MySQL đạt 19/19 nhóm về đợt khảo sát, 14/14 về phản hồi và 8/
 
 Nhóm còn nghiệm thu thủ công G2. Dùng dữ liệu thử cho các bước ở bảng trên. Việc thử trên iPhone thật và quyết định về ngày nộp ở F-08 còn mở. Bộ kiểm Tuần 7 vẫn dùng cổng Mailpit cố định trong kho (F-13), bản chạy trên máy đã trỏ đến Mailpit riêng của môi trường thử.
 
-**Giới hạn ngoài phạm vi đã duyệt.** CH-06 (nhập, xuất tệp) vẫn đạt một phần so với tài liệu tham chiếu. Ứng dụng kiểm phần mở rộng, nội dung và mức trần giải nén, còn giới hạn dung lượng và số dòng là hằng số. Route nhập kiểm kiểu của biểu mẫu nhưng chưa đối chiếu MIME do trình duyệt khai cho từng tệp. CSV trung hòa tiền tố công thức, còn tab hoặc CR đứng riêng ở đầu văn bản chưa có quy tắc tương đương. Hai luồng tải tệp đính kèm đều dùng header tải xuống và `nosniff`. Chỗ duy nhất dùng `dangerouslySetInnerHTML` trong mã giao diện là đoạn khởi tạo chủ đề cố định. Chưa có quyết định thay đổi hợp đồng nhập tệp ở G1. [Đọc tệp nhập](../src/server/services/import-file.ts) · [Xuất báo cáo](../src/server/services/reports-export.ts) · [Tải tệp](../src/server/feedback/attachment-files.ts)
+### Kết quả CH-06
+
+Cả hai bước chạy thử và xác nhận nhập trả HTTP 415 khi kiểu MIME không khớp với định dạng. Tệp XLSX còn phải qua kiểm tra nội dung, tỷ lệ giải nén của từng mục (200:1) và giới hạn dung lượng sau giải nén. Mặc định vẫn là 2 MiB, 500 dòng tài khoản hoặc 2.000 dòng danh mục. Khi đặt trần 20.000, trình đọc CSV nhận đủ 20.000 dòng hợp lệ và từ chối 20.001 dòng. Hai luồng tải tệp đính kèm dùng header tải xuống và `nosniff`. Chỗ duy nhất dùng `dangerouslySetInnerHTML` trong giao diện là đoạn khởi tạo chủ đề cố định. [Đọc tệp nhập](../src/server/services/import-file.ts) · [Giới hạn cấu hình](../src/server/services/import-limits.ts) · [Tải tệp](../src/server/feedback/attachment-files.ts)
+
+Đã đọc lại CSV và XLSX sau khi xuất. Văn bản bắt đầu bằng tab hoặc CR có dấu nháy đơn ở đầu ô. Khi đọc XLSX, ExcelJS chuẩn hóa CR thành LF theo định dạng XML. Các ô số vẫn là số. Hai bộ kiểm tệp đạt 31/31, luồng HTTP/MySQL/Mailpit Tuần 5 đạt 23/23. Cổng Mailpit được trỏ về 38025 riêng trong bản thử. [Kiểm tệp nhập](../tests/import-file.test.ts) · [Kiểm nội dung tệp xuất](../tests/reports-export.test.ts) · [Kiểm qua HTTP](../scripts/verify-week5.ts)
+
+Trên Windows, `npm run check` đạt 2.282 ca, 1 bỏ qua. Bản production dựng thành công và Playwright đạt 7/7. GitHub đã hoàn tất cả check, e2e và smoke trên `main` tại `d455f6d`. [CI cho bản CH-06](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46589262574)
+
+**F-18 · Cảnh báo thư viện mới, ngày 01/12.** Sau khi kiểm CH-06, `npm audit --omit=dev` báo một cảnh báo nghiêm trọng cho `cross-spawn@7.0.6`. Lệnh `npm ls --omit=dev cross-spawn` xác nhận chuỗi `@prisma/client → prisma → @prisma/dev → foreground-child → cross-spawn`. Thông báo áp dụng cho một số thao tác khởi chạy tệp batch trên Windows. Chưa có bằng chứng một yêu cầu web có thể điều khiển các tham số đó trong dự án. Đề xuất cập nhật riêng lên 7.1.0 và chạy lại trên Windows. [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
 
 GitHub `main` tại `66894ac` đã đạt cả ba job check, e2e và smoke. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46550832696)
 
