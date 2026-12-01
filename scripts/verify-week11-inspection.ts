@@ -267,8 +267,10 @@ try {
   const occurredAt = new Date("2020-01-01T00:00:00Z");
   const historic = { actorId: student.userId, occurredAt };
   const visibleId = randomUUID();
+  const failedLoginId = randomUUID();
   await db.auditLog.createMany({
     data: [
+      { ...historic, id: failedLoginId, actorType: null, action: "AUTH_LOGIN_FAILED", objectType: "User" },
       { ...historic, action: "FEEDBACK_MESSAGE_SENT", objectType: "Feedback" },
       {
         ...historic,
@@ -295,6 +297,12 @@ try {
     pageSize: 1,
   };
   const first = await listAuditLogs(admin, filters);
+  const failedLogins = await listAuditLogs(admin, {
+    from: filters.from, to: filters.to, action: "AUTH_LOGIN_FAILED",
+  });
+  const failedLogin = failedLogins.items.find((item) => item.id === failedLoginId);
+  assert.equal(failedLogin?.actorLabel, "Chưa xác định");
+  assert.equal(failedLogin.actorId, null);
   assert.equal(first.total, 1);
   assert.deepEqual(
     first.items.map((row) => row.id),

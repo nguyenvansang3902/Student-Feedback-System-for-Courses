@@ -20,6 +20,11 @@ enum UserStatus {
   DISABLED
 }
 
+enum EventActorType {
+  USER
+  SYSTEM
+}
+
 enum Role {
   SINH_VIEN
   GIANG_VIEN
@@ -498,6 +503,8 @@ model CampaignSection {
 }
 
 model CampaignHistory {
+  actorType EventActorType? @default(USER)
+  jobName String? @db.VarChar(64)
   action           String?        @db.VarChar(50)
   requestId        String?        @db.Char(36)
   requestHash      String?        @db.Char(64)
@@ -600,6 +607,8 @@ model ImprovementPlan {
 }
 
 model ImprovementHistory {
+  actorType EventActorType? @default(USER)
+  jobName String? @db.VarChar(64)
   requestHash String?           @db.Char(64)
   requestId   String?           @db.Char(36)
   id          String            @id @default(uuid()) @db.Char(36)
@@ -695,6 +704,8 @@ model FeedbackMessage {
 }
 
 model FeedbackHistory {
+  actorType EventActorType? @default(USER)
+  jobName String? @db.VarChar(64)
   requestId      String?        @db.Char(36)
   requestHash    String?        @db.Char(64)
   id             String         @id @default(uuid()) @db.Char(36)
@@ -801,6 +812,8 @@ model SystemSetting {
 
 // Không log nội dung phiếu; không ghép actor sinh viên với ID phiếu/answer khi nộp.
 model AuditLog {
+  actorType EventActorType? @default(USER)
+  jobName String? @db.VarChar(64)
   id              String   @id @default(uuid()) @db.Char(36)
   actorId         String?  @db.Char(36)
   action          String   @db.VarChar(100)
@@ -951,6 +964,8 @@ model InspectionCaseNote {
 
 // Lịch sử chỉ thêm. Enforcement service/test triển khai ở Tuần11.
 model InspectionCaseEvent {
+  actorType EventActorType? @default(USER)
+  jobName String? @db.VarChar(64)
   event          String            @default("CREATED") @db.VarChar(32)
   requestId      String?           @db.Char(36)
   requestHash    String?           @db.Char(64)
@@ -991,6 +1006,8 @@ model SurveyAnomalyFlag {
 }
 
 model SurveyAnomalyReviewEvent {
+  actorType EventActorType? @default(USER)
+  jobName String? @db.VarChar(64)
   id          String              @id @default(uuid()) @db.Char(36)
   flagId      String              @db.Char(36)
   actorId     String              @db.Char(36)

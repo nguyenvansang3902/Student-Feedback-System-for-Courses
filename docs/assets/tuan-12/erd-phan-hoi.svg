@@ -146,7 +146,7 @@
     <rect x="27" y="482" width="510" height="20" fill="#1e40af" />
     <text x="45" y="485" class="model">FeedbackHistory</text>
     <text x="45" y="526" class="meta">
-      Tuần 10: phản hồi/tệp/hồ sơ tiếp nhận · 12 scalar
+      Tuần 10: phản hồi/tệp/hồ sơ tiếp nhận · 14 scalar
     </text>
     <text x="45" y="555" class="field">PK (id)</text>
     <text x="45" y="578" class="field">UK1 (feedbackId, requestId)</text>
@@ -295,7 +295,7 @@
     <rect x="27" y="1084" width="510" height="20" fill="#1e40af" />
     <text x="45" y="1087" class="model">InspectionCaseEvent</text>
     <text x="45" y="1128" class="meta">
-      Tuần 10: phản hồi/tệp/hồ sơ tiếp nhận · 10 scalar
+      Tuần 10: phản hồi/tệp/hồ sơ tiếp nhận · 12 scalar
     </text>
     <text x="45" y="1157" class="field">PK (id)</text>
     <text x="45" y="1180" class="field">UK1 (caseId, requestId)</text>
@@ -417,6 +417,6 @@
   </text>
   <text x="27" y="1680" class="foot">
     SHA-256 DMMF:
-    0c67d0cf56dbb5e17573d1e5ae49c8cfc5148e2cb8b87cc7f632131d926d084d
+    6dc8189d1dd420e64c8944eb97d6ca9ed651623b28f09b551d59f288a421e050
   </text>
 </svg>

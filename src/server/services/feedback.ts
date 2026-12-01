@@ -1,3 +1,4 @@
+import { eventActorLabel } from "../policies/event-actor";
 import { createHash, randomUUID } from "node:crypto";
 import type { Prisma } from "../../generated/prisma/client";
 import type { Role } from "../../generated/prisma/enums";
@@ -515,7 +516,7 @@ export async function detailDto(
       ? access.canSeeIdentity
         ? row.author.displayName
         : "Sinh viên ẩn danh"
-      : (name ?? "Hệ thống");
+      : (name ?? "Chưa xác định");
   return {
     ...listItem(access),
     rating: row.rating
@@ -583,7 +584,7 @@ export async function detailDto(
       event: item.event,
       fromStatus: item.fromStatus,
       toStatus: item.toStatus,
-      actorLabel: label(item.actorId, item.actor?.displayName),
+      actorLabel: eventActorLabel(item.actorType, label(item.actorId, item.actor?.displayName)),
       reason: item.reason,
       occurredAt: item.occurredAt.toISOString(),
     })),

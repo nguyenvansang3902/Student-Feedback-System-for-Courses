@@ -10,4 +10,6 @@
 
 - **30/11.** Đặt sàn công bố kết quả là 3 phiếu cho cả đợt mới và đợt cũ. Kiểm tra điểm trên màn hình kết quả, báo cáo và tệp CSV ở hai mức 2 và 3 phiếu.
 
+- **01/12.** Nhật ký ghi rõ khi hệ thống mở, đóng đợt khảo sát hoặc chuyển cấp phản hồi. Sự kiện cũ thiếu căn cứ hiển thị “Chưa xác định”.
+
 Tiến độ chức năng đạt 79/84 yêu cầu, tương ứng 213/219 điểm. [Ma trận yêu cầu](../PROGRESS.md)

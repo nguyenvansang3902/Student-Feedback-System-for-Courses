@@ -225,7 +225,7 @@
     <rect x="27" y="737" width="510" height="20" fill="#1e40af" />
     <text x="45" y="740" class="model">CampaignHistory</text>
     <text x="45" y="781" class="meta">
-      Tuần 7: đợt/xác nhận/thông báo đợt · 11 scalar
+      Tuần 7: đợt/xác nhận/thông báo đợt · 13 scalar
     </text>
     <text x="45" y="810" class="field">PK (id)</text>
     <text x="45" y="833" class="field">UK1 (campaignId, requestId)</text>
@@ -394,7 +394,7 @@
     <rect x="27" y="1293" width="510" height="20" fill="#1e40af" />
     <text x="45" y="1296" class="model">ImprovementHistory</text>
     <text x="45" y="1337" class="meta">
-      Tuần 11: quy trình nâng cao · 9 scalar
+      Tuần 11: quy trình nâng cao · 11 scalar
     </text>
     <text x="45" y="1366" class="field">PK (id)</text>
     <text x="45" y="1389" class="field">UK1 (planId, requestId)</text>
@@ -503,7 +503,7 @@
     <rect x="561" y="1548" width="510" height="20" fill="#1e40af" />
     <text x="579" y="1551" class="model">SurveyAnomalyReviewEvent</text>
     <text x="579" y="1592" class="meta">
-      Tuần 12: chỉ số bất thường và xem xét · 9 scalar
+      Tuần 12: chỉ số bất thường và xem xét · 11 scalar
     </text>
     <text x="579" y="1621" class="field">PK (id)</text>
     <text x="579" y="1644" class="field">UK1 (flagId, requestId)</text>
@@ -671,6 +671,6 @@
   </text>
   <text x="27" y="2215" class="foot">
     SHA-256 DMMF:
-    0c67d0cf56dbb5e17573d1e5ae49c8cfc5148e2cb8b87cc7f632131d926d084d
+    6dc8189d1dd420e64c8944eb97d6ca9ed651623b28f09b551d59f288a421e050
   </text>
 </svg>

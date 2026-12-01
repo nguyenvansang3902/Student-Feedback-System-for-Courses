@@ -132,7 +132,7 @@ describe("FR-35/148 / BR-05 — seed mặc định đủ loại, bảo toàn n�
 
   it("audit chỉ metadata console/số lượng, không chứa nội dung cấu trúc hoặc lý do người vận hành", async () => {
     await seedDefaultTemplate(actor, transaction(db), context);
-    expect(db.auditLog.create).toHaveBeenCalledExactlyOnceWith({ data: { actorId: null, action: "DEFAULT_TEMPLATE_SEEDED", objectType: "SurveyTemplate",
+    expect(db.auditLog.create).toHaveBeenCalledExactlyOnceWith({ data: { actorType: null, actorId: null, action: "DEFAULT_TEMPLATE_SEEDED", objectType: "SurveyTemplate",
       objectId: id("amendment1-default-template"), redactedSummary: { console: true, isDefault: true, groupCount: 3, questionCount: 7 } } });
     const log = JSON.stringify(db.auditLog.create.mock.calls);
     for (const content of [actor.reason, defaultTemplateInput.name, ...defaultTemplateInput.groups.map((group) => group.title),

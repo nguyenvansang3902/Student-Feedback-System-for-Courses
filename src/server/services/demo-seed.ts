@@ -391,6 +391,7 @@ export async function seedDemo(
       });
       await tx.auditLog.create({
         data: {
+          actorType: null,
           actorId: null,
           action: "DEMO_SEEDED",
           objectType: "System",

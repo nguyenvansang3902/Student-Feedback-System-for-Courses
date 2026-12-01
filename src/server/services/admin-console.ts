@@ -55,6 +55,7 @@ export async function createConsoleAdmin(
     });
     await tx.auditLog.create({
       data: {
+        actorType: null,
         actorId: null,
         action: "ADMIN_CREATED_BY_CONSOLE",
         objectType: "User",
@@ -126,6 +127,7 @@ export async function resetConsoleAdminMfa(
     await revokeUserAccess(tx, user.id);
     await tx.auditLog.create({
       data: {
+        actorType: null,
         actorId: null,
         action: "MFA_RESET_BY_CONSOLE",
         objectType: "User",

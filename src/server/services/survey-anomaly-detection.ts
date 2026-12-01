@@ -1,3 +1,4 @@
+import { systemEvent } from "../policies/event-actor";
 import { randomUUID } from "node:crypto";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
@@ -178,6 +179,7 @@ export async function ensureCampaignAnomalies(
       });
       await tx.auditLog.create({
         data: {
+          ...systemEvent("survey.anomaly"),
           action: "SURVEY_ANOMALY_CREATED",
           objectType: "SurveyAnomalyFlag",
           objectId: flag.id,

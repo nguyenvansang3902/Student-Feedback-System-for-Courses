@@ -328,6 +328,8 @@ Quy tắc: **logic nghiệp vụ nằm trong `services`, không nằm trong comp
 
 ### 8.7 Dữ liệu và MySQL
 
+Trong nhật ký và lịch sử nghiệp vụ, thao tác thủ công ghi người thực hiện. Tác vụ tự động ghi “Hệ thống” cùng tên tác vụ, kể cả khi lượt truy cập đầu tiên kích hoạt việc mở hoặc đóng đợt. Sự kiện cũ thiếu căn cứ xác định người thực hiện hiển thị “Chưa xác định”.
+
 * Tạo database với `utf8mb4` và collation hỗ trợ tiếng Việt. Dùng InnoDB, khóa ngoại, unique và index cho mọi truy vấn chính; phân trang mọi danh sách; tránh N+1.
 * Chuyển trạng thái và chặn trùng bằng **cập nhật có điều kiện** (`updateMany` kèm trạng thái cũ, kiểm tra số dòng) trong transaction.
 * Thời gian lưu UTC; hiển thị theo Asia/Ho\_Chi\_Minh; trường chỉ cần ngày dùng kiểu DATE.

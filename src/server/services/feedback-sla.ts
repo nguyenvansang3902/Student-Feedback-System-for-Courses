@@ -1,3 +1,4 @@
+import { systemEvent } from "../policies/event-actor";
 import type { Prisma } from "../../generated/prisma/client";
 import type { Role } from "../../generated/prisma/enums";
 import { getDb } from "../../lib/db";
@@ -253,6 +254,7 @@ export async function ensureDueFeedback(
         await tx.feedbackHistory.create({
           data: {
             feedbackId: row.id,
+            ...systemEvent("feedback.escalate"),
             event: "LEO_THANG",
             fromStatus: row.status,
             toStatus: row.status,
@@ -272,6 +274,7 @@ export async function ensureDueFeedback(
         });
         await tx.auditLog.create({
           data: {
+            ...systemEvent("feedback.escalate"),
             action: "FEEDBACK_ESCALATED",
             objectType: "Feedback",
             objectId: row.id,

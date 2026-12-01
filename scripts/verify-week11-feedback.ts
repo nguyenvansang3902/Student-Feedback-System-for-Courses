@@ -273,6 +273,12 @@ try {
     where: { id: first.id },
   });
   assert.equal(escalated.escalationLevel, 1);
+  assert.equal(await db.feedbackHistory.count({ where: {
+    feedbackId: first.id, event: "LEO_THANG", actorId: null, actorType: "SYSTEM", jobName: "feedback.escalate",
+  } }), 1);
+  assert.equal(await db.auditLog.count({ where: {
+    objectId: first.id, action: "FEEDBACK_ESCALATED", actorId: null, actorType: "SYSTEM", jobName: "feedback.escalate",
+  } }), 1);
   assert.equal(escalated.status, "MOI");
   assert.equal(escalated.assigneeId, head.userId);
   assert.equal(

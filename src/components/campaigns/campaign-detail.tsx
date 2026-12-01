@@ -568,7 +568,7 @@ export function CampaignDetail({
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
                   {vietnamTime(event.occurredAt)} ·{" "}
-                  {event.actorName ?? "Hệ thống"}
+                  {event.actorName ?? "Chưa xác định"}
                 </p>
                 {event.reason && (
                   <p className="mt-2 break-words whitespace-pre-wrap text-sm leading-7 text-slate-600">

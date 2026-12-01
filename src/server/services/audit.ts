@@ -1,3 +1,4 @@
+import { eventActorLabel } from "../policies/event-actor";
 import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
@@ -256,7 +257,7 @@ export async function listAuditLogs(
         ...(objectType ? { equals: objectType } : {}),
       },
       ...(action ? { action } : {}),
-      ...(actorId ? { actorId } : {}),
+      ...(actorId ? { actorId, actorType: "USER" } : {}),
       ...(from || to
         ? {
             occurredAt: {
@@ -272,6 +273,9 @@ export async function listAuditLogs(
         select: {
           id: true,
           actorId: true,
+          actorType: true,
+          actor: { select: { displayName: true } },
+          jobName: true,
           action: true,
           objectType: true,
           objectId: true,
@@ -285,8 +289,10 @@ export async function listAuditLogs(
       }),
       tx.auditLog.count({ where }),
     ]);
-    const items = records.map((record) => ({
+    const items = records.map(({ actor: owner, ...record }) => ({
       ...record,
+      actorId: record.actorType === "USER" ? record.actorId : null,
+      actorLabel: eventActorLabel(record.actorType, owner?.displayName ?? record.actorId),
       roleGrantReason: record.objectType === "User" &&
         (record.action === "USER_CREATED" || record.action === "USER_ROLES_CHANGED")
         ? record.roleGrantReason : null,

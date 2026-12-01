@@ -196,6 +196,7 @@ export async function seedWeek7ReadinessData(
     data: campaignIds.map((campaignId, index) => ({
       id: id(`history:create:${index}`),
       campaignId,
+      actorType: null,
       actorId: null,
       fromStatus: "NHAP",
       toStatus: "NHAP",
@@ -217,6 +218,7 @@ export async function seedWeek7ReadinessData(
   });
   await tx.auditLog.create({
     data: {
+      actorType: null,
       actorId: null,
       action: "DEMO_WEEK7_READINESS_SEEDED",
       objectType: "SurveyCampaign",

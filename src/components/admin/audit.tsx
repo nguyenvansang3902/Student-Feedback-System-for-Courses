@@ -12,6 +12,7 @@ import {
 type AuditDTO = {
   id: string;
   actorId: string | null;
+  actorLabel: string;
   action: string;
   objectType: string;
   objectId: string | null;
@@ -111,7 +112,7 @@ export function AuditList() {
                   <div>
                     <dt className="text-slate-500">Người thực hiện</dt>
                     <dd className="break-all font-mono text-slate-700">
-                      {item.actorId ?? "Hệ thống / chưa xác thực"}
+                      {item.actorLabel}
                     </dd>
                   </div>
                   <div>

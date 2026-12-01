@@ -206,7 +206,8 @@ export async function login(
     await recordLoginFailure(ipKey);
     await getDb().auditLog.create({
       data: {
-        actorId: user?.id ?? null,
+        actorType: null,
+        actorId: null,
         action: "AUTH_LOGIN_FAILED",
         objectType: "User",
         objectId: user?.id ?? null,
