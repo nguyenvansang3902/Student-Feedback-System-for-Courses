@@ -1,5 +1,7 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+F-18 · Cảnh báo công cụ Windows → [lockfile](../package-lock.json) → cài sạch, kiểm phiên bản thực tế, gọi npm.cmd và audit production. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)
+
 | Quy tắc bổ sung | Cài đặt | Kiểm thử |
 | --- | --- | --- |
 | BR-74 · Tệp nhập và xuất | [Đọc CSV/XLSX](../src/server/services/import-file.ts), [giới hạn](../src/server/services/import-limits.ts), [xuất báo cáo](../src/server/services/reports-export.ts) | [TC-CH-06 nhập](../tests/import-file.test.ts), [TC-CH-06 xuất](../tests/reports-export.test.ts), [hai bước nhập qua HTTP](../scripts/verify-week5.ts) |

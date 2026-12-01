@@ -1,5 +1,7 @@
 # Nhật ký sử dụng AI
 
+01/12/2026 · Nhóm duyệt F-18. Codex cập nhật thư viện gián tiếp trong lockfile và kiểm lại trên Windows bằng bản cài sạch. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)
+
 01/12/2026 · Nhóm duyệt bổ sung CH-06. Codex cập nhật giới hạn nhập, kiểm tra MIME, kiểm soát giải nén và xử lý văn bản trong tệp xuất. Đã đối chiếu bằng dữ liệu giả, kiểm hai bước nhập qua HTTP và đọc lại CSV, XLSX.
 
 01/12/2026 · Nhóm duyệt F-16. Codex sửa cách ghi và hiển thị người thực hiện trong lịch sử, chạy kiểm tra trên MySQL thử và đối chiếu các bản ghi cũ. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-16)

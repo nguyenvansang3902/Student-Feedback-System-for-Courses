@@ -171,6 +171,14 @@ Trên Windows, `npm run check` đạt 2.282 ca, 1 bỏ qua. Bản production d�
 
 GitHub `main` tại `66894ac` đã đạt cả ba job check, e2e và smoke. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46550832696)
 
+### Kết quả F-18
+
+Ngày 01/12/2026, nhóm duyệt sửa F-18. Bản vá thay đúng một mục trong `package-lock.json`, từ `cross-spawn@7.0.6` lên `7.1.2`. Bản 7.1.1 tiếp tục sửa xử lý lệnh trên Windows, còn 7.1.2 sửa cách tìm thư mục của tệp batch khi chạy qua PATH. Hai gói gọi trực tiếp là ESLint và foreground-child đều đã chấp nhận nhánh 7.1.x. [7.1.1](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.1) · [7.1.2](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2)
+
+Đối chiếu bản trước tại `a88f93e` với bản đã lưu tại `b216586`. SHA-256 của `package-lock.json` lần lượt là `ed53603741ff9df4a9bcd84ed447faffb391541e78170e1a23120a92c850997f` và `1be87b24d305ba0333c85b8be2c4eb7740b54f7b33c4a582d3502bea7b0d5bf4`. Bản cài sạch trên Windows dùng đúng 7.1.2 và `npm audit --omit=dev` trả về 0 cảnh báo. Trong thư mục làm việc chính, lần cài thông thường giữ lại tệp của gói cũ. Đã thay riêng thư mục gói bằng bản từ lượt cài sạch, đọc lại phiên bản và chạy thành công `npm.cmd --version` qua cross-spawn ở cả hai nơi. [Bản vá trên GitHub](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/commit/a4e7385251b6c0b245c476a31e1bba29a7f62cbf)
+
+Windows đã chạy `npm run check` (2.282 đạt, 1 bỏ qua), `npm run build` thành công và `npm run test:e2e` (7/7). Trên GitHub, bản `a4e7385` đạt cả ba tác vụ check, e2e và smoke. [GitHub Actions](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/46635165601)
+
 ## Hồ sơ hai phát hiện khẩn
 
 ## F-03 · Đã sửa lỗi lộ người gửi khiếu nại ẩn danh qua nhật ký quản trị

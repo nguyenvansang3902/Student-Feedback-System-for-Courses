@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+01/12/2026 · Cập nhật thư viện Windows theo F-18. Tiến độ chức năng vẫn là 79/84 yêu cầu. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)
+
 01/12/2026 · Đã bổ sung BR-74 cho tệp nhập danh mục và báo cáo xuất. Tổng yêu cầu chức năng đạt 79/84. [Kết quả CH-06](KIEM_DINH_ASTRA.md#kết-quả-ch-06)
 
 01/12/2026 · Đã kiểm người thực hiện trong lịch sử đóng, mở đợt và chuyển cấp phản hồi. Tổng chức năng đạt 79/84 FR. [Kết quả F-16](KIEM_DINH_ASTRA.md#kết-quả-f-16)

@@ -1,7 +1,7 @@
 # Trạng thái dự án
 
 - Tuần hiện tại: Tuần 15. Tổng kết kỹ thuật cập nhật đến 01/12/2026.
-- Đã kiểm CH-06 trên tệp nhập và xuất thật trong môi trường thử. Có cảnh báo mới ở thư viện gián tiếp `cross-spawn`, đang chờ nhóm quyết định. [Kết quả và cảnh báo](KIEM_DINH_ASTRA.md#kết-quả-ch-06)
+- Đã kiểm CH-06 trên tệp nhập và xuất trong môi trường thử. Sau đó nhóm duyệt F-18 và cập nhật `cross-spawn` lên 7.1.2 trên Windows. [Kết quả F-18](KIEM_DINH_ASTRA.md#kết-quả-f-18)
 - Đã kiểm nguồn sự kiện tự động và người thao tác trong nhật ký. ASTRA-2 đang chờ nhóm nghiệm thu G2. [Kết quả F-16](KIEM_DINH_ASTRA.md#kết-quả-f-16)
 - Đã kiểm ngưỡng công bố 3 phiếu trên các đợt cũ và mới. [Kết quả F-08](KIEM_DINH_ASTRA.md#kết-quả-f-08-về-ngưỡng-công-bố)
 - Đã kiểm luồng cấp quyền nhạy cảm khi tạo và sửa tài khoản, gồm lý do, mã TOTP, nhật ký và thông báo. [Kết quả F-07](KIEM_DINH_ASTRA.md#kết-quả-f-07)

@@ -1,5 +1,9 @@
 # Trạng thái kiểm định cuối
 
+**01/12/2026 · ASTRA-0 và ASTRA-1 đã hoàn thành. ASTRA-2 chờ nhóm nghiệm thu G2.** Nhóm đã duyệt F-18. Bản trên Windows dùng `cross-spawn@7.1.2`, cài sạch và build thành công, 2.282 kiểm thử đạt, 1 bỏ qua, Playwright 7/7 và audit production 0 cảnh báo. [Kết quả F-18](KIEM_DINH_ASTRA.md#kết-quả-f-18) · [Phiếu G2](KIEM_DINH_ASTRA.md#phiếu-nghiệm-thu-thủ-công-sau-khi-sửa)
+
+Nhóm cho biết tiểu luận kết thúc vào cuối tháng 12. Sau G2, gom các mục P1 đã có bằng chứng thành một danh sách để nhóm chọn theo ảnh hưởng tới buổi demo. Ưu tiên xác minh luồng chính ở ASTRA-4, bàn giao ở ASTRA-6 và chừa 5–7 ngày cho nhóm tự chạy, tập bảo vệ. ASTRA-3U tùy nhóm quyết định.
+
 01/12/2026 · Nhóm duyệt và đã kiểm xong CH-06. Trên Windows, `npm run check` đạt 2.282 ca, 1 bỏ qua. Build đạt, Playwright đạt 7/7, luồng nhập liệu HTTP đạt 23/23. CI trên `main` tại `d455f6d` đạt cả ba job. Phiếu G2 hiện có 15 tình huống. Đã gửi nhóm lựa chọn về F-18, cảnh báo thư viện mới phát hiện trong lần kiểm này. [Kết quả và phạm vi](KIEM_DINH_ASTRA.md#kết-quả-ch-06)
 
 01/12/2026 13:06 (UTC+7) · Đã chốt phần kỹ thuật trong phạm vi duyệt tại G1. CI của `66894ac` đạt 3/3. Nhóm còn tự kiểm G2. CH-06 được ghi riêng là đạt một phần theo đối chiếu tài liệu tham chiếu. [Báo cáo đợt sửa](KIEM_DINH_ASTRA.md#báo-cáo-astra-2--01122026)
