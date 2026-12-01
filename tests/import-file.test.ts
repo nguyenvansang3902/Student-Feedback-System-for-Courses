@@ -2,6 +2,23 @@ import { deflateRawSync } from "node:zlib";
 import ExcelJS from "exceljs";
 import { describe, expect, it } from "vitest";
 import { IMPORT_COLUMNS, MAX_IMPORT_BYTES, makeImportTemplate, parseImportFile, type ImportKind } from "../src/server/services/import-file";
+import { readImportLimits, xlsxEntryBudget } from "../src/server/services/import-limits";
+
+describe("TC-CH-06 · giới hạn nhập", () => {
+  it("chấp nhận cấu hình ở biên và áp giới hạn dòng chung cho tài khoản", () => {
+    expect(readImportLimits({ IMPORT_MAX_BYTES: "5000000", IMPORT_MAX_ROWS: "20000", IMPORT_MAX_ACCOUNT_ROWS: "18000" }))
+      .toEqual({ bytes: 5_000_000, rows: 20_000, accountRows: 18_000 });
+    expect(readImportLimits({ IMPORT_MAX_ROWS: "10" }).accountRows).toBe(10);
+    for (const config of [{ IMPORT_MAX_BYTES: "5000001" }, { IMPORT_MAX_ROWS: "20001" },
+      { IMPORT_MAX_ACCOUNT_ROWS: "0" }, { IMPORT_MAX_ROWS: "abc" }])
+      expect(() => readImportLimits(config)).toThrow("Cấu hình");
+  });
+  it("chọn giới hạn nhỏ nhất giữa tỷ lệ 200:1, trần từng mục và phần dung lượng còn lại", () => {
+    expect(xlsxEntryBudget(40, 0)).toBe(8000);
+    expect(xlsxEntryBudget(100_000, 0)).toBe(8 * 1024 * 1024);
+    expect(xlsxEntryBudget(40, 16 * 1024 * 1024 - 32)).toBe(32);
+  });
+});
 
 const csv = (text: string) => Buffer.from(text, "utf8");
 const accountHeader = "loginCode,email,displayName\r\n";

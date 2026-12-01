@@ -42,7 +42,7 @@ const errorOf = (error: unknown) =>
     ? error.message
     : "Chưa xử lý được tệp. Vui lòng thử lại.";
 
-export function ImportPanel() {
+export function ImportPanel({ limits }: { limits: { bytes: number; rows: number; accountRows: number } }) {
   const [kind, setKind] = useState<ImportKind>("students");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -225,8 +225,8 @@ export function ImportPanel() {
             </p>
             <p>Thay dòng ví dụ trong mẫu bằng dữ liệu cần nhập. Các mã môn học, học kỳ, lớp và sinh viên phải khớp dữ liệu đã có trong hệ thống.</p>
             <p>
-              Tệp .xlsx hoặc CSV UTF-8, tối đa 2 MiB và{" "}
-              {kind === "students" || kind === "teachers" ? "500" : "2.000"}{" "}
+              Tệp XLSX hoặc CSV UTF-8, tối đa {limits.bytes.toLocaleString("vi-VN")} byte và{" "}
+              {(kind === "students" || kind === "teachers" ? limits.accountRows : limits.rows).toLocaleString("vi-VN")}{" "}
               dòng dữ liệu. Mỗi tệp chỉ chứa một loại dữ liệu; không dùng công
               thức trong ô.
             </p>

@@ -12,4 +12,6 @@
 
 - **01/12.** Nhật ký ghi rõ khi hệ thống mở, đóng đợt khảo sát hoặc chuyển cấp phản hồi. Sự kiện cũ thiếu căn cứ hiển thị “Chưa xác định”.
 
+- **01/12.** Kiểm tra định dạng và giới hạn tệp ở cả hai bước nhập danh mục. Báo cáo CSV và Excel xử lý cả văn bản bắt đầu bằng tab hoặc ký tự về đầu dòng.
+
 Tiến độ chức năng đạt 79/84 yêu cầu, tương ứng 213/219 điểm. [Ma trận yêu cầu](../PROGRESS.md)

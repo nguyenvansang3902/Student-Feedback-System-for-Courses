@@ -27,7 +27,7 @@ function printable(value: string): string {
 /** Dùng cho mọi ô chuỗi, gồm cả nhãn, tránh công thức Excel/CSV. */
 export function neutralizeSpreadsheetText(value: string): string {
   const clean = printable(value);
-  return /^[\s]*[=+\-@]/u.test(clean) ? "'" + clean : clean;
+  return /^(?:[\t\r]|\s*[=+\-@])/u.test(clean) ? "'" + clean : clean;
 }
 export function reportCellText(value: Cell, format: string): string {
   if (value === null || (typeof value === "number" && !Number.isFinite(value)))

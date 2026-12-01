@@ -2,10 +2,9 @@ import { inflateRawSync } from "node:zlib";
 import ExcelJS from "exceljs";
 import { z } from "zod";
 import { AuthError } from "../auth/types";
+import { importLimits, xlsxEntryBudget } from "./import-limits";
 
-export const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
-export const MAX_IMPORT_ROWS = 2000;
-export const MAX_ACCOUNT_IMPORT_ROWS = 500;
+export const { bytes: MAX_IMPORT_BYTES, rows: MAX_IMPORT_ROWS, accountRows: MAX_ACCOUNT_IMPORT_ROWS } = importLimits;
 export const importKinds = ["students", "teachers", "sections", "enrollments"] as const;
 export type ImportKind = (typeof importKinds)[number];
 export type ImportFormat = "csv" | "xlsx";
@@ -32,7 +31,7 @@ export function parseImportKind(value: unknown): ImportKind {
   return parsed.data;
 }
 
-const invalidFile = () => new AuthError("Tệp không hợp lệ. Chỉ nhận CSV UTF-8 hoặc XLSX có một trang dữ liệu, tối đa 2 MB.", 400, "INVALID_IMPORT_FILE");
+const invalidFile = () => new AuthError("Tệp không hợp lệ. Chỉ nhận CSV UTF-8 hoặc XLSX có một trang dữ liệu.", 400, "INVALID_IMPORT_FILE");
 const plainText = z.string().trim().min(1).max(160).refine((text) => !/[\p{Cc}\p{Cf}]/u.test(text));
 const code = z.string().trim().min(2).max(32).regex(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/);
 const email = z.email().max(254);
@@ -54,7 +53,8 @@ function inspectXlsxZip(content: Buffer): void {
     const compressed = content.readUInt32LE(offset + 20), size = content.readUInt32LE(offset + 24);
     const nameLength = content.readUInt16LE(offset + 28), extra = content.readUInt16LE(offset + 30), comment = content.readUInt16LE(offset + 32);
     const local = content.readUInt32LE(offset + 42), next = offset + 46 + nameLength + extra + comment;
-    if (next > end || flags & 1 || ![0, 8].includes(method) || size > 8 * 1024 * 1024 || expanded + size > 16 * 1024 * 1024 || compressed > MAX_IMPORT_BYTES) throw invalidFile();
+    const allowed = xlsxEntryBudget(compressed, expanded);
+    if (next > end || flags & 1 || ![0, 8].includes(method) || size > allowed || compressed > MAX_IMPORT_BYTES) throw invalidFile();
     const name = content.subarray(offset + 46, offset + 46 + nameLength).toString("utf8");
     if (!name || names.has(name) || name.includes("..") || name.includes("\\") || name.startsWith("/") || /vbaProject|externalLinks|embeddings/i.test(name)) throw invalidFile();
     names.add(name);
@@ -64,7 +64,7 @@ function inspectXlsxZip(content: Buffer): void {
     if (start + compressed > centralOffset || content.subarray(local + 30, local + 30 + localNameLength).toString("utf8") !== name || content.readUInt16LE(local + 8) !== method) throw invalidFile();
     const bytes = content.subarray(start, start + compressed);
     let actual: Buffer;
-    try { actual = method === 0 ? bytes : inflateRawSync(bytes, { maxOutputLength: 8 * 1024 * 1024 }); } catch { throw invalidFile(); }
+    try { actual = method === 0 ? bytes : inflateRawSync(bytes, { maxOutputLength: Math.max(1, allowed) }); } catch { throw invalidFile(); }
     if (actual.length !== size) throw invalidFile();
     expanded += actual.length;
     offset = next;

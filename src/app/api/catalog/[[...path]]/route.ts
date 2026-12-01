@@ -64,7 +64,7 @@ async function importForm(request: NextRequest) {
     throw new AuthError("Hãy chọn tệp Excel hoặc CSV.", 415);
   const length = request.headers.get("content-length");
   if (length && (!/^\d+$/.test(length) || Number(length) > limit))
-    throw new AuthError("Tệp nhập vượt quá giới hạn 2 MiB.", 413);
+    throw new AuthError(`Tệp nhập vượt quá ${MAX_IMPORT_BYTES.toLocaleString("vi-VN")} byte.`, 413);
   const reader = request.body?.getReader();
   if (!reader) throw new AuthError("Thiếu tệp cần nhập.");
   const chunks: Uint8Array[] = [];
@@ -76,7 +76,7 @@ async function importForm(request: NextRequest) {
       size += value.length;
       if (size > limit) {
         await reader.cancel();
-        throw new AuthError("Tệp nhập vượt quá giới hạn 2 MiB.", 413);
+        throw new AuthError(`Tệp nhập vượt quá ${MAX_IMPORT_BYTES.toLocaleString("vi-VN")} byte.`, 413);
       }
       chunks.push(value);
     }
@@ -96,7 +96,13 @@ async function importForm(request: NextRequest) {
     if (!(file instanceof File) || file.size === 0)
       throw new AuthError("Hãy chọn tệp có dữ liệu.");
     if (file.size > MAX_IMPORT_BYTES)
-      throw new AuthError("Tệp nhập vượt quá giới hạn 2 MiB.", 413);
+      throw new AuthError(`Tệp nhập vượt quá ${MAX_IMPORT_BYTES.toLocaleString("vi-VN")} byte.`, 413);
+    const name = file.name.toLowerCase();
+    const mime = file.type.split(";", 1)[0].trim().toLowerCase();
+    const csv = name.endsWith(".csv") && ["text/csv", "application/vnd.ms-excel"].includes(mime);
+    const xlsx = name.endsWith(".xlsx") && mime === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    if (!csv && !xlsx)
+      throw new AuthError("Kiểu tệp không khớp với định dạng CSV hoặc XLSX.", 415, "INVALID_IMPORT_MIME");
     const previewToken = form.get("previewToken");
     if (
       previewToken !== null &&
