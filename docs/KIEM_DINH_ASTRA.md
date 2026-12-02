@@ -146,6 +146,25 @@ Dùng môi trường và tài khoản thử do nhóm chuẩn bị. Tránh thay �
 | Sinh viên và Thanh tra · Phản hồi → Hồ sơ Thanh tra | Tạo một khiếu nại thử, chọn ẩn danh, mở hồ sơ bằng tài khoản Thanh tra có thẩm quyền. | Thanh tra nhận nội dung được phép và có thể trao đổi, danh tính người gửi được ẩn. |
 | Sinh viên · `/khao-sat` | Nộp một phiếu, mở lại nhiệm vụ, sau đó kiểm kết quả bằng vai trò có quyền. | Nhiệm vụ đã hoàn tất, có đúng một phiếu. Kết quả theo lớp chỉ xuất hiện khi đủ ngưỡng và đúng trạng thái công bố. |
 
+### Nghiệm thu G2 ngày 02/12/2026
+
+Theo yêu cầu của nhóm, Codex thực hiện 15 tình huống trên dữ liệu giả bằng Chromium, API và MySQL. Cả 15 đạt. Bản thử có cùng mã ứng dụng trong `src` với bản đang nghiệm thu. Trang đăng nhập trên máy chính cũng mở được tại `localhost:3000`.
+
+| Mục trên phiếu | Kết quả quan sát |
+| --- | --- |
+| 1 · Nhập lớp học phần | Phòng Đào tạo tải được mẫu CSV. Bản xem trước có 1 dòng hợp lệ. Cùng nội dung đổi đuôi XLSX bị từ chối với HTTP 400. Sau khi xem trước, số lớp có mã thử trong DB là 0. |
+| 2–3 · Tác nhân trong lịch sử | Lượt mở đợt tự động được ghi là Hệ thống. Thao tác duyệt có người thực hiện. Thử đăng nhập sai với tài khoản có thật cho kết quả “Chưa xác định”. Lọc theo ID người đó trả về 0. |
+| 4–5 · Ngưỡng công bố | Biểu mẫu chặn 2 phiếu và lưu được 3. Giá trị vẫn là 3 sau khi tải lại. Với đợt cũ, lớp 2 phiếu bị che, lớp 3 phiếu đủ tỷ lệ có điểm trong kết quả và CSV. Mặc định là 5. |
+| 6–7 · Cấp quyền | Biểu mẫu yêu cầu lý do khi chọn Thanh tra. Đã kiểm tài khoản chờ kích hoạt, người nhận thông báo và nhật ký. Khi thêm khoa cho Trưởng khoa, thiếu lý do hoặc dùng lại mã xác thực đều giữ nguyên quyền cũ. Lý do hợp lệ và mã mới cho phép lưu đủ hai khoa. |
+| 8–10 · Người kiêm nhiệm | Người trình đợt bị chặn tự xét duyệt, người độc lập xử lý được. Giải trình chuyển lên cấp có quyền độc lập. Chuyển cấp phản hồi bỏ qua người trùng và giữ nguyên lịch sử khi chạy lại sau cấp cuối. |
+| 11–12 · Phản hồi của khoa | Hàng đợi, tổng số và quyền mở chi tiết cùng thay đổi khi bộ môn ngừng hoạt động. Kích hoạt lại khôi phục quyền xem. |
+| 13–14 · Kiểm toán và Thanh tra | Nhật ký tài khoản xem được. Lọc hồ sơ nhạy cảm trả tổng 0. Thanh tra có thẩm quyền đọc và trao đổi về khiếu nại ẩn danh mà danh tính sinh viên được giữ kín. |
+| 15 · Nộp phiếu | Phiếu nộp thành công, nhiệm vụ chuyển sang hoàn tất. Mở lại hoặc gửi lại không sinh phiếu thứ hai. Kết quả tuân theo trạng thái công bố và ngưỡng của lớp. |
+
+Bảy ca Playwright của dự án và 435 kiểm thử tập trung đều đạt. Hai ca trình duyệt bổ sung đã kiểm đăng nhập sai, lưu ngưỡng, đổi mức điểm và cấp thêm phạm vi. Ca phản hồi Tuần 10 ban đầu trả 503 trên DB thử cũ. Sau khi chạy bước chuẩn bị DB thử của dự án, cả 20 nhóm HTTP đạt.
+
+Kiểm riêng cấu hình mức đánh giá với tài khoản quản trị thử. Dãy 5, 4, 3, 2, 1 bị từ chối khi kiểm dữ liệu. Dãy 5, 4, 3, 2, 0 lưu được với TOTP hợp lệ và vẫn đúng khi tải lại trang. Tài khoản DBCLKS mở được biểu mẫu tạo đợt qua mục Đợt khảo sát. ASTRA-2 kết thúc tại G2. ASTRA-3 chờ yêu cầu tiếp theo của nhóm.
+
 ### Báo cáo ASTRA-2 · 01/12/2026
 
 | Phép kiểm | Đường cơ sở sau F-01 | Sau F-16 trên bản thử |
