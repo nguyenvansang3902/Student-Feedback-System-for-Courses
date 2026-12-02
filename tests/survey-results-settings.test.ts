@@ -92,11 +92,35 @@ describe("FR-60/65 — BR-09/11/18 cấu hình xếp mức và từ khóa", () =
     });
     expect(db.systemSetting.upsert).not.toHaveBeenCalled();
   });
+  it("đọc cấu hình cũ với đúng nhãn áp dụng cho điểm 1", async () => {
+    const updatedAt = new Date();
+    stored = {
+      updatedAt,
+      value: {
+        ratingBands: [
+          { minScore: 4, label: "Cao" },
+          { minScore: 0.8, label: "Thấp" },
+          { minScore: 0, label: "Mức cũ" },
+        ],
+        sensitiveKeywords: ["từ khóa"],
+      },
+    };
+    expect(await getSurveyResultSettings(admin)).toEqual({
+      updatedAt: updatedAt.toISOString(),
+      ratingBands: [
+        { minScore: 4, label: "Cao" },
+        { minScore: 1, label: "Thấp" },
+      ],
+      sensitiveKeywords: ["từ khóa"],
+    });
+    expect(db.systemSetting.upsert).not.toHaveBeenCalled();
+  });
   it.each([
+    { ratingBands: [{ minScore: 0, label: "Kém" }] },
     { ratingBands: [{ minScore: 3, label: "A" }] },
     {
       ratingBands: [
-        { minScore: 0, label: "A" },
+        { minScore: 1, label: "A" },
         { minScore: 4, label: "B" },
       ],
     },
@@ -104,16 +128,16 @@ describe("FR-60/65 — BR-09/11/18 cấu hình xếp mức và từ khóa", () =
       ratingBands: [
         { minScore: 4, label: "A" },
         { minScore: 4, label: "B" },
-        { minScore: 0, label: "C" },
+        { minScore: 1, label: "C" },
       ],
     },
     {
       ratingBands: [
         { minScore: 5.1, label: "A" },
-        { minScore: 0, label: "B" },
+        { minScore: 1, label: "B" },
       ],
     },
-    { ratingBands: [{ minScore: 0, label: " " }] },
+    { ratingBands: [{ minScore: 1, label: " " }] },
     { sensitiveKeywords: [""] },
     { sensitiveKeywords: ["Riêng", "riêng"] },
     { sensitiveKeywords: Array.from({ length: 101 }, (_, i) => `Từ ${i}`) },
@@ -135,14 +159,14 @@ describe("FR-60/65 — BR-09/11/18 cấu hình xếp mức và từ khóa", () =
       surveyResultSettingsSchema.parse({
         ratingBands: [
           { minScore: 4.4999, label: "  Mức cao " },
-          { minScore: 0, label: "Còn lại" },
+          { minScore: 1, label: "Còn lại" },
         ],
         sensitiveKeywords: ["  thông tin riêng "],
       }),
     ).toEqual({
       ratingBands: [
         { minScore: 4.4999, label: "Mức cao" },
-        { minScore: 0, label: "Còn lại" },
+        { minScore: 1, label: "Còn lại" },
       ],
       sensitiveKeywords: ["thông tin riêng"],
     });

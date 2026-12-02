@@ -263,6 +263,22 @@ async function scan(page: Page, info: TestInfo, name: string) {
   ).toEqual([]);
 }
 
+test("Điểm tối thiểu cho phép xóa trắng và đưa con trỏ về ô còn thiếu khi lưu", async ({ page }) => {
+  await openGoldPage(page, fixture, fixture.admin, "/quan-tri/cau-hinh-ket-qua");
+  const scores = page.getByLabel("Điểm tối thiểu", { exact: true });
+  await scores.first().fill("4.5");
+  await scores.first().clear();
+  await expect(scores.first()).toHaveValue("");
+  await scores.first().fill("5");
+  await expect(scores.first()).toHaveValue("5");
+  await scores.last().clear();
+  await page.getByRole("button", { name: "Lưu cấu hình", exact: true }).click();
+  await expect(scores.last()).toBeFocused();
+  await expect(scores.last()).toHaveAccessibleDescription("Vui lòng nhập điểm tối thiểu.");
+  await scores.last().fill("1");
+  await expect(page.getByText("Vui lòng nhập điểm tối thiểu.")).toHaveCount(0);
+});
+
 test("BR-71 — biểu mẫu cấp quyền yêu cầu lý do theo vai trò", async ({ page }) => {
   await openGoldPage(page, fixture, fixture.admin, "/quan-tri/nguoi-dung/tao");
   const role = page.getByLabel("Vai trò 1", { exact: true });

@@ -4,10 +4,13 @@ import { getDb } from "../../lib/db";
 import { AuthError, type AuthActor } from "../auth/types";
 import { requireCan } from "../policies/can";
 import { assertFreshActor, lockAdminMutations, parseInput } from "./access";
-import { DEFAULT_SURVEY_RATING_BANDS } from "./survey-score";
+import {
+  DEFAULT_SURVEY_RATING_BANDS,
+  ratingBandsFromLegacyFloor,
+} from "./survey-score";
 
 export const SURVEY_RESULT_SETTINGS_KEY = "SURVEY_RESULT_SETTINGS";
-export const surveyResultSettingsSchema = z
+const storedSettingsSchema = z
   .object({
     ratingBands: z
       .array(
@@ -25,7 +28,7 @@ export const surveyResultSettingsSchema = z
   .strict()
   .superRefine((value, ctx) => {
     if (
-      value.ratingBands[value.ratingBands.length - 1]?.minScore !== 0 ||
+      ![0, 1].includes(value.ratingBands.at(-1)?.minScore ?? -1) ||
       value.ratingBands.some(
         (band, index) =>
           index > 0 && value.ratingBands[index - 1].minScore <= band.minScore,
@@ -34,7 +37,7 @@ export const surveyResultSettingsSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["ratingBands"],
-        message: "Ngưỡng phải giảm dần và kết thúc bằng 0.",
+        message: "Các ngưỡng điểm phải giảm dần.",
       });
     if (
       new Set(
@@ -49,6 +52,10 @@ export const surveyResultSettingsSchema = z
         message: "Từ khóa không được trùng nhau.",
       });
   });
+export const surveyResultSettingsSchema = storedSettingsSchema.refine(
+  (value) => value.ratingBands.at(-1)?.minScore === 1,
+  { path: ["ratingBands"], message: "Điểm tối thiểu của mức cuối phải là 1." },
+);
 export type SurveyResultSettings = z.infer<typeof surveyResultSettingsSchema>;
 export interface SurveyResultSettingsDTO extends SurveyResultSettings {
   updatedAt: string | null;
@@ -76,14 +83,22 @@ export async function readSurveyResultSettings(
     where: { key: SURVEY_RESULT_SETTINGS_KEY },
   });
   if (!row) return { ...DEFAULT_SURVEY_RESULT_SETTINGS, updatedAt: null };
-  const parsed = surveyResultSettingsSchema.safeParse(row.value);
+  const parsed = storedSettingsSchema.safeParse(row.value);
   if (!parsed.success)
     throw new AuthError(
       "Cấu hình kết quả chưa hợp lệ. Quản trị viên cần kiểm tra lại.",
       503,
       "INVALID_RESULT_SETTINGS",
     );
-  return { ...parsed.data, updatedAt: row.updatedAt.toISOString() };
+  const { ratingBands, sensitiveKeywords } = parsed.data;
+  return {
+    ratingBands:
+      ratingBands.at(-1)?.minScore === 0
+        ? ratingBandsFromLegacyFloor(ratingBands)
+        : ratingBands,
+    sensitiveKeywords,
+    updatedAt: row.updatedAt.toISOString(),
+  };
 }
 
 export async function getSurveyResultSettings(

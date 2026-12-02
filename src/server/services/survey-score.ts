@@ -1,5 +1,8 @@
 import type { QuestionType } from "../../generated/prisma/enums";
-import { MIN_PUBLICATION_RESPONSES, publicationMinimum } from "../../lib/survey-publication";
+import {
+  MIN_PUBLICATION_RESPONSES,
+  publicationMinimum,
+} from "../../lib/survey-publication";
 
 type Fraction = { numerator: bigint; denominator: bigint };
 const ZERO: Fraction = { numerator: BigInt(0), denominator: BigInt(1) };
@@ -58,7 +61,7 @@ export const DEFAULT_SURVEY_RATING_BANDS: readonly SurveyRatingBand[] = [
   { minScore: "4", label: "Tốt" },
   { minScore: "3", label: "Đạt" },
   { minScore: "2", label: "Cần cải thiện" },
-  { minScore: "0", label: "Kém" },
+  { minScore: "1", label: "Kém" },
 ];
 export interface SurveyQuestionScore {
   questionId: string;
@@ -207,8 +210,18 @@ function weight(value: string | number): Fraction {
     invalid();
   return result;
 }
+// Trên thang Likert, mức đầu tiên có ngưỡng ≤ 1 là mức áp dụng cho điểm 1.
+export function ratingBandsFromLegacyFloor(bands: readonly SurveyRatingBand[]) {
+  const floorIndex = bands.findIndex((band) => Number(band.minScore) <= 1);
+  return bands.slice(0, floorIndex + 1).map((band, index) => ({
+    label: band.label,
+    minScore: index === floorIndex ? 1 : Number(band.minScore),
+  }));
+}
+
 function validateBands(
   bands: readonly SurveyRatingBand[],
+  floor = ONE,
 ): { min: Fraction; label: string }[] {
   if (!bands.length || bands.length > 20) invalid();
   const result = bands.map((band) => {
@@ -228,7 +241,7 @@ function validateBands(
     )
   )
     invalid();
-  if (compare(result[result.length - 1].min, ZERO) !== 0) invalid();
+  if (compare(result[result.length - 1].min, floor) !== 0) invalid();
   return result;
 }
 /** Xếp mức trên điểm đủ độ chính xác, không nâng mức vì làm tròn hiển thị. */
@@ -237,7 +250,7 @@ export function surveyScoreBand(
   bands: readonly SurveyRatingBand[] = DEFAULT_SURVEY_RATING_BANDS,
 ): string {
   const score = decimal(value);
-  if (compare(score, decimal(5)) > 0) invalid();
+  if (compare(score, ONE) < 0 || compare(score, decimal(5)) > 0) invalid();
   return validateBands(bands).find((band) => compare(score, band.min) >= 0)!
     .label;
 }
@@ -527,6 +540,11 @@ export function parseSurveyAggregateDetails(
     return null;
   try {
     // Kiểm cấu trúc mẫu và ngưỡng trước khi tính lại từ số đếm đã lưu.
+    let bands = details.bands;
+    if (Number(bands.at(-1)?.minScore) === 0) {
+      validateBands(bands, ZERO);
+      bands = ratingBandsFromLegacyFloor(bands);
+    }
     calculateSurveyScore(
       details.template,
       [],
@@ -537,9 +555,9 @@ export function parseSurveyAggregateDetails(
         minResponses: MIN_PUBLICATION_RESPONSES,
         minRate: 0,
       },
-      details.bands,
+      bands,
     );
-    const complete = details as SurveyAggregateDetails;
+    const complete = { ...details, bands } as SurveyAggregateDetails;
     const checked = poolSurveyScores([complete], {
       minResponses: MIN_PUBLICATION_RESPONSES,
       minRate: 0,

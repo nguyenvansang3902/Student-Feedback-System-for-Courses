@@ -48,7 +48,13 @@ function SettingsForm({
   initial: SurveyResultSettingsDTO;
   reload: () => void;
 }) {
-  const [bands, setBands] = useState(initial.ratingBands),
+  const [bands, setBands] = useState(() =>
+      initial.ratingBands.map((band) => ({
+        ...band,
+        minScore: String(band.minScore),
+      })),
+    ),
+    [showScoreErrors, setShowScoreErrors] = useState(false),
     [expectedUpdatedAt, setExpectedUpdatedAt] = useState(initial.updatedAt),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -90,7 +96,7 @@ function SettingsForm({
     <form onSubmit={submit} aria-busy={busy} className="mt-6 space-y-4">
       <SettingsCard
         title="Mức đánh giá"
-        description="Sắp xếp điểm tối thiểu từ cao xuống thấp. Mức cuối bắt đầu từ 0."
+        description="Nhập điểm từ cao xuống thấp. Điểm tối thiểu của mức cuối là 1."
       >
         <div className="space-y-3">
           {bands.map((band, index) => (
@@ -102,23 +108,40 @@ function SettingsForm({
                 <input
                   id={`rating-min-${index}`}
                   type="number"
-                  min={0}
-                  max={5}
+                  min={1}
+                  max={index === bands.length - 1 ? 1 : 5}
                   step="0.0001"
                   required
+                  aria-invalid={
+                    (showScoreErrors && band.minScore === "") || undefined
+                  }
+                  aria-describedby={
+                    showScoreErrors && band.minScore === ""
+                      ? `rating-error-${index}`
+                      : undefined
+                  }
+                  onInvalid={() => setShowScoreErrors(true)}
                   value={band.minScore}
                   disabled={busy}
                   onChange={(event) =>
                     setBands(
                       bands.map((value, position) =>
                         position === index
-                          ? { ...value, minScore: Number(event.target.value) }
+                          ? { ...value, minScore: event.target.value }
                           : value,
                       ),
                     )
                   }
                   className={inputStyle}
                 />
+                {showScoreErrors && band.minScore === "" && (
+                  <p
+                    id={`rating-error-${index}`}
+                    className="mt-2 text-sm text-app-danger"
+                  >
+                    Vui lòng nhập điểm tối thiểu.
+                  </p>
+                )}
               </Field>
               <Field id={`rating-label-${index}`} label="Tên mức">
                 <input
@@ -158,7 +181,7 @@ function SettingsForm({
           type="button"
           className={`${secondaryStyle} mt-3`}
           disabled={busy || bands.length >= 20}
-          onClick={() => setBands([...bands, { minScore: 0, label: "" }])}
+          onClick={() => setBands([...bands, { minScore: "", label: "" }])}
         >
           Thêm mức
         </button>

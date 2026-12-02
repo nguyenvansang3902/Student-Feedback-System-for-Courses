@@ -50,7 +50,7 @@ Nếu cùng phiên bản mẫu nhưng các đợt đã chụp cấu hình xếp 
 | ≥ 4,0 | Tốt |
 | ≥ 3,0 | Đạt |
 | ≥ 2,0 | Cần cải thiện |
-| Còn lại | Kém |
+| Từ 1 đến dưới 2 | Kém |
 
 Xếp mức dùng điểm trước làm tròn. Ví dụ 4,499 hiển thị 4,50 nhưng vẫn thuộc **Tốt**. ADMIN đã xác thực hai bước có thể đổi dãy ngưỡng giảm dần, nhãn và danh sách từ khóa kiểm duyệt; thay đổi có kiểm phiên mới, CAS và audit. Ngưỡng xếp mức được chụp khi tổng hợp để giải thích kết quả lịch sử; thay cấu hình không tự viết lại bản tổng hợp cũ.
 
