@@ -275,3 +275,7 @@ U-01 đưa tên môn lên đầu thẻ nhiệm vụ và đặt nút lọc cùng 
 U-03 dùng liên kết đã cấp cho lãnh đạo để đặt thao tác xem đợt khảo sát ở đầu bảng điều khiển.
 Đã đo ba trang trước và sau ở ba độ rộng. Kết quả axe giữ mức 0, chênh lệch JS lớn nhất +28 byte.
 Nhóm duyệt cách trình bày tại G-UI trước khi nhân rộng. [Phiếu nghiệm thu và ảnh](astra/UI_TINH_CHINH.md)
+
+## Nghiệm thu ASTRA-3U
+
+Nhóm duyệt thí điểm lần hai tại G-UI. Đã đưa cảnh riêng và lối vào công việc chính lên giao diện mười vai trò. Axe đạt ở hai chế độ trên ba chiều rộng, 2.286 kiểm thử đạt, một ca bỏ qua trên Windows, Playwright 9/9. Build production và Docker đạt. [So sánh giao diện](astra/so-sanh-giao-dien.html) · [Số đo và nghiệm thu](astra/UI_TINH_CHINH.md#nhân-rộng-sau-g-ui)

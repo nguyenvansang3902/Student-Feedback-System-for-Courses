@@ -1,5 +1,7 @@
 # Trạng thái kiểm định cuối
 
+**ASTRA-3U đã hoàn tất.** Nhóm duyệt hướng thiết kế tại G-UI. Mười vai trò đã có cảnh và hành động chính riêng. Kiểm tra giao diện đạt ở 360, 768, 1280 px cho cả sáng và tối. Playwright đạt 9/9. [Xem mười vai trò](astra/so-sanh-giao-dien.html) · [Nghiệm thu](astra/UI_TINH_CHINH.md#nhân-rộng-sau-g-ui)
+
 **03/12/2026 · ASTRA-3U đã mở theo Q5.** Ba trang thí điểm đã có ảnh trước và sau ở 360, 768, 1280 px. Đang ở G-UI, chờ nhóm duyệt hướng tinh chỉnh. [Xem so sánh](astra/so-sanh-giao-dien.html) · [Phiếu duyệt](astra/UI_TINH_CHINH.md)
 
 **03/12/2026 07:25 (UTC+7) · ASTRA-3 đã hoàn tất.** 2.284 kiểm thử đạt, 1 bỏ qua trên Windows. Playwright đạt 8/8 ở lượt cuối. Bản production chạy được qua HTTPS và npm audit báo 0 cảnh báo. Giai đoạn kế tiếp chỉ bắt đầu theo yêu cầu mới của nhóm. ASTRA-3U đang chờ cho phép. [Báo cáo ASTRA-3](KIEM_DINH_ASTRA.md#báo-cáo-astra-3--03122026)

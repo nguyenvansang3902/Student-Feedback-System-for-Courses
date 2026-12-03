@@ -1,4 +1,4 @@
-# ASTRA-3U · Thí điểm giao diện
+# ASTRA-3U · Giao diện theo vai trò
 
 Ngày 03/12/2026. Mốc trước sửa `0847b93`. Ba trang được chọn theo mục 7A. Ảnh dùng dữ liệu giả. Cùng tài khoản, dữ liệu, chế độ sáng và ba độ rộng 360, 768, 1280 px ở hai lần đo.
 
@@ -36,7 +36,7 @@ Ngày 03/12/2026. Mốc trước sửa `0847b93`. Ba trang được chọn theo 
 | Đợt khảo sát | Hai trường và nút lọc chiếm hai hàng ở 360 px. Tên đợt đứng trước mã kỳ. Múi giờ xuất hiện một lần ở đầu trang. | PC 4, MĐ 4, CC 4 |
 | Tổng quan tài khoản | Lãnh đạo thấy nút “Xem đợt khảo sát để phê duyệt” ngay dưới tiêu đề. Ba thẻ còn lại dẫn tới báo cáo, kết quả và phản hồi. | PC 4, CC 4 |
 
-Các điểm còn lại giữ mức khảo sát ban đầu. Đây là đánh giá trên Chromium với dữ liệu giả. G-UI chờ ý kiến người dùng về cách trình bày.
+Các điểm còn lại giữ mức khảo sát ban đầu. Đây là đánh giá trên Chromium với dữ liệu giả. Người dùng đã yêu cầu làm lại ba trang theo chủ đề không gian ở lượt thí điểm tiếp theo.
 
 ### Kiểm tra kỹ thuật
 
@@ -65,4 +65,51 @@ Hai bản production đều build thành công. `npm run check` đạt 2.284 ca,
 1. Ở 360 px, đối chiếu vị trí tên môn và hạn nộp trên thẻ đầu tiên.
 2. Trên danh sách đợt, đối chiếu số hàng của bộ lọc và vị trí tên đợt.
 3. Trên tổng quan lãnh đạo, xem nút phê duyệt có đủ nổi bật và đúng ý nghĩa mở danh sách hay không.
-4. Quyết định của nhóm: chờ duyệt hướng thí điểm hoặc nêu trang muốn điều chỉnh.
+4. Quyết định lượt đầu: nhóm yêu cầu làm lại thí điểm. Lượt thứ hai đã được duyệt và dùng để nhân rộng.
+
+## Thí điểm lần hai
+
+Bộ lọc của sinh viên áp dụng ngay khi chọn trạng thái. Thẻ hai cột trên màn hình rộng giúp đối chiếu hạn nộp giữa các lớp. Danh sách của ĐBCL gom đợt khảo sát theo hàng, có ô ngày mở để đọc lịch nhanh. Trang lãnh đạo đặt lối vào phê duyệt trên đầu, tiếp theo là báo cáo, kết quả và phản hồi.
+
+Ở chế độ tối, ba trang lần lượt có hành tinh vành đai, hành tinh băng và đường chân trời Trái Đất. Phông sao, thiên thể chuyển động và màu bảng dùng chung toàn hệ thống. Người dùng có thể dừng chuyển động. Cài đặt giảm chuyển động của thiết bị được áp dụng ngay.
+
+[Đối chiếu sáng/tối và xem video](so-sanh-giao-dien.html) · [Ảnh bảng báo cáo](anh/3u-khong-gian/tableau.jpg)
+
+| Trang | JS trước → sau (byte, tệp tĩnh production) | Thao tác đã thử |
+| --- | --- | --- |
+| Sinh viên | 622.959 → 622.883 | Chọn “Đã hoàn thành” bằng bàn phím và mở danh sách phiếu đã nộp. |
+| ĐBCL | 616.728 → 616.716 | Lọc tên đợt, xem trạng thái rỗng, bỏ bộ lọc để lấy lại danh sách. |
+| Lãnh đạo | 598.573 → 598.968 | Mở danh sách phê duyệt; xem bảng báo cáo và màu của các hàng xen kẽ. |
+
+Chromium trên HTTPS, dữ liệu giả. Cả ba trang đạt kiểm tra axe tự động ở hai chế độ và ba chiều rộng (360, 768, 1280 px). Không có trang tràn ngang. Đã thử bật/tắt chế độ màu, lưu lựa chọn dừng chuyển động qua lần tải lại và thiết lập giảm chuyển động. Kiểm tra bổ sung với chuyển động bật trên cả ba trang cũng đạt axe. Ảnh tĩnh dùng tùy chọn giảm chuyển động, video ghi khi chuyển động bật.
+
+Bản production build thành công. Bộ check đạt 2.286 ca, một ca bỏ qua trên Windows. Người dùng duyệt hướng cảnh Hệ Mặt Trời tại G-UI và yêu cầu tiếp tục nhân rộng.
+
+## Nhân rộng sau G-UI
+
+Cả mười trang tổng quan dùng chung một bố cục. Hành động đầu tiên lấy từ danh sách nhiệm vụ mà tài khoản được phép thực hiện. Số phiếu, hạn nộp hoặc số việc đang chờ hiển thị cạnh hành động khi có dữ liệu. Trang quản lý người dùng mở ngay sau khi quản trị viên đăng nhập cũng dùng cảnh Mặt Trời.
+
+| Vai trò | Cảnh tối | Việc ưu tiên |
+| --- | --- | --- |
+| Sinh viên | Sao Thổ | Làm phiếu theo lớp |
+| Giảng viên | Sao Mộc | Xử lý phản hồi |
+| Trưởng bộ môn | Sao Hỏa | Xem việc giải trình |
+| Trưởng khoa | Sao Kim | Xem kết quả khảo sát |
+| Cán bộ đảm bảo chất lượng | Sao Hải Vương | Quản lý các đợt khảo sát |
+| Lãnh đạo | Chân trời Trái Đất | Xem đợt khảo sát để phê duyệt |
+| Phòng Đào tạo | Sao Thủy | Xác nhận dữ liệu đợt |
+| Phòng Khảo thí | Mặt Trăng | Xử lý phản hồi |
+| Phòng Thanh tra | Ceres và vành đai tiểu hành tinh | Theo dõi hồ sơ thanh tra |
+| Quản trị viên | Mặt Trời | Quản lý người dùng |
+
+### Đối chiếu khi nhân rộng
+
+- **U-04 · Vai trò và hành động chính.** Ở bản thí điểm, chỉ lãnh đạo có lối vào nhiệm vụ ưu tiên ngay trên tiêu đề. Sau khi nhân rộng, mười trang đều có nút nhiệm vụ chính ở đầu. Các góc nhìn bộ môn và khoa hiển thị phạm vi tương ứng.
+- **U-05 · Nhận diện các trang cùng loại.** Tổng quan, không gian lớp học phần và tiêu đề nghiệp vụ dùng bảng màu theo vai trò hiện hành. Màn điền phiếu và xác nhận đã nộp dùng cách trình bày trung tính. Bản sáng dùng chung tranh khắc trên nền giấy.
+- **Chấm lại.** Phân cấp và nhất quán đạt 4/5 khi đối chiếu vị trí hành động ở 360 px và trên máy tính. Đây là tự đánh giá theo rubric; ý kiến thẩm mỹ do người dùng cung cấp tại G-UI.
+- **Nghiệm thu thao tác.** Đã đăng nhập chín tài khoản demo trên bản production HTTPS và mở tác vụ chính. Quản trị viên được kiểm trên dữ liệu E2E riêng, gồm chuyển tới trang quản lý người dùng. Tài khoản kiêm nhiệm theo vai trò ưu tiên ở tổng quan và theo vai trò đã chọn ở trang không gian.
+- **Ảnh và axe.** Mười vai trò × hai chế độ × ba chiều rộng, 60 lượt trước và 60 lượt sau trên Chromium. Tràn ngang 0 px, axe 0 vi phạm ở cả hai bộ. Bộ ảnh tổng quan dùng tài khoản giả riêng biệt ở hai lượt, nên mã thử có thể khác nhau. Ba trang thí điểm được đo riêng trên bản production. Mỗi cảnh tối được tải theo vai trò hiển thị, dung lượng từng ảnh WebP từ 12.898 đến 48.550 byte.
+
+[Chọn vai trò để xem trước/sau](so-sanh-giao-dien.html) · [Số đo trước](anh/3u-vai-tro/before/mesures.json) · [Số đo sau](anh/3u-vai-tro/after/mesures.json)
+
+Playwright đạt 9/9 ca trên database E2E riêng. Bản Docker production chứa đủ 11 ảnh WebP. Đã mở thử 78 cặp ảnh và phát video trong trang so sánh.

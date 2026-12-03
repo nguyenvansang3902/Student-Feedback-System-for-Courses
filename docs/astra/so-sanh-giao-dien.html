@@ -1,51 +1,97 @@
 <!doctype html>
 <html lang="vi">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đối chiếu giao diện · Khảo sát &amp; phản hồi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giao diện theo vai trò · Khảo sát &amp; phản hồi</title>
 <style>
-* { box-sizing: border-box }
-body { margin: 0 auto; max-width: 1520px; padding: 24px; background: #f7faf9; color: #122138; font: 16px/1.5 system-ui, sans-serif }
-h1 { margin: 0 0 16px; font-size: clamp(1.55rem, 3vw, 2.35rem) }
-.controls, .panels { display: flex; flex-wrap: wrap; gap: 16px }
-label { display: grid; gap: 4px; font-weight: 600 }
-select { padding: 8px 12px; min-height: 44px; border: 1px solid #687b90; border-radius: 8px; background: white; color: inherit; font: inherit }
-.panels { align-items: flex-start; margin-top: 16px }
-figure { margin: 0; flex: 1 1 280px; min-width: 0 }
-figcaption { padding-block: 6px; font-weight: 700 }
-img { display: block; width: auto; max-width: 100%; height: auto; border: 1px solid #becdd0; border-radius: 8px }
+* { box-sizing:border-box }
+body { margin:0; background:#0a1021; color:#f3f5ff; font:16px/1.55 system-ui,sans-serif }
+main { max-width:1600px; margin:auto; padding:clamp(16px,3vw,48px) }
+h1 { margin:0; font-size:clamp(1.65rem,3.4vw,3rem); letter-spacing:-.045em }
+.controls,.panels { display:flex; flex-wrap:wrap; gap:14px }
+.controls { margin:1rem 0; align-items:end }
+label { display:grid; gap:4px; font-size:.9rem; color:#dce2f3; font-weight:600 }
+select,summary { min-height:44px; border:1px solid #8291b2; border-radius:10px; padding:8px 12px; background:#1c2541; color:#f4f4ff; font:inherit }
+:focus-visible { outline:3px solid #bec0ff; outline-offset:3px }
+details { margin-top:20px }
+summary { display:list-item; width:fit-content; cursor:pointer }
+video { display:block; width:min(100%,1280px); margin:12px auto 20px; border-radius:12px }
+figure { margin:0; min-width:0; flex:1 1 340px }
+figcaption { padding-block:8px; font-weight:700 }
+img { display:block; height:auto; width:auto; max-width:100%; margin-inline:auto; border-radius:9px; border:1px solid #394563 }
+figure > a { display:block; background:#131a2d; border:1px solid #394563; padding:5px; border-radius:13px }
+.role-gallery {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-block:1rem}
+.role-gallery button {position:relative;isolation:isolate;overflow:hidden;min-height:clamp(5.8rem,8vw,8.5rem);border-radius:12px;border:1px solid #394563;background:#10172c;color:#f4f4ff;text-align:left;cursor:pointer;padding:0}
+.role-gallery img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% center;border:0;border-radius:0;z-index:-2}
+.role-gallery button::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080e1cf5 3%,#10172cb0 40%,transparent 95%)}
+.role-gallery span {display:block;position:relative;padding:2.5rem .65rem .5rem;font:600 .9rem/1.3 system-ui}
+.role-gallery small {display:block;color:#d1daee;font:400 .76rem/1.35 system-ui;margin-top:.18rem}
+.role-gallery button:hover,.role-gallery button[aria-pressed=true] {border-color:#efd0a3}
+@media(max-width:850px){.role-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.role-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px) { figure:last-child { order:-1 } }
 </style>
-<main>
-<h1>So sánh ba trang thí điểm</h1>
+</head>
+<body><main>
+<h1>Giao diện của mười vai trò</h1>
+<nav class="role-gallery" aria-label="Chọn cảnh để xem tổng quan tài khoản">
+<button type="button" data-view="SINH_VIEN" aria-label="Sinh viên · Sao Thổ"><img alt="" src="../../public/astronomie/saturne.webp"><span>Sinh viên<small>Sao Thổ</small></span></button>
+<button type="button" data-view="GIANG_VIEN" aria-label="Giảng viên · Sao Mộc"><img alt="" src="../../public/astronomie/jupiter.webp"><span>Giảng viên<small>Sao Mộc</small></span></button>
+<button type="button" data-view="TRUONG_BO_MON" aria-label="Trưởng bộ môn · Sao Hỏa"><img alt="" src="../../public/astronomie/mars.webp"><span>Trưởng bộ môn<small>Sao Hỏa</small></span></button>
+<button type="button" data-view="TRUONG_KHOA" aria-label="Trưởng khoa · Sao Kim"><img alt="" src="../../public/astronomie/venus.webp"><span>Trưởng khoa<small>Sao Kim</small></span></button>
+<button type="button" data-view="CAN_BO_DBCL" aria-label="Cán bộ đảm bảo chất lượng · Sao Hải Vương"><img alt="" src="../../public/astronomie/neptune.webp"><span>Cán bộ đảm bảo chất lượng<small>Sao Hải Vương</small></span></button>
+<button type="button" data-view="LANH_DAO" aria-label="Lãnh đạo · Chân trời Trái Đất"><img alt="" src="../../public/astronomie/horizon.webp"><span>Lãnh đạo<small>Chân trời Trái Đất</small></span></button>
+<button type="button" data-view="PHONG_DAO_TAO" aria-label="Phòng Đào tạo · Sao Thủy"><img alt="" src="../../public/astronomie/mercury.webp"><span>Phòng Đào tạo<small>Sao Thủy</small></span></button>
+<button type="button" data-view="PHONG_KHAO_THI" aria-label="Phòng Khảo thí · Mặt Trăng"><img alt="" src="../../public/astronomie/moon.webp"><span>Phòng Khảo thí<small>Mặt Trăng</small></span></button>
+<button type="button" data-view="THANH_TRA" aria-label="Phòng Thanh tra · Ceres và vành đai tiểu hành tinh"><img alt="" src="../../public/astronomie/ceres.webp"><span>Phòng Thanh tra<small>Ceres và vành đai tiểu hành tinh</small></span></button>
+<button type="button" data-view="ADMIN" aria-label="Quản trị viên · Mặt Trời"><img alt="" src="../../public/astronomie/sun.webp"><span>Quản trị viên<small>Mặt Trời</small></span></button>
+</nav>
+<details><summary>Xem video chuyển từ sáng sang tối</summary>
+<video controls preload="none" playsinline aria-label="Trang lãnh đạo chuyển từ chế độ sáng sang cảnh chân trời Trái Đất">
+<source src="anh/3u-khong-gian/chuyen-che-do.webm" type="video/webm">
+</video></details>
 <div class="controls">
-<label>Trang
-<select id="screen">
-<option value="sinh-vien">Sinh viên · Khảo sát của tôi</option>
+<label>Trang<select id="screen">
+<optgroup label="Ba trang thí điểm"><option value="sinh-vien">Sinh viên · Khảo sát của tôi</option>
 <option value="quan-ly">Đảm bảo chất lượng · Đợt khảo sát</option>
-<option value="tong-quan">Lãnh đạo · Tổng quan tài khoản</option>
-</select></label>
-<label>Chiều rộng màn hình
-<select id="width"><option>360</option><option>768</option><option>1280</option></select></label>
+<option value="tong-quan">Lãnh đạo · Tổng quan điều hành</option>
+</optgroup><optgroup label="Tổng quan tài khoản"><option value="SINH_VIEN">Sinh viên</option>
+<option value="GIANG_VIEN">Giảng viên</option>
+<option value="TRUONG_BO_MON">Trưởng bộ môn</option>
+<option value="TRUONG_KHOA">Trưởng khoa</option>
+<option value="CAN_BO_DBCL">Cán bộ đảm bảo chất lượng</option>
+<option value="LANH_DAO">Lãnh đạo</option>
+<option value="PHONG_DAO_TAO">Phòng Đào tạo</option>
+<option value="PHONG_KHAO_THI">Phòng Khảo thí</option>
+<option value="THANH_TRA">Phòng Thanh tra</option>
+<option value="ADMIN">Quản trị viên</option></optgroup></select></label>
+<label>Chế độ<select id="theme"><option value="dark">Tối</option><option value="light">Sáng</option></select></label>
+<label>Chiều rộng<select id="width"><option>360</option><option>768</option><option selected>1280</option></select></label>
 </div>
 <div class="panels" aria-live="polite">
-<figure><figcaption>Trước</figcaption><a href="anh/3u/truoc/sinh-vien-360.jpg"><img src="anh/3u/truoc/sinh-vien-360.jpg" alt="Khảo sát của tôi trước tinh chỉnh, 360 px"></a></figure>
-<figure><figcaption>Sau</figcaption><a href="anh/3u/sau/sinh-vien-360.jpg"><img src="anh/3u/sau/sinh-vien-360.jpg" alt="Khảo sát của tôi sau tinh chỉnh, 360 px"></a></figure>
+<figure><figcaption>Trước khi thiết kế lại</figcaption><a href="anh/3u-khong-gian/before-dark/sinh-vien-1280.jpg"><img src="anh/3u-khong-gian/before-dark/sinh-vien-1280.jpg" alt="Khảo sát của tôi trước khi thiết kế lại"></a></figure>
+<figure><figcaption>Bản thiết kế mới</figcaption><a href="anh/3u-khong-gian/after-dark/sinh-vien-1280.jpg"><img src="anh/3u-khong-gian/after-dark/sinh-vien-1280.jpg" alt="Khảo sát của tôi với cảnh hành tinh có vành đai"></a></figure>
 </div>
-</main>
+<details><summary>Xem bảng báo cáo ở chế độ tối</summary>
+<img loading="lazy" src="anh/3u-khong-gian/tableau.jpg" alt="Bảng báo cáo có tiêu đề màu chàm và các hàng dữ liệu xen kẽ">
+</details></main>
 <script>
-const screenSelect = document.querySelector("#screen");
-const widthSelect = document.querySelector("#width");
+const screenSelect=document.querySelector("#screen"), widthSelect=document.querySelector("#width"), theme=document.querySelector("#theme");
 function compare() {
-  document.querySelectorAll("figure").forEach((figure, index) => {
-    const version = index === 0 ? "truoc" : "sau";
-    const file = "anh/3u/" + version + "/" + screenSelect.value + "-" + widthSelect.value + ".jpg";
-    const img = figure.querySelector("img");
-    img.src = file;
-    img.alt = screenSelect.selectedOptions[0].text + ", " + figure.querySelector("figcaption").textContent + ", " + widthSelect.value + " px";
-    figure.querySelector("a").href = file;
+  document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===screenSelect.value)));
+  document.querySelectorAll("figure").forEach((fig,i)=>{
+    const phase=i===0?"before":"after";
+    const dashboard=screenSelect.selectedOptions[0].parentElement.label==="Tổng quan tài khoản";
+    const path=dashboard ? "anh/3u-vai-tro/"+phase+"/"+screenSelect.value+"-"+theme.value+"-"+widthSelect.value+".webp" : "anh/3u-khong-gian/"+phase+"-"+theme.value+"/"+screenSelect.value+"-"+widthSelect.value+".jpg";
+    const img=fig.querySelector("img");
+    img.src=path;
+    img.alt=[screenSelect.selectedOptions[0].text,fig.querySelector("figcaption").textContent,theme.selectedOptions[0].text,widthSelect.value+" px"].join(", ");
+    fig.querySelector("a").href=path;
   });
 }
-screenSelect.addEventListener("change", compare);
-widthSelect.addEventListener("change", compare);
-</script>
-</html>
+document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{screenSelect.value=button.dataset.view;compare();}));
+document.querySelectorAll("select").forEach(select=>select.addEventListener("change",compare));
+document.querySelector("details").addEventListener("toggle",event=>{if(!event.currentTarget.open)document.querySelector("video").pause()});
+compare();
+</script></body></html>

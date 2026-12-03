@@ -1,0 +1,116 @@
+[
+  {
+    "name": "sinh-vien",
+    "width": 360,
+    "jsBytes": 622883,
+    "overflow": 0,
+    "sections": [
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)"
+    ],
+    "violations": [],
+    "height": 913
+  },
+  {
+    "name": "sinh-vien",
+    "width": 768,
+    "jsBytes": 622883,
+    "overflow": 0,
+    "sections": [
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)"
+    ],
+    "violations": [],
+    "height": 1024
+  },
+  {
+    "name": "sinh-vien",
+    "width": 1280,
+    "jsBytes": 622883,
+    "overflow": 0,
+    "sections": [
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)"
+    ],
+    "violations": [],
+    "height": 900
+  },
+  {
+    "name": "quan-ly",
+    "width": 360,
+    "jsBytes": 616716,
+    "overflow": 0,
+    "sections": [
+      "Lịch khảo sát"
+    ],
+    "violations": [],
+    "height": 1088
+  },
+  {
+    "name": "quan-ly",
+    "width": 768,
+    "jsBytes": 616716,
+    "overflow": 0,
+    "sections": [
+      "Lịch khảo sát"
+    ],
+    "violations": [],
+    "height": 1024
+  },
+  {
+    "name": "quan-ly",
+    "width": 1280,
+    "jsBytes": 616716,
+    "overflow": 0,
+    "sections": [
+      "Lịch khảo sát"
+    ],
+    "violations": [],
+    "height": 900
+  },
+  {
+    "name": "tong-quan",
+    "width": 360,
+    "jsBytes": 598968,
+    "overflow": 0,
+    "sections": [
+      "Việc cần làm",
+      "Chức năng",
+      "Tài khoản và bảo mật"
+    ],
+    "violations": [],
+    "height": 1680
+  },
+  {
+    "name": "tong-quan",
+    "width": 768,
+    "jsBytes": 598968,
+    "overflow": 0,
+    "sections": [
+      "Việc cần làm",
+      "Chức năng",
+      "Tài khoản và bảo mật"
+    ],
+    "violations": [],
+    "height": 1185
+  },
+  {
+    "name": "tong-quan",
+    "width": 1280,
+    "jsBytes": 598968,
+    "overflow": 0,
+    "sections": [
+      "Việc cần làm",
+      "Chức năng",
+      "Tài khoản và bảo mật"
+    ],
+    "violations": [],
+    "height": 1028
+  }
+]

@@ -263,26 +263,33 @@ async function scan(page: Page, info: TestInfo, name: string) {
   ).toEqual([]);
 }
 
-test("Lịch học cho đợt mới và biểu tượng tài khoản của mười vai trò", async ({
+test("Lịch học cho đợt mới và nhận diện của mười vai trò", async ({
   page,
 }) => {
   const clients = [
-    [fixture.students[0], "SV"],
-    [fixture.teacher, "GV"],
-    [fixture.head, "TBM"],
-    [fixture.dean, "TK"],
-    [fixture.quality, "CDC"],
-    [fixture.leader, "LĐ"],
-    [fixture.admin, "QTV"],
-    [fixture.training, "PĐT"],
-    [fixture.exam, "PKT"],
-    [fixture.inspector, "PTT"],
+    [fixture.students[0], "SV", "saturne"],
+    [fixture.teacher, "GV", "jupiter"],
+    [fixture.head, "TBM", "mars"],
+    [fixture.dean, "TK", "venus"],
+    [fixture.quality, "CDC", "neptune"],
+    [fixture.leader, "LĐ", "horizon"],
+    [fixture.admin, "QTV", "sun"],
+    [fixture.training, "PĐT", "mercury"],
+    [fixture.exam, "PKT", "moon"],
+    [fixture.inspector, "PTT", "ceres"],
   ] as const;
-  for (const [client, initials] of clients) {
+  for (const [client, initials, scene] of clients) {
     await openGoldPage(page, fixture, client, "/khong-gian/" + client.role);
     const menu = page.locator("header summary");
     await expect(menu.getByText(initials, { exact: true })).toBeVisible();
     await expect(menu).not.toContainText(client.actor.displayName);
+    if ((await page.locator("html").getAttribute("data-theme")) !== "dark") {
+      await page.locator("[data-theme-toggle]").click();
+    }
+    await expect(page.locator("main .orbit-art")).toHaveCSS(
+      "background-image",
+      new RegExp("/astronomie/" + scene + "\\.webp"),
+    );
     if (client.role === "ADMIN") continue;
     const links = page.getByRole("navigation", {
       name: "Chức năng theo vai trò",
@@ -569,6 +576,7 @@ test("TC-UI-02/03/04/07/08/16 · FR-50/70/153 — khảo sát và phản hồi s
     };
     page.on("request", recordOrigin);
     await openGoldPage(page, fixture, student, `/khao-sat/${taskId}`);
+    await expect(page.locator("[data-orbit-role]")).toHaveCount(0);
     const submit = page.getByRole("button", {
       name: "Nộp phiếu khảo sát",
       exact: true,
