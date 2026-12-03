@@ -30,17 +30,60 @@ import {
   Card,
   PageHeader,
   RoleBadge,
-  RoleIllustration,
   StatusBadge,
 } from "@/components/design/primitives";
 import type { Role } from "@/generated/prisma/enums";
 import type { AuthActor } from "@/server/auth/types";
 import type { getAccountWorkSummary } from "@/server/services/account-work-summary";
 import type { getMfaStatus } from "@/server/services/mfa";
+import { OrbitHeader } from "../design/orbit-header";
 import { accountLinks } from "./account-links";
 
 type WorkSummary = Awaited<ReturnType<typeof getAccountWorkSummary>>;
 type AppNavItem = ReturnType<typeof getAppNavigation>[number]["items"][number];
+
+const roleOverview = {
+  SINH_VIEN: [
+    "Khảo sát và phản hồi",
+    "Mở phiếu theo lớp học phần và theo dõi phản hồi đã gửi.",
+  ],
+  GIANG_VIEN: [
+    "Giảng dạy và cải tiến",
+    "Xử lý phản hồi của lớp, theo dõi kết quả khảo sát và các việc cần giải trình.",
+  ],
+  TRUONG_BO_MON: [
+    "Điều hành bộ môn",
+    "Theo dõi giải trình, kết quả môn học và kiến nghị trong phạm vi bộ môn.",
+  ],
+  TRUONG_KHOA: [
+    "Tổng quan khoa",
+    "Xem kết quả khảo sát và tiến độ cải tiến của các bộ môn trong khoa.",
+  ],
+  CAN_BO_DBCL: [
+    "Điều phối khảo sát",
+    "Quản lý đợt khảo sát, mẫu phiếu và hàng đợi phản hồi.",
+  ],
+  LANH_DAO: [
+    "Tổng quan điều hành",
+    "Phê duyệt đợt khảo sát và theo dõi kết quả đào tạo.",
+  ],
+  PHONG_DAO_TAO: [
+    "Điều phối đào tạo",
+    "Xác nhận dữ liệu đợt khảo sát và cập nhật danh mục đào tạo.",
+  ],
+  PHONG_KHAO_THI: [
+    "Kiểm tra và đánh giá",
+    "Theo dõi phản hồi, kết quả đánh giá gộp và kiến nghị rà soát.",
+  ],
+  THANH_TRA: [
+    "Hồ sơ thanh tra",
+    "Theo dõi hồ sơ được giao, cảnh báo khảo sát và phản hồi cần rà soát.",
+  ],
+  ADMIN: [
+    "Quản trị hệ thống",
+    "Quản lý tài khoản, nhật ký kiểm toán và chính sách xác thực.",
+  ],
+} satisfies Record<Role, [string, string]>;
 
 const functionDetails = {
   "/khao-sat": {
@@ -254,16 +297,14 @@ export function AccountDashboard({
     role,
     getAppNavigation(actor).flatMap(({ items }) => items),
   );
-  const reviewCampaigns =
-    role === "LANH_DAO"
-      ? tasks.find((link) => link.href === "/dot-khao-sat")
-      : undefined;
-  const taskCards = tasks.filter((link) => link !== reviewCampaigns);
-  const greeting = /^(?:Tài khoản minh họa(?:\s|$)|Quản trị dự án$)/iu.test(
-    actor.displayName,
-  )
-    ? "Tổng quan tài khoản"
-    : `Xin chào, ${actor.displayName}`;
+  const [primaryTask, ...taskCards] = tasks;
+  const primaryMetric = primaryTask
+    ? taskMetric(primaryTask.href, role, summary)
+    : {};
+  const displayPersonalName =
+    !/^(?:Tài khoản minh họa(?:\s|$)|Quản trị dự án$)/iu.test(
+      actor.displayName,
+    );
   const scope = actor.assignments
     ?.filter((entry) => entry.role === role)
     .map(({ scopeType }) =>
@@ -277,32 +318,33 @@ export function AccountDashboard({
   const scopeLabel = [...new Set(scope)].join(" · ");
 
   return (
-    <div className="grid min-w-0 gap-6">
-      <PageHeader
-        role={role}
-        title={
-          <span
-            className="line-clamp-2 [overflow-wrap:anywhere]"
-            title={greeting}
-          >
-            {greeting}
-          </span>
-        }
-        description={
-          <span className="flex flex-wrap items-center gap-2">
-            {role && <RoleBadge role={role} />}
-            {scopeLabel && <span>{scopeLabel}</span>}
-          </span>
-        }
-        actions={
-          reviewCampaigns && (
-            <Link href={reviewCampaigns.href} className={buttonClass()}>
-              Xem đợt khảo sát để phê duyệt
-            </Link>
-          )
-        }
-        illustration={<RoleIllustration role={role} />}
-      />
+    <div className="dashboard-work grid min-w-0 gap-6">
+      {role ? (
+        <OrbitHeader
+          label={[roleLabels[role], scopeLabel].filter(Boolean).join(" · ")}
+          title={roleOverview[role][0]}
+          description={roleOverview[role][1]}
+          actions={
+            primaryTask && (
+              <>
+                <Link href={primaryTask.href} className={buttonClass()}>
+                  {role === "LANH_DAO" && primaryTask.href === "/dot-khao-sat"
+                    ? "Xem đợt khảo sát để phê duyệt"
+                    : cardDetails(primaryTask, role).title}
+                </Link>
+                {primaryMetric.count !== undefined && (
+                  <span className="orbit-task-count">
+                    <strong>{numberFormat.format(primaryMetric.count)}</strong>{" "}
+                    · {primaryMetric.detail}
+                  </span>
+                )}
+              </>
+            )
+          }
+        />
+      ) : (
+        <PageHeader title="Tổng quan tài khoản" />
+      )}
 
       <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(16.5rem,19rem)]">
         <div className="min-w-0 space-y-7">
@@ -370,7 +412,11 @@ export function AccountDashboard({
               <RoleAvatar role={role} />
               <div className="min-w-0">
                 <p className="ui-wrap font-semibold text-app-ink">
-                  {role ? roleLabels[role] : "Tài khoản"}
+                  {displayPersonalName
+                    ? actor.displayName
+                    : role
+                      ? roleLabels[role]
+                      : "Tài khoản"}
                 </p>
               </div>
             </div>

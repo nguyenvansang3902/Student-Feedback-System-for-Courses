@@ -131,6 +131,144 @@
   border-radius: 2rem;
   padding-inline: 1.2rem;
 }
+.survey-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+.survey-count,
+.dashboard-work section h2 {
+  color: var(--color-app-ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.survey-segments {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--color-app-line);
+  border-radius: 2rem;
+  background: var(--color-app-subtle);
+}
+.survey-segments button {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 2rem;
+  color: var(--color-app-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.survey-segments button[aria-pressed="true"] {
+  color: white;
+  background: var(--color-app-primary-fill, #005f5a);
+}
+.survey-ticket {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.1rem;
+}
+.survey-ticket-open {
+  border-top: 3px solid var(--color-app-primary);
+}
+.survey-ticket > div:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.survey-ticket dl:has(time) {
+  border-radius: 0.7rem;
+}
+.dashboard-work section:first-child .group {
+  border-radius: 1.1rem;
+  border-top: 3px solid var(--color-app-primary);
+  background: linear-gradient(
+    150deg,
+    var(--color-app-primary-50),
+    var(--color-app-surface) 75%
+  );
+}
+.dashboard-work section:nth-child(2) .group {
+  flex-direction: row;
+  align-items: center;
+}
+.dashboard-work section:nth-child(2) .group > div:first-child > svg {
+  display: none;
+}
+@media (min-width: 76rem) {
+  .survey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-work > div.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-work section:first-child .grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .dashboard-work aside > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .dashboard-work aside > div > * {
+    margin: 0;
+  }
+  .dashboard-work aside dl {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  .dashboard-work aside dl > div {
+    margin: 0;
+  }
+}
+@media (max-width: 45rem) {
+  .orbit-hero {
+    display: block;
+    min-height: 0;
+    padding: 6.2rem 1.15rem 1.35rem;
+  }
+  .orbit-art {
+    inset: 0 0 auto;
+    height: 9.5rem;
+    background-size: auto 125%;
+    background-position: right 45%;
+  }
+  .orbit-art::after {
+    background: linear-gradient(0deg, var(--hero-paper) 0%, transparent 60%);
+  }
+  .orbit-copy {
+    width: 100%;
+  }
+  .orbit-copy h1 {
+    font-size: 2rem;
+  }
+  .orbit-description {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+  }
+  .orbit-label {
+    margin-bottom: 0.4rem;
+  }
+  .orbit-actions {
+    margin-top: 0.75rem;
+  }
+  .survey-segments button {
+    padding-inline: 0.6rem;
+    font-size: 0.76rem;
+  }
+}
+
 .night-sky,
 .sky-preferences,
 .orbit-art i {

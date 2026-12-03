@@ -7,7 +7,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import type {
   StudentSurveyList as SurveyListData,
   StudentSurveyListItem,
@@ -15,15 +15,14 @@ import type {
 import {
   Button,
   Card,
-  PageHeader,
-  RoleIllustration,
   Skeleton,
   StatusBadge,
   buttonClass,
 } from "../design/primitives";
 import { formatVietnameseDateTime } from "../design/date-time";
 import { StatusIllustration } from "../design/status-illustration";
-import { Field, inputStyle, Notice, Pager } from "../admin/ui";
+import { OrbitHeader } from "../design/orbit-header";
+import { Notice, Pager } from "../admin/ui";
 import { useSurveyResource } from "./survey-client";
 import { clearTaskSurveyDrafts } from "./survey-draft";
 import { SurveyStatus, surveyDate } from "./survey-status";
@@ -69,7 +68,9 @@ function SurveyTaskCard({
 }) {
   const done = item.status === "DONE";
   return (
-    <Card className="min-w-0 p-4 sm:p-6">
+    <Card
+      className={`survey-ticket min-w-0 p-4 sm:p-6 ${item.canSubmit ? "survey-ticket-open" : ""}`}
+    >
       <div className="flex min-w-0 items-start gap-3">
         <span
           aria-hidden="true"
@@ -113,7 +114,7 @@ function SurveyTaskCard({
               aria-hidden="true"
               className="size-4 shrink-0 text-app-primary"
             />
-            Hạn nộp
+            Hạn nộp (giờ Việt Nam)
           </dt>
           <dd className="ui-wrap mt-1 font-semibold text-app-ink tabular-nums">
             <ScheduleTime value={item.endsAt} />
@@ -167,36 +168,45 @@ export function StudentSurveyList({ userId }: { userId: string }) {
       )
         clearTaskSurveyDrafts({ userId, taskId: item.id });
   }, [data, userId]);
-  function filter(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus(String(new FormData(event.currentTarget).get("status") ?? ""));
-    setPage(1);
-  }
   return (
     <>
-      <PageHeader
+      <OrbitHeader
         title="Khảo sát của tôi"
-        description="Lịch khảo sát hiển thị theo giờ Việt Nam."
-        role="SINH_VIEN"
-        illustration={<RoleIllustration role="SINH_VIEN" />}
+        description="Xem hạn nộp và mở phiếu khảo sát theo từng lớp học phần."
       />
-      <form
-        onSubmit={filter}
-        className="mt-5 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"
-      >
-        <div className="grid grid-cols-[minmax(0,20rem)_auto] items-end justify-start gap-2 sm:gap-3">
-          <Field id="survey-status" label="Trạng thái nhiệm vụ">
-            <select name="status" id="survey-status" className={inputStyle}>
-              <option value="">Tất cả nhiệm vụ</option>
-              <option value="PENDING">Chưa hoàn thành</option>
-              <option value="DONE">Đã hoàn thành</option>
-            </select>
-          </Field>
-          <Button type="submit" variant="secondary" aria-label="Lọc danh sách">
-            Lọc
-          </Button>
+      <div className="survey-toolbar">
+        <p aria-live="polite" className="survey-count">
+          {data
+            ? `${numberFormat.format(data.total)} phiếu khảo sát`
+            : "Phiếu khảo sát"}
+        </p>
+        <div
+          className="survey-segments"
+          role="group"
+          aria-label="Trạng thái nhiệm vụ"
+        >
+          {(
+            [
+              ["", "Tất cả"],
+              ["PENDING", "Chưa hoàn thành"],
+              ["DONE", "Đã hoàn thành"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className="ui-focus"
+              aria-pressed={value === status}
+              onClick={() => {
+                setStatus(value);
+                setPage(1);
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-      </form>
+      </div>
       <Notice message={error} error />
       {error && (
         <Button variant="secondary" onClick={reload}>
@@ -215,7 +225,7 @@ export function StudentSurveyList({ userId }: { userId: string }) {
       {data && (
         <>
           {data.items.length ? (
-            <ul role="list" className="mt-5 grid gap-4">
+            <ul role="list" className="survey-grid mt-4 grid gap-4">
               {data.items.map((item) => (
                 <li key={item.id} className="min-w-0">
                   <SurveyTaskCard item={item} serverTime={data.serverTime} />
