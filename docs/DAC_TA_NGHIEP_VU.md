@@ -163,7 +163,7 @@ Mỗi quy tắc phải có ít nhất một test tên gắn mã quy tắc (ví d
 * BR-21 \[P0] Định tuyến tự động theo Mục 5.8; có thể chuyển tiếp kèm lý do; mọi lần chuyển được lưu lịch sử.
 * BR-22 \[P0] Chỉ cho phép các chuyển trạng thái hợp lệ ở Mục 5.3, bởi đúng vai trò; lịch sử bất biến.
 * BR-23 \[P1] SLA, cờ quá hạn và leo thang theo Mục 5.8, chạy bằng job idempotent.
-* BR-24 \[P0] Ẩn danh với người xử lý nếu sinh viên chọn (P2: quy trình tiết lộ danh tính khi có vi phạm: chỉ CAN\_BO\_DBCL, có lý do, ghi nhật ký).
+* BR-24 \[P0] Ẩn danh với người xử lý nếu sinh viên chọn (Đề xuất P2 chưa triển khai cho phản hồi thông thường: quy trình tiết lộ danh tính khi có vi phạm: chỉ CAN\_BO\_DBCL, có lý do, ghi nhật ký).
 * BR-25 \[P1] Sau khi DA\_TRA\_LOI, sinh viên đánh giá hài lòng 1-5 trong 7 ngày; ≤ 2 cho phép mở lại 1 lần.
 * BR-26 \[P1] Chống spam: tối đa N phản hồi/ngày/sinh viên (mặc định 5); cảnh báo nội dung trùng trong 24 giờ.
 * BR-27 \[P1] Người kiểm duyệt có thể ẩn hoặc khóa nội dung vi phạm, ghi lý do.

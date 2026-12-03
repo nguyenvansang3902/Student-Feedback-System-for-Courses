@@ -347,7 +347,7 @@ export function FeedbackCreate() {
                 {[
                   {
                     value: "AN_DANH_HOAN_TOAN",
-                    label: "Ẩn danh hoàn toàn với người xử lý",
+                    label: "Ẩn tên với Thanh tra",
                   },
                   {
                     value: "CHO_THANH_TRA_BIET",

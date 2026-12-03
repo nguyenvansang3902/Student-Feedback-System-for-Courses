@@ -185,7 +185,7 @@ Bằng chứng: [nghiệm thu Tuần6](NGHIEM_THU_TUAN_06.md), [báo cáo](bao-c
 | BR-60 | P0 | Tuần11 | Đạt Tuần11: hồ sơ đi đủ xác minh/kết luận/thông báo/đóng; Tuần12 bổ sung hồ sơ nguồn bất thường không gắn SV |
 | BR-61 | P0 | Tuần10–13 | Tuần13 đã đối chiếu xung đột động GV/TBM/TK kể cả đa vai trò trên đọc/list/count/giao/tải/thống kê/thông báo; runtime và CI đúng nguồn qua. Không nhận mọi tổ hợp dữ liệu đều đã thử |
 | BR-62 | P0 | Tuần10–13 | Đạt Tuần11: quyền TT, kết luận/thông báo đúng mức tiết lộ, LĐ chỉ tóm tắt; Tuần12 giữ giới hạn trên thống kê/xuất tệp |
-| BR-63 | P0 | Tuần10–13 | Đạt tiếp nhận: mặc định ẩn danh hoàn toàn, danh tính chỉ mở cho TT khi sinh viên chọn, audit; giới hạn ẩn danh mức ứng dụng được ghi rõ |
+| BR-63 | P0 | Tuần10–13 | Đạt tiếp nhận: mặc định ẩn tên với Thanh tra, danh tính chỉ mở cho TT khi sinh viên chọn, audit; giới hạn ẩn danh mức ứng dụng được ghi rõ |
 | BR-64 | P1 | Tuần11 | Đạt Tuần11: chuyển hồ sơ một chiều có lý do, kiểm quyền/xung đột động và audit |
 | BR-65 | P1 | Tuần12 | Tuần12 đã hiện thực chỉ số/ngưỡng/xem xét/CAS/hồ sơ bất thường; unit/MySQL/E2E/CI qua, kiểm tay toàn luồng còn chờ |
 | BR-66 | P1 | Tuần12 | Tuần12 đã hiện thực thống kê Thanh tra có ngưỡng, không định danh; MySQL/xuất tệp/CI qua, kiểm tay còn chờ |

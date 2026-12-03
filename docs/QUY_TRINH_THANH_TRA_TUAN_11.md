@@ -5,7 +5,7 @@ Ngày thực hiện: **02–03/11/2026**. Phạm vi: FR-154, FR-156, FR-157 và 
 ## Sinh viên gửi và theo dõi hồ sơ
 
 1. Vào **Phản hồi → Gửi phản hồi**, chọn lớp học phần đã đăng ký và loại **Khiếu nại nghiêm trọng**.
-2. Chọn loại vi phạm, nhập sự việc và xác nhận đây là khiếu nại chính thức. Mức danh tính mặc định là **Ẩn danh hoàn toàn**; lựa chọn **Cho Thanh tra biết** chỉ cho cán bộ Thanh tra hợp lệ xem danh tính.
+2. Chọn loại vi phạm, nhập sự việc và xác nhận đây là khiếu nại chính thức. Mức danh tính mặc định là **Ẩn tên với Thanh tra**; lựa chọn **Cho Thanh tra biết** chỉ cho cán bộ Thanh tra hợp lệ xem danh tính.
 3. Mở lại phản hồi đã gửi để theo dõi trạng thái và trao đổi qua kênh của sinh viên. Ghi chú xác minh và tệp nội bộ không hiển thị tại đây.
 4. Kết luận và tóm tắt kết quả chỉ được gửi tới sinh viên sau bước **Thông báo**. Khi hồ sơ mới ở **Kết luận**, sinh viên chưa nhận nội dung kết luận.
 
