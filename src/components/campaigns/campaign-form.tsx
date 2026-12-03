@@ -259,17 +259,15 @@ export function CampaignForm({
     calendar.data?.terms.filter(
       (term) => term.selectable || term.id === initial?.semesterId,
     ) ?? [];
-  const years = [...new Set(terms.map((term) => term.year))].sort(
-    (a, b) => a - b,
-  );
-  const today = vietnamInput(new Date().toISOString());
-  const currentYear =
-    Number(today.slice(0, 4)) - Number(Number(today.slice(5, 7)) < 9);
-  const year =
-    chosenYear ??
-    terms.find((term) => term.id === initial?.semesterId)?.year ??
-    years.find((value) => value >= currentYear) ??
-    years.at(-1);
+  const originalYear = terms.find(
+    (term) => term.id === initial?.semesterId,
+  )?.year;
+  const availableYears = calendar.data?.years ?? [];
+  const years =
+    originalYear !== undefined && !availableYears.includes(originalYear)
+      ? [...availableYears, originalYear].sort((a, b) => a - b)
+      : availableYears;
+  const year = chosenYear ?? originalYear ?? calendar.data?.currentYear;
   const templateId = initial?.templateId ?? calendar.data?.defaultTemplateId;
 
   const [facultyId, setFacultyId] = useState(initial?.facultyId ?? ""),
@@ -386,8 +384,8 @@ export function CampaignForm({
             </Field>
           </div>
           {calendar.loading && <p role="status">Đang tải lịch học…</p>}
-          {calendar.data && years.length === 0 && (
-            <p role="status">Chưa có học kỳ mở để tạo đợt khảo sát.</p>
+          {calendar.data && !terms.some(term => term.year === year) && (
+            <p role="status">Năm học này chưa có học kỳ mở để tạo đợt khảo sát.</p>
           )}
           <Notice message={calendar.error} error />
           {calendar.error && (

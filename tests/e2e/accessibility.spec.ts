@@ -298,11 +298,21 @@ test("Lịch học cho đợt mới và biểu tượng tài khoản của mư�
   await openGoldPage(page, fixture, fixture.quality, "/dot-khao-sat/moi");
   const year = page.getByLabel("Năm học", { exact: true });
   const term = page.getByLabel("Học kỳ", { exact: true });
-  const years = Array.from({ length: 25 }, (_, index) => 2025 + index);
+  const currentYear = Number(
+    new Intl.DateTimeFormat("en", {
+      year: "numeric",
+      timeZone: "Asia/Ho_Chi_Minh",
+    }).format(new Date()),
+  );
+  const years = Array.from(
+    { length: 6 },
+    (_, index) => currentYear - 3 + index,
+  );
   await expect(year.locator("option")).toHaveText(
     years.map((y) => `${y}–${y + 1}`),
   );
-  await year.selectOption("2025");
+  await expect(year).toHaveValue(String(currentYear));
+  await year.selectOption(String(years[0]));
   await expect(term.locator("option")).toHaveText([
     "Chọn học kỳ",
     "Học kỳ 1 (HKI)",
@@ -310,7 +320,7 @@ test("Lịch học cho đợt mới và biểu tượng tài khoản của mư�
     "Học kỳ 3 (HKIII)",
   ]);
   await term.selectOption({ label: "Học kỳ 2 (HKII)" });
-  await year.selectOption("2028");
+  await year.selectOption(String(currentYear));
   await expect(term).toHaveValue("");
   await expect(page.getByRole("searchbox")).toHaveCount(0);
   await expect(page.getByLabel("Mẫu phiếu", { exact: true })).toHaveCount(0);
@@ -326,7 +336,7 @@ test("Lịch học cho đợt mới và biểu tượng tài khoản của mư�
   }
   try {
     await page.reload();
-    await year.selectOption("2049");
+    await year.selectOption(String(years[5]));
     await term.selectOption({ label: "Học kỳ 2 (HKII)" });
     const semesterId = await term.inputValue();
     const title = fixture.prefix + " Bản nháp theo năm học";

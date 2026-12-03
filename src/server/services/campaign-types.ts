@@ -164,6 +164,8 @@ export interface CampaignProgress {
 }
 
 export interface CampaignCalendar {
+  currentYear: number;
+  years: number[];
   terms: { id: string; label: string; year: number; selectable: boolean }[];
   defaultTemplateId: string | null;
 }

@@ -1,3 +1,4 @@
+import { campaignAcademicYears, standardSemesters } from "./campaign-calendar";
 import { eventActorLabel } from "../policies/event-actor";
 import { createHash } from "node:crypto";
 import type { Prisma } from "../../generated/prisma/client";
@@ -481,7 +482,8 @@ export async function getCampaignCalendar(
   actor: AuthActor,
 ): Promise<CampaignCalendar> {
   return authorized(actor, "campaigns:write", async (tx) => {
-    const [semesters, template] = await Promise.all([
+    const { currentYear, years } = campaignAcademicYears(new Date());
+    const readSemesters = () =>
       tx.semester.findMany({
         select: {
           id: true,
@@ -491,13 +493,24 @@ export async function getCampaignCalendar(
           lockedAt: true,
         },
         orderBy: [{ startsOn: "asc" }, { code: "asc" }],
-      }),
+      });
+    const [existing, template] = await Promise.all([
+      readSemesters(),
       tx.surveyTemplate.findFirst({
         where: { isDefault: true },
         select: { id: true },
         orderBy: { id: "asc" },
       }),
     ]);
+    const codes = new Set(existing.map((term) => term.code));
+    const missing = years
+      .flatMap(standardSemesters)
+      .filter((term) => !codes.has(term.code));
+    let semesters = existing;
+    if (missing.length) {
+      await tx.semester.createMany({ data: missing, skipDuplicates: true });
+      semesters = await readSemesters();
+    }
     const archivedCodes = new Set([
       "LT-2026-I-01",
       "LT-2026-I-02",
@@ -515,13 +528,17 @@ export async function getCampaignCalendar(
         year,
         label: match ? `Học kỳ ${match[1].length} (HK${match[1]})` : term.name,
         selectable:
-          year >= 2025 &&
-          year <= 2049 &&
+          years.includes(year) &&
           !term.lockedAt &&
           !archivedCodes.has(term.code),
       };
     });
-    return { terms, defaultTemplateId: template?.id ?? null };
+    return {
+      currentYear,
+      years,
+      terms,
+      defaultTemplateId: template?.id ?? null,
+    };
   });
 }
 
