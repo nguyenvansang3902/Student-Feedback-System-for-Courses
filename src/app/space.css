@@ -1,3 +1,136 @@
+@media screen {
+  [data-orbit-role="SINH_VIEN"] {
+    --orbit-scene-image: url("/astronomie/saturne.webp");
+  }
+  [data-orbit-role="GIANG_VIEN"] {
+    --orbit-scene-image: url("/astronomie/jupiter.webp");
+  }
+  [data-orbit-role="TRUONG_BO_MON"] {
+    --orbit-scene-image: url("/astronomie/mars.webp");
+  }
+  [data-orbit-role="TRUONG_KHOA"] {
+    --orbit-scene-image: url("/astronomie/venus.webp");
+  }
+  [data-orbit-role="CAN_BO_DBCL"] {
+    --orbit-scene-image: url("/astronomie/neptune.webp");
+  }
+  [data-orbit-role="LANH_DAO"] {
+    --orbit-scene-image: url("/astronomie/horizon.webp");
+  }
+  [data-orbit-role="PHONG_DAO_TAO"] {
+    --orbit-scene-image: url("/astronomie/mercury.webp");
+  }
+  [data-orbit-role="PHONG_KHAO_THI"] {
+    --orbit-scene-image: url("/astronomie/moon.webp");
+  }
+  [data-orbit-role="THANH_TRA"] {
+    --orbit-scene-image: url("/astronomie/ceres.webp");
+  }
+  [data-orbit-role="ADMIN"] {
+    --orbit-scene-image: url("/astronomie/sun.webp");
+  }
+  :root[data-theme="dark"] [data-orbit-role] header.ui-dot-grid {
+    background-image:
+      linear-gradient(
+        100deg,
+        var(--color-app-surface) 28%,
+        rgb(21 27 49 / 94%) 52%,
+        rgb(21 27 49 / 70%)
+      ),
+      var(--orbit-scene-image);
+    background-size: cover;
+    background-position: right center;
+  }
+}
+.orbit-task-count {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.81rem;
+  color: var(--hero-muted);
+}
+.orbit-task-count strong {
+  color: var(--hero-ink);
+  font-variant-numeric: tabular-nums;
+}
+.dashboard-work section:has(.group:only-child) .group:only-child {
+  flex-direction: row;
+  align-items: center;
+}
+.dashboard-work
+  section:has(.group:only-child)
+  .group:only-child
+  > div:first-child
+  > svg {
+  display: none;
+}
+/* The illustration sits behind a separate reading surface on narrow screens. */
+.orbit-hero {
+  --hero-paper: #f6f0e2;
+  --hero-ink: #173d3a;
+  --hero-muted: #365650;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(13.5rem, 19vw, 19rem);
+  display: flex;
+  align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 3.5rem);
+  color: var(--hero-ink);
+  background: var(--hero-paper);
+  border: 1px solid #c6cbbd;
+  border-radius: 1.4rem;
+}
+.orbit-art,
+.orbit-art::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orbit-art {
+  z-index: -1;
+  background: url("/astronomie/atlas.webp") right center / cover no-repeat;
+}
+.orbit-art::after {
+  content: "";
+  background: linear-gradient(
+    90deg,
+    var(--hero-paper) 3%,
+    color-mix(in srgb, var(--hero-paper) 92%, transparent) 32%,
+    transparent 68%
+  );
+}
+.orbit-copy {
+  width: min(58%, 37rem);
+}
+.orbit-copy h1 {
+  font-size: clamp(2rem, 3.8vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.047em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.orbit-label {
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--hero-muted);
+}
+.orbit-description {
+  margin-top: 0.85rem;
+  max-width: 34rem;
+  font-size: 0.975rem;
+  line-height: 1.65;
+  color: var(--hero-muted);
+  text-wrap: pretty;
+}
+.orbit-actions {
+  margin-top: 1.15rem;
+}
+.orbit-actions > a {
+  border-radius: 2rem;
+  padding-inline: 1.2rem;
+}
 .night-sky,
 .sky-preferences,
 .orbit-art i {
@@ -230,6 +363,61 @@
     animation: none;
   }
   :root[data-theme="dark"] .sky-preferences {
+    display: none;
+  }
+}
+@media print {
+  .orbit-hero {
+    min-height: 0;
+    padding: 0;
+    background: white;
+    color: black;
+    border: none;
+  }
+  .orbit-copy {
+    width: 100%;
+  }
+  .orbit-art {
+    display: none;
+  }
+}
+
+@media screen {
+  :root[data-theme="dark"] body:has(.orbit-hero) > .sky-preferences {
+    display: none;
+  }
+  :root[data-theme="dark"] .orbit-hero .sky-preferences {
+    position: absolute;
+    inset: auto 0.65rem 0.4rem auto;
+    padding: 0;
+    border-radius: 2rem;
+    background: transparent;
+  }
+  .orbit-hero .sky-preferences button {
+    min-height: 2.75rem;
+    padding: 0.3rem 0.75rem;
+    color: #e4e8fc;
+    font-size: 0.72rem;
+    text-decoration: none;
+    text-shadow: 0 1px 3px #090d1d;
+    background: radial-gradient(
+      ellipse,
+      #0a1021e8 20%,
+      #0a102199 58%,
+      transparent 73%
+    );
+  }
+  .orbit-hero .sky-preferences button:hover {
+    text-decoration: underline;
+  }
+}
+@media screen and (max-width: 45rem) {
+  :root[data-theme="dark"] .orbit-hero .sky-preferences {
+    inset: 0.25rem 0.35rem auto auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] .orbit-hero .sky-preferences {
     display: none;
   }
 }

@@ -1,3 +1,4 @@
+import { OrbitHeader } from "@/components/design/orbit-header";
 import { AppShell } from "@/components/app-shell/app-shell";
 import { secondaryStyle } from "@/components/admin/ui";
 import Link from "next/link";
@@ -37,12 +38,13 @@ export default async function WorkspacePage({
       >
         ← Tài khoản của tôi
       </Link>
-      <p className="mt-7 text-xs font-bold tracking-wider text-teal-800 uppercase">
-        Chức năng theo vai trò
-      </p>
-      <h1 className="mt-3 text-3xl font-bold text-slate-950">
-        {roleLabels[role]}
-      </h1>
+      <div className="mt-5">
+        <OrbitHeader
+          title="Lớp học phần"
+          label={roleLabels[role]}
+          description="Tra cứu các lớp học phần trong phạm vi được cấp."
+        />
+      </div>
       <nav
         aria-label="Chức năng theo vai trò"
         className="mt-6 flex flex-wrap items-center gap-3"

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { OrbitHeader } from "../design/orbit-header";
 import { addsSensitiveGrant } from "@/lib/sensitive-grants";
 import { Search, X } from "lucide-react";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -126,19 +127,15 @@ export function UserList() {
   }
   return (
     <div>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-app-ink">
-            Quản lý người dùng
-          </h1>
-          <p className="mt-3 text-sm leading-7 text-app-muted">
-            Tạo tài khoản, quản lý trạng thái, vai trò và phạm vi.
-          </p>
-        </div>
-        <Link href="/quan-tri/nguoi-dung/tao" className={buttonStyle}>
-          + Tạo tài khoản
-        </Link>
-      </div>
+      <OrbitHeader
+        title="Quản lý người dùng"
+        description="Tạo tài khoản, quản lý trạng thái, vai trò và phạm vi."
+        actions={
+          <Link href="/quan-tri/nguoi-dung/tao" className={buttonStyle}>
+            + Tạo tài khoản
+          </Link>
+        }
+      />
       <form
         onSubmit={search}
         className="mt-6 grid items-end gap-4 rounded-app-card border border-app-line bg-app-surface p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:p-5"

@@ -131,6 +131,7 @@ export function AppShell({
   return (
     <div
       className="relative min-h-screen bg-app-canvas text-app-ink"
+      data-orbit-role={privacy ? undefined : role}
       data-role-tone={quiet ? "oversight" : roleTone(role)}
     >
       <a
