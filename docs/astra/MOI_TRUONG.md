@@ -33,3 +33,7 @@ Cách chạy lại được mô tả trong [báo cáo đường cơ sở](BASELI
 30/11/2026 · Chế độ **Đầy đủ**. F-07 được kiểm trong bản sao riêng trên Windows bằng MySQL, Mailpit và Chromium. Các ca cấp quyền dùng tài khoản giả. GitHub Actions chạy độc lập trên bản công khai. [Kết quả F-07](../KIEM_DINH_ASTRA.md#kết-quả-f-07)
 
 30/11/2026 · F-08 được kiểm trên cùng môi trường cách ly. Bộ kiểm cấu hình Tuần 7 trên máy dùng đúng hai cổng Mailpit của stack thử. GitHub chạy script gốc với cổng mặc định. Python dùng để đọc lại PDF có pypdf 6.10.0. [Kết quả F-08](../KIEM_DINH_ASTRA.md#kết-quả-f-08-về-ngưỡng-công-bố)
+
+## ASTRA-3 · 03/12/2026
+
+Chế độ **Đầy đủ**. Windows, Node 24, Chromium, MySQL và Mailpit riêng. Script kiểm thư phân giải cổng từ đúng dịch vụ Compose. Bản production dùng HTTPS loopback với chứng chỉ thử. Đã kiểm phiên đăng nhập bằng tài khoản tạm thời. [Bằng chứng HTTP](../BAO_MAT_KIEM_TRA.md)

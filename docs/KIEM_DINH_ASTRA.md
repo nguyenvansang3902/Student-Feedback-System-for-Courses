@@ -239,3 +239,32 @@ Windows đã chạy `npm run check` (2.282 đạt, 1 bỏ qua), `npm run build` 
 **Kết quả ngày 27/11.** HTTP 20/20, check 2.252 đạt và 1 bỏ qua trên Windows, Playwright 6/6. Ba cảnh báo phụ thuộc mức cao ở F-02 giữ nguyên so với lần đo trước. [Số liệu](astra/F04_KET_QUA.json)
 
 27/11/2026 · Nhóm duyệt F-02. Bản sửa giữ nguyên Prisma 7.10.1, cập nhật Effect dùng cho cấu hình và đưa audit production từ ba cảnh báo mức cao về 0. Bản Effect nhúng sẵn trong CLI vẫn cần theo dõi riêng. [So sánh và phạm vi đã kiểm](astra/XAC_MINH_SAU_F02.md).
+
+
+## Báo cáo ASTRA-3 · 03/12/2026
+
+| Phần đã duyệt | Kết quả |
+| --- | --- |
+| CH-11 và F-13 | Kiểm chạy bù sau khi lỡ lịch, 20 lượt mở đồng thời và mốc 23:59 giờ Việt Nam trên MySQL. Bộ thử phát hiện cổng SMTP không khớp và đọc đúng hộp thư Mailpit kể cả khi HTTP dùng cổng 38025. |
+| CH-12 và F-11 | Trong bước check, đối chiếu 44 route handler và 18 trang động với hàm kiểm quyền hoặc ngoại lệ công khai, phương thức HTTP và tệp test. Hiện có 0 Server Action. Thêm một route chưa khai báo vào thư mục thử làm bước này thất bại đúng mong đợi. Gắn đủ 16 mã FR P0 vào các ca đã có kiểm chứng hành vi tương ứng. |
+| CH-13 | Kiểm bảy URL qua HTTPS trên bản production, cookie sau đăng nhập và phản hồi khi đăng xuất có hoặc thiếu Origin. [Bảng kết quả](BAO_MAT_KIEM_TRA.md) |
+| CH-14 và F-10 | Thống nhất cách gọi “Ẩn tên với Thanh tra”, phân biệt phiếu khảo sát, phản hồi có trao đổi và khiếu nại. Đã thêm phép quét câu chữ vào check, giữ các trích dẫn trong hồ sơ lịch sử. |
+| F-09 | Hồi quy bộ nộp phiếu và kiểm đúng giá trị câu trả lời trên MySQL. [Bảng nhất quán đã cập nhật](astra/DOI_CHIEU_ASTRA_1.md#17-mối-quan-tâm) |
+
+| Kiểm chứng | Mốc sau F-01 | ASTRA-3 |
+| --- | --- | --- |
+| npm run check | 2.252 đạt, 1 bỏ qua | 99/99 tệp, 2.284 đạt, 1 bỏ qua. Windows thiếu quyền tạo symlink cho ca tệp đính kèm. Độ phủ dòng 80,39%. |
+| npm run test:e2e | 6/6 | 8/8 bằng Chromium, gồm quy trình lập đợt đến xuất báo cáo. Lượt đầu trang báo cáo dừng ở trạng thái tải, 7/8 đạt. Lượt chạy lại trọn bộ đạt sau 3,2 phút. Chưa xác định nguyên nhân của lần chờ quá hạn. |
+| Bản dựng production | Thành công | Biên dịch thành công, mở được trang đăng nhập và xác minh phiên qua HTTPS loopback. |
+| npm audit --omit=dev | 3 cảnh báo cao | 0 cảnh báo. Phạm vi là các gói npm kiểm được. |
+| HTTP và MySQL | — | Tuần 7 đạt 19/19 nhóm, cấu hình và hàng đợi thư 13/13, tuần 8 đạt 17/17, thông báo tuần 11 đạt 10/10. Hai bộ cùng dùng Mailpit đạt 24/24 tình huống xác thực và 23/23 nhóm tuần 5. |
+
+**Các thao tác đã nghiệm thu trên dữ liệu thử**
+
+| Vai trò và màn hình | Thao tác | Kết quả |
+| --- | --- | --- |
+| Sinh viên, /dang-nhap | Đăng nhập trên HTTPS, mở thông tin phiên, đăng xuất | Trước khi đăng xuất trả 200. Sau khi đăng xuất thành công, đọc lại trả 401. |
+| Sinh viên, /phan-hoi/gui | Chọn khiếu nại nghiêm trọng và xem lựa chọn danh tính | Mặc định ẩn tên với Thanh tra. Có lựa chọn cho Thanh tra biết danh tính và có giải thích về việc liên hệ lại. |
+| Cán bộ ĐBCL, /bao-cao | Chọn học kỳ, xem và tải báo cáo từ luồng E2E | Luồng hoàn thành và xuất CSV, kết quả thử hiển thị trên máy tính và màn hình hẹp. |
+
+**Giới hạn.** Phép quét route kiểm cấu trúc mã. Các ca theo vai trò và luồng E2E kiểm hành vi. Phép kiểm lịch dùng thời điểm mô phỏng trên MySQL thật. HTTPS được xác minh cục bộ. F-12 chờ số liệu tải đại diện. Các mục ghi hạn chế ở G1 gồm F-14, F-15 và F-17 vẫn theo quyết định đó. ASTRA-3U là giai đoạn tùy chọn, chờ nhóm cho phép.

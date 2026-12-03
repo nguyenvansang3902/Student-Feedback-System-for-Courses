@@ -269,15 +269,15 @@ Nhóm chưa xác định mốc chuyển model. Số lần xuất hiện của t�
 
 ## 17 mối quan tâm
 
-Đơn vị là dòng khớp mẫu, trừ hàng tên tệp. Mốc ngày là commit đầu tiên chứa thay đổi khớp mẫu A. Mẫu lớn hơn trong cặp chỉ nói về hai dấu hiệu đã đo. Quyết định giữ không yêu cầu chỉnh mã. Thay đổi chính sách phải duyệt ở G1.
+Cột quyết định được cập nhật ngày 03/12/2026 sau ASTRA-3. Các con số A/B là số đo tại ASTRA-1. Đơn vị là dòng khớp mẫu, trừ hàng tên tệp. Mốc ngày là commit đầu tiên chứa thay đổi khớp mẫu A. Mẫu lớn hơn trong cặp chỉ nói về hai dấu hiệu đã đo. Quyết định giữ không yêu cầu chỉnh mã. Thay đổi chính sách phải duyệt ở G1.
 
 | Mối quan tâm | Mẫu A và B | Số A/B | Ví dụ A/B | Mốc A | Quyết định |
 | --- | --- | --- | --- | --- | --- |
-| Phân quyền | `requireCan\(` / `roles\.includes\(` | 172/35 | `src/app/api/campaigns/[[...path]]/route.ts:46` / `src/app/bao-mat/thiet-lap/page.tsx:26` | 2026-10-22 | Đồng bộ phạm vi F-04. |
+| Phân quyền | `requireCan\(` / `roles\.includes\(` | 172/35 | `src/app/api/campaigns/[[...path]]/route.ts:46` / `src/app/bao-mat/thiet-lap/page.tsx:26` | 2026-10-22 | F-04 đồng bộ phạm vi. ASTRA-3 thêm TC-ALL-02 vào check, đối chiếu 44 API và 18 trang động với điểm kiểm quyền và tệp test. |
 | Đầu vào | `\.parse\(` / `\.safeParse\(` | 111/25 | `src/app/api/admin/[[...path]]/route.ts:76` / `src/app/api/campaigns/[[...path]]/route.ts:114` | 2026-10-22 | Giữ Zod. |
 | Lỗi HTTP | `apiFailure\(` / `ok: false` | 58/19 | `src/app/api/admin/[[...path]]/route.ts:86` / `src/app/api/admin/[[...path]]/route.ts:61` | 2026-10-22 | Giữ helper lỗi chung và 404 tường minh. |
 | DB | `getDb\(\)` / `tx\.[a-zA-Z]+\.find` | 101/271 | `src/lib/db.ts:9` / `src/server/services/access.ts:29` | 2026-10-22 | Giữ giao dịch trong service. |
-| Ngày giờ | `new Date\(` / `Intl\.DateTimeFormat` | 214/6 | `src/app/api/student-surveys/[[...path]]/route.ts:54` / `src/components/account/account-dashboard.tsx:133` | 2026-10-22 | Phân biệt ngày nghiệp vụ và thời điểm. |
+| Ngày giờ | `new Date\(` / `Intl\.DateTimeFormat` | 214/6 | `src/app/api/student-surveys/[[...path]]/route.ts:54` / `src/components/account/account-dashboard.tsx:133` | 2026-10-22 | TC-CH-11 kiểm mốc 23:59 giờ Việt Nam, lưu UTC, chạy bù và chạy đồng thời trên MySQL. |
 | Phân trang | `skip:\|take:` / `\.slice\(\(page\|\.slice\(\(data\.page` | 52/3 | `src/server/services/audit.ts:282` / `src/components/catalog/import-panel.tsx:297` | 2026-10-22 | Đo chi phí của phân trang trong bộ nhớ. |
 | Nhật ký | `auditLog\.create\(` / `audit\(tx` | 77/11 | `src/server/services/account-recovery.ts:90` / `src/server/services/campaigns.ts:616` | 2026-10-22 | Giữ F-03 trước phân trang. |
 | Thông báo | `enqueue[A-Za-z]+Notice\(` / `notification\.create\|emailOutbox\.create` | 27/4 | `src/server/services/campaign-lifecycle.ts:180` / `src/server/services/campaign-notifications.ts:59` | 2026-10-29 | Giữ ghi trong giao dịch. |
@@ -285,10 +285,10 @@ Nhóm chưa xác định mốc chuyển model. Số lần xuất hiện của t�
 | Biểu mẫu | `onSubmit=` / `useActionState\|useForm\(` | 47/0 | `src/components/admin/audit.tsx:54` / `—` | 2026-10-22 | Giữ luồng hiện có. |
 | Tải dữ liệu | `fetch\(` / `useEffect\(` | 17/21 | `src/components/admin/admin-client.ts:13` / `src/components/admin/admin-client.ts:73` | 2026-10-22 | Giữ phân quyền trên máy chủ. |
 | Trạng thái | `đang tải` / `không có\|chưa có` | 46/105 | `src/app/dev/style-guide/page.tsx:147` / `src/app/api/catalog/[[...path]]/route.ts:59` | — | Kiểm theo màn hình. |
-| Thuật ngữ | `sinh viên` / `tài khoản` | 98/101 | `src/app/chua-hoan-thanh/[campaignId]/page.tsx:9` / `src/app/api/admin/[[...path]]/route.ts:162` | 2026-10-02 | Giữ từ ngữ theo từng tác nhân. |
+| Thuật ngữ | `sinh viên` / `tài khoản` | 98/101 | `src/app/chua-hoan-thanh/[campaignId]/page.tsx:9` / `src/app/api/admin/[[...path]]/route.ts:162` | 2026-10-02 | TC-CH-14 phân biệt phiếu khảo sát, phản hồi ẩn tên và hai lựa chọn khiếu nại. Quét câu chữ trong check. |
 | Tên tệp | Tên có gạch nối / tất cả tệp TS, TSX | 174/333 | [src/app/global-error.tsx](../../src/app/global-error.tsx) | T1–T4 | Giữ quy ước hiện tại. |
-| Fixture | `vi\.mock\(` / `expect\(\|assert\.` | 122/4247 | `tests/account-recovery.test.ts:26` / `scripts/verify-admin-console.ts:68` | 2026-10-22 | Đối chiếu với MySQL. |
-| Cấu hình | `getAuthConfig\(` / `process\.env\.` | 17/25 | `src/instrumentation.ts:4` / `src/app/dev/style-guide/page.tsx:42` | 2026-10-22 | Giữ schema cấu hình. |
+| Fixture | `vi\.mock\(` / `expect\(\|assert\.` | 122/4247 | `tests/account-recovery.test.ts:26` / `scripts/verify-admin-console.ts:68` | 2026-10-22 | F-09 kiểm đúng các lựa chọn đã lưu. F-11 nối 16 FR P0 với ca hiện có. F-13 lấy SMTP và HTTP theo cùng dịch vụ Mailpit. |
+| Cấu hình | `getAuthConfig\(` / `process\.env\.` | 17/25 | `src/instrumentation.ts:4` / `src/app/dev/style-guide/page.tsx:42` | 2026-10-22 | Giữ schema cấu hình. CH-13 đã kiểm cookie, header và Origin qua HTTPS trên bản production cục bộ. |
 | Nhập/xuất | `MAX_IMPORT\|MAX_ATTACHMENT` / `Content-Disposition\|attachmentDownloadHeaders` | 29/9 | `src/app/api/catalog/[[...path]]/route.ts:27` / `src/app/api/catalog/[[...path]]/route.ts:150` | 2026-10-22 | Giữ giới hạn dữ liệu. |
 
 ## Tín hiệu tĩnh
