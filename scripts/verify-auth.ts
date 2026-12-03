@@ -1,3 +1,4 @@
+import { testMailpitOrigin } from "./lib/test-mailpit";
 import "dotenv/config";
 import assert from "node:assert/strict";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
@@ -18,6 +19,7 @@ const ipPrefix = `198.18.${parseInt(prefix.slice(0, 2), 16)}`;
 const password = "KiemThu2026!BanDau";
 const changedPassword = "KiemThu2026!DaThay";
 const resetPassword = "KiemThu2026!KhoiPhuc";
+const mailpitOrigin = testMailpitOrigin();
 const db = getDb();
 const ids: string[] = [];
 const rateKeys = new Set<string>();
@@ -90,7 +92,7 @@ async function signIn(
 }
 async function mailToken(to: string) {
   const messages = await (
-    await fetch("http://127.0.0.1:8025/api/v1/messages?limit=100")
+    await fetch(mailpitOrigin + "/api/v1/messages?limit=100")
   ).json();
   const message = messages.messages.find(
     (item: { To: { Address: string }[] }) =>
@@ -98,7 +100,7 @@ async function mailToken(to: string) {
   );
   assert(message, "Mailpit chưa có thư cho fixture");
   const detail = await (
-    await fetch(`http://127.0.0.1:8025/api/v1/message/${message.ID}`)
+    await fetch(`${mailpitOrigin}/api/v1/message/${message.ID}`)
   ).json();
   const token = String(detail.Text).match(/#token=([A-Za-z0-9_-]{43})/)?.[1];
   assert(token, "Thư không có token fragment hợp lệ");

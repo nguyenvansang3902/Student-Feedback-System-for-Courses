@@ -1,3 +1,4 @@
+import { testMailpitOrigin } from "./lib/test-mailpit";
 import "dotenv/config";
 import assert from "node:assert/strict";
 import { randomUUID, createHmac } from "node:crypto";
@@ -47,6 +48,7 @@ assert(
   test.pathname.startsWith(`/${main.pathname.slice(1, 35)}_w4test_`) &&
     /^[a-f0-9]{8}$/.test(test.pathname.slice(-8)),
 );
+const mailpitOrigin = testMailpitOrigin();
 process.env.DATABASE_URL = test.href;
 const port = 3004,
   origin = `http://127.0.0.1:${port}`;
@@ -456,7 +458,7 @@ try {
     404,
   );
   pass(
-    "TC-ALL-01 một phần: ma trận 10 vai trò trên route ID đọc/sửa/xóa; ĐBCL chỉ đọc, ADMIN chỉ tổ chức, PĐT chỉ dữ liệu đào tạo",
+    "FR-140 / TC-ALL-01 một phần: ma trận 10 vai trò trên route ID đọc/sửa/xóa; ĐBCL chỉ đọc, ADMIN chỉ tổ chức, PĐT chỉ dữ liệu đào tạo",
   );
   assert.equal(
     (
@@ -647,7 +649,7 @@ try {
     "FR-21/8.3: hai commit đồng thời đúng một thắng, tài khoản chờ kích hoạt/mật khẩu null/quyền SV cố định và gửi 2 thư",
   );
   const messages = await (
-    await fetch("http://127.0.0.1:8025/api/v1/messages?limit=100")
+    await fetch(mailpitOrigin + "/api/v1/messages?limit=100")
   ).json();
   assert(
     importedEmails.every((email) =>
@@ -958,7 +960,7 @@ try {
   });
   assert.equal(unlockEvents.length, 2);
   const unlockMessages = await (
-    await fetch("http://127.0.0.1:8025/api/v1/messages?limit=100")
+    await fetch(mailpitOrigin + "/api/v1/messages?limit=100")
   ).json();
   assert(
     unlockMessages.messages.some(

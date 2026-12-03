@@ -1,3 +1,4 @@
+import { testMailpitOrigin } from "./lib/test-mailpit";
 import "dotenv/config";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -72,11 +73,7 @@ assert(
   test.pathname.startsWith(`/${main.pathname.slice(1, 35)}_w4test_`) &&
     /^[a-f0-9]{8}$/.test(test.pathname.slice(-8)),
 );
-assert(
-  ["localhost", "127.0.0.1"].includes(process.env.SMTP_HOST ?? "127.0.0.1") &&
-    Number(process.env.SMTP_PORT ?? 1025) === 1025,
-  "Chỉ gửi thư giả tới Mailpit cục bộ1025",
-);
+const mailpitOrigin = testMailpitOrigin();
 process.env.DATABASE_URL = test.href;
 const port = 3007,
   origin = `http://127.0.0.1:${port}`;
@@ -944,7 +941,7 @@ try {
   );
   assert.equal((await dispatch()).claimed, 0);
   const mailbox = await (
-    await fetch("http://127.0.0.1:8025/api/v1/messages?limit=100", {
+    await fetch(mailpitOrigin + "/api/v1/messages?limit=100", {
       signal: AbortSignal.timeout(5000),
     })
   ).json();
