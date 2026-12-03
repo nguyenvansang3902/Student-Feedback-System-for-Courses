@@ -131,7 +131,8 @@
   border-radius: 2rem;
   padding-inline: 1.2rem;
 }
-.survey-toolbar {
+.survey-toolbar,
+.agenda-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -141,6 +142,7 @@
   margin-top: 1.5rem;
 }
 .survey-count,
+.agenda-heading h2,
 .dashboard-work section h2 {
   color: var(--color-app-ink);
   font-size: 1.25rem;
@@ -184,6 +186,99 @@
 }
 .survey-ticket dl:has(time) {
   border-radius: 0.7rem;
+}
+.agenda-heading {
+  margin-bottom: 0.75rem;
+}
+.agenda-heading > span,
+.agenda-note,
+.agenda-scope {
+  color: var(--color-app-muted);
+  font-size: 0.8rem;
+}
+.survey-agenda:not(:empty) {
+  border: 1px solid var(--color-app-line);
+  border-radius: 1.05rem;
+  overflow: clip;
+  background: var(--color-app-surface);
+}
+.agenda-row {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(0.8rem, 1.6vw, 1.5rem);
+  padding: 1.3rem;
+}
+.agenda-row + .agenda-row {
+  border-top: 1px solid var(--color-app-line);
+}
+.agenda-date {
+  display: grid;
+  justify-items: center;
+  padding: 0.65rem 0.2rem;
+  border-radius: 0.8rem;
+  background: var(--color-app-primary-50);
+  color: var(--color-app-primary);
+  font-variant-numeric: tabular-nums;
+  align-self: start;
+}
+.agenda-date strong {
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -0.05em;
+}
+.agenda-date span {
+  margin-top: 0.18rem;
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+.agenda-awaiting .agenda-date {
+  color: var(--color-app-amber);
+  background: var(--color-app-amber-soft);
+}
+.agenda-body {
+  overflow-wrap: anywhere;
+}
+.agenda-body h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-block: 0.2rem 0.65rem;
+  color: var(--color-app-ink);
+}
+.agenda-body a:hover,
+.agenda-action a:hover {
+  text-decoration: underline;
+}
+.agenda-details {
+  display: flex;
+  gap: 0.5rem 1.3rem;
+  flex-wrap: wrap;
+  font-size: 0.825rem;
+  color: var(--color-app-text);
+}
+.agenda-details dt {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-app-muted);
+}
+.agenda-note {
+  margin-top: 0.65rem;
+}
+.agenda-action {
+  display: flex;
+  height: 100%;
+  align-items: end;
+  justify-content: space-between;
+  flex-direction: column;
+}
+.agenda-action > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-app-primary);
 }
 .dashboard-work section:first-child .group {
   border-radius: 1.1rem;
@@ -266,6 +361,19 @@
   .survey-segments button {
     padding-inline: 0.6rem;
     font-size: 0.76rem;
+  }
+  .agenda-row {
+    padding: 1rem;
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+  .agenda-date strong {
+    font-size: 1.5rem;
+  }
+  .agenda-action {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
   }
 }
 
