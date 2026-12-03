@@ -1,5 +1,7 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+U-01–U-03 · Danh sách khảo sát sinh viên, quản lý đợt và tổng quan lãnh đạo → đối chiếu cùng dữ liệu ở ba độ rộng, kiểm bàn phím, axe và dung lượng JS. [Kết quả](astra/UI_TINH_CHINH.md)
+
 F-18 · Cảnh báo công cụ Windows → [lockfile](../package-lock.json) → cài sạch, kiểm phiên bản thực tế, gọi npm.cmd và audit production. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)
 
 | Quy tắc bổ sung | Cài đặt | Kiểm thử |

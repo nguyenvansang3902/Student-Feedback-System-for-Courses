@@ -1,5 +1,7 @@
 # Trạng thái dự án
 
+- Tổng kết tuần 15 · Bản thí điểm cách trình bày danh sách khảo sát và tổng quan lãnh đạo chờ duyệt G-UI. [Xem trước và sau](astra/so-sanh-giao-dien.html)
+
 - Tuần hiện tại: Tuần 15. Tổng kết kỹ thuật cập nhật đến 01/12/2026.
 - Đã kiểm CH-06 trên tệp nhập và xuất trong môi trường thử. Sau đó nhóm duyệt F-18 và cập nhật `cross-spawn` lên 7.1.2 trên Windows. [Kết quả F-18](KIEM_DINH_ASTRA.md#kết-quả-f-18)
 - Đã kiểm nguồn sự kiện tự động và người thao tác trong nhật ký. ASTRA-2 đang chờ nhóm nghiệm thu G2. [Kết quả F-16](KIEM_DINH_ASTRA.md#kết-quả-f-16)

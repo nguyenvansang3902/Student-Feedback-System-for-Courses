@@ -73,17 +73,17 @@ function SurveyTaskCard({
       <div className="flex min-w-0 items-start gap-3">
         <span
           aria-hidden="true"
-          className="grid size-10 shrink-0 place-items-center rounded-app-control bg-app-primary-100 text-app-primary"
+          className="hidden size-10 shrink-0 sm:grid place-items-center rounded-app-control bg-app-primary-100 text-app-primary"
         >
           <ClipboardList className="size-5" />
         </span>
         <div className="min-w-0">
-          <p className="ui-wrap text-xs leading-5 font-semibold text-app-muted">
-            {item.semesterName} · {item.sectionCode}
-          </p>
-          <h2 className="ui-wrap mt-1 text-lg leading-snug font-bold text-app-ink sm:text-xl">
+          <h2 className="ui-wrap text-lg leading-snug font-bold text-app-ink sm:text-xl">
             {item.courseName}
           </h2>
+          <p className="ui-wrap mt-1 text-xs leading-5 font-semibold text-app-muted">
+            {item.semesterName} · {item.sectionCode}
+          </p>
           <p className="ui-wrap mt-1 text-sm leading-6 text-app-text">
             {item.campaignTitle}
           </p>
@@ -184,7 +184,7 @@ export function StudentSurveyList({ userId }: { userId: string }) {
         onSubmit={filter}
         className="mt-5 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"
       >
-        <div className="grid items-end gap-3 min-[440px]:grid-cols-[minmax(0,20rem)_auto]">
+        <div className="grid grid-cols-[minmax(0,20rem)_auto] items-end justify-start gap-2 sm:gap-3">
           <Field id="survey-status" label="Trạng thái nhiệm vụ">
             <select name="status" id="survey-status" className={inputStyle}>
               <option value="">Tất cả nhiệm vụ</option>
@@ -192,12 +192,8 @@ export function StudentSurveyList({ userId }: { userId: string }) {
               <option value="DONE">Đã hoàn thành</option>
             </select>
           </Field>
-          <Button
-            type="submit"
-            variant="secondary"
-            className="min-[440px]:justify-self-start"
-          >
-            Lọc danh sách
+          <Button type="submit" variant="secondary" aria-label="Lọc danh sách">
+            Lọc
           </Button>
         </div>
       </form>

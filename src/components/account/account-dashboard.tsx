@@ -254,6 +254,11 @@ export function AccountDashboard({
     role,
     getAppNavigation(actor).flatMap(({ items }) => items),
   );
+  const reviewCampaigns =
+    role === "LANH_DAO"
+      ? tasks.find((link) => link.href === "/dot-khao-sat")
+      : undefined;
+  const taskCards = tasks.filter((link) => link !== reviewCampaigns);
   const greeting = /^(?:Tài khoản minh họa(?:\s|$)|Quản trị dự án$)/iu.test(
     actor.displayName,
   )
@@ -289,12 +294,19 @@ export function AccountDashboard({
             {scopeLabel && <span>{scopeLabel}</span>}
           </span>
         }
+        actions={
+          reviewCampaigns && (
+            <Link href={reviewCampaigns.href} className={buttonClass()}>
+              Xem đợt khảo sát để phê duyệt
+            </Link>
+          )
+        }
         illustration={<RoleIllustration role={role} />}
       />
 
       <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(16.5rem,19rem)]">
         <div className="min-w-0 space-y-7">
-          {tasks.length > 0 && (
+          {taskCards.length > 0 && (
             <section aria-labelledby="account-tasks-title">
               <h2
                 id="account-tasks-title"
@@ -303,7 +315,7 @@ export function AccountDashboard({
                 Việc cần làm
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
-                {tasks.map((link) => {
+                {taskCards.map((link) => {
                   const { icon: Icon, ...details } = cardDetails(link, role);
                   const metric = taskMetric(link.href, role, summary);
                   return (

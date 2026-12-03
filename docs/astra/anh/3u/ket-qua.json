@@ -1,0 +1,132 @@
+{
+  "truoc": [
+    {
+      "trang": "sinh-vien",
+      "width": 360,
+      "overflow": 0,
+      "jsBytes": 622960,
+      "violations": []
+    },
+    {
+      "trang": "sinh-vien",
+      "width": 768,
+      "overflow": 0,
+      "jsBytes": 622960,
+      "violations": []
+    },
+    {
+      "trang": "sinh-vien",
+      "width": 1280,
+      "overflow": 0,
+      "jsBytes": 622960,
+      "violations": []
+    },
+    {
+      "trang": "quan-ly",
+      "width": 360,
+      "overflow": 0,
+      "jsBytes": 616700,
+      "violations": []
+    },
+    {
+      "trang": "quan-ly",
+      "width": 768,
+      "overflow": 0,
+      "jsBytes": 616700,
+      "violations": []
+    },
+    {
+      "trang": "quan-ly",
+      "width": 1280,
+      "overflow": 0,
+      "jsBytes": 616700,
+      "violations": []
+    },
+    {
+      "trang": "tong-quan",
+      "width": 360,
+      "overflow": 0,
+      "jsBytes": 598573,
+      "violations": []
+    },
+    {
+      "trang": "tong-quan",
+      "width": 768,
+      "overflow": 0,
+      "jsBytes": 598573,
+      "violations": []
+    },
+    {
+      "trang": "tong-quan",
+      "width": 1280,
+      "overflow": 0,
+      "jsBytes": 598573,
+      "violations": []
+    }
+  ],
+  "sau": [
+    {
+      "trang": "sinh-vien",
+      "width": 360,
+      "overflow": 0,
+      "jsBytes": 622959,
+      "violations": []
+    },
+    {
+      "trang": "sinh-vien",
+      "width": 768,
+      "overflow": 0,
+      "jsBytes": 622959,
+      "violations": []
+    },
+    {
+      "trang": "sinh-vien",
+      "width": 1280,
+      "overflow": 0,
+      "jsBytes": 622959,
+      "violations": []
+    },
+    {
+      "trang": "quan-ly",
+      "width": 360,
+      "overflow": 0,
+      "jsBytes": 616728,
+      "violations": []
+    },
+    {
+      "trang": "quan-ly",
+      "width": 768,
+      "overflow": 0,
+      "jsBytes": 616728,
+      "violations": []
+    },
+    {
+      "trang": "quan-ly",
+      "width": 1280,
+      "overflow": 0,
+      "jsBytes": 616728,
+      "violations": []
+    },
+    {
+      "trang": "tong-quan",
+      "width": 360,
+      "overflow": 0,
+      "jsBytes": 598573,
+      "violations": []
+    },
+    {
+      "trang": "tong-quan",
+      "width": 768,
+      "overflow": 0,
+      "jsBytes": 598573,
+      "violations": []
+    },
+    {
+      "trang": "tong-quan",
+      "width": 1280,
+      "overflow": 0,
+      "jsBytes": 598573,
+      "violations": []
+    }
+  ]
+}

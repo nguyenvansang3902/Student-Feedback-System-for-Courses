@@ -44,7 +44,7 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
     <>
       <PageHeader
         title="Đợt khảo sát môn học"
-        description="Xem lịch, trạng thái và các bước xử lý của từng đợt khảo sát."
+        description="Thời gian bắt đầu và kết thúc tính theo giờ Việt Nam."
         actions={
           canCreate && (
             <Link href="/dot-khao-sat/moi" className={buttonStyle}>
@@ -55,9 +55,9 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
       />
       <form
         onSubmit={filter}
-        className="mt-6 flex flex-wrap items-end gap-4 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"
+        className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"
       >
-        <div className="min-w-0 flex-1 basis-52">
+        <div className="col-span-2 min-w-0 md:col-span-1">
           <label
             htmlFor="campaign-search"
             className="mb-2 block text-sm font-semibold text-app-text"
@@ -72,7 +72,7 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
             maxLength={100}
           />
         </div>
-        <div className="min-w-0 flex-1 basis-52">
+        <div className="min-w-0">
           <label
             htmlFor="campaign-status"
             className="mb-2 block text-sm font-semibold text-app-text"
@@ -88,8 +88,12 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
             ))}
           </select>
         </div>
-        <button className={secondaryStyle} type="submit">
-          Lọc danh sách
+        <button
+          className={secondaryStyle}
+          type="submit"
+          aria-label="Lọc danh sách"
+        >
+          Lọc
         </button>
       </form>
       <Notice message={resource.error} error />
@@ -111,10 +115,7 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="ui-wrap text-xs font-medium text-app-muted">
-                      {item.semesterCode} · {scopeLabels[item.scope]}
-                    </p>
-                    <h2 className="ui-wrap mt-2 text-lg font-bold text-app-ink">
+                    <h2 className="ui-wrap text-lg font-bold text-app-ink">
                       <Link
                         href={`/dot-khao-sat/${item.id}`}
                         className="ui-focus rounded-app-control hover:text-app-primary hover:underline"
@@ -122,22 +123,21 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
                         {item.title}
                       </Link>
                     </h2>
+                    <p className="ui-wrap mt-1 text-xs font-medium text-app-muted">
+                      {item.semesterCode} · {scopeLabels[item.scope]}
+                    </p>
                   </div>
                   <CampaignStatus status={item.status} />
                 </div>
                 <dl className="mt-4 grid gap-3 rounded-app-control bg-app-subtle p-3 text-sm sm:grid-cols-3">
                   <div>
-                    <dt className="text-xs text-app-muted">
-                      Bắt đầu · giờ Việt Nam
-                    </dt>
+                    <dt className="text-xs text-app-muted">Bắt đầu</dt>
                     <dd className="mt-1 font-medium text-app-text">
                       {formatVietnameseDateTime(item.startsAt)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-app-muted">
-                      Kết thúc · giờ Việt Nam
-                    </dt>
+                    <dt className="text-xs text-app-muted">Kết thúc</dt>
                     <dd className="mt-1 font-medium text-app-text">
                       {formatVietnameseDateTime(item.endsAt)}
                     </dd>

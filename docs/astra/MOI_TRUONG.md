@@ -37,3 +37,5 @@ Cách chạy lại được mô tả trong [báo cáo đường cơ sở](BASELI
 ## ASTRA-3 · 03/12/2026
 
 Chế độ **Đầy đủ**. Windows, Node 24, Chromium, MySQL và Mailpit riêng. Script kiểm thư phân giải cổng từ đúng dịch vụ Compose. Bản production dùng HTTPS loopback với chứng chỉ thử. Đã kiểm phiên đăng nhập bằng tài khoản tạm thời. [Bằng chứng HTTP](../BAO_MAT_KIEM_TRA.md)
+
+03/12/2026 · ASTRA-3U, chế độ Đầy đủ. Ba trang thí điểm chạy bằng bản build production qua HTTPS loopback trên Windows, Chromium và MySQL riêng. Kiểm E2E dùng database thử riêng. [Phạm vi đo](UI_TINH_CHINH.md)

@@ -268,3 +268,10 @@ Windows đã chạy `npm run check` (2.282 đạt, 1 bỏ qua), `npm run build` 
 | Cán bộ ĐBCL, /bao-cao | Chọn học kỳ, xem và tải báo cáo từ luồng E2E | Luồng hoàn thành và xuất CSV, kết quả thử hiển thị trên máy tính và màn hình hẹp. |
 
 **Giới hạn.** Phép quét route kiểm cấu trúc mã. Các ca theo vai trò và luồng E2E kiểm hành vi. Phép kiểm lịch dùng thời điểm mô phỏng trên MySQL thật. HTTPS được xác minh cục bộ. F-12 chờ số liệu tải đại diện. Các mục ghi hạn chế ở G1 gồm F-14, F-15 và F-17 vẫn theo quyết định đó. ASTRA-3U là giai đoạn tùy chọn, chờ nhóm cho phép.
+
+## Thí điểm ASTRA-3U · 03/12/2026
+
+U-01 đưa tên môn lên đầu thẻ nhiệm vụ và đặt nút lọc cùng hàng trên điện thoại. U-02 ưu tiên tên đợt, rút gọn bộ lọc và ghi múi giờ một lần.
+U-03 dùng liên kết đã cấp cho lãnh đạo để đặt thao tác xem đợt khảo sát ở đầu bảng điều khiển.
+Đã đo ba trang trước và sau ở ba độ rộng. Kết quả axe giữ mức 0, chênh lệch JS lớn nhất +28 byte.
+Nhóm duyệt cách trình bày tại G-UI trước khi nhân rộng. [Phiếu nghiệm thu và ảnh](astra/UI_TINH_CHINH.md)
