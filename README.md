@@ -203,9 +203,9 @@ npm.cmd run demo
 
 Lệnh này cần `.env`, khóa auth, dependencies và Docker Compose đã chuẩn bị theo phần chạy lần đầu. Nó tạo **database demo mới riêng**, deploy migration, seed rồi chạy web tại **[http://127.0.0.1:3001](http://127.0.0.1:3001)**. Không đổi `DATABASE_URL` của ứng dụng chính, không DROP/reset dữ liệu cũ. Ctrl+C dừng web; database demo được giữ. Mỗi lần gọi tạo môi trường mới, nên dữ liệu của lần demo cũ vẫn chiếm dung lượng; không tự động xóa.
 
-Phần danh mục `DEMO-*` trong kỳ `DEMO-HK1-2026`, mặc định `DEMO_SIZE=medium`: 3 khoa, 8 bộ môn, 40 môn, 120 lớp, 60 giảng viên, 1.500 sinh viên giả, 4.501 đăng ký (gồm sinh viên demo chính). Có mẫu mặc định G1 ba nhóm/bảy câu đủ năm loại và một nhóm đánh giá được đánh dấu; mẫu lịch sử hiện có được giữ. Có một đợt mở, một đợt đã đóng/công bố với phiếu/kết quả khớp toán học và sáu trạng thái phản hồi giả theo ngoại lệ seed đã được cho phép. Các tài khoản trên dùng được; ADMIN tạo riêng bằng CLI với mật khẩu riêng và TOTP. Seed không chứng minh chức năng xử lý đợt, phiếu hay phản hồi đã hoàn thành.
+Phần danh mục `DEMO-*` trong kỳ `HKI-2026`, mặc định `DEMO_SIZE=medium`: 3 khoa, 8 bộ môn, 40 môn, 120 lớp, 60 giảng viên, 1.500 sinh viên giả, 4.501 đăng ký (gồm sinh viên demo chính). Có mẫu mặc định G1 ba nhóm/bảy câu đủ năm loại và một nhóm đánh giá được đánh dấu; mẫu lịch sử hiện có được giữ. Có một đợt mở, một đợt đã đóng/công bố với phiếu/kết quả khớp toán học và sáu trạng thái phản hồi giả theo ngoại lệ seed đã được cho phép. Các tài khoản trên dùng được; ADMIN tạo riêng bằng CLI với mật khẩu riêng và TOTP. Seed không chứng minh chức năng xử lý đợt, phiếu hay phản hồi đã hoàn thành.
 
-| DEMO_SIZE | Khoa / bộ môn / môn / lớp | Giảng viên / sinh viên | Đăng ký trong kỳ DEMO-HK1-2026 |
+| DEMO_SIZE | Khoa / bộ môn / môn / lớp | Giảng viên / sinh viên | Đăng ký trong kỳ HKI-2026 |
 | --- | --- | --- | --- |
 | small | 3 / 8 / 12 / 12 | 8 / 60 | 181 |
 | medium | 3 / 8 / 40 / 120 | 60 / 1.500 | 4.501 |

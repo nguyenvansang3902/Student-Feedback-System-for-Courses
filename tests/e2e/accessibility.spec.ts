@@ -263,6 +263,92 @@ async function scan(page: Page, info: TestInfo, name: string) {
   ).toEqual([]);
 }
 
+test("Lịch học cho đợt mới và biểu tượng tài khoản của mười vai trò", async ({
+  page,
+}) => {
+  const clients = [
+    [fixture.students[0], "SV"],
+    [fixture.teacher, "GV"],
+    [fixture.head, "TBM"],
+    [fixture.dean, "TK"],
+    [fixture.quality, "CDC"],
+    [fixture.leader, "LĐ"],
+    [fixture.admin, "QTV"],
+    [fixture.training, "PĐT"],
+    [fixture.exam, "PKT"],
+    [fixture.inspector, "PTT"],
+  ] as const;
+  for (const [client, initials] of clients) {
+    await openGoldPage(page, fixture, client, "/khong-gian/" + client.role);
+    const menu = page.locator("header summary");
+    await expect(menu.getByText(initials, { exact: true })).toBeVisible();
+    await expect(menu).not.toContainText(client.actor.displayName);
+    if (client.role === "ADMIN") continue;
+    const links = page.getByRole("navigation", {
+      name: "Chức năng theo vai trò",
+    });
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await expect(links).toHaveCSS("display", "flex");
+      await expect(links).toHaveCSS("gap", "12px");
+      await noOverflow(page);
+    }
+  }
+
+  await openGoldPage(page, fixture, fixture.quality, "/dot-khao-sat/moi");
+  const year = page.getByLabel("Năm học", { exact: true });
+  const term = page.getByLabel("Học kỳ", { exact: true });
+  await year.selectOption("2027");
+  await expect(term.locator("option")).toHaveText([
+    "Chọn học kỳ",
+    "Học kỳ 1 (HKI)",
+    "Học kỳ 2 (HKII)",
+    "Học kỳ 3 (HKIII)",
+  ]);
+  await term.selectOption({ label: "Học kỳ 2 (HKII)" });
+  await year.selectOption("2028");
+  await expect(term).toHaveValue("");
+  await expect(page.getByRole("searchbox")).toHaveCount(0);
+  await expect(page.getByLabel("Mẫu phiếu", { exact: true })).toHaveCount(0);
+  const previousDefault = await fixture.db.surveyTemplate.findFirst({
+    where: { isDefault: true },
+    select: { id: true },
+  });
+  if (!previousDefault) {
+    await fixture.db.surveyTemplate.update({
+      where: { id: template.id },
+      data: { isDefault: true },
+    });
+  }
+  try {
+    await page.reload();
+    await year.selectOption("2027");
+    await term.selectOption({ label: "Học kỳ 2 (HKII)" });
+    const semesterId = await term.inputValue();
+    const title = fixture.prefix + " Bản nháp theo năm học";
+    await page.getByLabel("Tên đợt khảo sát").fill(title);
+    await page.getByRole("button", { name: "Tạo bản nháp" }).click();
+    await page.waitForURL(/\/dot-khao-sat\/[a-f0-9-]{36}$/);
+    const id = new URL(page.url()).pathname.split("/").at(-1)!;
+    const draft = await fixture.db.surveyCampaign.findUniqueOrThrow({
+      where: { id },
+      select: { semesterId: true, templateId: true, title: true },
+    });
+    expect(draft).toEqual({
+      title,
+      semesterId,
+      templateId: previousDefault?.id ?? template.id,
+    });
+  } finally {
+    if (!previousDefault) {
+      await fixture.db.surveyTemplate.update({
+        where: { id: template.id },
+        data: { isDefault: false },
+      });
+    }
+  }
+});
+
 test("Điểm tối thiểu cho phép xóa trắng và đưa con trỏ về ô còn thiếu khi lưu", async ({ page }) => {
   await openGoldPage(page, fixture, fixture.admin, "/quan-tri/cau-hinh-ket-qua");
   const scores = page.getByLabel("Điểm tối thiểu", { exact: true });

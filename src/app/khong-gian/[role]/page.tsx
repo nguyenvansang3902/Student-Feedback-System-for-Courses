@@ -43,96 +43,101 @@ export default async function WorkspacePage({
       <h1 className="mt-3 text-3xl font-bold text-slate-950">
         {roleLabels[role]}
       </h1>
-      {role === "SINH_VIEN" && can(actor, "student-surveys:list") && (
-        <Link
-          href="/khao-sat"
-          className={`mt-6 mr-3 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-        >
-          Làm khảo sát môn học →
+      <nav
+        aria-label="Chức năng theo vai trò"
+        className="mt-6 flex flex-wrap items-center gap-3"
+      >
+        {role === "SINH_VIEN" && can(actor, "student-surveys:list") && (
+          <Link
+            href="/khao-sat"
+            className={`inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
+          >
+            Làm khảo sát môn học →
+          </Link>
+        )}
+        {can(actor, "campaigns:list") && (
+          <Link
+            href="/dot-khao-sat"
+            className={`inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
+          >
+            {can(actor, "campaigns:confirm")
+              ? "Kiểm tra và xác nhận dữ liệu khảo sát"
+              : can(actor, "campaigns:approve")
+                ? "Xem và phê duyệt đợt khảo sát"
+                : "Quản lý đợt khảo sát môn học"}{" "}
+            →
+          </Link>
+        )}
+        {role === "CAN_BO_DBCL" && can(actor, "templates:list") && (
+          <Link
+            href="/mau-phieu"
+            className={`inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
+          >
+            Soạn và quản lý mẫu phiếu khảo sát →
+          </Link>
+        )}
+        {can(actor, "catalog:list") && (
+          <Link
+            href="/danh-muc"
+            className={`inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
+          >
+            {can(actor, "imports:manage")
+              ? "Quản lý dữ liệu đào tạo và nhập tệp"
+              : "Xem danh mục theo quyền được cấp"}{" "}
+            →
+          </Link>
+        )}
+        {(can(actor, "results:read") ||
+          can(actor, "results:assessment") ||
+          can(actor, "results:incomplete")) && (
+          <Link
+            href="/ket-qua"
+            className={`inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
+          >
+            Kết quả khảo sát →
+          </Link>
+        )}
+        {can(actor, "improvements:list") && (
+          <Link href="/giai-trinh" className={secondaryStyle}>
+            Xem giải trình cải tiến
+          </Link>
+        )}
+        {can(actor, "exam-recommendations:list") && (
+          <Link href="/kien-nghi" className={secondaryStyle}>
+            Xem kiến nghị rà soát
+          </Link>
+        )}
+        <Link href="/thong-bao" className={secondaryStyle}>
+          Xem thông báo
         </Link>
-      )}
-      {can(actor, "campaigns:list") && (
-        <Link
-          href="/dot-khao-sat"
-          className={`mt-6 mr-3 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-        >
-          {can(actor, "campaigns:confirm")
-            ? "Kiểm tra và xác nhận dữ liệu khảo sát"
-            : can(actor, "campaigns:approve")
-              ? "Xem và phê duyệt đợt khảo sát"
-              : "Quản lý đợt khảo sát môn học"}{" "}
-          →
-        </Link>
-      )}
-      {role === "CAN_BO_DBCL" && can(actor, "templates:list") && (
-        <Link
-          href="/mau-phieu"
-          className={`mt-6 mr-3 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-        >
-          Soạn và quản lý mẫu phiếu khảo sát →
-        </Link>
-      )}
-      {can(actor, "catalog:list") && (
-        <Link
-          href="/danh-muc"
-          className={`mt-6 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-        >
-          {can(actor, "imports:manage")
-            ? "Quản lý dữ liệu đào tạo và nhập tệp"
-            : "Xem danh mục theo quyền được cấp"}{" "}
-          →
-        </Link>
-      )}
-      {(can(actor, "results:read") ||
-        can(actor, "results:assessment") ||
-        can(actor, "results:incomplete")) && (
-        <Link
-          href="/ket-qua"
-          className={`mt-6 mr-3 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-        >
-          Kết quả khảo sát →
-        </Link>
-      )}
-      {can(actor, "improvements:list") && (
-        <Link href="/giai-trinh" className={secondaryStyle}>
-          Xem giải trình cải tiến
-        </Link>
-      )}
-      {can(actor, "exam-recommendations:list") && (
-        <Link href="/kien-nghi" className={secondaryStyle}>
-          Xem kiến nghị rà soát
-        </Link>
-      )}
-      <Link href="/thong-bao" className={secondaryStyle}>
-        Xem thông báo
-      </Link>
-      {can(actor, "feedback:list") && (
-        <Link
-          href="/phan-hoi"
-          className={`mt-6 mr-3 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-        >
-          {can(actor, "feedback:create")
-            ? "Gửi và theo dõi phản hồi"
-            : "Hàng đợi phản hồi"}{" "}
-          →
-        </Link>
-      )}
-      {can(actor, "inspection:list") && (
-        <Link
-          href="/thanh-tra"
-          className={`mt-6 mr-3 inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
-        >
-          Hồ sơ Thanh tra →
-        </Link>
-      )}
-      {can(actor, "feedback-settings:read") && (
-        <Link
-          href="/phan-hoi/cau-hinh"
-          className={`mt-6 mr-3 inline-flex rounded-xl border border-teal-200 bg-white px-5 py-3 text-sm font-semibold text-teal-900 hover:bg-teal-50 ${focusRing}`}
-        >
-          Cấu hình phản hồi →
-        </Link>
-      )}
+        {can(actor, "feedback:list") && (
+          <Link
+            href="/phan-hoi"
+            className={`inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
+          >
+            {can(actor, "feedback:create")
+              ? "Gửi và theo dõi phản hồi"
+              : "Hàng đợi phản hồi"}{" "}
+            →
+          </Link>
+        )}
+        {can(actor, "inspection:list") && (
+          <Link
+            href="/thanh-tra"
+            className={`inline-flex rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900 ${focusRing}`}
+          >
+            Hồ sơ Thanh tra →
+          </Link>
+        )}
+        {can(actor, "feedback-settings:read") && (
+          <Link
+            href="/phan-hoi/cau-hinh"
+            className={`inline-flex rounded-xl border border-teal-200 bg-white px-5 py-3 text-sm font-semibold text-teal-900 hover:bg-teal-50 ${focusRing}`}
+          >
+            Cấu hình phản hồi →
+          </Link>
+        )}
+      </nav>
       {can(actor, "sections:list") ? (
         <WorkspaceSections />
       ) : (

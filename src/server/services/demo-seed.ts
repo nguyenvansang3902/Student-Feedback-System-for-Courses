@@ -121,8 +121,8 @@ export async function seedDemo(
   }));
   const semester = {
     id: demoId("semester:2026-1"),
-    code: "DEMO-HK1-2026",
-    name: "Học kỳ 1 năm học 2026–2027 (DEMO)",
+    code: "HKI-2026",
+    name: "Học kỳ 1 (HKI) · 2026–2027",
     startsOn: new Date("2026-09-30T00:00:00Z"),
     endsOn: new Date("2027-01-15T00:00:00Z"),
   };

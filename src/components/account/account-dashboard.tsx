@@ -25,7 +25,7 @@ import {
 import { accountCodeLabel, roleLabels } from "@/components/auth/destination";
 import {
   ActionCard,
-  Avatar,
+  RoleAvatar,
   buttonClass,
   Card,
   PageHeader,
@@ -254,7 +254,11 @@ export function AccountDashboard({
     role,
     getAppNavigation(actor).flatMap(({ items }) => items),
   );
-  const greeting = `Xin chào, ${actor.displayName}`;
+  const greeting = /^(?:Tài khoản minh họa(?:\s|$)|Quản trị dự án$)/iu.test(
+    actor.displayName,
+  )
+    ? "Tổng quan tài khoản"
+    : `Xin chào, ${actor.displayName}`;
   const scope = actor.assignments
     ?.filter((entry) => entry.role === role)
     .map(({ scopeType }) =>
@@ -351,16 +355,11 @@ export function AccountDashboard({
               Tài khoản và bảo mật
             </h2>
             <div className="mt-4 flex items-start gap-3">
-              <Avatar name={actor.displayName} className="shrink-0" />
+              <RoleAvatar role={role} />
               <div className="min-w-0">
                 <p className="ui-wrap font-semibold text-app-ink">
-                  {actor.displayName}
+                  {role ? roleLabels[role] : "Tài khoản"}
                 </p>
-                {role && (
-                  <p className="mt-1 text-xs text-app-muted">
-                    {roleLabels[role]}
-                  </p>
-                )}
               </div>
             </div>
             <dl className="mt-5 space-y-3 border-y border-app-line py-4 text-sm">

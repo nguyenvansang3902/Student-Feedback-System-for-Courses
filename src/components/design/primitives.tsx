@@ -8,6 +8,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import Link from "next/link";
+import type { Role } from "@/generated/prisma/enums";
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { roleLabels } from "../auth/destination";
 
@@ -134,6 +135,30 @@ export function StatusBadge({
       className={`ui-wrap inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-xs font-semibold leading-5 ${statusClasses[tone]}`}
     >
       {children}
+    </span>
+  );
+}
+
+const roleInitials: Record<Role, string> = {
+  ADMIN: "QTV",
+  CAN_BO_DBCL: "CDC",
+  SINH_VIEN: "SV",
+  GIANG_VIEN: "GV",
+  TRUONG_BO_MON: "TBM",
+  TRUONG_KHOA: "TK",
+  LANH_DAO: "LĐ",
+  PHONG_DAO_TAO: "PĐT",
+  PHONG_KHAO_THI: "PKT",
+  THANH_TRA: "PTT",
+};
+
+export function RoleAvatar({ role }: { role?: Role }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-10 shrink-0 place-items-center rounded-full bg-app-primary-100 text-sm font-semibold text-app-primary-dark"
+    >
+      {role ? roleInitials[role] : "TK"}
     </span>
   );
 }

@@ -37,6 +37,7 @@ import { parseTemplateInput, templateInputSchema } from "./template-input";
 import {
   campaignActions,
   type CampaignAction,
+  type CampaignCalendar,
   type CampaignConfirmation,
   type CampaignDetail,
   type CampaignListInput,
@@ -476,6 +477,51 @@ export async function getCampaignReadiness(actor: AuthActor, id: string) {
     key,
   );
 }
+export async function getCampaignCalendar(
+  actor: AuthActor,
+): Promise<CampaignCalendar> {
+  return authorized(actor, "campaigns:write", async (tx) => {
+    const [semesters, template] = await Promise.all([
+      tx.semester.findMany({
+        select: {
+          id: true,
+          code: true,
+          name: true,
+          startsOn: true,
+          lockedAt: true,
+        },
+        orderBy: [{ startsOn: "asc" }, { code: "asc" }],
+      }),
+      tx.surveyTemplate.findFirst({
+        where: { isDefault: true },
+        select: { id: true },
+        orderBy: { id: "asc" },
+      }),
+    ]);
+    const archivedCodes = new Set([
+      "LT-2026-I-01",
+      "LT-2026-I-02",
+      "LT-2026-I-03",
+      "LT-2025-II-01",
+    ]);
+    const terms = semesters.map((term) => {
+      const match = /^HK(I{1,3})-(\d{4})$/.exec(term.code);
+      const year = match
+        ? Number(match[2])
+        : term.startsOn.getUTCFullYear() -
+          Number(term.startsOn.getUTCMonth() < 8);
+      return {
+        id: term.id,
+        year,
+        label: match ? `Học kỳ ${match[1].length} (HK${match[1]})` : term.name,
+        selectable:
+          year >= 2026 && !term.lockedAt && !archivedCodes.has(term.code),
+      };
+    });
+    return { terms, defaultTemplateId: template?.id ?? null };
+  });
+}
+
 export async function getCampaignOptions(
   actor: AuthActor,
   input: CampaignOptionInput,

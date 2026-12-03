@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import type { CampaignCalendar } from "@/server/services/campaign-types";
 import { MIN_PUBLICATION_RESPONSES } from "../../lib/survey-publication";
 import { useId, useState, type FormEvent } from "react";
 import {
@@ -34,7 +36,7 @@ function OptionPicker({
   change,
   initialLabel,
 }: {
-  kind: "semesters" | "templates" | "faculties" | "departments";
+  kind: "faculties" | "departments";
   label: string;
   value: string;
   change: (id: string) => void;
@@ -248,8 +250,28 @@ export function CampaignForm({
   const [scope, setScope] = useState<CampaignInput["scope"]>(
     initial?.scope ?? "GLOBAL",
   );
-  const [semesterId, setSemesterId] = useState(initial?.semesterId ?? ""),
-    [templateId, setTemplateId] = useState(initial?.templateId ?? "");
+  const calendar = useCampaignResource<CampaignCalendar>(
+    "/api/campaigns/calendar",
+  );
+  const [semesterId, setSemesterId] = useState(initial?.semesterId ?? "");
+  const [chosenYear, setChosenYear] = useState<number>();
+  const terms =
+    calendar.data?.terms.filter(
+      (term) => term.selectable || term.id === initial?.semesterId,
+    ) ?? [];
+  const years = [...new Set(terms.map((term) => term.year))].sort(
+    (a, b) => a - b,
+  );
+  const today = vietnamInput(new Date().toISOString());
+  const currentYear =
+    Number(today.slice(0, 4)) - Number(Number(today.slice(5, 7)) < 9);
+  const year =
+    chosenYear ??
+    terms.find((term) => term.id === initial?.semesterId)?.year ??
+    years.find((value) => value >= currentYear) ??
+    years.at(-1);
+  const templateId = initial?.templateId ?? calendar.data?.defaultTemplateId;
+
   const [facultyId, setFacultyId] = useState(initial?.facultyId ?? ""),
     [departmentId, setDepartmentId] = useState(initial?.departmentId ?? "");
   const [sectionIds, setSectionIds] = useState<string[]>(
@@ -268,6 +290,10 @@ export function CampaignForm({
     setError(undefined);
     const data = new FormData(event.currentTarget);
     try {
+      if (!templateId)
+        throw new Error(
+          "Hãy chọn mẫu mặc định trong mục Mẫu phiếu khảo sát trước khi tạo đợt.",
+        );
       await onSave({
         title: String(data.get("title") ?? "").trim(),
         semesterId,
@@ -317,32 +343,71 @@ export function CampaignForm({
             </Field>
           </div>
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <OptionPicker
-              kind="semesters"
-              label="Học kỳ"
-              value={semesterId}
-              initialLabel={
-                initial
-                  ? `${initial.semesterCode} · ${initial.semesterName}`
-                  : undefined
-              }
-              change={(value) => {
-                setSemesterId(value);
-                setSectionIds([]);
-              }}
-            />
-            <OptionPicker
-              kind="templates"
-              label="Mẫu phiếu"
-              value={templateId}
-              initialLabel={
-                initial
-                  ? `${initial.templateName} · phiên bản ${initial.templateVersion}`
-                  : undefined
-              }
-              change={setTemplateId}
-            />
+            <Field label="Học kỳ" id="campaign-semester">
+              <select
+                id="campaign-semester"
+                className={inputStyle}
+                required
+                value={semesterId}
+                onChange={(event) => {
+                  setSemesterId(event.target.value);
+                  setSectionIds([]);
+                }}
+              >
+                <option value="">Chọn học kỳ</option>
+                {terms
+                  .filter((term) => term.year === year)
+                  .map((term) => (
+                    <option key={term.id} value={term.id}>
+                      {term.label}
+                    </option>
+                  ))}
+              </select>
+            </Field>
+            <Field label="Năm học" id="campaign-year">
+              <select
+                id="campaign-year"
+                className={inputStyle}
+                required
+                value={year ?? ""}
+                onChange={(event) => {
+                  setChosenYear(Number(event.target.value));
+                  setSemesterId("");
+                  setSectionIds([]);
+                }}
+              >
+                {year === undefined && <option value="">Chọn năm học</option>}
+                {years.map((value) => (
+                  <option key={value} value={value}>
+                    {value}–{value + 1}
+                  </option>
+                ))}
+              </select>
+            </Field>
           </div>
+          {calendar.loading && <p role="status">Đang tải lịch học…</p>}
+          {calendar.data && years.length === 0 && (
+            <p role="status">Chưa có học kỳ mở để tạo đợt khảo sát.</p>
+          )}
+          <Notice message={calendar.error} error />
+          {calendar.error && (
+            <button
+              type="button"
+              onClick={calendar.reload}
+              className={secondaryStyle}
+            >
+              Tải lại lịch học
+            </button>
+          )}
+          {calendar.data && !templateId && (
+            <p className="mt-3 text-sm text-app-text">
+              Để tạo đợt, hãy chọn mẫu mặc định trong mục{" "}
+              <Link className="underline" href="/mau-phieu">
+                Mẫu phiếu khảo sát
+              </Link>
+              .
+            </p>
+          )}
         </section>
         <section className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6">
           <h2 className="text-lg font-bold text-app-ink">
@@ -507,7 +572,11 @@ export function CampaignForm({
       </fieldset>
       <Notice message={error} error />
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={busy} className={buttonStyle}>
+        <button
+          type="submit"
+          disabled={busy || !templateId || !years.length}
+          className={buttonStyle}
+        >
           {busy
             ? "Đang lưu…"
             : initial

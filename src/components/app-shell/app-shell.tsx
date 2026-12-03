@@ -29,7 +29,7 @@ import type { Role } from "@/generated/prisma/enums";
 import type { AuthActor } from "@/server/auth/types";
 import { Brand } from "@/components/auth/auth-shell";
 import { LogoutButton } from "@/components/auth/logout-button";
-import { Avatar, RoleBadge, roleTone } from "@/components/design/primitives";
+import { RoleAvatar, RoleBadge, roleTone } from "@/components/design/primitives";
 import { ThemeToggle } from "@/components/design/theme-toggle";
 import { getAppNavigation, getAppRole } from "./navigation";
 import {
@@ -64,34 +64,23 @@ const navIcons: Record<string, LucideIcon> = {
   "report-settings": SlidersHorizontal,
 };
 
-function AccountMenu({ name, role }: { name: string; role?: Role }) {
+function AccountMenu({ role }: { role?: Role }) {
   return (
     <details className="relative">
       <summary className="ui-focus flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1.5 hover:bg-app-subtle sm:px-2 [&::-webkit-details-marker]:hidden">
         <span className="sr-only">Menu tài khoản</span>
-        <Avatar name={name} />
-        <span className="hidden min-w-0 max-w-[18rem] items-center gap-2 md:flex xl:max-w-[22rem]">
-          <span
-            title={name}
-            className="min-w-0 flex-1 truncate text-sm font-semibold text-app-ink"
-          >
-            {name}
+        <RoleAvatar role={role} />
+        {role && (
+          <span className="hidden md:block">
+            <RoleBadge role={role} />
           </span>
-          {role && (
-            <span className="shrink-0 whitespace-nowrap">
-              <RoleBadge role={role} />
-            </span>
-          )}
-        </span>
+        )}
         <ChevronDown
           className="hidden size-4 shrink-0 text-app-muted md:block"
           aria-hidden="true"
         />
       </summary>
       <div className="absolute end-0 top-full z-10 mt-2 w-56 rounded-xl border border-app-line bg-app-surface p-2 shadow-lg">
-        <p className="ui-wrap px-2.5 py-1 text-sm font-semibold text-app-ink md:hidden">
-          {name}
-        </p>
         {role && (
           <div className="px-2.5 pb-2 md:hidden">
             <RoleBadge role={role} />
@@ -162,7 +151,7 @@ export function AppShell({
           </div>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <ThemeToggle />
-            {!privacy && <AccountMenu name={actor.displayName} role={role} />}
+            {!privacy && <AccountMenu role={role} />}
             <div className="[&_button]:min-h-11 [&_button]:px-2 sm:[&_button]:px-4">
               <LogoutButton />
             </div>

@@ -16,6 +16,7 @@ import { campaignActions } from "@/server/services/campaign-types";
 import {
   createCampaign,
   getCampaign,
+  getCampaignCalendar,
   getCampaignOptions,
   getCampaignProgress,
   getCampaignReadiness,
@@ -60,6 +61,10 @@ export async function GET(request: NextRequest, context: Context) {
     if (path.length === 1 && path[0] === "csrf") {
       empty.parse(query);
       return authJson({ ok: true, csrfToken: issueCampaignsCsrf(actor) });
+    }
+    if (path.length === 1 && path[0] === "calendar") {
+      empty.parse(query);
+      return authJson({ ok: true, ...(await getCampaignCalendar(actor)) });
     }
     if (path.length === 1 && path[0] === "options")
       return authJson({
