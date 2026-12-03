@@ -981,7 +981,7 @@ try {
   );
   assert.equal(await db.emailOutbox.count(), beforeQueue);
   pass(
-    "BR-02/03/04: nộp đủ5loại, BOOLEAN=false và bỏ câu tùy chọn; UUIDv4/DATE cùng ngày Việt Nam; DONE/phiếu/6answers nguyên tử, không audit/queue nộp",
+    "FR-53 / BR-02/03/04: nộp đủ5loại, BOOLEAN=false và bỏ câu tùy chọn; UUIDv4/DATE cùng ngày Việt Nam; DONE/phiếu/6answers nguyên tử, không audit/queue nộp",
   );
 
   const frozenRows = JSON.stringify(response);

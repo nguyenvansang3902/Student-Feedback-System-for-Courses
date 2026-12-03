@@ -724,7 +724,7 @@ try {
   ok(await transition(student, feedback.id, "close"));
   assert.equal((await transition(teacher, feedback.id, "start")).status, 409);
   pass(
-    "BR-22: tám lệnh đồng thời một chuyển; trao đổi retry, trả lời, đóng và chặn sai trạng thái",
+    "FR-73 / BR-22: tám lệnh đồng thời một chuyển; trao đổi retry, trả lời, đóng và chặn sai trạng thái",
   );
   const forward = await create(student);
   assert.equal(
@@ -797,7 +797,7 @@ try {
     }),
   );
   pass(
-    "BR-21/22: chuyển tiếp về MỚI, thu hồi quyền người nhận cũ; chuyển và từ chối bắt buộc lý do",
+    "FR-76 / BR-21/22: chuyển tiếp về MỚI, thu hồi quyền người nhận cũ; chuyển và từ chối bắt buộc lý do",
   );
   const prior = await create(student, "KHAC", { sectionId: sections[1] });
   assert(prior.id);

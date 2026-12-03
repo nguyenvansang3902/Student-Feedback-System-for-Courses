@@ -14,7 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "build:load": "node scripts/build-week13-load.mjs",
     "test:load": "node scripts/prepare-week13-load.mjs && tsx scripts/verify-week13-load.ts --production",
-    "check": "npm run db:validate && npm run db:generate && npm run design:check && eslint . && tsc --noEmit && vitest run --coverage",
+    "check": "npm run db:validate && npm run db:generate && npm run design:check && node scripts/check-access-coverage.mjs && node scripts/check-privacy-copy.mjs && eslint . && tsc --noEmit && vitest run --coverage",
     "test:survey-locks": "node scripts/prepare-week13-load.mjs && node scripts/prepare-week13-load.mjs --locks && tsx scripts/verify-week13-survey-locks.ts",
     "pretest": "npm run db:generate",
     "test:integration": "node scripts/verify-database.mjs",

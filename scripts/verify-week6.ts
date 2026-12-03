@@ -605,7 +605,7 @@ try {
   assert.equal(saved.groups[0].questions[2].weight, 0.0001);
   assert.equal(saved.groups[0].questions[0].weight, 1000);
   pass(
-    "TC-FR148-01/02 / FR-30/31: cờ kiểm tra, đánh giá lưu DB/DTO đúng nhóm sau sắp thứ tự, form ĐBCL có ô chọn; đủ năm loại và hai thang Likert",
+    "FR-148 / TC-FR148-01/02 / FR-30 / FR-31: cờ kiểm tra, đánh giá lưu DB/DTO đúng nhóm sau sắp thứ tự, form ĐBCL có ô chọn; đủ năm loại và hai thang Likert",
   );
 
   for (const denied of clients.filter(
@@ -935,7 +935,7 @@ try {
   }
   assert.equal(content(await readTemplate(quality, locked.id)), lockedContent);
   pass(
-    "BR-05/MySQL thật: hai phiên bản mới đồng thời nhận số 2/3 cùng họ, cây UUID mới và bản khóa cũ không đổi",
+    "FR-32 / BR-05/MySQL thật: hai phiên bản mới đồng thời nhận số 2/3 cùng họ, cây UUID mới và bản khóa cũ không đổi",
   );
 
   const cloneResult = await req(`/api/templates/${locked.id}/clone`, quality, {

@@ -26,7 +26,7 @@ function fixture() {
 }
 
 describe("BR-03/04 — kiểm tra phiếu động và không phản chiếu dữ liệu", () => {
-  it("nhận đủ năm loại, boolean false bắt buộc và chỉ giữ trường giá trị đúng loại", () => {
+  it("FR-51: nhận đủ năm loại, boolean false bắt buộc và chỉ giữ trường giá trị đúng loại", () => {
     const { template, questions, input } = fixture();
     input.answers.push({ questionId: questions[2].id, valueOptionIds: questions[2].options.map((option) => option.id) },
       { questionId: questions[3].id, valueText: "  Góp ý giả\nDòng hai  ", valueNumber: null });
