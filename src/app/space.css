@@ -1,0 +1,235 @@
+.night-sky,
+.sky-preferences,
+.orbit-art i {
+  display: none;
+}
+@media screen {
+  :root[data-theme="dark"] body {
+    isolation: isolate;
+  }
+  :root[data-theme="dark"]
+    :where(.min-h-screen, .min-h-svh).bg-app-canvas:not(body) {
+    background-color: transparent;
+  }
+  :root[data-theme="dark"] .night-sky {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 93% 17%, #262948 0, transparent 43%),
+      radial-gradient(ellipse at 7% 85%, #232038 0, transparent 45%), #090d1d;
+  }
+  .night-sky::before,
+  .sky-stars {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 17% 27%, #e1e8ff 85%, transparent),
+      radial-gradient(1px 1px at 77% 87%, #d3c9ac 75%, transparent),
+      radial-gradient(1.3px 1.3px at 42% 57%, #98a9dd 70%, transparent);
+    background-size:
+      167px 137px,
+      259px 189px,
+      317px 347px;
+    opacity: 0.58;
+  }
+  .sky-stars {
+    inset: -4%;
+    transform: rotate(-8deg);
+    background-size:
+      237px 173px,
+      207px 221px,
+      271px 271px;
+    animation: sky-twinkle 7s ease-in-out infinite alternate;
+  }
+  .sky-moon,
+  .sky-rock {
+    position: absolute;
+    pointer-events: none;
+  }
+  .sky-moon {
+    top: 15%;
+    right: -1.2rem;
+    width: clamp(3rem, 6vw, 7rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 27% 18%,
+      #79859e,
+      #474e72 25%,
+      #272c4a 61%,
+      #111627 74%
+    );
+    box-shadow:
+      inset 2px 1px 3px #b8b5ae77,
+      0 0 35px #a1aad215;
+    animation: sky-float 32s ease-in-out infinite alternate;
+  }
+  .sky-rock {
+    top: 54%;
+    left: 7%;
+    width: 23px;
+    height: 18px;
+    border-radius: 42% 57% 45% 29%;
+    transform: rotate(-28deg);
+    background: linear-gradient(145deg, #98867c, #575465 43%, #25283b 78%);
+    box-shadow: inset 2px 1px 1px #beb7a777;
+    animation: sky-float 24s ease-in-out infinite alternate-reverse;
+  }
+  .sky-rock-far {
+    top: 68%;
+    left: auto;
+    right: 4%;
+    width: 12px;
+    height: 10px;
+    animation-delay: -7s;
+  }
+  .sky-meteor {
+    position: absolute;
+    top: 10%;
+    right: 13%;
+    width: 5rem;
+    height: 1.5px;
+    border-radius: 100%;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, #d4dfff 94%, #fff);
+    animation: sky-meteor 13s linear infinite;
+  }
+  :root[data-theme="dark"] .orbit-art i {
+    display: block;
+  }
+  .orbit-art .sky-meteor {
+    top: 9%;
+    right: 26%;
+    animation-delay: -9s;
+    animation-duration: 14s;
+  }
+  .orbit-stones {
+    position: absolute;
+    top: 72%;
+    right: 34%;
+    width: 0.85rem;
+    height: 0.55rem;
+    border-radius: 61% 39% 44% 32%;
+    background: linear-gradient(138deg, #dbb897, #686379 36%, #22273b 70%);
+    box-shadow: 19px -6px 0 -3px #888498;
+    animation: sky-float 28s ease-in-out infinite alternate-reverse;
+  }
+  .sky-meteor-far {
+    top: 42%;
+    right: 45%;
+    width: 2.8rem;
+    animation-duration: 19s;
+    animation-delay: -7s;
+  }
+  :root[data-theme="dark"] .orbit-hero {
+    --hero-paper: #0a1021;
+    --hero-ink: #faf7f2;
+    --hero-muted: #d1d9e9;
+    border-color: #3f4962;
+  }
+  :root[data-theme="dark"] .orbit-art {
+    background-image: var(--orbit-scene-image, url("/astronomie/saturne.webp"));
+    animation: orbit-drift 38s ease-in-out infinite alternate;
+  }
+  :root[data-theme="dark"] .orbit-hero .orbit-actions > a {
+    color: #261b13;
+    background: #f0c18d;
+  }
+  :root[data-theme="dark"] .orbit-hero .orbit-actions > a:hover {
+    background: #ffdab0;
+  }
+  :root[data-theme="dark"] .agenda-date {
+    background: #303352;
+    color: #efd0a3;
+  }
+  :root[data-theme="dark"] :where(table) {
+    background-color: var(--color-app-surface);
+    color: var(--color-app-text);
+  }
+  :root[data-theme="dark"] :where(thead, thead th) {
+    background-color: #242e4b;
+    color: #e3e7fa;
+  }
+  :root[data-theme="dark"] :where(tbody tr:nth-child(even)) {
+    background-color: #1b223b;
+  }
+  :root[data-theme="dark"] :where(tbody tr:hover) {
+    background-color: #273250;
+  }
+  :root[data-theme="dark"] .sky-preferences {
+    display: flex;
+    justify-content: flex-end;
+    background: var(--color-app-canvas);
+    padding: 0 1rem;
+  }
+  .sky-preferences button {
+    min-height: 44px;
+    font-size: 0.78rem;
+    color: var(--color-app-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+    cursor: pointer;
+  }
+  .sky-resume,
+  [data-sky-paused] .sky-pause {
+    display: none;
+  }
+  [data-sky-paused] .sky-resume {
+    display: inline;
+  }
+  :root[data-sky-paused] :is(.night-sky i, .orbit-art, .orbit-art i) {
+    animation-play-state: paused;
+  }
+}
+@keyframes orbit-drift {
+  from {
+    transform: scale(1.015);
+  }
+  to {
+    transform: scale(1.09) translate(-0.6%, 0.45%);
+  }
+}
+@keyframes sky-twinkle {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 0.79;
+  }
+}
+@keyframes sky-float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -38px 15px;
+  }
+}
+@keyframes sky-meteor {
+  0%,
+  87%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(150deg);
+  }
+  88% {
+    opacity: 0.8;
+  }
+  93% {
+    opacity: 0;
+    transform: translate(-220px, 127px) rotate(150deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] :is(.night-sky i, .orbit-art, .orbit-art i) {
+    animation: none;
+  }
+  :root[data-theme="dark"] .sky-preferences {
+    display: none;
+  }
+}

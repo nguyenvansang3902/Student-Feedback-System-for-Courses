@@ -194,28 +194,28 @@ body {
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-app-canvas: #101820;
-    --color-app-surface: #1a2631;
-    --color-app-subtle: #243443;
-    --color-app-line: #394c5f;
-    --color-app-control: #8496a8;
-    --color-app-ink: #edf6fb;
-    --color-app-text: #d6e2ea;
-    --color-app-muted: #adc2cf;
+    --color-app-canvas: #090d1d;
+    --color-app-surface: #151b31;
+    --color-app-subtle: #202941;
+    --color-app-line: #394563;
+    --color-app-control: #8291b2;
+    --color-app-ink: #f4f4ff;
+    --color-app-text: #dce2f3;
+    --color-app-muted: #b4bfd7;
 
-    --color-app-primary-50: #132d30;
-    --color-app-primary-100: #1e3e41;
-    --color-app-primary-200: #2b5354;
-    --color-app-primary-300: #528481;
-    --color-app-primary-400: #69b7af;
-    --color-app-primary-500: #6acfc1;
-    --color-app-primary-600: #49b6a7;
-    --color-app-primary-700: #74d2c7;
-    --color-app-primary: #87e0d3;
-    --color-app-primary-dark: #a6ede2;
-    --color-app-primary-950: #102b2e;
-    --color-app-primary-fill: #0b6159;
-    --color-app-primary-fill-hover: #087467;
+    --color-app-primary-50: #1b2241;
+    --color-app-primary-100: #293254;
+    --color-app-primary-200: #3c4672;
+    --color-app-primary-300: #6879a8;
+    --color-app-primary-400: #849cda;
+    --color-app-primary-500: #a8b8ff;
+    --color-app-primary-600: #94a6eb;
+    --color-app-primary-700: #acbdff;
+    --color-app-primary: #bfcbff;
+    --color-app-primary-dark: #dde2ff;
+    --color-app-primary-950: #171d37;
+    --color-app-primary-fill: #484c98;
+    --color-app-primary-fill-hover: #575ba9;
     --color-app-danger-fill: #a32632;
 
     --color-app-amber-50: #322715;
