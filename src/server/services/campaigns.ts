@@ -515,7 +515,10 @@ export async function getCampaignCalendar(
         year,
         label: match ? `Học kỳ ${match[1].length} (HK${match[1]})` : term.name,
         selectable:
-          year >= 2026 && !term.lockedAt && !archivedCodes.has(term.code),
+          year >= 2025 &&
+          year <= 2049 &&
+          !term.lockedAt &&
+          !archivedCodes.has(term.code),
       };
     });
     return { terms, defaultTemplateId: template?.id ?? null };

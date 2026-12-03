@@ -298,7 +298,11 @@ test("Lịch học cho đợt mới và biểu tượng tài khoản của mư�
   await openGoldPage(page, fixture, fixture.quality, "/dot-khao-sat/moi");
   const year = page.getByLabel("Năm học", { exact: true });
   const term = page.getByLabel("Học kỳ", { exact: true });
-  await year.selectOption("2027");
+  const years = Array.from({ length: 25 }, (_, index) => 2025 + index);
+  await expect(year.locator("option")).toHaveText(
+    years.map((y) => `${y}–${y + 1}`),
+  );
+  await year.selectOption("2025");
   await expect(term.locator("option")).toHaveText([
     "Chọn học kỳ",
     "Học kỳ 1 (HKI)",
@@ -322,7 +326,7 @@ test("Lịch học cho đợt mới và biểu tượng tài khoản của mư�
   }
   try {
     await page.reload();
-    await year.selectOption("2027");
+    await year.selectOption("2049");
     await term.selectOption({ label: "Học kỳ 2 (HKII)" });
     const semesterId = await term.inputValue();
     const title = fixture.prefix + " Bản nháp theo năm học";
