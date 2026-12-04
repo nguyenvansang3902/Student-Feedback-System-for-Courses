@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EditorialFilm } from "./editorial-film";
 
 export function EditorialHeader({
   title,
@@ -7,7 +8,7 @@ export function EditorialHeader({
   actions,
 }: {
   title: string;
-  description: ReactNode;
+  description?: ReactNode;
   label?: string;
   actions?: ReactNode;
 }) {
@@ -16,10 +17,10 @@ export function EditorialHeader({
       <div className="editorial-copy">
         {label && <p className="editorial-label">{label}</p>}
         <h1>{title}</h1>
-        <p className="editorial-description">{description}</p>
+        {description && <p className="editorial-description">{description}</p>}
         {actions && <div className="editorial-actions">{actions}</div>}
       </div>
-      <div className="editorial-art" aria-hidden="true" />
+      <EditorialFilm className="heading-film" />
     </header>
   );
 }

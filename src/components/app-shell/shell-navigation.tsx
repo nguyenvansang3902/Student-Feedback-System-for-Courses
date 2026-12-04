@@ -1,6 +1,9 @@
 "use client";
 
+import { AcademicOrnament } from "@/components/design/academic-ornament";
+
 import Link from "next/link";
+import { EditorialFilm } from "../design/editorial-film";
 import { usePathname } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { describeAppPath } from "./active-route";
@@ -52,6 +55,7 @@ export function WorkspaceNavigation({
           </ul>
         </div>
       ))}
+      <AcademicOrnament motif="lyre" />
     </nav>
   );
 }
@@ -123,45 +127,59 @@ export function MobileNavigation({
   );
 }
 
+// These pages place the film inside their EditorialHeader. Other workspaces use the breadcrumb row.
+const filmHeaderRoutes = new Set([
+  "/tai-khoan",
+  "/dot-khao-sat",
+  "/khao-sat",
+  "/quan-tri/nguoi-dung",
+]);
+
 export function AppBreadcrumbs({ groups }: { groups: RenderedNavGroup[] }) {
+  const pathname = usePathname().replace(/\/+$/, "");
   const { active, current, isSection, isAccount } = describeAppPath(
-    usePathname(),
+    pathname,
     groups,
   );
+  const filmInHeading =
+    filmHeaderRoutes.has(pathname) || pathname.startsWith("/khong-gian/");
   return (
-    <nav aria-label="Đường dẫn điều hướng" className="mb-5">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-6 text-app-muted">
-        {!isAccount && (
-          <li className="flex items-center gap-2">
-            <Link
-              href="/tai-khoan"
-              prefetch={false}
-              className="ui-focus rounded font-semibold text-app-primary hover:underline"
-            >
-              Tổng quan
-            </Link>
-            <span aria-hidden="true">/</span>
+    <div className="workspace-trail mb-5">
+      <nav aria-label="Đường dẫn điều hướng">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-6 text-app-muted">
+          {!isAccount && (
+            <li className="flex items-center gap-2">
+              <Link
+                href="/tai-khoan"
+                prefetch={false}
+                className="ui-focus rounded font-semibold text-app-primary hover:underline"
+              >
+                Tổng quan
+              </Link>
+              <span aria-hidden="true">/</span>
+            </li>
+          )}
+          {active && !isSection && (
+            <li className="flex min-w-0 items-center gap-2">
+              <Link
+                href={active.href}
+                prefetch={false}
+                className="ui-focus ui-wrap rounded font-semibold text-app-primary hover:underline"
+              >
+                {active.label}
+              </Link>
+              <span aria-hidden="true">/</span>
+            </li>
+          )}
+          <li
+            aria-current="page"
+            className="ui-wrap min-w-0 font-medium text-app-text"
+          >
+            {current}
           </li>
-        )}
-        {active && !isSection && (
-          <li className="flex min-w-0 items-center gap-2">
-            <Link
-              href={active.href}
-              prefetch={false}
-              className="ui-focus ui-wrap rounded font-semibold text-app-primary hover:underline"
-            >
-              {active.label}
-            </Link>
-            <span aria-hidden="true">/</span>
-          </li>
-        )}
-        <li
-          aria-current="page"
-          className="ui-wrap min-w-0 font-medium text-app-text"
-        >
-          {current}
-        </li>
-      </ol>
-    </nav>
+        </ol>
+      </nav>
+      {!filmInHeading && <EditorialFilm className="trail-film" />}
+    </div>
   );
 }

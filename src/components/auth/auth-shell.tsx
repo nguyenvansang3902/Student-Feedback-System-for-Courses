@@ -1,3 +1,4 @@
+import { AcademicOrnament } from "@/components/design/academic-ornament";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -46,11 +47,11 @@ export function AuthShell({
       <main
         id="noi-dung-xac-thuc"
         tabIndex={-1}
-        className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 px-4 py-8 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:py-16"
+        className="auth-composition mx-auto w-full flex-1 px-4 sm:px-8"
       >
-        <aside className="auth-art-panel hidden min-w-0 rounded-app-card border border-app-primary-100 bg-app-primary-50 px-7 pt-7 pb-8 lg:block xl:px-9">
+        <aside className="auth-art-panel">
           <AuthIllustration variant={illustration} />
-          <p className="ui-wrap mt-4 text-center text-sm leading-6 text-app-primary-dark">
+          <p className="ui-wrap">
             {illustration === "security"
               ? "Giữ riêng mật khẩu, mã xác thực và mã khôi phục."
               : "Các chức năng hiển thị theo quyền của tài khoản được cấp."}
@@ -58,9 +59,12 @@ export function AuthShell({
         </aside>
         <div className="w-full min-w-0 max-w-[36rem] justify-self-center">
           <div className="auth-form-panel rounded-app-card border border-app-line bg-app-surface px-5 pt-6 pb-6 shadow-app-raised sm:px-8 sm:pt-8 sm:pb-8">
-            <h1 className="ui-wrap text-balance text-(length:--app-heading) leading-tight font-bold tracking-tight text-app-ink">
-              {title}
-            </h1>
+            <div className="auth-form-heading">
+              <h1 className="ui-wrap text-balance text-(length:--app-heading) leading-tight font-bold tracking-tight text-app-ink">
+                {title}
+              </h1>
+              <AuthIllustration variant={illustration} />
+            </div>
             <p className="ui-wrap mt-3 max-w-prose text-sm leading-6 text-app-muted sm:text-base sm:leading-7">
               {description}
             </p>
@@ -68,8 +72,11 @@ export function AuthShell({
           </div>
         </div>
       </main>
-      <footer className="border-t border-app-line bg-app-surface px-4 py-5 text-center text-xs leading-6 text-app-muted">
-        Hệ thống khảo sát và phản hồi về môn học
+      <footer className="academic-footer">
+        <div className="footer-imprint mx-auto max-w-6xl px-4 sm:px-8">
+          <span>Hệ thống khảo sát và phản hồi về môn học</span>
+          <AcademicOrnament motif="manuscript" />
+        </div>
       </footer>
     </div>
   );

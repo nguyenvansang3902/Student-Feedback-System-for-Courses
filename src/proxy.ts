@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { editorialFilm } from "./lib/editorial-film";
 import { NextResponse, type NextRequest } from "next/server";
 import {
   documentContentSecurityPolicy,
@@ -25,7 +26,15 @@ export function proxy(request: NextRequest) {
     response.headers.set(key, value);
   if (policy) {
     response.headers.set("Content-Security-Policy", policy);
-    response.headers.set("Cache-Control", "private, no-store, max-age=0");
+    const path = request.nextUrl.pathname;
+    const filmAsset =
+      path === editorialFilm.src || path === editorialFilm.poster;
+    response.headers.set(
+      "Cache-Control",
+      filmAsset
+        ? "public, max-age=31536000, immutable"
+        : "private, no-store, max-age=0",
+    );
   }
   // API tải tệp tự đặt CSP sandbox mạnh hơn; proxy không ghi đè chính sách đó.
   return response;

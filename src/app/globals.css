@@ -10,15 +10,18 @@
   --color-app-text: #4b3a2d;
   --color-app-muted: #6c5848;
 
-  --color-app-primary-50: #f8eade;
+  --color-app-accent: #d97757;
+  --color-app-on-accent: #291a14;
+  --color-app-accent-hover: #e48b6d;
+  --color-app-primary-50: #f9e9df;
   --color-app-primary-100: #f4d9c4;
   --color-app-primary-200: #ebbd9e;
   --color-app-primary-300: #da9c79;
   --color-app-primary-400: #ce815d;
-  --color-app-primary-500: #c16d49;
+  --color-app-primary-500: var(--color-app-accent);
   --color-app-primary-600: #aa5535;
   --color-app-primary-700: #98492d;
-  --color-app-primary: #91462b;
+  --color-app-primary: #95452e;
   --color-app-primary-dark: #70321e;
   --color-app-primary-950: #40291e;
 
@@ -90,13 +93,13 @@
   color-scheme: light;
   --app-role: var(--color-app-primary);
   --app-role-soft: var(--color-app-primary-50);
-  --app-role-line: var(--color-app-primary);
+  --app-role-line: var(--color-app-accent);
 }
 
 [data-role-tone="learner"] {
   --app-role: var(--color-app-primary);
   --app-role-soft: var(--color-app-primary-50);
-  --app-role-line: var(--color-app-primary);
+  --app-role-line: var(--color-app-accent);
 }
 
 [data-role-tone="academic"] {
@@ -108,7 +111,7 @@
 [data-role-tone="quality"] {
   --app-role: var(--color-app-primary);
   --app-role-soft: var(--color-app-primary-50);
-  --app-role-line: var(--color-app-primary);
+  --app-role-line: var(--color-app-accent);
 }
 
 [data-role-tone="office"] {
@@ -241,8 +244,6 @@ body {
     --color-app-primary: #f1b595;
     --color-app-primary-dark: #ffd4b6;
     --color-app-primary-950: #3c2a21;
-    --color-app-primary-fill: #91452c;
-    --color-app-primary-fill-hover: #a45131;
     --color-app-danger-fill: #a32632;
 
     --color-app-amber-50: #322715;
@@ -309,13 +310,17 @@ body {
     background-color: var(--color-app-surface);
   }
 
-  :root[data-theme="dark"] :is(.bg-app-primary, .bg-teal-800).text-white {
-    background-color: var(--color-app-primary-fill);
+  :is(.bg-app-primary, .bg-teal-800).text-white {
+    background-color: var(--color-app-accent);
+    border-color: var(--color-app-accent);
+    color: var(--color-app-on-accent);
   }
 
-  :root[data-theme="dark"]
-    .text-white:is(.hover\:bg-app-primary-dark, .hover\:bg-teal-900):hover {
-    background-color: var(--color-app-primary-fill-hover);
+  :is(.bg-app-primary, .bg-teal-800).text-white:is(a, button):not(
+      :disabled
+    ):hover {
+    background-color: var(--color-app-accent-hover);
+    border-color: var(--color-app-accent-hover);
   }
 
   :root[data-theme="dark"] .bg-app-danger.text-white {
@@ -328,12 +333,6 @@ body {
 
   :root[data-theme="dark"] .backdrop\:bg-slate-950\/50::backdrop {
     background-color: rgb(0 0 0 / 55%);
-  }
-
-  :root[data-theme="dark"] .brand-mark {
-    --color-app-primary: #91462b;
-    --color-app-primary-100: #f8f1e6;
-    --color-app-amber-400: #eaaa72;
   }
 
   :root[data-theme="dark"]

@@ -1,5 +1,7 @@
 # Nhật ký sử dụng AI
 
+04/12/2026 · Nhóm cung cấp video, màu #D97757 và ảnh tham khảo. Codex chỉnh bố cục, vẽ họa tiết và kiểm giao diện bằng Chromium.
+
 04/12/2026 · Nhóm chọn bảng màu và bộ chín minh họa Hy Lạp. Codex tích hợp giao diện, dùng ImageGen cho các tranh bổ sung và kiểm tra trên dữ liệu giả.
 
 03/12/2026 · Codex thực hiện thí điểm giao diện ASTRA-3U trên dữ liệu giả và lập bảng đối chiếu cho nhóm duyệt tại G-UI. [Ảnh và số đo](astra/UI_TINH_CHINH.md)

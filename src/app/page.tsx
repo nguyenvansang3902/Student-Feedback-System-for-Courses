@@ -1,9 +1,10 @@
+import { AcademicOrnament } from "@/components/design/academic-ornament";
 import { ArrowRight, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Brand } from "@/components/design/brand";
 import { buttonClass } from "@/components/design/primitives";
-import { PublicHero } from "@/components/design/public-hero";
+import { EditorialFilm } from "@/components/design/editorial-film";
 import { ThemeToggle } from "@/components/design/theme-toggle";
 
 const title = "Khảo sát và phản hồi về môn học";
@@ -170,7 +171,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <PublicHero />
+          <EditorialFilm className="home-front-film" />
         </section>
 
         <section
@@ -311,13 +312,16 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-app-line bg-app-surface">
+      <footer className="academic-footer">
         <div
           className={`${pageWidth} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4`}
         >
-          <p className="text-sm font-semibold text-app-text">
-            Khảo sát &amp; phản hồi
-          </p>
+          <div className="public-imprint">
+            <AcademicOrnament motif="manuscript" />
+            <p className="text-sm font-semibold text-app-text">
+              Khảo sát &amp; phản hồi
+            </p>
+          </div>
           <nav
             aria-label="Điều hướng chân trang"
             className="flex flex-wrap gap-x-5"

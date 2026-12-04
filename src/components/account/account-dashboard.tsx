@@ -28,7 +28,6 @@ import {
   RoleAvatar,
   buttonClass,
   Card,
-  PageHeader,
   RoleBadge,
   StatusBadge,
 } from "@/components/design/primitives";
@@ -343,7 +342,7 @@ export function AccountDashboard({
           }
         />
       ) : (
-        <PageHeader title="Tổng quan tài khoản" />
+        <EditorialHeader title="Tổng quan tài khoản" />
       )}
 
       <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(16.5rem,19rem)]">

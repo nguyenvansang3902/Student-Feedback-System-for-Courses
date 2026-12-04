@@ -43,6 +43,8 @@ function contrast(
 }
 
 const textPairs = [
+  ["on-accent", "accent"],
+  ["on-accent", "accent-hover"],
   ["ink", "canvas"],
   ["ink", "surface"],
   ["ink", "subtle"],
@@ -91,11 +93,7 @@ describe.each([
   {
     theme: "tối",
     colors: darkColors,
-    buttonPairs: [
-      ["white", "primary-fill"],
-      ["white", "primary-fill-hover"],
-      ["white", "danger-fill"],
-    ],
+    buttonPairs: [["white", "danger-fill"]],
   },
 ])("TC-UI-12 — tương phản token nền $theme", ({ colors, buttonPairs }) => {
   it.each([...textPairs, ...buttonPairs])(

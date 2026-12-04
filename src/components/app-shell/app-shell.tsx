@@ -1,3 +1,4 @@
+import { AcademicOrnament } from "@/components/design/academic-ornament";
 import Link from "next/link";
 import {
   Bell,
@@ -181,8 +182,11 @@ export function AppShell({
             <AppBreadcrumbs groups={groups} />
             {children}
           </main>
-          <footer className="border-t border-app-line px-4 py-4 text-sm leading-6 text-app-muted sm:px-6 lg:px-8">
-            Khảo sát và phản hồi về môn học
+          <footer className="academic-footer">
+            <div className="footer-imprint px-4 sm:px-6 lg:px-8">
+              <span>Khảo sát và phản hồi về môn học</span>
+              <AcademicOrnament motif="manuscript" />
+            </div>
           </footer>
         </div>
       </div>

@@ -263,6 +263,59 @@ async function scan(page: Page, info: TestInfo, name: string) {
   ).toEqual([]);
 }
 
+async function expectDecorativeFilm(page: Page) {
+  const film = page.locator("video.editorial-film");
+  await expect(film).toHaveCount(1);
+  await expect(film).toBeVisible();
+  await expect(film).toHaveCSS("pointer-events", "none");
+  await expect
+    .poll(() =>
+      film.evaluate(
+        (node: HTMLVideoElement) =>
+          node.autoplay &&
+          node.muted &&
+          node.loop &&
+          node.playsInline &&
+          node.inert &&
+          !node.controls &&
+          !node.paused &&
+          node.currentTime > 0,
+      ),
+    )
+    .toBe(true);
+  return film;
+}
+
+test("Video minh họa tự phát, bỏ qua thao tác bấm và tự lặp", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const film = await expectDecorativeFilm(page);
+  const bounds = await film.boundingBox();
+  if (!bounds) throw new Error("Khung video chưa hiển thị.");
+  const previous = await film.evaluate(
+    (node: HTMLVideoElement) => node.currentTime,
+  );
+  await page.mouse.click(
+    bounds.x + bounds.width / 2,
+    bounds.y + bounds.height / 2,
+  );
+  await expect
+    .poll(() => film.evaluate((node: HTMLVideoElement) => node.currentTime))
+    .toBeGreaterThan(previous);
+  await film.evaluate((node: HTMLVideoElement) => {
+    node.currentTime = node.duration - 0.4;
+  });
+  await expect
+    .poll(() =>
+      film.evaluate(
+        (node: HTMLVideoElement) =>
+          !node.paused && node.currentTime > 0 && node.currentTime < 2,
+      ),
+    )
+    .toBe(true);
+});
+
 test("Lịch học cho đợt mới và nhận diện của mười vai trò", async ({ page }) => {
   const clients = [
     [fixture.students[0], "SV", "ballot"],
@@ -278,6 +331,8 @@ test("Lịch học cho đợt mới và nhận diện của mười vai trò", a
   ] as const;
   for (const [client, initials, scene] of clients) {
     await openGoldPage(page, fixture, client, "/khong-gian/" + client.role);
+    await page.setViewportSize(viewports[0]);
+    await expectDecorativeFilm(page);
     const menu = page.locator("header summary");
     await expect(menu.getByText(initials, { exact: true })).toBeVisible();
     await expect(menu).not.toContainText(client.actor.displayName);
@@ -286,7 +341,7 @@ test("Lịch học cho đợt mới và nhận diện của mười vai trò", a
         (await page.locator("html").getAttribute("data-theme")) === "dark";
       if (dark !== (theme === "dark"))
         await page.locator("[data-theme-toggle]").click();
-      await expect(page.locator("main .editorial-art")).toHaveCSS(
+      await expect(page.locator("header .account-emblem")).toHaveCSS(
         "background-image",
         new RegExp("/editorial/" + scene + "\\.webp"),
       );
@@ -307,6 +362,7 @@ test("Lịch học cho đợt mới và nhận diện của mười vai trò", a
   }
 
   await openGoldPage(page, fixture, fixture.quality, "/dot-khao-sat/moi");
+  await expectDecorativeFilm(page);
   const year = page.getByLabel("Năm học", { exact: true });
   const term = page.getByLabel("Học kỳ", { exact: true });
   const currentYear = Number(
@@ -594,6 +650,7 @@ test("TC-UI-02/03/04/07/08/16 · FR-50/70/153 — khảo sát và phản hồi s
     page.on("request", recordOrigin);
     await openGoldPage(page, fixture, student, `/khao-sat/${taskId}`);
     await expect(page.locator("[data-editorial-role]")).toHaveCount(0);
+    await expectDecorativeFilm(page);
     const submit = page.getByRole("button", {
       name: "Nộp phiếu khảo sát",
       exact: true,

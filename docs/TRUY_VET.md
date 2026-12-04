@@ -1,5 +1,7 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+U-01–U-03 · Video tự phát, tranh đăng nhập và họa tiết điều hướng → bộ kiểm Playwright và [34 lượt đo bố cục, tương phản và trợ năng](astra/anh/3u-bo-cuc/kiem-tra.json).
+
 U-01–U-03 · Kiểm tra nhận diện mười vai trò bằng Playwright. Đo tràn ngang và chạy axe trên các màn công khai, tổng quan và nghiệp vụ ở hai chế độ màu. [Số đo](astra/anh/3u-hoc-thuat/kiem-tra.json)
 
 U-01–U-03 · Danh sách khảo sát sinh viên, quản lý đợt và tổng quan lãnh đạo → đối chiếu cùng dữ liệu ở ba độ rộng, kiểm bàn phím, axe và dung lượng JS. [Kết quả](astra/UI_TINH_CHINH.md)

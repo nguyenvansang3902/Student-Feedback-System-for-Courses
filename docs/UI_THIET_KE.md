@@ -8,11 +8,11 @@ Hệ thống phục vụ mười vai trò trong cùng một ứng dụng. Trang 
 
 ## Hệ thống thiết kế
 
-Nền sáng dùng màu giấy lấy từ tranh (#F8F1E6), chữ nâu mực và cam đất cho hành động chính. Nền tối dùng nâu than (#241F1B). Mười vai trò có họa tiết riêng. Tranh học thuật đi cùng tiêu đề và được ẩn khi in. Tiêu đề dùng Spectral, biểu mẫu dùng Be Vietnam Pro, biểu tượng chức năng dùng Lucide. [Nguồn và giấy phép](THIRD_PARTY.md)
+Nền sáng dùng màu giấy lấy từ tranh (#F8F1E6), chữ nâu mực và nền nút #D97757 cho hành động chính. Nhãn nút dùng mực #291A14 ở cả hai chế độ. Nền tối dùng nâu than (#241F1B). Mười vai trò có họa tiết riêng. Tranh học thuật đi cùng tiêu đề và được ẩn khi in. Tiêu đề dùng Spectral, biểu mẫu dùng Be Vietnam Pro, biểu tượng chức năng dùng Lucide. [Nguồn và giấy phép](THIRD_PARTY.md)
 
-Các thành phần `AppShell`, `PageHeader`, `Card`, `StatusBadge`, `RoleBadge`, `Avatar`, `Alert`, `EmptyState` và `Skeleton` dùng chung quy tắc khoảng cách, đường viền, màu và focus. Màu được khai báo tại `src/app/globals.css`. Mười trang tổng quan, không gian lớp học phần và các trang thí điểm dùng EditorialHeader. AppShell chọn cảnh theo vai trò đang hiển thị. Các ảnh WebP được phân phối cùng ứng dụng. Các lớp báo cáo có bố cục in riêng với tiêu đề, phạm vi áp dụng và thời điểm in theo giờ Việt Nam.
+Các thành phần `AppShell`, `PageHeader`, `Card`, `StatusBadge`, `RoleBadge`, `Avatar`, `Alert`, `EmptyState` và `Skeleton` dùng chung quy tắc khoảng cách, đường viền, màu và focus. Màu được khai báo tại `src/app/globals.css`. Mười trang tổng quan, không gian lớp học phần và các trang thí điểm dùng EditorialHeader. Biểu tượng tài khoản thể hiện vai trò đang xem. Video 16:9 đặt cạnh nội dung ở trang tổng quan và dưới nút hành động trên điện thoại. Ở các trang nghiệp vụ còn lại, video nhỏ hơn và nằm cạnh đường dẫn điều hướng. Video tự phát, tắt tiếng và lặp lại. Đàn lyre đánh dấu cuối menu. Bản thảo, bút sậy và nhành ô liu đặt ở chân trang. Tranh đăng nhập đứng tự do trên nền giấy, thu nhỏ cạnh tiêu đề khi chiều ngang hẹp. Các lớp báo cáo có bố cục in riêng với tiêu đề, phạm vi áp dụng và thời điểm in theo giờ Việt Nam.
 
-[Xem giao diện sáng và tối](astra/so-sanh-giao-dien.html).
+[Đăng nhập](astra/anh/3u-bo-cuc/dang-nhap-light-1440.webp) · [Tổng quan máy tính](astra/anh/3u-bo-cuc/tong-quan-light-1440.webp) · [Tổng quan điện thoại](astra/anh/3u-bo-cuc/tong-quan-dark-360.webp) · [Bản đối chiếu trước khi gắn video](astra/so-sanh-giao-dien.html).
 
 ## Khả năng tiếp cận và hiệu năng
 
