@@ -9,7 +9,7 @@ import {
   Pager,
   secondaryStyle,
 } from "../admin/ui";
-import { OrbitHeader } from "../design/orbit-header";
+import { EditorialHeader } from "../design/editorial-header";
 import { EmptyState, Skeleton } from "../design/primitives";
 import { useCampaignResource } from "./campaign-client";
 import {
@@ -53,7 +53,7 @@ export function CampaignList({ canCreate }: { canCreate: boolean }) {
   }
   return (
     <>
-      <OrbitHeader
+      <EditorialHeader
         title="Đợt khảo sát môn học"
         description="Quản lý lịch mở, đóng và trạng thái của từng đợt khảo sát."
         actions={

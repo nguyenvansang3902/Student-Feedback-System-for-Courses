@@ -21,7 +21,7 @@ import {
 } from "../design/primitives";
 import { formatVietnameseDateTime } from "../design/date-time";
 import { StatusIllustration } from "../design/status-illustration";
-import { OrbitHeader } from "../design/orbit-header";
+import { EditorialHeader } from "../design/editorial-header";
 import { Notice, Pager } from "../admin/ui";
 import { useSurveyResource } from "./survey-client";
 import { clearTaskSurveyDrafts } from "./survey-draft";
@@ -170,7 +170,7 @@ export function StudentSurveyList({ userId }: { userId: string }) {
   }, [data, userId]);
   return (
     <>
-      <OrbitHeader
+      <EditorialHeader
         title="Khảo sát của tôi"
         description="Xem hạn nộp và mở phiếu khảo sát theo từng lớp học phần."
       />

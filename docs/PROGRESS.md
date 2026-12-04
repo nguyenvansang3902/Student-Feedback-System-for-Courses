@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+04/12/2026 · Tuần 15. Thay bảng màu và tranh minh họa cho mười vai trò, màn công khai, mẫu phiếu, báo cáo và danh mục đào tạo. [So sánh giao diện](astra/so-sanh-giao-dien.html)
+
 03/12/2026 · Hoàn thiện giao diện tuần 15: thu gọn bộ lọc trên điện thoại, ưu tiên tên môn và tên đợt, làm rõ lối vào phê duyệt cho lãnh đạo. [Ba trang thí điểm](astra/UI_TINH_CHINH.md)
 
 01/12/2026 · Cập nhật thư viện Windows theo F-18. Tiến độ chức năng vẫn là 79/84 yêu cầu. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)

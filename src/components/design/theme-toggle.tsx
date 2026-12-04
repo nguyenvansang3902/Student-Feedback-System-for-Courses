@@ -1,16 +1,5 @@
 import { Moon, Sun } from "lucide-react";
 
-export function SkyMotionControl() {
-  return (
-    <div className="sky-preferences">
-      <button type="button" className="ui-focus" data-sky-toggle="">
-        <span className="sky-pause">Dừng chuyển động nền</span>
-        <span className="sky-resume">Bật chuyển động nền</span>
-      </button>
-    </div>
-  );
-}
-
 export function ThemeToggle() {
   return (
     <button
@@ -35,17 +24,14 @@ export const themeScript = `(() => {
   const root = document.documentElement;
   const key = "sfs-theme";
   try { if (localStorage.getItem(key) === "dark") root.dataset.theme = "dark"; } catch {}
-  try { if (localStorage.getItem("sfs-sky-paused") === "1") root.dataset.skyPaused = ""; } catch {}
+  const tint = () => document.querySelector('meta[name="theme-color"]')?.setAttribute("content", root.dataset.theme === "dark" ? "#241f1b" : "#f8f1e6");
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tint, {once:true}); else tint();
   document.addEventListener("click", (event) => {
-    if (event.target.closest?.("[data-sky-toggle]")) {
-      const paused = root.toggleAttribute("data-sky-paused");
-      try { localStorage.setItem("sfs-sky-paused", paused ? "1" : "0"); } catch {}
-      return;
-    }
     if (!event.target.closest?.("[data-theme-toggle]")) return;
     const theme = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.themeSwitching = "";
     root.dataset.theme = theme;
+    tint();
     requestAnimationFrame(() => requestAnimationFrame(() => {
       delete root.dataset.themeSwitching;
     }));

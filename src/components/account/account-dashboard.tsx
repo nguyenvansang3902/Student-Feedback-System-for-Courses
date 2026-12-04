@@ -36,7 +36,7 @@ import type { Role } from "@/generated/prisma/enums";
 import type { AuthActor } from "@/server/auth/types";
 import type { getAccountWorkSummary } from "@/server/services/account-work-summary";
 import type { getMfaStatus } from "@/server/services/mfa";
-import { OrbitHeader } from "../design/orbit-header";
+import { EditorialHeader } from "../design/editorial-header";
 import { accountLinks } from "./account-links";
 
 type WorkSummary = Awaited<ReturnType<typeof getAccountWorkSummary>>;
@@ -320,7 +320,7 @@ export function AccountDashboard({
   return (
     <div className="dashboard-work grid min-w-0 gap-6">
       {role ? (
-        <OrbitHeader
+        <EditorialHeader
           label={[roleLabels[role], scopeLabel].filter(Boolean).join(" · ")}
           title={roleOverview[role][0]}
           description={roleOverview[role][1]}
@@ -333,7 +333,7 @@ export function AccountDashboard({
                     : cardDetails(primaryTask, role).title}
                 </Link>
                 {primaryMetric.count !== undefined && (
-                  <span className="orbit-task-count">
+                  <span className="editorial-task-count">
                     <strong>{numberFormat.format(primaryMetric.count)}</strong>{" "}
                     · {primaryMetric.detail}
                   </span>

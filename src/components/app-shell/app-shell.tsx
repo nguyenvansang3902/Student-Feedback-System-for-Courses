@@ -29,7 +29,11 @@ import type { Role } from "@/generated/prisma/enums";
 import type { AuthActor } from "@/server/auth/types";
 import { Brand } from "@/components/auth/auth-shell";
 import { LogoutButton } from "@/components/auth/logout-button";
-import { RoleAvatar, RoleBadge, roleTone } from "@/components/design/primitives";
+import {
+  RoleAvatar,
+  RoleBadge,
+  roleTone,
+} from "@/components/design/primitives";
 import { ThemeToggle } from "@/components/design/theme-toggle";
 import { getAppNavigation, getAppRole } from "./navigation";
 import {
@@ -69,7 +73,10 @@ function AccountMenu({ role }: { role?: Role }) {
     <details className="relative">
       <summary className="ui-focus flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1.5 hover:bg-app-subtle sm:px-2 [&::-webkit-details-marker]:hidden">
         <span className="sr-only">Menu tài khoản</span>
-        <RoleAvatar role={role} />
+        <span className="account-seal">
+          {role && <span className="account-emblem" aria-hidden="true" />}
+          <RoleAvatar role={role} />
+        </span>
         {role && (
           <span className="hidden md:block">
             <RoleBadge role={role} />
@@ -131,7 +138,7 @@ export function AppShell({
   return (
     <div
       className="relative min-h-screen bg-app-canvas text-app-ink"
-      data-orbit-role={privacy ? undefined : role}
+      data-editorial-role={privacy ? undefined : role}
       data-role-tone={quiet ? "oversight" : roleTone(role)}
     >
       <a

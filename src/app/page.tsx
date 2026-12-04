@@ -1,12 +1,4 @@
-import {
-  ArrowRight,
-  ClipboardList,
-  KeyRound,
-  LockKeyhole,
-  MessageSquare,
-  ShieldCheck,
-  UsersRound,
-} from "lucide-react";
+import { ArrowRight, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Brand } from "@/components/design/brand";
@@ -43,8 +35,7 @@ const features = [
     title: "Khảo sát môn học",
     description:
       "Sinh viên làm phiếu theo lớp học phần. Cán bộ phụ trách quản lý mẫu phiếu và đợt khảo sát.",
-    icon: ClipboardList,
-    tone: "bg-app-primary-100 text-app-primary",
+    art: "ballot",
     href: "/tai-khoan",
     action: "Xem chức năng theo vai trò",
   },
@@ -52,8 +43,7 @@ const features = [
     title: "Phản hồi môn học",
     description:
       "Sinh viên gửi ý kiến về môn học và theo dõi trạng thái xử lý trong hệ thống.",
-    icon: MessageSquare,
-    tone: "bg-app-amber-soft text-app-amber",
+    art: "dialogue",
     href: "/phan-hoi",
     action: "Mở khu vực phản hồi",
   },
@@ -61,8 +51,7 @@ const features = [
     title: "Tài khoản và bảo mật",
     description:
       "Xem thông tin tài khoản, đổi mật khẩu và thiết lập xác thực hai bước.",
-    icon: KeyRound,
-    tone: "bg-app-primary-100 text-app-primary",
+    art: "amphora",
     href: "/tai-khoan",
     action: "Xem tài khoản",
   },
@@ -153,17 +142,17 @@ export default function HomePage() {
           </div>
         </div>
       </header>
-      <main id="noi-dung" tabIndex={-1} className="ui-focus">
+      <main id="noi-dung" tabIndex={-1} className="ui-focus editorial-home">
         <section
           aria-labelledby="tieu-de"
-          className={`${pageWidth} grid gap-8 py-9 md:grid-cols-[1.03fr_0.97fr] md:items-center md:gap-10 md:py-16 lg:gap-14`}
+          className={`${pageWidth} home-front`}
         >
           <div className="min-w-0">
             <h1
               id="tieu-de"
               className="max-w-[14ch] text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.12] font-bold tracking-tight text-app-ink"
             >
-              {title}
+              Khảo sát và <em>phản hồi</em> về môn học
             </h1>
             <p className="mt-5 max-w-[34rem] text-base leading-7 text-app-text sm:text-lg sm:leading-8">
               {description}
@@ -193,18 +182,17 @@ export default function HomePage() {
             <h2 id="tieu-de-chuc-nang" className={sectionTitle}>
               Chức năng
             </h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-3 lg:gap-5">
-              {features.map(({ icon: Icon, ...feature }) => (
+            <div className="home-index">
+              {features.map((feature) => (
                 <article
                   key={feature.title}
                   className="flex min-w-0 flex-col rounded-app-card border border-app-line bg-app-surface p-5 shadow-app-card sm:p-6"
                 >
-                  <span
+                  <div
+                    className="index-plate"
+                    data-art={feature.art}
                     aria-hidden="true"
-                    className={`grid size-11 place-items-center rounded-app-control ${feature.tone}`}
-                  >
-                    <Icon className="size-5" />
-                  </span>
+                  />
                   <h3 className="mt-4 text-lg font-bold text-app-ink">
                     {feature.title}
                   </h3>

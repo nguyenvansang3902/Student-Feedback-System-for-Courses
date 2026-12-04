@@ -239,44 +239,11 @@ export function PageHeader({
 
 export function RoleIllustration({ role }: { role?: string }) {
   return (
-    <svg
+    <span
+      data-editorial-role={role}
+      className="editorial-art block h-20 w-24"
       aria-hidden="true"
-      data-role-tone={roleTone(role)}
-      viewBox="0 0 152 90"
-      className="h-20 w-32 text-app-role"
-      focusable="false"
-    >
-      <rect
-        x="18"
-        y="14"
-        width="81"
-        height="62"
-        rx="14"
-        className="fill-app-role-soft stroke-app-role-line"
-        strokeWidth="2"
-      />
-      <path
-        d="M34 32h44M34 43h36M34 54h25"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="3"
-        opacity="0.55"
-      />
-      <path
-        d="M84 39h44a9 9 0 0 1 9 9v18a9 9 0 0 1-9 9H97l-13 9V39Z"
-        className="fill-app-primary-dark"
-      />
-      <path
-        d="M97 56h27M97 63h17"
-        fill="none"
-        className="stroke-app-primary-100"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <circle cx="113" cy="22" r="5" className="fill-app-amber-400" />
-      <circle cx="134" cy="31" r="3" className="fill-app-amber-400" />
-    </svg>
+    />
   );
 }
 

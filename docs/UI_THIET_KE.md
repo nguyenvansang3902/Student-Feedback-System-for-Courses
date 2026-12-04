@@ -8,21 +8,11 @@ Hệ thống phục vụ mười vai trò trong cùng một ứng dụng. Trang 
 
 ## Hệ thống thiết kế
 
-Bảng màu sáng lấy teal làm màu chính và hổ phách cho mục cần chú ý. Chế độ tối dùng nền xanh đêm, thẻ màu chàm và điểm nhấn hổ phách. Bảng giữ nền đặc để chữ và số dễ đọc khi các vì sao chuyển động phía sau. Mỗi trạng thái có nhãn chữ hoặc biểu tượng kèm chữ. Biểu tượng nhận diện mẫu B dùng bong bóng với ba cột. Minh họa hình học và bộ icon Lucide được phân phối cùng ứng dụng. Be Vietnam Pro được tự lưu trữ, với các độ đậm 400, 500, 600 và 700. [Nguồn và giấy phép](THIRD_PARTY.md)
+Nền sáng dùng màu giấy lấy từ tranh (#F8F1E6), chữ nâu mực và cam đất cho hành động chính. Nền tối dùng nâu than (#241F1B). Mười vai trò có họa tiết riêng. Tranh học thuật đi cùng tiêu đề và được ẩn khi in. Tiêu đề dùng Spectral, biểu mẫu dùng Be Vietnam Pro, biểu tượng chức năng dùng Lucide. [Nguồn và giấy phép](THIRD_PARTY.md)
 
-Các thành phần `AppShell`, `PageHeader`, `Card`, `StatusBadge`, `RoleBadge`, `Avatar`, `Alert`, `EmptyState` và `Skeleton` dùng chung quy tắc khoảng cách, đường viền, màu và focus. Màu được khai báo tại `src/app/globals.css`. Mười trang tổng quan, không gian lớp học phần và các trang thí điểm dùng OrbitHeader. AppShell chọn cảnh theo vai trò đang hiển thị. Các ảnh WebP được phân phối cùng ứng dụng. Các lớp báo cáo có bố cục in riêng với tiêu đề, phạm vi áp dụng và thời điểm in theo giờ Việt Nam.
+Các thành phần `AppShell`, `PageHeader`, `Card`, `StatusBadge`, `RoleBadge`, `Avatar`, `Alert`, `EmptyState` và `Skeleton` dùng chung quy tắc khoảng cách, đường viền, màu và focus. Màu được khai báo tại `src/app/globals.css`. Mười trang tổng quan, không gian lớp học phần và các trang thí điểm dùng EditorialHeader. AppShell chọn cảnh theo vai trò đang hiển thị. Các ảnh WebP được phân phối cùng ứng dụng. Các lớp báo cáo có bố cục in riêng với tiêu đề, phạm vi áp dụng và thời điểm in theo giờ Việt Nam.
 
-| Màu hoặc thành phần đo | Chế độ | Tỷ lệ | Mục tiêu |
-| --- | --- | ---: | ---: |
-| Viền thấp nhất của ô nhập, ô chọn và nút lựa chọn đã đo ở 360 px | Sáng | 3,76:1 | 3:1 |
-| Chữ phụ thấp nhất trong mẫu phiếu và theo dõi phản hồi | Sáng | 7,17:1 | 4,5:1 |
-| Chữ chính trên nền trang | Tối | 17,69:1 | 4,5:1 |
-| Chữ phụ trên nền phụ | Tối | 7,82:1 | 4,5:1 |
-| Chữ trên nút chính khi rê chuột | Tối | 6,04:1 | 4,5:1 |
-| Viền ô nhập trên nền thẻ | Tối | 5,39:1 | 3:1 |
-| Vòng focus trên nền thẻ | Tối | 9,87:1 | 3:1 |
-
-Tỷ lệ sáng lấy từ màu tính toán trong các mẫu UI-3. Tỷ lệ tối tính theo màu của ASTRA-3U. Trong bảng báo cáo, chữ trên hàng xen kẽ đạt 12,11:1 và chữ tiêu đề cột đạt 10,90:1. Kiểm thử token đo thêm 66 cặp màu trên hai bảng màu. [Đo sáng ở 360 px](ui/sau/UI-3/control-contrast.json) · [Báo cáo UI-5](UI_BAO_CAO_UI_5.md)
+[Xem giao diện sáng và tối](astra/so-sanh-giao-dien.html).
 
 ## Khả năng tiếp cận và hiệu năng
 

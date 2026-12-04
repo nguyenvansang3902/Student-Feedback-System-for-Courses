@@ -1,5 +1,15 @@
 # ASTRA-3U · Giao diện theo vai trò
 
+## Bản học thuật ngày 04/12/2026
+
+Nhóm chọn bộ chín hình Hy Lạp và yêu cầu áp dụng toàn hệ thống. Nền sáng lấy mẫu trực tiếp từ khoảng giấy trống trong ảnh, mã #F8F1E6. Tranh xuất hiện theo vai trò và công việc. Chế độ tối dùng nâu than, giấy tranh giữ màu ngà. Tiêu đề Spectral có bộ dấu tiếng Việt, nút và nội dung dùng Be Vietnam Pro.
+
+- Đạt 2.286 kiểm thử, bỏ qua 1 theo cấu hình. Build production thành công.
+- Playwright đạt 9 ca của dự án và 1 ca đối chiếu bộ tranh của cả mười vai trò.
+- 130 lượt kiểm tra giao diện gồm 24 lượt trên trang công khai, 60 lượt trên tổng quan vai trò và 46 lượt trên màn nghiệp vụ. Không phát hiện tràn ngang hoặc vi phạm ở các quy tắc axe được chạy. Kích thước được mô phỏng trong Chromium.
+
+[Xem ảnh chụp thực tế](so-sanh-giao-dien.html) · [Số đo theo màn hình](anh/3u-hoc-thuat/kiem-tra.json)
+
 Ngày 03/12/2026. Mốc trước sửa `0847b93`. Ba trang được chọn theo mục 7A. Ảnh dùng dữ liệu giả. Cùng tài khoản, dữ liệu, chế độ sáng và ba độ rộng 360, 768, 1280 px ở hai lần đo.
 
 ## Chấm hiện trạng trước sửa

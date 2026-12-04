@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { OrbitHeader } from "../design/orbit-header";
+import { EditorialHeader } from "../design/editorial-header";
 import { addsSensitiveGrant } from "@/lib/sensitive-grants";
 import { Search, X } from "lucide-react";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
@@ -127,7 +127,7 @@ export function UserList() {
   }
   return (
     <div>
-      <OrbitHeader
+      <EditorialHeader
         title="Quản lý người dùng"
         description="Tạo tài khoản, quản lý trạng thái, vai trò và phạm vi."
         actions={
@@ -473,7 +473,9 @@ function UserEditorForm({
     const data = new FormData(form);
     const body = {
       roles: cleanRoles(roles),
-      ...(needsReason ? { reason: String(data.get("grantReason") ?? "").trim() } : {}),
+      ...(needsReason
+        ? { reason: String(data.get("grantReason") ?? "").trim() }
+        : {}),
       stepUpCode: String(data.get("stepUpCode") ?? ""),
     };
     if (user)
@@ -557,9 +559,21 @@ function UserEditorForm({
           disabled={busy || user?.id === currentUserId}
         />
         {needsReason && (
-          <Field id="grantReason" label="Lý do cấp quyền" hint="Ghi căn cứ phân công trong 10 đến 500 ký tự. Tránh nhập mật khẩu, mã xác thực hoặc thông tin riêng tư.">
-            <textarea id="grantReason" name="grantReason" required minLength={10} maxLength={500} rows={2}
-              disabled={busy || user?.id === currentUserId} className={inputStyle} />
+          <Field
+            id="grantReason"
+            label="Lý do cấp quyền"
+            hint="Ghi căn cứ phân công trong 10 đến 500 ký tự. Tránh nhập mật khẩu, mã xác thực hoặc thông tin riêng tư."
+          >
+            <textarea
+              id="grantReason"
+              name="grantReason"
+              required
+              minLength={10}
+              maxLength={500}
+              rows={2}
+              disabled={busy || user?.id === currentUserId}
+              className={inputStyle}
+            />
           </Field>
         )}
         <Field

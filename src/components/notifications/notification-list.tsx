@@ -44,7 +44,7 @@ export function NotificationListPanel() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
+        <div className="chapter-title" data-chapter="lamp">
           <h1 className="text-3xl font-bold text-slate-950">Thông báo</h1>
           {resource.data && (
             <p className="mt-2 text-sm text-slate-600">

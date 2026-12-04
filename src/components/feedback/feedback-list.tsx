@@ -140,6 +140,13 @@ export function FeedbackListPanel({
     <>
       {studentView ? (
         <PageHeader
+          illustration={
+            <span
+              aria-hidden="true"
+              className="chapter-plate"
+              data-chapter="masks"
+            />
+          }
           role="SINH_VIEN"
           title="Phản hồi của tôi"
           description="Theo dõi trạng thái và đọc trao đổi của từng phản hồi đã gửi."
@@ -152,6 +159,13 @@ export function FeedbackListPanel({
         />
       ) : (
         <PageHeader
+          illustration={
+            <span
+              aria-hidden="true"
+              className="chapter-plate"
+              data-chapter="masks"
+            />
+          }
           title="Hàng đợi phản hồi"
           actions={
             canCreate && (

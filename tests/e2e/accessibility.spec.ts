@@ -263,32 +263,36 @@ async function scan(page: Page, info: TestInfo, name: string) {
   ).toEqual([]);
 }
 
-test("Lịch học cho đợt mới và nhận diện của mười vai trò", async ({
-  page,
-}) => {
+test("Lịch học cho đợt mới và nhận diện của mười vai trò", async ({ page }) => {
   const clients = [
-    [fixture.students[0], "SV", "saturne"],
-    [fixture.teacher, "GV", "jupiter"],
-    [fixture.head, "TBM", "mars"],
-    [fixture.dean, "TK", "venus"],
-    [fixture.quality, "CDC", "neptune"],
-    [fixture.leader, "LĐ", "horizon"],
-    [fixture.admin, "QTV", "sun"],
-    [fixture.training, "PĐT", "mercury"],
-    [fixture.exam, "PKT", "moon"],
-    [fixture.inspector, "PTT", "ceres"],
+    [fixture.students[0], "SV", "ballot"],
+    [fixture.teacher, "GV", "dialogue"],
+    [fixture.head, "TBM", "olive"],
+    [fixture.dean, "TK", "column"],
+    [fixture.quality, "CDC", "review"],
+    [fixture.leader, "LĐ", "balance"],
+    [fixture.admin, "QTV", "amphora"],
+    [fixture.training, "PĐT", "curriculum"],
+    [fixture.exam, "PKT", "compass"],
+    [fixture.inspector, "PTT", "inspection"],
   ] as const;
   for (const [client, initials, scene] of clients) {
     await openGoldPage(page, fixture, client, "/khong-gian/" + client.role);
     const menu = page.locator("header summary");
     await expect(menu.getByText(initials, { exact: true })).toBeVisible();
     await expect(menu).not.toContainText(client.actor.displayName);
-    if ((await page.locator("html").getAttribute("data-theme")) !== "dark") {
-      await page.locator("[data-theme-toggle]").click();
+    for (const theme of ["light", "dark"]) {
+      const dark =
+        (await page.locator("html").getAttribute("data-theme")) === "dark";
+      if (dark !== (theme === "dark"))
+        await page.locator("[data-theme-toggle]").click();
+      await expect(page.locator("main .editorial-art")).toHaveCSS(
+        "background-image",
+        new RegExp("/editorial/" + scene + "\\.webp"),
+      );
     }
-    await expect(page.locator("main .orbit-art")).toHaveCSS(
-      "background-image",
-      new RegExp("/astronomie/" + scene + "\\.webp"),
+    expect((await page.request.get("/editorial/" + scene + ".webp")).ok()).toBe(
+      true,
     );
     if (client.role === "ADMIN") continue;
     const links = page.getByRole("navigation", {
@@ -370,8 +374,15 @@ test("Lịch học cho đợt mới và nhận diện của mười vai trò", a
   }
 });
 
-test("Điểm tối thiểu cho phép xóa trắng và đưa con trỏ về ô còn thiếu khi lưu", async ({ page }) => {
-  await openGoldPage(page, fixture, fixture.admin, "/quan-tri/cau-hinh-ket-qua");
+test("Điểm tối thiểu cho phép xóa trắng và đưa con trỏ về ô còn thiếu khi lưu", async ({
+  page,
+}) => {
+  await openGoldPage(
+    page,
+    fixture,
+    fixture.admin,
+    "/quan-tri/cau-hinh-ket-qua",
+  );
   const scores = page.getByLabel("Điểm tối thiểu", { exact: true });
   await scores.first().fill("4.5");
   await scores.first().clear();
@@ -381,12 +392,16 @@ test("Điểm tối thiểu cho phép xóa trắng và đưa con trỏ về ô c
   await scores.last().clear();
   await page.getByRole("button", { name: "Lưu cấu hình", exact: true }).click();
   await expect(scores.last()).toBeFocused();
-  await expect(scores.last()).toHaveAccessibleDescription("Vui lòng nhập điểm tối thiểu.");
+  await expect(scores.last()).toHaveAccessibleDescription(
+    "Vui lòng nhập điểm tối thiểu.",
+  );
   await scores.last().fill("1");
   await expect(page.getByText("Vui lòng nhập điểm tối thiểu.")).toHaveCount(0);
 });
 
-test("BR-71 — biểu mẫu cấp quyền yêu cầu lý do theo vai trò", async ({ page }) => {
+test("BR-71 — biểu mẫu cấp quyền yêu cầu lý do theo vai trò", async ({
+  page,
+}) => {
   await openGoldPage(page, fixture, fixture.admin, "/quan-tri/nguoi-dung/tao");
   const role = page.getByLabel("Vai trò 1", { exact: true });
   const reason = page.getByLabel("Lý do cấp quyền", { exact: true });
@@ -395,7 +410,9 @@ test("BR-71 — biểu mẫu cấp quyền yêu cầu lý do theo vai trò", asy
   await role.selectOption("THANH_TRA");
   await expect(reason).toBeVisible();
   await expect(reason).toHaveAttribute("required", "");
-  await expect(page.getByLabel("Mã TOTP của quản trị viên đang đăng nhập")).toBeVisible();
+  await expect(
+    page.getByLabel("Mã TOTP của quản trị viên đang đăng nhập"),
+  ).toBeVisible();
   await role.selectOption("GIANG_VIEN");
   await expect(reason).toHaveCount(0);
 });
@@ -576,7 +593,7 @@ test("TC-UI-02/03/04/07/08/16 · FR-50/70/153 — khảo sát và phản hồi s
     };
     page.on("request", recordOrigin);
     await openGoldPage(page, fixture, student, `/khao-sat/${taskId}`);
-    await expect(page.locator("[data-orbit-role]")).toHaveCount(0);
+    await expect(page.locator("[data-editorial-role]")).toHaveCount(0);
     const submit = page.getByRole("button", {
       name: "Nộp phiếu khảo sát",
       exact: true,

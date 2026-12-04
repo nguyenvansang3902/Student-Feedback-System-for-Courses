@@ -31,7 +31,16 @@ export function ResultsList() {
   }
   return (
     <>
-      <PageHeader title="Kết quả khảo sát" />
+      <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="columns"
+          />
+        }
+        title="Kết quả khảo sát"
+      />
       <form
         onSubmit={filter}
         className="mt-6 flex flex-wrap items-end gap-3 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"

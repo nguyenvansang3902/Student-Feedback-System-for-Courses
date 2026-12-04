@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-app-canvas: #f7faf9;
-  --color-app-surface: #ffffff;
-  --color-app-subtle: #f1f5f9;
-  --color-app-line: #e2e8f0;
-  --color-app-control: #75859b;
-  --color-app-ink: #0f172b;
-  --color-app-text: #334155;
-  --color-app-muted: #475569;
+  --color-app-canvas: #f8f1e6;
+  --color-app-surface: #fffaf2;
+  --color-app-subtle: #f0e6d8;
+  --color-app-line: #d8c9b7;
+  --color-app-control: #897360;
+  --color-app-ink: #2d211a;
+  --color-app-text: #4b3a2d;
+  --color-app-muted: #6c5848;
 
-  --color-app-primary-50: #f0fbf9;
-  --color-app-primary-100: #d5f5f0;
-  --color-app-primary-200: #aeeae1;
-  --color-app-primary-300: #7cd8cd;
-  --color-app-primary-400: #46bfb2;
-  --color-app-primary-500: #22a195;
-  --color-app-primary-600: #118277;
-  --color-app-primary-700: #0b706a;
-  --color-app-primary: #005f5a;
-  --color-app-primary-dark: #0b4f4a;
-  --color-app-primary-950: #07322f;
+  --color-app-primary-50: #f8eade;
+  --color-app-primary-100: #f4d9c4;
+  --color-app-primary-200: #ebbd9e;
+  --color-app-primary-300: #da9c79;
+  --color-app-primary-400: #ce815d;
+  --color-app-primary-500: #c16d49;
+  --color-app-primary-600: #aa5535;
+  --color-app-primary-700: #98492d;
+  --color-app-primary: #91462b;
+  --color-app-primary-dark: #70321e;
+  --color-app-primary-950: #40291e;
 
   --color-app-amber-50: #fffbeb;
   --color-app-amber-soft: #fef3c7;
@@ -34,15 +34,38 @@
   --color-app-danger: #b91c1c;
   --color-app-info-soft: #f0f9ff;
   --color-app-info: #075985;
-  --color-app-focus: #4f46e5;
-  --color-app-academic-soft: #eef2ff;
-  --color-app-academic: #4338ca;
-  --color-app-office-soft: #f5f3ff;
-  --color-app-office: #6d28d9;
-  --color-app-oversight: #1e293b;
+  --color-app-focus: #874024;
+  --color-app-academic-soft: #f3e5d0;
+  --color-app-academic: #70472f;
+  --color-app-office-soft: #f1e5e6;
+  --color-app-office: #674e58;
+  --color-app-oversight: #4b3527;
 
-  --radius-app-card: 1rem;
-  --radius-app-control: 0.625rem;
+  --color-teal-50: var(--color-app-primary-50);
+  --color-teal-100: var(--color-app-primary-100);
+  --color-teal-200: var(--color-app-primary-200);
+  --color-teal-300: var(--color-app-primary-300);
+  --color-teal-400: var(--color-app-primary-400);
+  --color-teal-500: var(--color-app-primary-500);
+  --color-teal-600: var(--color-app-primary-600);
+  --color-teal-700: var(--color-app-primary-700);
+  --color-teal-800: var(--color-app-primary);
+  --color-teal-900: var(--color-app-primary-dark);
+  --color-teal-950: var(--color-app-primary-950);
+  --color-slate-50: var(--color-app-surface);
+  --color-slate-100: var(--color-app-subtle);
+  --color-slate-200: var(--color-app-line);
+  --color-slate-300: var(--color-app-control);
+  --color-slate-400: var(--color-app-control);
+  --color-slate-500: var(--color-app-muted);
+  --color-slate-600: var(--color-app-muted);
+  --color-slate-700: var(--color-app-text);
+  --color-slate-800: var(--color-app-ink);
+  --color-slate-900: var(--color-app-ink);
+  --color-slate-950: var(--color-app-ink);
+
+  --radius-app-card: 0.65rem;
+  --radius-app-control: 0.45rem;
   --shadow-app-card:
     0 1px 2px rgb(15 23 43 / 5%), 0 6px 18px -12px rgb(15 23 43 / 18%);
   --shadow-app-raised:
@@ -83,9 +106,9 @@
 }
 
 [data-role-tone="quality"] {
-  --app-role: var(--color-app-info);
-  --app-role-soft: var(--color-app-info-soft);
-  --app-role-line: var(--color-app-info);
+  --app-role: var(--color-app-primary);
+  --app-role-soft: var(--color-app-primary-50);
+  --app-role-line: var(--color-app-primary);
 }
 
 [data-role-tone="office"] {
@@ -192,30 +215,34 @@ body {
 }
 
 @media screen {
+  .bg-white:not(svg, img) {
+    background-color: var(--color-app-surface);
+  }
+
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-app-canvas: #090d1d;
-    --color-app-surface: #151b31;
-    --color-app-subtle: #202941;
-    --color-app-line: #394563;
-    --color-app-control: #8291b2;
-    --color-app-ink: #f4f4ff;
-    --color-app-text: #dce2f3;
-    --color-app-muted: #b4bfd7;
+    --color-app-canvas: #241f1b;
+    --color-app-surface: #2e2722;
+    --color-app-subtle: #3a3028;
+    --color-app-line: #594a3e;
+    --color-app-control: #a58d78;
+    --color-app-ink: #f9efe0;
+    --color-app-text: #e9d8c6;
+    --color-app-muted: #ccbaa6;
 
-    --color-app-primary-50: #1b2241;
-    --color-app-primary-100: #293254;
-    --color-app-primary-200: #3c4672;
-    --color-app-primary-300: #6879a8;
-    --color-app-primary-400: #849cda;
-    --color-app-primary-500: #a8b8ff;
-    --color-app-primary-600: #94a6eb;
-    --color-app-primary-700: #acbdff;
-    --color-app-primary: #bfcbff;
-    --color-app-primary-dark: #dde2ff;
-    --color-app-primary-950: #171d37;
-    --color-app-primary-fill: #484c98;
-    --color-app-primary-fill-hover: #575ba9;
+    --color-app-primary-50: #332720;
+    --color-app-primary-100: #4a3329;
+    --color-app-primary-200: #614435;
+    --color-app-primary-300: #8c624d;
+    --color-app-primary-400: #bf8666;
+    --color-app-primary-500: #dea07f;
+    --color-app-primary-600: #e0a080;
+    --color-app-primary-700: #e7ad8c;
+    --color-app-primary: #f1b595;
+    --color-app-primary-dark: #ffd4b6;
+    --color-app-primary-950: #3c2a21;
+    --color-app-primary-fill: #91452c;
+    --color-app-primary-fill-hover: #a45131;
     --color-app-danger-fill: #a32632;
 
     --color-app-amber-50: #322715;
@@ -230,12 +257,12 @@ body {
     --color-app-danger: #ffb1b7;
     --color-app-info-soft: #1c354e;
     --color-app-info: #a8d9ff;
-    --color-app-focus: #bec0ff;
-    --color-app-academic-soft: #2a3253;
-    --color-app-academic: #c3ceff;
-    --color-app-office-soft: #352749;
-    --color-app-office: #e2c9ff;
-    --color-app-oversight: #e4eef4;
+    --color-app-focus: #ffb686;
+    --color-app-academic-soft: #423128;
+    --color-app-academic: #efbc94;
+    --color-app-office-soft: #403037;
+    --color-app-office: #e3bdc3;
+    --color-app-oversight: #efdbbf;
 
     --shadow-app-card: 0 1px 2px rgb(0 0 0 / 22%);
     --shadow-app-raised: 0 8px 24px -12px rgb(0 0 0 / 45%);
@@ -304,9 +331,9 @@ body {
   }
 
   :root[data-theme="dark"] .brand-mark {
-    --color-app-primary: #005f5a;
-    --color-app-primary-100: #d5f5f0;
-    --color-app-amber-400: #fbbf24;
+    --color-app-primary: #91462b;
+    --color-app-primary-100: #f8f1e6;
+    --color-app-amber-400: #eaaa72;
   }
 
   :root[data-theme="dark"]

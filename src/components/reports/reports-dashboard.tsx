@@ -201,6 +201,13 @@ export function ReportsWorkspace({
   return (
     <>
       <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="columns"
+          />
+        }
         title="Báo cáo"
         role={appliedRole}
         description={<RoleBadge role={appliedRole} />}

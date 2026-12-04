@@ -1,4 +1,4 @@
-import { OrbitHeader } from "@/components/design/orbit-header";
+import { EditorialHeader } from "@/components/design/editorial-header";
 import { AppShell } from "@/components/app-shell/app-shell";
 import { secondaryStyle } from "@/components/admin/ui";
 import Link from "next/link";
@@ -39,7 +39,7 @@ export default async function WorkspacePage({
         ← Tài khoản của tôi
       </Link>
       <div className="mt-5">
-        <OrbitHeader
+        <EditorialHeader
           title="Lớp học phần"
           label={roleLabels[role]}
           description="Tra cứu các lớp học phần trong phạm vi được cấp."

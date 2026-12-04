@@ -48,7 +48,7 @@ export function AuthShell({
         tabIndex={-1}
         className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 px-4 py-8 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 lg:py-16"
       >
-        <aside className="ui-dot-grid hidden min-w-0 rounded-app-card border border-app-primary-100 bg-app-primary-50 px-7 pt-7 pb-8 lg:block xl:px-9">
+        <aside className="auth-art-panel hidden min-w-0 rounded-app-card border border-app-primary-100 bg-app-primary-50 px-7 pt-7 pb-8 lg:block xl:px-9">
           <AuthIllustration variant={illustration} />
           <p className="ui-wrap mt-4 text-center text-sm leading-6 text-app-primary-dark">
             {illustration === "security"
@@ -57,7 +57,7 @@ export function AuthShell({
           </p>
         </aside>
         <div className="w-full min-w-0 max-w-[36rem] justify-self-center">
-          <div className="rounded-app-card border border-app-line bg-app-surface px-5 pt-6 pb-6 shadow-app-raised sm:px-8 sm:pt-8 sm:pb-8">
+          <div className="auth-form-panel rounded-app-card border border-app-line bg-app-surface px-5 pt-6 pb-6 shadow-app-raised sm:px-8 sm:pt-8 sm:pb-8">
             <h1 className="ui-wrap text-balance text-(length:--app-heading) leading-tight font-bold tracking-tight text-app-ink">
               {title}
             </h1>

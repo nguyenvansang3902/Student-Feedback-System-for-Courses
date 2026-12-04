@@ -51,11 +51,19 @@ function actionsFor(
   if (item.semesterLocked) return [];
   const result: CampaignAction[] = [];
   if (access.submit && item.status === "NHAP") result.push("submit");
-  if (access.confirm && item.status === "CHO_XAC_NHAN_DL" && item.reviewRestriction !== "SELF") {
+  if (
+    access.confirm &&
+    item.status === "CHO_XAC_NHAN_DL" &&
+    item.reviewRestriction !== "SELF"
+  ) {
     if (!item.reviewRestriction) result.push("confirm");
     result.push("return");
   }
-  if (access.approve && item.status === "CHO_DUYET" && item.reviewRestriction !== "SELF") {
+  if (
+    access.approve &&
+    item.status === "CHO_DUYET" &&
+    item.reviewRestriction !== "SELF"
+  ) {
     if (!item.reviewRestriction) result.push("approve");
     result.push("reject");
   }
@@ -104,7 +112,8 @@ function ActionPanel({
         );
   const confirmBlocked =
     selected === "confirm" && (!ready || !ready.canConfirm);
-  const dataConfirmation = item.status === "CHO_XAC_NHAN_DL" && actions.includes("confirm");
+  const dataConfirmation =
+    item.status === "CHO_XAC_NHAN_DL" && actions.includes("confirm");
   function selectAction(action: CampaignAction) {
     setSelected(action);
     setReason("");
@@ -465,6 +474,13 @@ export function CampaignDetail({
         ← Danh sách đợt khảo sát
       </Link>
       <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="calendar"
+          />
+        }
         className="mt-2"
         title={item.title}
         eyebrow={<CampaignStatus status={item.status} />}
@@ -656,6 +672,13 @@ export function NewCampaign() {
         ← Danh sách đợt khảo sát
       </Link>
       <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="calendar"
+          />
+        }
         className="mt-2"
         title="Tạo đợt khảo sát"
         description="Phòng Đào tạo xác nhận dữ liệu trước khi đợt được trình lãnh đạo phê duyệt."

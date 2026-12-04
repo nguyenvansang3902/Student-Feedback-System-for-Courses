@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { headers } from "next/headers";
-import { SkyMotionControl, themeScript } from "@/components/design/theme-toggle";
+import { themeScript } from "@/components/design/theme-toggle";
 import "./globals.css";
-import "./space.css";
+import "./fonts/spectral/spectral.css";
+import "./editorial.css";
 
 const beVietnamPro = localFont({
   src: [
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#005f5a",
+  themeColor: "#f8f1e6",
 };
 
 export default async function RootLayout({
@@ -78,16 +79,7 @@ export default async function RootLayout({
         )}
       </head>
       <body className="min-h-screen bg-app-canvas font-sans text-app-ink antialiased">
-        <div aria-hidden="true" className="night-sky">
-          <i className="sky-stars" />
-          <i className="sky-moon" />
-          <i className="sky-rock" />
-          <i className="sky-rock sky-rock-far" />
-          <i className="sky-meteor" />
-          <i className="sky-meteor sky-meteor-far" />
-        </div>
         {children}
-        <SkyMotionControl />
       </body>
     </html>
   );

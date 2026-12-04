@@ -17,8 +17,8 @@
 src/generated/
 src/**/.env*
 !public/
-!public/astronomie/
-!public/astronomie/*.webp
+!public/editorial/
+!public/editorial/*.webp
 !resources/
 !resources/fonts/
 !resources/fonts/NotoSans-Regular.ttf
