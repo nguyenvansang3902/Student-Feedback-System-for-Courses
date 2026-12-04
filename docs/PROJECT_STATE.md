@@ -1,6 +1,6 @@
 # Trạng thái dự án
 
-- Tuần 15 · Đã cân lại tranh đăng nhập và mở rộng video trên trang tổng quan mười vai trò. [Đăng nhập](astra/anh/3u-bo-cuc/dang-nhap-light-1440.webp) · [Tổng quan](astra/anh/3u-bo-cuc/tong-quan-light-1440.webp)
+- Tuần 15 · Đã khôi phục chấm vàng trên logo, cân lại tranh đăng nhập và mở rộng video trên trang tổng quan mười vai trò. [Đăng nhập](astra/anh/3u-bo-cuc/dang-nhap-light-1440.webp) · [Tổng quan](astra/anh/3u-bo-cuc/tong-quan-light-1440.webp)
 
 - Tổng kết tuần 15 · Giao diện học thuật màu cam đất đã áp dụng trên mười vai trò. [Ảnh màn hình](astra/so-sanh-giao-dien.html)
 

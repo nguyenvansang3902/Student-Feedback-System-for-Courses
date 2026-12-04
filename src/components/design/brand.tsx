@@ -22,7 +22,7 @@ export function Brand() {
           <rect x="29.25" y="26" width="5.5" height="12" rx="1.5" />
           <rect x="37.5" y="21" width="5.5" height="17" rx="1.5" />
         </g>
-        <circle cx="48" cy="16" r="6" className="fill-app-on-accent" />
+        <circle cx="48" cy="16" r="6" fill="#fbbf24" />
       </svg>
       <span className="min-w-0">
         <span className="block text-sm leading-tight font-bold text-app-ink">
