@@ -1,4 +1,4 @@
-import { AcademicOrnament } from "@/components/design/academic-ornament";
+import { FooterImprint } from "@/components/design/footer-imprint";
 import { ArrowRight, LockKeyhole, ShieldCheck, UsersRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -313,18 +313,13 @@ export default function HomePage() {
         </section>
       </main>
       <footer className="academic-footer">
-        <div
-          className={`${pageWidth} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4`}
-        >
-          <div className="public-imprint">
-            <AcademicOrnament motif="torch-and-flask" />
-            <p className="text-sm font-semibold text-app-text">
-              Khảo sát &amp; phản hồi
-            </p>
-          </div>
+        <div className={pageWidth}>
+          <FooterImprint className="font-semibold text-app-text">
+            Khảo sát &amp; phản hồi
+          </FooterImprint>
           <nav
             aria-label="Điều hướng chân trang"
-            className="flex flex-wrap gap-x-5"
+            className="flex flex-wrap justify-center gap-x-5 pb-4"
           >
             {menuItems.map(({ href, label }) => (
               <a key={href} href={href} className={inlineLink}>

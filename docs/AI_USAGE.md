@@ -1,6 +1,6 @@
 # Nhật ký sử dụng AI
 
-10/12/2026 · Codex chỉnh chân trang theo hai mẫu nhóm đánh dấu tím và hồng.
+10/12/2026 · Codex chỉnh chân trang theo góp ý của nhóm, đặt đuốc và bình ở hai đầu.
 
 10/12/2026 · Codex chỉnh nền sáng và vẽ biểu tượng cuối menu theo mẫu nhóm đánh dấu.
 

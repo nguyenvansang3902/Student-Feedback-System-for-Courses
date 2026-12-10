@@ -1,4 +1,4 @@
-import { AcademicOrnament } from "@/components/design/academic-ornament";
+import { FooterImprint } from "@/components/design/footer-imprint";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -73,10 +73,9 @@ export function AuthShell({
         </div>
       </main>
       <footer className="academic-footer">
-        <div className="footer-imprint mx-auto max-w-6xl px-4 sm:px-8">
-          <span>Hệ thống khảo sát và phản hồi về môn học</span>
-          <AcademicOrnament motif="torch-and-flask" />
-        </div>
+        <FooterImprint className="mx-auto max-w-6xl px-4 sm:px-8">
+          Hệ thống khảo sát và phản hồi về môn học
+        </FooterImprint>
       </footer>
     </div>
   );

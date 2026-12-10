@@ -467,13 +467,8 @@ header.ui-dot-grid h1 {
   background-color: var(--color-app-surface);
   color: var(--color-app-muted);
 }
-.public-imprint {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
-}
 .footer-imprint {
-  --footer-art-width: clamp(3.25rem, 7vw, 6rem);
+  --footer-art-width: clamp(2.25rem, 4vw, 3.25rem);
   display: grid;
   grid-template-columns: minmax(var(--footer-art-width), 1fr) auto minmax(
       var(--footer-art-width),
@@ -496,12 +491,11 @@ header.ui-dot-grid h1 {
   color: var(--color-app-primary);
   pointer-events: none;
 }
-.torch-flask-mark {
-  width: var(--footer-art-width, 5rem);
+.footer-mark {
+  width: var(--footer-art-width);
   height: auto;
 }
-.footer-imprint .torch-flask-mark {
-  grid-column: 3;
+.footer-mark:last-child {
   justify-self: end;
 }
 .quill-mark {

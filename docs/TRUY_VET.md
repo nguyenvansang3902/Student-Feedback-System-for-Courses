@@ -1,6 +1,6 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
-U-01 · Chân trang theo vai trò dùng bố cục ba cột để dòng chữ nằm giữa.
+U-01 · Chân trang theo vai trò dùng bố cục ba cột với đuốc bên trái, chữ ở giữa và bình bên phải.
 
 U-01 · Nền trắng dùng chung và biểu tượng bút lông trong menu máy tính, điện thoại.
 

@@ -1,6 +1,6 @@
 # Trạng thái dự án
 
-Tuần 15 · Chân trang căn giữa tên hệ thống, dùng họa tiết đuốc và bình có nhành lá.
+Tuần 15 · Chân trang căn giữa tên hệ thống, với đuốc bên trái và bình có nhành lá bên phải.
 
 Tuần 15 · Giao diện sáng dùng nền trắng. Cuối menu có hình cuộn giấy và bút lông.
 

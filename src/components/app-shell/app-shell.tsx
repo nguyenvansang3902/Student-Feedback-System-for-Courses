@@ -1,4 +1,4 @@
-import { AcademicOrnament } from "@/components/design/academic-ornament";
+import { FooterImprint } from "@/components/design/footer-imprint";
 import Link from "next/link";
 import {
   Bell,
@@ -183,10 +183,9 @@ export function AppShell({
             {children}
           </main>
           <footer className="academic-footer">
-            <div className="footer-imprint px-4 sm:px-6 lg:px-8">
-              <span>Khảo sát và phản hồi về môn học</span>
-              <AcademicOrnament motif="torch-and-flask" />
-            </div>
+            <FooterImprint className="px-4 sm:px-6 lg:px-8">
+              Khảo sát và phản hồi về môn học
+            </FooterImprint>
           </footer>
         </div>
       </div>
