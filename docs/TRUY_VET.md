@@ -1,5 +1,7 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+U-01–U-05 · 10/12/2026. Ba trang thí điểm, mười tổng quan vai trò và chân trang dùng chung đã được đối chiếu trong bản cuối ASTRA-3U. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
+
 U-01 · Chân trang theo vai trò dùng bố cục ba cột với đuốc bên trái, chữ ở giữa và bình bên phải.
 
 U-01 · Nền trắng dùng chung và biểu tượng bút lông trong menu máy tính, điện thoại.

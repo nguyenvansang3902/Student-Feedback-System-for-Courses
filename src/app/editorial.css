@@ -468,7 +468,7 @@ header.ui-dot-grid h1 {
   color: var(--color-app-muted);
 }
 .footer-imprint {
-  --footer-art-width: clamp(2.25rem, 4vw, 3.25rem);
+  --footer-art-width: clamp(2.75rem, 4.8vw, 3.75rem);
   display: grid;
   grid-template-columns: minmax(var(--footer-art-width), 1fr) auto minmax(
       var(--footer-art-width),
@@ -492,6 +492,7 @@ header.ui-dot-grid h1 {
   pointer-events: none;
 }
 .footer-mark {
+  color: var(--color-app-ink);
   width: var(--footer-art-width);
   height: auto;
 }

@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+10/12/2026 · Tuần 15. Đã đóng ASTRA-3U sau khi đối chiếu ba trang thí điểm, mười vai trò và hai trang công khai ở cả chế độ sáng và tối. [So sánh giao diện](astra/so-sanh-giao-dien.html)
+
 10/12/2026 · Tuần 15. Căn giữa chữ chân trang và đặt đuốc bên trái và bình bên phải.
 
 10/12/2026 · Tuần 15. Đổi nền sáng sang trắng và thay hình đàn ở cuối menu bằng cuộn giấy với bút lông.

@@ -1,5 +1,41 @@
 # ASTRA-3U · Giao diện theo vai trò
 
+## Nghiệm thu ngày 10/12/2026
+
+Phiên bản cuối dùng màu cam đất #D97757 trên nền trắng ở chế độ sáng và nền nâu than ở chế độ tối. Chân trang có ngọn đuốc nghiêng bên trái và bình thuốc có quai, lá và quả ô liu bên phải. Ba khung trang dùng chung hình vẽ và lưới căn giữa, kể cả khi tên hệ thống xuống dòng. Ở 360 px hình rộng 44 px, ở 1280 px hình rộng 60 px.
+
+[So sánh các màn hình](so-sanh-giao-dien.html) · [Chân trang trước khi vẽ lại](anh/3u-nghiem-thu/chan-trang-truoc.png) · [Chân trang ứng dụng ở 1280 px](anh/3u-nghiem-thu/footer-light-1280.png) · [Chân trang ở 360 px, chế độ tối](anh/3u-nghiem-thu/footer-dark-360.png)
+
+Build production thành công. `npm run check` đạt 2.288 kiểm thử trong 100 bộ, một ca bỏ qua. Playwright đạt đủ 10 ca của dự án và một ca bổ sung đối chiếu mười vai trò trong 5,1 phút. Toàn bộ dữ liệu nghiệm thu là dữ liệu thử.
+
+### Phiếu đối chiếu trên dữ liệu giả
+
+| Màn hình | Thao tác hoặc chi tiết đã kiểm | Kết quả |
+|---|---|---|
+| Khảo sát của tôi | Dùng bàn phím chọn “Đã hoàn thành” ở 360 px | Bộ lọc chuyển trạng thái và hiện liên kết “Xem xác nhận”. |
+| Đợt khảo sát | Nhập tên không khớp và nhấn Enter, sau đó xóa nội dung và lọc lại | Hiện thông báo danh sách rỗng, sau đó hiện lại các đợt. |
+| Tổng quan lãnh đạo | Dùng Enter mở nút xem đợt cần phê duyệt | Mở danh sách đợt ở đúng đường dẫn. |
+| Trang chủ và đăng nhập | So sánh hai chế độ ở 390 và 1280 px trên Chromium | Tên hệ thống căn giữa, hai hình nằm ngoài vùng chữ. |
+| Video trên ba trang thí điểm | Đo trạng thái phát sau khi tải trang | Video chạy, tắt tiếng, lặp và ẩn thanh điều khiển ở cả 18 lượt. |
+
+### Đối chiếu mười vai trò
+
+Mỗi tổng quan đã được mở trên dữ liệu E2E riêng, ở 360, 768 và 1280 px, lần lượt trong chế độ sáng và tối. Ở cả 60 lượt, nút công việc chính hiển thị, chân trang cân giữa và toàn trang vừa chiều ngang. Biểu tượng trên thanh tài khoản được đối chiếu theo vai trò ở 768 và 1280 px. Axe ghi nhận 0 vi phạm theo bộ quy tắc đã chạy. Thư viện so sánh mở được ảnh ở cả 114 tổ hợp màn hình, chế độ và chiều rộng, gồm ảnh tư liệu cho các màn nghiệp vụ bổ sung.
+
+[Số đo mười vai trò](anh/3u-nghiem-thu/vai-tro/mesures.json)
+
+### Dung lượng và trợ năng
+
+| Trang | JS trước (byte) | JS cuối (byte) | Thay đổi |
+|---|---:|---:|---:|
+| Khảo sát của tôi | 622.960 | 625.581 | +0,42% |
+| Đợt khảo sát | 616.700 | 619.414 | +0,44% |
+| Tổng quan lãnh đạo | 598.573 | 601.775 | +0,53% |
+
+Đo tổng số byte JavaScript production trước nén của các tệp script trên trang tải trực tiếp. Ở cả 18 lượt trên ba trang thí điểm và 8 lượt công khai, axe ghi nhận 0 vi phạm theo bộ quy tắc WCAG A/AA đã chạy. Độ tràn ngang là 0 px. Kích thước điện thoại và máy tính bảng được mô phỏng trên Chromium.
+
+[Số đo ba trang thí điểm](anh/3u-nghiem-thu/mesures.json) · [Số đo hai trang công khai](anh/3u-nghiem-thu/public.json)
+
 ## Bản học thuật ngày 04/12/2026
 
 Nhóm chọn bộ chín hình Hy Lạp và yêu cầu áp dụng toàn hệ thống. Nền sáng lấy mẫu trực tiếp từ khoảng giấy trống trong ảnh, mã #F8F1E6. Tranh xuất hiện theo vai trò và công việc. Chế độ tối dùng nâu than, giấy tranh giữ màu ngà. Tiêu đề Spectral có bộ dấu tiếng Việt, nút và nội dung dùng Be Vietnam Pro.

@@ -1,5 +1,7 @@
 # Trạng thái kiểm định cuối
 
+**10/12/2026 · Hoàn tất ASTRA-3U.** Đã nghiệm thu ba trang thí điểm và tổng quan mười vai trò sau khi nhóm chọn giao diện học thuật. Bản production build thành công. 2.288 kiểm thử đạt, một ca bỏ qua. Playwright đạt 11/11. [So sánh giao diện](astra/so-sanh-giao-dien.html) · [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
+
 **04/12/2026 · ASTRA-3U.** Đã thay chủ đề theo bộ minh họa học thuật nhóm chọn. Kiểm tra đủ mười vai trò ở hai chế độ. [Giao diện](astra/so-sanh-giao-dien.html) · [Kết quả kiểm tra](astra/UI_TINH_CHINH.md#bản-học-thuật-ngày-04122026)
 
 **03/12/2026 · ASTRA-3U đã mở theo Q5.** Ba trang thí điểm đã có ảnh trước và sau ở 360, 768, 1280 px. Đang ở G-UI, chờ nhóm duyệt hướng tinh chỉnh. [Xem so sánh](astra/so-sanh-giao-dien.html) · [Phiếu duyệt](astra/UI_TINH_CHINH.md)

@@ -1,5 +1,7 @@
 # Trạng thái dự án
 
+10/12/2026 · Tuần 15. Hoàn tất ASTRA-3U với nền sáng trắng, điểm nhấn cam đất và chân trang đuốc – bình ô liu. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
+
 Tuần 15 · Chân trang căn giữa tên hệ thống, với đuốc bên trái và bình có nhành lá bên phải.
 
 Tuần 15 · Giao diện sáng dùng nền trắng. Cuối menu có hình cuộn giấy và bút lông.

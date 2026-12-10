@@ -1,0 +1,74 @@
+[
+  {
+    "key": "dang-nhap",
+    "theme": "light",
+    "width": 390,
+    "overflow": 0,
+    "centerError": 0,
+    "balanced": true,
+    "violations": []
+  },
+  {
+    "key": "dang-nhap",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "centerError": 0,
+    "balanced": true,
+    "violations": []
+  },
+  {
+    "key": "dang-nhap",
+    "theme": "dark",
+    "width": 390,
+    "overflow": 0,
+    "centerError": 0,
+    "balanced": true,
+    "violations": []
+  },
+  {
+    "key": "dang-nhap",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "centerError": 0,
+    "balanced": true,
+    "violations": []
+  },
+  {
+    "key": "home",
+    "theme": "light",
+    "width": 390,
+    "overflow": 0,
+    "centerError": 0.0078125,
+    "balanced": true,
+    "violations": []
+  },
+  {
+    "key": "home",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "centerError": 0.0078125,
+    "balanced": true,
+    "violations": []
+  },
+  {
+    "key": "home",
+    "theme": "dark",
+    "width": 390,
+    "overflow": 0,
+    "centerError": 0.0078125,
+    "balanced": true,
+    "violations": []
+  },
+  {
+    "key": "home",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "centerError": 0.0078125,
+    "balanced": true,
+    "violations": []
+  }
+]

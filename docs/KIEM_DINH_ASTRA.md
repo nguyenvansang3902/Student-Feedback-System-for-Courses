@@ -279,3 +279,5 @@ Nhóm duyệt cách trình bày tại G-UI trước khi nhân rộng. [Phiếu n
 ## Nghiệm thu ASTRA-3U
 
 Nhóm duyệt thí điểm lần hai tại G-UI. Đã đưa cảnh riêng và lối vào công việc chính lên giao diện mười vai trò. Axe đạt ở hai chế độ trên ba chiều rộng, 2.286 kiểm thử đạt, một ca bỏ qua trên Windows, Playwright 9/9. Build production và Docker đạt. [So sánh giao diện](astra/so-sanh-giao-dien.html) · [Số đo và nghiệm thu](astra/UI_TINH_CHINH.md#nhân-rộng-sau-g-ui)
+
+**Bản cuối ngày 10/12/2026.** Nhóm đã chọn minh họa học thuật Hy Lạp, đổi nền sáng sang trắng và xác định lại hình chân trang. ASTRA-3U đã hoàn tất trên bản này. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026) · [So sánh giao diện](astra/so-sanh-giao-dien.html)
