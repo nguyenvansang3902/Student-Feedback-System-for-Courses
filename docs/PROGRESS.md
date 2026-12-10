@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+10/12/2026 · Tuần 15. Căn giữa chữ chân trang và thay hình bức thư bằng đuốc và bình.
+
 10/12/2026 · Tuần 15. Đổi nền sáng sang trắng và thay hình đàn ở cuối menu bằng cuộn giấy với bút lông.
 
 04/12/2026 · Tuần 15. Video tổng quan tự phát ở mười vai trò. Đã bỏ khung tranh đăng nhập, đổi màu nút sang #D97757, khôi phục chấm vàng trên logo và thêm họa tiết ở menu, chân trang.

@@ -317,7 +317,7 @@ export default function HomePage() {
           className={`${pageWidth} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4`}
         >
           <div className="public-imprint">
-            <AcademicOrnament motif="manuscript" />
+            <AcademicOrnament motif="torch-and-flask" />
             <p className="text-sm font-semibold text-app-text">
               Khảo sát &amp; phản hồi
             </p>

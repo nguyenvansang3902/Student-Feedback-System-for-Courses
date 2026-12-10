@@ -1,5 +1,9 @@
 /** Decorative marginal drawings. Their meaning is already carried by the surrounding page. */
-export function AcademicOrnament({ motif }: { motif: "manuscript" | "quill" }) {
+export function AcademicOrnament({
+  motif,
+}: {
+  motif: "torch-and-flask" | "quill";
+}) {
   if (motif === "quill") {
     return (
       <svg
@@ -34,8 +38,8 @@ export function AcademicOrnament({ motif }: { motif: "manuscript" | "quill" }) {
   }
   return (
     <svg
-      className="academic-ornament manuscript-mark"
-      viewBox="0 0 172 60"
+      className="academic-ornament torch-flask-mark"
+      viewBox="0 0 108 60"
       fill="none"
       aria-hidden="true"
       focusable="false"
@@ -46,23 +50,23 @@ export function AcademicOrnament({ motif }: { motif: "manuscript" | "quill" }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {/* An unrolled manuscript with a reed pen and an olive branch. */}
+        <g transform="rotate(32 25 31)">
+          <path
+            d="M18 27c-6-6-4-12 0-16 0 4 2 6 4 7-1-6 4-10 7-15 3 7-1 12 1 15 2-1 4-4 5-6 4 7 2 12-3 16Z"
+            fill="var(--color-app-accent)"
+            fillOpacity=".38"
+          />
+          <path d="M16 28h19v5H16zm3 5 4 21q2 3 4 0l5-21m-10 5h7" />
+        </g>
         <path
-          d="M20 42c4-4 4-11 6-18s3-9 9-9l51 2c-6 3-6 9-8 16s-3 13-9 15l-49-3c-8 0-9-8-4-9 3-1 5 2 4 5"
+          d="M73 9h15v4H73zm3 4v13c0 6-11 9-11 18 0 7 6 11 15 11s16-4 16-11c0-9-11-12-11-18V13"
           fill="var(--color-app-accent)"
-          fillOpacity=".20"
+          fillOpacity=".15"
         />
-        <path d="M34 15c-6 1-8 8-2 9 2 1 4-1 4-3m49-4c6 0 8 8 2 9l-6-.3M18 45l50 3c6 0 8-4 5-7l-50-3m13-10 21 1m-23 4 16 .6" />
+        <path d="M86 17h4c10 0 8 15-2 16m-2-12h4c4 0 3 6-3 8M76 25h9m-16 24q10 7 22 0" />
         <path
-          d="m58 37 5-9L93 3l4 4-31 26-8 4Z"
-          fill="var(--color-app-accent)"
-        />
-        <path d="m63 28 3 5m-7 3 5-5M90 6l4 4" />
-        <path d="M88 49c18-2 40-10 58-28m-41 23c-8-1-12-6-12-11 8 1 13 6 12 11Zm12-5c-6-4-8-10-6-16 7 4 9 10 6 16Zm10-5c0-8 2-14 8-17 2 7-2 13-8 17Zm7-4c7-1 15 0 20-4-4 7-13 9-20 4Zm-16 9c8 0 13 2 19 1-4 6-13 6-19-1Z" />
-        <path
-          d="M145 22q3-8 13-10-3 9-13 10Z"
-          fill="var(--color-app-accent)"
-          stroke="none"
+          d="M59 53q8-9 15-14m-9 8c-6 0-10-3-11-8 6 1 10 3 11 8Zm3-3c-2-6-1-12 3-15 3 6 2 11-3 15Z"
+          fill="var(--color-app-surface)"
         />
       </g>
     </svg>

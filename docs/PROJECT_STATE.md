@@ -1,5 +1,7 @@
 # Trạng thái dự án
 
+Tuần 15 · Chân trang căn giữa tên hệ thống, dùng họa tiết đuốc và bình có nhành lá.
+
 Tuần 15 · Giao diện sáng dùng nền trắng. Cuối menu có hình cuộn giấy và bút lông.
 
 - Tuần 15 · Đã khôi phục chấm vàng trên logo, cân lại tranh đăng nhập và mở rộng video trên trang tổng quan mười vai trò. [Đăng nhập](astra/anh/3u-bo-cuc/dang-nhap-light-1440.webp) · [Tổng quan](astra/anh/3u-bo-cuc/tong-quan-light-1440.webp)

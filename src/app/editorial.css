@@ -467,34 +467,42 @@ header.ui-dot-grid h1 {
   background-color: var(--color-app-surface);
   color: var(--color-app-muted);
 }
-.footer-imprint,
 .public-imprint {
   display: flex;
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
 }
 .footer-imprint {
+  --footer-art-width: clamp(3.25rem, 7vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(var(--footer-art-width), 1fr) auto minmax(
+      var(--footer-art-width),
+      1fr
+    );
+  align-items: center;
+  column-gap: 0.5rem;
   min-height: 4.75rem;
   padding-block: 0.75rem;
   font-size: 0.84rem;
 }
-.footer-imprint::after {
-  content: "";
-  order: 1;
-  flex: 1;
-  border-block-start: 1px solid var(--color-app-line);
+.footer-imprint > span {
+  grid-column: 2;
+  min-width: 0;
+  text-align: center;
+  text-wrap: balance;
 }
 .academic-ornament {
   flex: none;
   color: var(--color-app-primary);
   pointer-events: none;
 }
-.manuscript-mark {
-  width: clamp(5rem, 9vw, 8.25rem);
+.torch-flask-mark {
+  width: var(--footer-art-width, 5rem);
   height: auto;
 }
-.footer-imprint .manuscript-mark {
-  order: 2;
+.footer-imprint .torch-flask-mark {
+  grid-column: 3;
+  justify-self: end;
 }
 .quill-mark {
   width: 6.75rem;

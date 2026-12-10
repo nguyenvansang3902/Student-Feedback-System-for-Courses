@@ -1,5 +1,7 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+U-01 · Chân trang theo vai trò dùng bố cục ba cột để dòng chữ nằm giữa.
+
 U-01 · Nền trắng dùng chung và biểu tượng bút lông trong menu máy tính, điện thoại.
 
 U-01–U-03 · Chấm vàng #FBBF24 dùng chung ở logo và biểu tượng tab. Video tự phát, tranh đăng nhập và họa tiết điều hướng → bộ kiểm Playwright và [34 lượt đo bố cục, tương phản và trợ năng](astra/anh/3u-bo-cuc/kiem-tra.json).

@@ -185,7 +185,7 @@ export function AppShell({
           <footer className="academic-footer">
             <div className="footer-imprint px-4 sm:px-6 lg:px-8">
               <span>Khảo sát và phản hồi về môn học</span>
-              <AcademicOrnament motif="manuscript" />
+              <AcademicOrnament motif="torch-and-flask" />
             </div>
           </footer>
         </div>

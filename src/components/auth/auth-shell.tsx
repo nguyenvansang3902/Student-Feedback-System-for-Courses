@@ -75,7 +75,7 @@ export function AuthShell({
       <footer className="academic-footer">
         <div className="footer-imprint mx-auto max-w-6xl px-4 sm:px-8">
           <span>Hệ thống khảo sát và phản hồi về môn học</span>
-          <AcademicOrnament motif="manuscript" />
+          <AcademicOrnament motif="torch-and-flask" />
         </div>
       </footer>
     </div>
