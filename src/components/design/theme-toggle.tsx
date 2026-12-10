@@ -24,7 +24,7 @@ export const themeScript = `(() => {
   const root = document.documentElement;
   const key = "sfs-theme";
   try { if (localStorage.getItem(key) === "dark") root.dataset.theme = "dark"; } catch {}
-  const tint = () => document.querySelector('meta[name="theme-color"]')?.setAttribute("content", root.dataset.theme === "dark" ? "#241f1b" : "#f8f1e6");
+  const tint = () => document.querySelector('meta[name="theme-color"]')?.setAttribute("content", root.dataset.theme === "dark" ? "#241f1b" : "#ffffff");
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tint, {once:true}); else tint();
   document.addEventListener("click", (event) => {
     if (!event.target.closest?.("[data-theme-toggle]")) return;

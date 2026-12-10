@@ -1,9 +1,9 @@
 /** Decorative marginal drawings. Their meaning is already carried by the surrounding page. */
-export function AcademicOrnament({ motif }: { motif: "manuscript" | "lyre" }) {
-  if (motif === "lyre") {
+export function AcademicOrnament({ motif }: { motif: "manuscript" | "quill" }) {
+  if (motif === "quill") {
     return (
       <svg
-        className="academic-ornament lyre-mark"
+        className="academic-ornament quill-mark"
         viewBox="0 0 128 56"
         fill="none"
         aria-hidden="true"
@@ -15,13 +15,19 @@ export function AcademicOrnament({ motif }: { motif: "manuscript" | "lyre" }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="M5 33h28m62 0h28" opacity=".4" />
+          <path d="M5 32h22m74 0h22" opacity=".4" />
           <path
-            d="M45 10c7-6 12 1 10 7-3 8-7 16 1 23 5 4 12 4 17 0 8-7 3-15 0-23-2-6 3-13 10-7-9 0-6 9-3 15 8 20-4 25-16 26-13-1-24-8-17-25 3-7 7-15-2-16Z"
+            d="M56 18h24c8 0 9 11 2 11h-5m3-11c-9 0-7 10-4 16l5 11H56c-5-8-7-13-8-20"
             fill="var(--color-app-accent)"
-            fillOpacity=".4"
+            fillOpacity=".12"
           />
-          <path d="M53 16q12 2 23-.3M56 35q9 4 17-.3m-15-17 1 19m4-19 .5 20m4-20-.4 20m5-20-1 19" />
+          <path d="M55 45c-6 0-6 8 0 8h27c6 0 6-8 0-8h-2c-3 0-4 4-1 4h3M56 29q3-2 6 0t6 0m-10 6q3-2 6 0t6 0" />
+          <path
+            d="M53 25C42 23 33 16 35 3c9 3 17 11 18 22Z"
+            fill="var(--color-app-accent)"
+            fillOpacity=".35"
+          />
+          <path d="M41 11q10 11 15 20m-12-16-5-1m8 5-1-6" />
         </g>
       </svg>
     );

@@ -1,5 +1,7 @@
 # Nhật ký sử dụng AI
 
+10/12/2026 · Codex chỉnh nền sáng và vẽ biểu tượng cuối menu theo mẫu nhóm đánh dấu.
+
 04/12/2026 · Nhóm cung cấp video, màu #D97757 và ảnh tham khảo. Codex chỉnh bố cục, khôi phục chấm vàng của logo theo góp ý, vẽ họa tiết và kiểm giao diện bằng Chromium.
 
 04/12/2026 · Nhóm chọn bảng màu và bộ chín minh họa Hy Lạp. Codex tích hợp giao diện, dùng ImageGen cho các tranh bổ sung và kiểm tra trên dữ liệu giả.

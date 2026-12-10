@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+10/12/2026 · Tuần 15. Đổi nền sáng sang trắng và thay hình đàn ở cuối menu bằng cuộn giấy với bút lông.
+
 04/12/2026 · Tuần 15. Video tổng quan tự phát ở mười vai trò. Đã bỏ khung tranh đăng nhập, đổi màu nút sang #D97757, khôi phục chấm vàng trên logo và thêm họa tiết ở menu, chân trang.
 
 04/12/2026 · Tuần 15. Thay bảng màu và tranh minh họa cho mười vai trò, màn công khai, mẫu phiếu, báo cáo và danh mục đào tạo. [So sánh giao diện](astra/so-sanh-giao-dien.html)

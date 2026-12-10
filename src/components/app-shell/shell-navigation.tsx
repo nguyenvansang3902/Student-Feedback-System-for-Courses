@@ -55,7 +55,7 @@ export function WorkspaceNavigation({
           </ul>
         </div>
       ))}
-      <AcademicOrnament motif="lyre" />
+      <AcademicOrnament motif="quill" />
     </nav>
   );
 }

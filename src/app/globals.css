@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-app-canvas: #f8f1e6;
-  --color-app-surface: #fffaf2;
+  --color-app-canvas: #ffffff;
+  --color-app-surface: #ffffff;
   --color-app-subtle: #f0e6d8;
   --color-app-line: #d8c9b7;
   --color-app-control: #897360;
