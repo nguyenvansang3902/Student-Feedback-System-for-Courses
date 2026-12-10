@@ -30,11 +30,8 @@ import type { Role } from "@/generated/prisma/enums";
 import type { AuthActor } from "@/server/auth/types";
 import { Brand } from "@/components/auth/auth-shell";
 import { LogoutButton } from "@/components/auth/logout-button";
-import {
-  RoleAvatar,
-  RoleBadge,
-  roleTone,
-} from "@/components/design/primitives";
+import { roleTone } from "@/components/design/primitives";
+import { roleLabels } from "@/components/auth/destination";
 import { ThemeToggle } from "@/components/design/theme-toggle";
 import { getAppNavigation, getAppRole } from "./navigation";
 import {
@@ -72,28 +69,13 @@ const navIcons: Record<string, LucideIcon> = {
 function AccountMenu({ role }: { role?: Role }) {
   return (
     <details className="relative">
-      <summary className="ui-focus flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-1.5 hover:bg-app-subtle sm:px-2 [&::-webkit-details-marker]:hidden">
-        <span className="sr-only">Menu tài khoản</span>
-        <span className="account-seal">
-          {role && <span className="account-emblem" aria-hidden="true" />}
-          <RoleAvatar role={role} />
-        </span>
-        {role && (
-          <span className="hidden md:block">
-            <RoleBadge role={role} />
-          </span>
-        )}
-        <ChevronDown
-          className="hidden size-4 shrink-0 text-app-muted md:block"
-          aria-hidden="true"
-        />
+      <summary className="account-trigger ui-focus ui-interactive">
+        <span className="sr-only">Menu tài khoản · </span>
+        {role && <span className="account-emblem" aria-hidden="true" />}
+        <span>{role ? roleLabels[role] : "Tài khoản"}</span>
+        <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
       </summary>
       <div className="absolute end-0 top-full z-10 mt-2 w-56 rounded-xl border border-app-line bg-app-surface p-2 shadow-lg">
-        {role && (
-          <div className="px-2.5 pb-2 md:hidden">
-            <RoleBadge role={role} />
-          </div>
-        )}
         <Link
           href="/tai-khoan"
           prefetch={false}
@@ -108,6 +90,9 @@ function AccountMenu({ role }: { role?: Role }) {
         >
           Đổi mật khẩu
         </Link>
+        <div className="mt-1 border-t border-app-line pt-2 sm:hidden [&_button]:w-full">
+          <LogoutButton />
+        </div>
       </div>
     </details>
   );
@@ -148,20 +133,22 @@ export function AppShell({
       >
         Bỏ qua tới nội dung
       </a>
-      <header className="sticky top-0 z-40 border-b border-app-line bg-app-surface shadow-xs">
+      <header className="academic-masthead sticky top-0 z-40 border-b border-app-line">
         <div className="mx-auto flex min-h-16 max-w-[96rem] items-center gap-2 px-3 sm:gap-3 sm:px-5 lg:px-8">
           <MobileNavigation
             groups={groups}
             openIcon={<Menu className="size-5" aria-hidden="true" />}
             closeIcon={<X className="size-5" aria-hidden="true" />}
           />
-          <div className="min-w-0 flex-1 [&>a>span:nth-child(2)]:sr-only min-[380px]:[&>a>span:nth-child(2)]:not-sr-only">
+          <div className="min-w-0 flex-1 [&>a>span:nth-child(2)]:sr-only sm:[&>a>span:nth-child(2)]:not-sr-only">
             <Brand />
           </div>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <ThemeToggle />
             {!privacy && <AccountMenu role={role} />}
-            <div className="[&_button]:min-h-11 [&_button]:px-2 sm:[&_button]:px-4">
+            <div
+              className={`[&_button]:min-h-11 [&_button]:px-2 sm:[&_button]:px-4 ${privacy ? "" : "hidden sm:block"}`}
+            >
               <LogoutButton />
             </div>
           </div>

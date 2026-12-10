@@ -1,5 +1,13 @@
 # ASTRA-3U · Giao diện theo vai trò
 
+## Cập nhật sau nghiệm thu · 11/12/2026
+
+Thanh đầu trang và khung tổng quan dùng hai sắc giấy ấm trên nền trắng. Nút tài khoản ghép tranh và tên vai trò đầy đủ trên một nền cam nhạt, với một điểm dừng bàn phím. Trên điện thoại, lệnh đăng xuất nằm trong menu này. Minh họa đuốc và bình ở chân trang dùng lại màu cam đất của logo, với điểm sáng màu giấy.
+
+Đã kiểm tra tên và tranh của cả mười vai trò. Hai tài khoản Sinh viên và Cán bộ đảm bảo chất lượng được thử thêm ở sáu chiều rộng từ 320 đến 1280 px, cả hai chế độ trên Chromium. Cả 24 lượt đều mở, đóng được menu bằng bàn phím, tên vai trò hiển thị đầy đủ và không tràn ngang. Axe ghi nhận 0 vi phạm ở tám lượt quét tại 360 và 1280 px. Build production thành công. Playwright đạt 10/10, kiểm thử dự án đạt 2.288 ca và bỏ qua một ca.
+
+[Tổng quan sinh viên](anh/3u-cau-tai-khoan/tong-quan-sinh-vien.webp) · [Tài khoản trên điện thoại](anh/3u-cau-tai-khoan/dbcl-light-360.png) · [Chân trang](anh/3u-cau-tai-khoan/chan-trang-light.png)
+
 ## Nghiệm thu ngày 10/12/2026
 
 Phiên bản cuối dùng màu cam đất #D97757 trên nền trắng ở chế độ sáng và nền nâu than ở chế độ tối. Chân trang có ngọn đuốc nghiêng bên trái và bình thuốc có quai, lá và quả ô liu bên phải. Ba khung trang dùng chung hình vẽ và lưới căn giữa, kể cả khi tên hệ thống xuống dòng. Ở 360 px hình rộng 44 px, ở 1280 px hình rộng 60 px.

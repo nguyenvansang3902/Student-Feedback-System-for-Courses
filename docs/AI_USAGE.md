@@ -1,5 +1,7 @@
 # Nhật ký sử dụng AI
 
+10/12/2026 · Codex chỉnh bảng màu của chân trang, đầu trang và nút tài khoản theo phản hồi từ ảnh chụp. Kiểm tra bằng bàn phím và chụp lại hai vai trò ở chế độ sáng và tối.
+
 10/12/2026 · Codex vẽ lại hai biểu tượng theo hình nhóm đánh dấu, kiểm tra bố cục và trợ năng trên Chromium bằng dữ liệu giả, đo JavaScript production và cập nhật thư viện ảnh. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
 
 10/12/2026 · Codex chỉnh chân trang theo góp ý của nhóm, đặt đuốc và bình ở hai đầu.

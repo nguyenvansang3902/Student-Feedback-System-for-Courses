@@ -117,7 +117,7 @@ export default function HomePage() {
       >
         Bỏ qua tới nội dung
       </a>
-      <header className="border-b border-app-line bg-app-surface">
+      <header className="academic-masthead border-b border-app-line">
         <div
           className={`${pageWidth} flex min-h-[4.5rem] items-center justify-between gap-3 py-3`}
         >

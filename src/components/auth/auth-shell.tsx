@@ -29,7 +29,7 @@ export function AuthShell({
       >
         Bỏ qua tới nội dung
       </a>
-      <header className="border-b border-app-line bg-app-surface">
+      <header className="academic-masthead border-b border-app-line">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <Brand />
           <div className="flex shrink-0 items-center gap-2">

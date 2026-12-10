@@ -1,3 +1,4 @@
+import { roleLabels } from "../../src/components/auth/destination";
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -334,7 +335,13 @@ test("Lịch học cho đợt mới và nhận diện của mười vai trò", a
     await page.setViewportSize(viewports[0]);
     await expectDecorativeFilm(page);
     const menu = page.locator("header summary");
-    await expect(menu.getByText(initials, { exact: true })).toBeVisible();
+    await expect(menu.getByText(initials, { exact: true })).toHaveCount(0);
+    await expect(menu).toHaveAccessibleName(
+      "Menu tài khoản · " + roleLabels[client.role],
+    );
+    await expect(
+      menu.getByText(roleLabels[client.role], { exact: true }),
+    ).toBeVisible();
     await expect(menu).not.toContainText(client.actor.displayName);
     for (const theme of ["light", "dark"]) {
       const dark =

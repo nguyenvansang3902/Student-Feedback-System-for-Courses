@@ -369,7 +369,11 @@ header.ui-dot-grid h1 {
   align-items: center;
   gap: clamp(1rem, 3vw, 3.5rem);
   padding: clamp(1.2rem, 2.8vw, 2.5rem);
-  background: var(--color-app-surface);
+  background: color-mix(
+    in srgb,
+    var(--color-app-academic-soft) 30%,
+    var(--color-app-surface)
+  );
   border-block: 1px solid var(--color-app-line);
   border-top: 3px solid var(--color-app-accent);
 }
@@ -492,7 +496,7 @@ header.ui-dot-grid h1 {
   pointer-events: none;
 }
 .footer-mark {
-  color: var(--color-app-ink);
+  color: var(--color-app-primary);
   width: var(--footer-art-width);
   height: auto;
 }
@@ -616,8 +620,7 @@ table thead :is(th, td) {
   --chapter-art: url("/editorial/archive.webp");
 }
 .chapter-plate,
-.chapter-title::before,
-.account-emblem {
+.chapter-title::before {
   display: block;
   background: var(--paper) var(--chapter-art, none) center / 90% no-repeat;
   border-radius: 0.4rem;
@@ -638,18 +641,6 @@ table thead :is(th, td) {
 .chapter-title h1 {
   font-family: var(--display-face);
   font-weight: 500;
-}
-.account-emblem {
-  display: none;
-}
-@media screen and (min-width: 48rem) {
-  .account-emblem {
-    display: block;
-    width: 2.4rem;
-    height: 2.4rem;
-    background-image: var(--edition-art);
-    border-radius: 50%;
-  }
 }
 @media (max-width: 40rem) {
   .chapter-title::before {
@@ -684,21 +675,65 @@ table thead :is(th, td) {
   }
 }
 
-@media screen and (min-width: 48rem) {
-  .account-seal {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15rem;
-    padding: 0.1rem 0.42rem 0.1rem 0.1rem;
-    border-radius: 1.5rem;
-    background: var(--paper);
-    color: #523624;
+.academic-masthead {
+  background-color: color-mix(
+    in srgb,
+    var(--color-app-academic-soft) 60%,
+    var(--color-app-surface)
+  );
+}
+
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 2.75rem;
+  max-width: min(16rem, 52vw);
+  padding: 0.2rem 0.75rem 0.2rem 0.4rem;
+  border: 1px solid
+    color-mix(in srgb, var(--color-app-accent) 55%, var(--paper));
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color-app-accent) 22%, var(--paper));
+  color: var(--color-app-on-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+
+.account-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.account-trigger:hover,
+details[open] > .account-trigger {
+  background: color-mix(in srgb, var(--color-app-accent) 37%, var(--paper));
+}
+
+details[open] > .account-trigger > svg {
+  transform: rotate(180deg);
+}
+
+.account-emblem {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--edition-art) center / contain no-repeat;
+  /* Lift the ivory paper to white so only the drawing prints onto the button. */
+  filter: brightness(1.12);
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 39.99rem) {
+  .account-trigger {
+    gap: 0.3rem;
+    padding-inline: 0.35rem 0.5rem;
+    font-size: 0.8125rem;
   }
-  .account-seal > :last-child {
-    background: transparent;
-    color: inherit;
-    width: auto;
-    min-width: 2rem;
-    font-size: 0.76rem;
+
+  .account-emblem {
+    width: 1.875rem;
+    height: 1.875rem;
   }
 }
