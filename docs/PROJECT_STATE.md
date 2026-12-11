@@ -1,5 +1,7 @@
 # Trạng thái dự án
 
+11/12/2026 · ASTRA-4 hoàn tất trên bản cài từ đầu. [Kết quả và điều kiện bàn giao](astra/ASTRA_4.md)
+
 Tuần 15 · Thanh đầu trang dùng màu giấy, nút tài khoản ghép tranh và tên đầy đủ của vai trò. [Tổng quan sinh viên](astra/anh/3u-cau-tai-khoan/tong-quan-sinh-vien.webp)
 
 10/12/2026 · Tuần 15. Hoàn tất ASTRA-3U với nền sáng trắng, điểm nhấn cam đất và chân trang đuốc – bình ô liu. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)

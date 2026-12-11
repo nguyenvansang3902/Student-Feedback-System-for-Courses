@@ -1,5 +1,7 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+BR-74 · 11/12/2026. Đã kiểm lại các ca nhập/xuất sau khi vá bộ đọc ZIP và xác minh đọc/ghi XLSX trong image bàn giao. [ASTRA-4](astra/ASTRA_4.md)
+
 U-04/U-05 · Tên vai trò và hình đại diện cùng nằm trong một nút tài khoản. Ca Playwright về nhận diện mười vai trò kiểm tên đầy đủ, hình đúng vai trò và việc bỏ chữ viết tắt.
 
 U-01–U-05 · 10/12/2026. Ba trang thí điểm, mười tổng quan vai trò và chân trang dùng chung đã được đối chiếu trong bản cuối ASTRA-3U. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)

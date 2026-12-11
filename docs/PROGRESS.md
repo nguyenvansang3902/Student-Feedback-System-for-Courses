@@ -1,5 +1,7 @@
 # Tiến độ yêu cầu chức năng
 
+11/12/2026 · Tuần 15. Đã kiểm sạch từ migration đến báo cáo, sao lưu và khôi phục. [Kết quả ASTRA-4](astra/ASTRA_4.md)
+
 10/12/2026 · ASTRA-3U. Đã phối màu lại đuốc và bình ô liu, phân biệt thanh đầu trang và khung tổng quan với nền trắng. Cả mười vai trò dùng chung nút tài khoản.
 
 10/12/2026 · Tuần 15. Đã đóng ASTRA-3U sau khi đối chiếu ba trang thí điểm, mười vai trò và hai trang công khai ở cả chế độ sáng và tối. [So sánh giao diện](astra/so-sanh-giao-dien.html)

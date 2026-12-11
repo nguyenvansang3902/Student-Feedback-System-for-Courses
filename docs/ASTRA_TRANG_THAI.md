@@ -1,5 +1,7 @@
 # Trạng thái kiểm định cuối
 
+**11/12/2026 · ASTRA-4.** Hoàn tất xác minh trên bản cài mới. ASTRA-5 giao cho nhóm. Chờ quyết định G3 để gộp main và tạo tag mới. [Phiếu nghiệm thu](astra/ASTRA_4.md)
+
 **10/12/2026 · Hoàn tất ASTRA-3U.** Đã nghiệm thu ba trang thí điểm và tổng quan mười vai trò sau khi nhóm chọn giao diện học thuật. Bản production build thành công. 2.288 kiểm thử đạt, một ca bỏ qua. Playwright đạt 11/11. [So sánh giao diện](astra/so-sanh-giao-dien.html) · [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
 
 **04/12/2026 · ASTRA-3U.** Đã thay chủ đề theo bộ minh họa học thuật nhóm chọn. Kiểm tra đủ mười vai trò ở hai chế độ. [Giao diện](astra/so-sanh-giao-dien.html) · [Kết quả kiểm tra](astra/UI_TINH_CHINH.md#bản-học-thuật-ngày-04122026)
