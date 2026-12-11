@@ -1,4 +1,5 @@
 "use client";
+import { ArrowLeft } from "lucide-react";
 import { FeedbackSatisfaction } from "./feedback-satisfaction";
 import { InspectionStudentResult } from "./inspection-student-result";
 import { InspectionTransferForm } from "./inspection-transfer";
@@ -15,12 +16,15 @@ import {
   vietnamTime,
 } from "../admin/ui";
 import { useClientReady } from "../auth/use-client-ready";
+import { formatVietnameseDateTime } from "../design/date-time";
+import { Alert, Card, PageHeader, Skeleton } from "../design/primitives";
 import { FeedbackAttachments } from "./attachments";
 import {
   feedbackError,
   feedbackRequest,
   useFeedbackResource,
 } from "./feedback-client";
+import { FeedbackDeadline } from "./feedback-deadline";
 import {
   actionLabels,
   categoryLabels,
@@ -29,19 +33,25 @@ import {
   Panel,
   severityLabels,
   statusLabels,
+  StudentFeedbackStatus,
 } from "./labels";
+import { FeedbackHistory } from "./student-feedback";
 
 export function FeedbackContent({
   item,
   reload,
   inspection = false,
+  receivedAt,
 }: {
   item: FeedbackDTO;
   reload: () => void;
   inspection?: boolean;
+  receivedAt?: number;
 }) {
   const ready = useClientReady();
   const Title = inspection ? "h2" : "h1";
+  const studentView = !inspection && item.isAuthor;
+  const displayTime = inspection ? vietnamTime : formatVietnameseDateTime;
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -106,37 +116,60 @@ export function FeedbackContent({
   }
   return (
     <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <p className="text-sm text-slate-500">
-            {categoryLabels[item.category]} · {severityLabels[item.severity]}
-          </p>
-          <Title className="mt-2 break-words text-3xl font-bold text-slate-950">
-            {item.title}
-          </Title>
-        </div>
-        <FeedbackStatus status={item.status} />
-      </div>
-      <Notice error message={error} />
-      <Notice message={notice} />
-      {item.examNotice && (
-        <div
-          role="note"
-          className="my-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900"
-        >
-          {item.examNotice}
+      {studentView ? (
+        <PageHeader
+          role="SINH_VIEN"
+          title={item.title}
+          description={`${categoryLabels[item.category]} · ${severityLabels[item.severity]}`}
+          actions={<StudentFeedbackStatus status={item.status} />}
+        />
+      ) : !inspection ? (
+        <PageHeader
+          title={item.title}
+          description={`${categoryLabels[item.category]} · ${severityLabels[item.severity]}`}
+          actions={<FeedbackStatus status={item.status} />}
+        />
+      ) : (
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-sm text-slate-500">
+              {categoryLabels[item.category]} · {severityLabels[item.severity]}
+            </p>
+            <Title className="mt-2 break-words text-3xl font-bold text-slate-950">
+              {item.title}
+            </Title>
+          </div>
+          <FeedbackStatus status={item.status} />
         </div>
       )}
+      <Notice error message={error} />
+      <Notice message={notice} />
+      {item.examNotice &&
+        (studentView ? (
+          <div role="note" className="mt-5">
+            <Alert tone="warning">{item.examNotice}</Alert>
+          </div>
+        ) : (
+          <div
+            role="note"
+            className="my-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900"
+          >
+            {item.examNotice}
+          </div>
+        ))}
       <div className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,340px)]">
         <div className="min-w-0 space-y-6">
           {item.isAuthor && item.inspectionId && (
             <InspectionStudentResult key={item.revision} feedbackId={item.id} />
           )}
           <Panel title="Nội dung phản hồi">
-            <p className="whitespace-pre-wrap break-words text-sm leading-8 text-slate-800">
+            <p
+              className={`whitespace-pre-wrap text-sm leading-8 ${studentView ? "ui-wrap text-app-text" : "break-words text-slate-800"}`}
+            >
               {item.body}
             </p>
           </Panel>
+          {studentView && <FeedbackHistory history={item.history} />}
           <FeedbackAttachments
             feedbackId={item.id}
             attachments={item.attachments}
@@ -156,7 +189,7 @@ export function FeedbackContent({
                   className={`rounded-xl border p-4 ${message.isOwn ? "border-teal-100 bg-teal-50/50" : "border-slate-200 bg-slate-50"}`}
                 >
                   <p className="text-xs font-semibold text-slate-600">
-                    {message.authorLabel} · {vietnamTime(message.createdAt)}
+                    {message.authorLabel} · {displayTime(message.createdAt)}
                   </p>
                   <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-slate-800">
                     {message.body}
@@ -194,13 +227,18 @@ export function FeedbackContent({
           </Panel>
         </div>
         <aside className="min-w-0 space-y-6">
-          {item.isOverdue && <Notice message="Phản hồi đã quá hạn xử lý." />}
+          {(studentView || inspection) && item.isOverdue && (
+            <Notice message="Phản hồi đã quá hạn xử lý." />
+          )}
           <FeedbackSatisfaction item={item} reload={reload} />
           {item.canTransferToInspection && (
             <InspectionTransferForm item={item} />
           )}
           <Panel title="Thông tin phản hồi">
-            <dl className="space-y-4 text-sm leading-7">
+            {!studentView && !inspection && (
+              <FeedbackDeadline item={item} receivedAt={receivedAt} />
+            )}
+            <dl className="mt-4 space-y-4 text-sm leading-7">
               <div>
                 <dt className="text-xs text-slate-500">Lớp học phần</dt>
                 <dd className="break-words font-semibold text-slate-800">
@@ -226,13 +264,15 @@ export function FeedbackContent({
               {item.acceptDueAt && (
                 <div>
                   <dt className="text-xs text-slate-500">Hạn tiếp nhận</dt>
-                  <dd>{vietnamTime(item.acceptDueAt)}</dd>
+                  <dd>{displayTime(item.acceptDueAt)}</dd>
                 </div>
               )}
               {item.replyDueAt && (
                 <div>
-                  <dt className="text-xs text-slate-500">{item.inspectionId ? "Hạn hoàn tất" : "Hạn trả lời"}</dt>
-                  <dd>{vietnamTime(item.replyDueAt)}</dd>
+                  <dt className="text-xs text-slate-500">
+                    {item.inspectionId ? "Hạn hoàn tất" : "Hạn trả lời"}
+                  </dt>
+                  <dd>{displayTime(item.replyDueAt)}</dd>
                 </div>
               )}
               {!!item.escalationLevel && (
@@ -249,7 +289,7 @@ export function FeedbackContent({
               )}
               <div>
                 <dt className="text-xs text-slate-500">Thời điểm gửi</dt>
-                <dd>{vietnamTime(item.createdAt)}</dd>
+                <dd>{displayTime(item.createdAt)}</dd>
               </div>
               {item.identityLevel && (
                 <div>
@@ -348,55 +388,92 @@ export function FeedbackContent({
           )}
         </aside>
       </div>
-      <div className="mt-6">
-        <Panel title="Lịch sử xử lý">
-          <ol className="space-y-4">
-            {item.history.map((entry) => (
-              <li key={entry.id} className="border-l-2 border-teal-200 pl-4">
-                <p className="text-sm font-semibold text-slate-800">
-                  {eventLabels[entry.event] ?? entry.event} · {entry.actorLabel}
-                </p>
-                <p className="mt-1 text-xs leading-6 text-slate-500">
-                  {vietnamTime(entry.occurredAt)} ·{" "}
-                  {statusLabels[entry.fromStatus] ?? entry.fromStatus} →{" "}
-                  {statusLabels[entry.toStatus] ?? entry.toStatus}
-                </p>
-                {entry.reason && (
-                  <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-700">
-                    {entry.reason}
+      {!studentView && !inspection && (
+        <div className="mt-6">
+          <FeedbackHistory history={item.history} />
+        </div>
+      )}
+      {inspection && (
+        <div className="mt-6">
+          <Panel title="Lịch sử xử lý">
+            <ol className="space-y-4">
+              {item.history.map((entry) => (
+                <li key={entry.id} className="border-l-2 border-teal-200 pl-4">
+                  <p className="text-sm font-semibold text-slate-800">
+                    {eventLabels[entry.event] ?? entry.event} ·{" "}
+                    {entry.actorLabel}
                   </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Panel>
-      </div>
+                  <p className="mt-1 text-xs leading-6 text-slate-500">
+                    {vietnamTime(entry.occurredAt)} ·{" "}
+                    {statusLabels[entry.fromStatus] ?? entry.fromStatus} →{" "}
+                    {statusLabels[entry.toStatus] ?? entry.toStatus}
+                  </p>
+                  {entry.reason && (
+                    <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-700">
+                      {entry.reason}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </Panel>
+        </div>
+      )}
     </>
   );
 }
 
-export function FeedbackDetailPanel({ id }: { id: string }) {
+export function FeedbackDetailPanel({
+  id,
+  student = false,
+}: {
+  id: string;
+  student?: boolean;
+}) {
   const resource = useFeedbackResource<{ item: FeedbackDTO }>(
     `/api/feedback/${id}`,
   );
   return (
     <>
       <Link href="/phan-hoi" className={`${secondaryStyle} mb-5 inline-flex`}>
-        ← Danh sách phản hồi
+        {student ? (
+          <>
+            <ArrowLeft aria-hidden="true" className="size-4" />
+            Danh sách phản hồi
+          </>
+        ) : (
+          "← Danh sách phản hồi"
+        )}
       </Link>
-      <Notice error message={resource.error} />
-      {resource.loading && (
-        <p role="status" className="py-8 text-sm text-slate-500">
-          Đang tải phản hồi…
-        </p>
+      {student && !resource.data && (
+        <PageHeader role="SINH_VIEN" title="Chi tiết phản hồi" />
       )}
+      <Notice error message={resource.error} />
+      {resource.loading &&
+        (student ? (
+          <Card className="mt-5 space-y-3 p-4">
+            <p role="status" className="text-sm text-app-muted">
+              Đang tải phản hồi…
+            </p>
+            <Skeleton className="h-6 w-2/3" />
+            <Skeleton className="h-10 w-full" />
+          </Card>
+        ) : (
+          <p role="status" className="py-8 text-sm text-slate-500">
+            Đang tải phản hồi…
+          </p>
+        ))}
       {resource.error && (
         <button className={secondaryStyle} onClick={resource.reload}>
           Tải lại dữ liệu
         </button>
       )}
       {resource.data && (
-        <FeedbackContent item={resource.data.item} reload={resource.reload} />
+        <FeedbackContent
+          item={resource.data.item}
+          reload={resource.reload}
+          receivedAt={resource.receivedAt}
+        />
       )}
     </>
   );

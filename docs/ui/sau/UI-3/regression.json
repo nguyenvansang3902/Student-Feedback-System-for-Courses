@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "8b2ed0862f5c706663e9e0c6fd84bf9b777c0b36",
+  "check": {
+    "command": "npm run check",
+    "files": 97,
+    "passed": 2209,
+    "skipped": 1,
+    "skipReason": "Windows file symlink permissions",
+    "vitestSeconds": 9.2
+  },
+  "playwright": {
+    "command": "node scripts/run-week12-e2e.mjs",
+    "browser": "Chromium",
+    "developmentServer": true,
+    "isolatedMysql": true,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "durationMs": 293324.486
+  }
+}

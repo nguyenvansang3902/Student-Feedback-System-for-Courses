@@ -17,7 +17,8 @@ export default async function MfaSetupPage() {
   return (
     <AuthShell
       title="Thiết lập xác thực hai bước"
-      description="Thiết lập ứng dụng xác thực để nhận mã đăng nhập."
+      description="Phiên thiết lập kéo dài 5 phút kể từ khi mật khẩu được xác nhận. Mỗi mã QR mới có hiệu lực 60 giây."
+      illustration="security"
     >
       <MfaForm
         mode="setup"

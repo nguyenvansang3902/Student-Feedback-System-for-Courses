@@ -1,3 +1,4 @@
+import { testMailpitOrigin } from "./lib/test-mailpit";
 import "dotenv/config";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -23,6 +24,7 @@ import {
   tokensFor,
 } from "../src/server/services/auth";
 import {
+  advanceCampaignState,
   ensureCampaignState,
   ensureDueCampaigns,
 } from "../src/server/services/campaign-lifecycle";
@@ -55,6 +57,7 @@ assert(
   test.pathname.startsWith(`/${main.pathname.slice(1, 35)}_w4test_`) &&
     /^[a-f0-9]{8}$/.test(test.pathname.slice(-8)),
 );
+const mailpitOrigin = testMailpitOrigin();
 process.env.DATABASE_URL = test.href;
 const port = 3006,
   origin = `http://127.0.0.1:${port}`;
@@ -626,7 +629,7 @@ try {
   assert.equal(options.items.length, 2);
   assert(!options.items.some((item: { id: string }) => item.id === foreign.id));
   pass(
-    "FR-40/41: bốn phạm vi đúng số lớp hiện tại, paging list/options; không lấy lớp khác kỳ hay payload sai scope",
+    "FR-40 / FR-41: bốn phạm vi đúng số lớp hiện tại, paging list/options; không lấy lớp khác kỳ hay payload sai scope",
   );
 
   const globalReady = ok(
@@ -664,7 +667,7 @@ try {
   assert.equal(bad.status, "NHAP");
   assert.equal(bad.latestConfirmation?.status, "TRA_VE");
   pass(
-    "TC-PDT-02: RS01/02 chặn, RS04/05/06 cảnh báo; PĐT trả về có lý do và bản chụp bất biến",
+    "FR-142 / FR-143 / TC-PDT-02: RS01/02 chặn, RS04/05/06 cảnh báo; PĐT trả về có lý do và bản chụp bất biến",
   );
 
   let lockedDraft = await create(dbcl, {
@@ -850,7 +853,7 @@ try {
     });
   assert.deepEqual(immutableConfirmation, confirmSnapshot);
   pass(
-    "TC-PDT-03/FR-43/44:20ensure đồng thời chỉ mở/chốt/audit một lần; drift vẫn mở theo4SV hiện tại, queue PĐT/ĐBCL, giữ snapshot",
+    "FR-144 / TC-PDT-03/FR-43/44:20ensure đồng thời chỉ mở/chốt/audit một lần; drift vẫn mở theo4SV hiện tại, queue PĐT/ĐBCL, giữ snapshot",
   );
 
   await db.enrollment.update({
@@ -1119,7 +1122,7 @@ try {
   for (const secret of secrets) assert(!schedulerLog.includes(secret));
   writeFileSync(".local/week7-scheduler.log", schedulerLog);
   const mailpit = await (
-    await fetch("http://127.0.0.1:8025/api/v1/messages?limit=100", {
+    await fetch(mailpitOrigin + "/api/v1/messages?limit=100", {
       signal: AbortSignal.timeout(5000),
     })
   ).json();
@@ -1258,6 +1261,31 @@ try {
   pass(
     "FR-44/BR-06: không cần daemon, GET đầu tiên tự mở; bỏ lỡ cả cửa sổ thì OPEN→CLOSE đúng chuỗi/giờ thật, scheduler lặp không nhân đôi",
   );
+
+  // TC-CH-11: đồng hồ giả, cơ sở dữ liệu thật. Hạn nộp bao gồm đúng endsAt.
+  const midnightCase = await approved(dbcl, pdt, leader);
+  const deadline = new Date("2099-12-01T23:59:00.000+07:00");
+  await db.surveyCampaign.update({
+    where: { id: midnightCase.id },
+    data: {
+      startsAt: new Date(deadline.getTime() - 60000),
+      endsAt: deadline,
+    },
+  });
+  const advance = (at: Date) =>
+    db.$transaction((tx) => advanceCampaignState(tx, midnightCase.id, at));
+  assert.equal((await advance(deadline)).opened, true);
+  assert.equal(
+    (
+      await db.surveyCampaign.findUniqueOrThrow({
+        where: { id: midnightCase.id },
+      })
+    ).endsAt.toISOString(),
+    "2099-12-01T16:59:00.000Z",
+  );
+  assert.equal((await advance(deadline)).closed, false);
+  assert.equal((await advance(new Date(deadline.getTime() + 1))).closed, true);
+  assert.equal((await advance(new Date(deadline.getTime() + 2))).closed, false);
 
   // Approval itself must catch up if startsAt passed while waiting for approval.
   let late = await submitAndConfirm(dbcl, pdt);

@@ -63,7 +63,7 @@ export function TemplateList() {
   return (
     <div>
       <div className="flex flex-wrap items-start justify-between gap-5">
-        <div>
+        <div className="chapter-title" data-chapter="tablet">
           <p className="text-xs font-bold tracking-wider text-teal-800 uppercase">
             Thiết kế khảo sát
           </p>

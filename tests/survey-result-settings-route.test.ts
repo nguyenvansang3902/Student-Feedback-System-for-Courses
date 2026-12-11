@@ -51,7 +51,7 @@ const admin: AuthActor = {
 const settings = {
   ratingBands: [
     { minScore: 4.5, label: "Rất tốt" },
-    { minScore: 0, label: "Cần cải thiện" },
+    { minScore: 1, label: "Cần cải thiện" },
   ],
   sensitiveKeywords: ["từ khóa giả"],
   expectedUpdatedAt: null,
@@ -144,7 +144,7 @@ describe("W9 BR-09/30/32 — cấu hình kết quả yêu cầu ADMIN và TOTP m
             ratingBands: [
               { minScore: 2, label: "Thấp" },
               { minScore: 4, label: "Cao" },
-              { minScore: 0, label: "Cuối" },
+              { minScore: 1, label: "Cuối" },
             ],
             stepUpCode: "123456",
           }),

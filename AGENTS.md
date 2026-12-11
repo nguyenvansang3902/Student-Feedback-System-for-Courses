@@ -51,9 +51,17 @@ dev · build · start · lint · typecheck · test · test:e2e · check · db:mi
 
 ## Giai đoạn nâng cấp giao diện
 
-- Trạng thái UI: **chưa bắt đầu, chờ nghiệm thu tuần 11**. Prompt được giữ nguyên tại [docs/UI_NANG_CAP_PROMPT.md](docs/UI_NANG_CAP_PROMPT.md) để dùng sau khi hoàn thành 15 tuần và có lệnh riêng.
-- Các luật, ngoại lệ và quy trình trong mục này và prompt UI **chỉ áp dụng khi người dùng gõ BẮT ĐẦU GIAI ĐOẠN UI-n**. Lệnh BẮT ĐẦU TUẦN n tiếp tục nghiệp vụ theo prompt chính và điều chỉnh số 01; không tự kích hoạt UI-0 hoặc hỏi năm câu UI.
-- Khi được kích hoạt: chỉ sửa hiển thị trong phạm vi giai đoạn; giữ nghiệp vụ, quyền, xác thực, ẩn danh, schema, định danh form/test và các ngưỡng bảo vệ. Chỉ dùng các ngoại lệ E1/E2/E3 đúng giới hạn và quyền đã cấp.
-- Giữ nhận diện teal, dùng token/thành phần chung, minh họa tự vẽ và một bộ icon; trang chủ vai trò, AppShell và luồng sinh viên tuân theo giai đoạn được duyệt. WCAG 2.2 AA, riêng viền ô nhập tối thiểu 3:1; không suy công bố khi thiếu mẫu.
-- Không tải tài nguyên bên thứ ba lúc chạy, không nới CSP, không thêm thư viện ngoài danh sách cho phép nếu chưa hỏi; giữ bản quyền và microcopy tự nhiên theo các yêu cầu người dùng đã chốt.
-- Đo thật, giữ ảnh trước/sau, test và báo cáo trung thực; không bịa số liệu, SUS, lời chứng thực; không hoạt ảnh phô trương hoặc sửa dữ liệu thật/bí mật/cấu hình triển khai. Không gộp giai đoạn, chỉ tiếp tục sau lệnh nghiệm thu; phạm vi P0 của tuần luôn được ưu tiên.
+- Trạng thái UI: **chế độ A, biểu tượng B, đã triển khai UI-0 đến UI-5, chờ nghiệm thu của người dùng**. Mốc trước nâng cấp là `v1.0`. [Báo cáo UI-4](docs/UI_BAO_CAO_UI_4.md) · [Báo cáo UI-5](docs/UI_BAO_CAO_UI_5.md) · [Prompt](docs/UI_NANG_CAP_PROMPT.md)
+- Ngày 11/11/2026, người dùng gửi lại prompt và yêu cầu UI-0 sau Tuần 15. Ngày 23/11/2026, yêu cầu tiếp tục đến hết nâng cấp cho phép thực hiện UI-4 và UI-5 theo thứ tự. Kiểm tra iPhone thật được để sau và các bước nghiệm thu do người dùng thực hiện. Với yêu cầu mới, `BẮT ĐẦU GIAI ĐOẠN UI-n` áp dụng quy trình UI. `BẮT ĐẦU TUẦN n` tiếp tục nghiệp vụ theo prompt chính và Điều chỉnh số 01.
+- Phạm vi là CSS, bố cục, thành phần và tài nguyên hiển thị. Giữ route, form ID, test selector, quyền, xác thực, ẩn danh, schema và nghiệp vụ. Lỗi do hành vi thì hoàn tác phần gây lỗi. Trang bổ sung giới hạn ở trạng thái hệ thống và style guide dev. Đề xuất đổi hành vi ghi ở `docs/UI_DE_XUAT.md`.
+- E1 chỉ áp dụng seed giả ở UI-D theo prompt. E2 ưu tiên hàm đọc sẵn, hàm mới cần người dùng đồng ý, đi qua `can()`, chỉ trả dữ liệu trong phạm vi và có test. E3 chỉ thêm thuộc tính HTML hỗ trợ trình duyệt và trợ năng. Ở chế độ B, P0 nghiệp vụ của tuần luôn được ưu tiên.
+- Dùng nền trắng, màu cam đất #D97757 và nền nâu than cho chế độ tối đã được duyệt ở ASTRA-3U, dùng token chung, AppShell và điều hướng thật cho các vai trò. Đưa việc cần làm lên trang chủ vai trò, ưu tiên luồng sinh viên trên điện thoại. Biểu đồ cần nhãn và bảng thay thế. Số liệu bị khóa ngưỡng chỉ hiện thông báo. Phiếu giữ ẩn danh ở mức ứng dụng, hồ sơ Thanh tra dùng thiết kế kín đáo và giữ bí mật.
+- Tự vẽ SVG, dùng một bộ icon có giấy phép mở, ghi nguồn. Tự lưu trữ font và tài nguyên, giữ CSP và header bảo mật. Thư viện mới theo danh sách prompt. Văn bản ngắn, giữ thuật ngữ và ngữ cảnh từng vai trò, ghi thay đổi câu chữ. Tránh hiệu ứng phô trương, số liệu và lời chứng thực giả, thay đổi dữ liệu thật, bí mật hoặc cấu hình triển khai.
+- Mỗi giai đoạn chạy check, E2E và axe theo phạm vi, đo tương phản và hiệu năng, lưu ảnh trước/sau nén, tự chấm rubric với dẫn chứng. WCAG 2.2 AA là mục tiêu, viền ô nhập đạt ít nhất 3:1. SUS do nhóm tự thu thập. Commit `ui:` và tag `ui-n-xong` trên nhánh riêng, chờ nghiệm thu. Push cần người dùng đồng ý.
+
+## Quy tắc giao diện
+
+- Dùng AppShell, PageHeader và thành phần dùng chung cho màn hình mới. Lấy màu từ token. Khung của phiếu và trang xác nhận nộp không thêm thông tin định danh.
+- Thiết kế trạng thái tải, rỗng, lỗi và không đủ quyền. Câu chữ chỉ rõ thao tác tiếp theo. Nhãn nút là động từ và đối tượng. Liên kết nội bộ dùng mũi tên phải hoặc chevron nếu cần.
+- Dùng quy tắc xuống dòng hoặc dấu ba chấm kèm tên đầy đủ cho chuỗi dài. Định dạng số và ngày bằng `vi-VN`.
+- Kiểm ở 360 px, dùng bàn phím, giữ focus hiển thị và chạy axe. Màn hình mới đạt các quy tắc này trước khi nghiệm thu. [Báo cáo UI-1](docs/UI_BAO_CAO_UI_1.md)

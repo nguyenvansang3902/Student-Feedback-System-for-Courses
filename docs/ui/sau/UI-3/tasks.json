@@ -1,0 +1,71 @@
+{
+  "browser": "156.0.8078.4",
+  "origin": "http://127.0.0.1:3046",
+  "liveServerItemCount": 16,
+  "liveServerAvailabilityStates": [
+    "AVAILABLE",
+    "CLOSED",
+    "COMPLETED"
+  ],
+  "liveDoneFilterItems": 6,
+  "mockStates": [
+    "AVAILABLE",
+    "CLOSED",
+    "COMPLETED",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "simulatedRetryRestoredLiveList": true,
+  "runs": [
+    {
+      "label": "survey-list-live-360",
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "h1Count": 1,
+      "file": "survey-list-live-360.jpg",
+      "axe": [],
+      "mock": false
+    },
+    {
+      "label": "survey-list-fixture-open-360",
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "h1Count": 1,
+      "file": "survey-list-fixture-open-360.jpg",
+      "axe": [],
+      "mock": true
+    },
+    {
+      "label": "survey-list-fixture-open-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "h1Count": 1,
+      "file": "survey-list-fixture-open-1440.jpg",
+      "axe": [],
+      "mock": true
+    },
+    {
+      "label": "survey-list-fixture-empty-360",
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "h1Count": 1,
+      "file": "survey-list-fixture-empty-360.jpg",
+      "axe": [],
+      "mock": true
+    },
+    {
+      "label": "survey-list-fixture-error-360",
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "h1Count": 1,
+      "axe": [],
+      "mock": true
+    }
+  ]
+}

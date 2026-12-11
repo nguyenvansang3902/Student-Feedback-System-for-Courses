@@ -1,5 +1,41 @@
 # Nhật ký sử dụng AI
 
+11/12/2026 · Codex kiểm bản cài mới, vá phụ thuộc đọc ZIP, kiểm Excel trong image production và lập phiếu bàn giao kỹ thuật. Nhóm tự viết phần học thuật.
+
+10/12/2026 · Codex chỉnh bảng màu của chân trang, đầu trang và nút tài khoản theo phản hồi từ ảnh chụp. Kiểm tra bằng bàn phím và chụp lại hai vai trò ở chế độ sáng và tối.
+
+10/12/2026 · Codex vẽ lại hai biểu tượng theo hình nhóm đánh dấu, kiểm tra bố cục và trợ năng trên Chromium bằng dữ liệu giả, đo JavaScript production và cập nhật thư viện ảnh. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
+
+10/12/2026 · Codex chỉnh chân trang theo góp ý của nhóm, đặt đuốc và bình ở hai đầu.
+
+10/12/2026 · Codex chỉnh nền sáng và vẽ biểu tượng cuối menu theo mẫu nhóm đánh dấu.
+
+04/12/2026 · Nhóm cung cấp video, màu #D97757 và ảnh tham khảo. Codex chỉnh bố cục, khôi phục chấm vàng của logo theo góp ý, vẽ họa tiết và kiểm giao diện bằng Chromium.
+
+04/12/2026 · Nhóm chọn bảng màu và bộ chín minh họa Hy Lạp. Codex tích hợp giao diện, dùng ImageGen cho các tranh bổ sung và kiểm tra trên dữ liệu giả.
+
+03/12/2026 · Codex thực hiện thí điểm giao diện ASTRA-3U trên dữ liệu giả và lập bảng đối chiếu cho nhóm duyệt tại G-UI. [Ảnh và số đo](astra/UI_TINH_CHINH.md)
+
+01/12/2026 · Nhóm duyệt F-18. Codex cập nhật thư viện gián tiếp trong lockfile và kiểm lại trên Windows bằng bản cài sạch. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)
+
+01/12/2026 · Nhóm duyệt bổ sung CH-06. Codex cập nhật giới hạn nhập, kiểm tra MIME, kiểm soát giải nén và xử lý văn bản trong tệp xuất. Đã đối chiếu bằng dữ liệu giả, kiểm hai bước nhập qua HTTP và đọc lại CSV, XLSX.
+
+01/12/2026 · Nhóm duyệt F-16. Codex sửa cách ghi và hiển thị người thực hiện trong lịch sử, chạy kiểm tra trên MySQL thử và đối chiếu các bản ghi cũ. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-16)
+
+30/11/2026 · Nhóm duyệt áp dụng sàn 3 phiếu cả khi xem lại đợt cũ và giữ dữ liệu ngày nộp. Codex sửa ngưỡng, chạy kiểm thử bằng tài khoản giả và đọc lại CSV của báo cáo. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-08-về-ngưỡng-công-bố)
+
+30/11/2026 · Nhóm duyệt F-07. Codex cập nhật biểu mẫu cấp quyền, xác minh TOTP tại service, nhật ký, thông báo và bộ kiểm thử. Đã kiểm bằng tài khoản giả trên MySQL riêng. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-07)
+
+27/11/2026 · Nhóm chốt cách xử lý người kiêm nhiệm ở ba luồng. Codex cập nhật chính sách xét duyệt, giao diện, migration và kiểm thử. Ca phiếu nhiều lựa chọn được đối chiếu trực tiếp trên MySQL thử. [Kết quả F-06, F-09](KIEM_DINH_ASTRA.md#kết-quả-f-06-và-f-09)
+
+## Tài khoản mẫu và Docker cục bộ · 24/11/2026
+
+AI đối chiếu Docker engine và MySQL với hồ sơ kho dữ liệu, đổi đúng 10 tài khoản mẫu trong một giao dịch và thu hồi các phiên cũ. Đã kiểm đăng nhập qua HTTP ở cổng 3000, gồm việc `ADMINKS` đến bước xác minh đã thiết lập, và hai lượt seed trên MySQL thử riêng.
+
+## UI-4 và UI-5 · 23–24/11/2026
+
+AI hỗ trợ triển khai giao diện quản lý, biểu đồ, hồ sơ Thanh tra, quản trị, chế độ tối và bố cục in. Rà trình duyệt bằng dữ liệu demo hoặc cơ sở dữ liệu hồi quy riêng. Chụp lại mười ảnh hướng dẫn và thay ba ảnh trong bản sao của slide bảo vệ. Kết quả tự động có mã nguồn và giới hạn trong báo cáo. Kịch bản nhiệm vụ, phiếu SUS và công cụ tính chỉ hỗ trợ cho lượt đánh giá do nhóm thực hiện. Chưa thu thập kết quả người dùng. [Báo cáo UI-4](UI_BAO_CAO_UI_4.md) · [Báo cáo UI-5](UI_BAO_CAO_UI_5.md) · [Chương thiết kế](UI_THIET_KE.md)
+
 ## Vận hành Docker — 05/11/2026
 
 Theo yêu cầu thống nhất dữ liệu khi mở Docker, AI xác định hai kho vật lý do AppData bị chuyển hướng theo ngữ cảnh MSIX. Đã sao lưu ngoại tuyến/SQL/cấu hình, chuyển kho chính bằng giao diện Docker tới `D:\DockerData\DockerDesktopWSL`, rồi đồng bộ duy nhất khóa đường dẫn trong cấu hình riêng khi backend đã dừng. [Hồ sơ và giới hạn](DOCKER_MOT_KHO_DU_LIEU.md), [bằng chứng đã lọc](assets/van-hanh/docker-single-store-20261105.json).
@@ -349,3 +385,57 @@ AI tổng hợp báo cáo sáu chương và phụ lục từ tài liệu dự á
 AI chạy lại Playwright 6/6 trên bản trích xuất `d39d4cc` và MySQL thử riêng. Ca UC-GOLD qua tám chặng, tải CSV, XLSX và PDF. Bằng chứng ghi rõ bước dùng trình duyệt, HTTP hoặc fixture MySQL. Lượt kiểm tay 04–05/11 của Tuần 13 giữ mốc riêng. [UC-GOLD](UC_GOLD_TUAN_15.md)
 
 AI đổi metadata gói lên `1.0.0`, dựng lại Docker demo và rà các cảnh bảo vệ qua trình duyệt ở cổng 3014. Đã đăng nhập năm vai trò và tải CSV từ báo cáo Lãnh đạo. Check Windows qua 2.155 ca, một ca symlink skipped. Hồ sơ dùng số liệu đo thật và nêu p95 cao hơn mục tiêu, giới hạn ẩn danh ứng dụng và các FR còn mở. [Nghiệm thu](NGHIEM_THU_TUAN_15.md)
+
+## UI-0 — kiểm toán giao diện, 11–12/11/2026
+
+Người dùng gửi lại prompt sau khi chốt bản bảo vệ và yêu cầu bắt đầu. AI đối chiếu bản lưu byte-for-byte, dùng chế độ A và thẻ `v1.0` làm mốc trước nâng cấp. AI chia lượt đo Lighthouse, rà trình duyệt và bản xem thử hai bảng màu. Bản chụp chính chạy bằng production trên HTTPS loopback với MySQL demo. Đã dùng tài khoản seed theo vai trò và dữ liệu giả, có thêm một kiến nghị và một phản hồi chuyển Thanh tra qua biểu mẫu để quan sát trang chi tiết. Tài khoản Quản trị giả do công cụ quản trị tạo, đăng nhập bằng MFA. Lượt 30 giây dùng fixture cũ giả trong đúng cơ sở dữ liệu demo. Ảnh trạng thái buộc đổi mật khẩu của tài khoản seed dùng bản dev và có nhãn riêng.
+
+AI giữ kết quả `npm run check`, CI đúng thẻ và bằng chứng trình duyệt theo từng lượt. Những trang hoặc trạng thái chưa mở được ghi riêng. Các số đo tự động, nhận xét từ ảnh và đánh giá người dùng có phạm vi khác nhau. Nhóm chưa thu thập SUS. [Báo cáo UI-0](UI_KIEM_TOAN.md)
+
+Người dùng chọn Hổ phách, đồng ý chế độ tối ở UI-5 và cả bảy đề xuất E2, yêu cầu hai mẫu biểu tượng ở UI-2. Người dùng giao chọn kiểu chữ. AI chọn Be Vietnam Pro cho toàn giao diện để thống nhất cách trình bày tiếng Việt. [Quyết định thiết kế](decisions/ADR-014-mau-va-kieu-chu-giao-dien.md)
+
+## UI-1 — nền tảng và trang chủ vai trò, 12/11/2026
+
+Người dùng đã chốt năm lựa chọn và yêu cầu tiếp tục. AI phối hợp triển khai token, font, thành phần, AppShell, trang chủ theo vai trò và bảy truy vấn E2 theo quyền. Các phép thử dùng bản production loopback với dữ liệu giả và Playwright trên MySQL thử riêng. Lỗi tên đọc của menu tài khoản và việc huy hiệu bị ép cạnh tên dài đã được sửa và chạy lại trước khi chốt. Các phiên Quản trị tạo để chụp ảnh được thu hồi. [Kết quả và giới hạn](UI_BAO_CAO_UI_1.md)
+
+Ngày 17/11/2026, AI chạy lại `npm run check` và đối chiếu báo cáo Playwright 6/6 với commit ứng dụng `dbfc0db` trước khi chốt hồ sơ. [Kiểm tra mã](ui/sau/UI-1/check.json) · [Playwright](ui/sau/UI-1/e2e.json)
+
+## UI-D · Dữ liệu trình diễn, 17/11/2026
+
+Người dùng nghiệm thu UI-1 và yêu cầu bắt đầu UI-D. AI bổ sung dữ liệu giả, kịch bản trình diễn, kiểm tính lặp và phân quyền trên MySQL riêng. Các phép thử sử dụng ADMIN giả cấp bằng CLI với TOTP. Phiên ADMIN thử đã được thu hồi. [Báo cáo UI-D](UI_BAO_CAO_UI_D.md)
+
+## UI-2 · Trang công khai và xác thực, 17–18/11/2026
+
+Người dùng nghiệm thu UI-D và yêu cầu làm UI-2. AI thực hiện phần trình bày, minh họa SVG, nhận diện trình duyệt và hai mẫu biểu tượng KS. AI chạy kiểm hồi quy, Lighthouse, axe và xác thực hai bước bằng tài khoản giả trên MySQL riêng. Ảnh 2FA che thông tin xác thực và phiên quản trị thử đã được thu hồi. Người dùng duyệt giao diện và chọn biểu tượng. [Báo cáo UI-2](UI_BAO_CAO_UI_2.md)
+
+## UI-3 · Luồng sinh viên, 23/11/2026
+
+Người dùng chọn biểu tượng B và yêu cầu tiếp tục nâng cấp. AI hiểu đây là yêu cầu chuyển sang UI-3 sau khi áp dụng mẫu B. AI đổi phần trình bày cho danh sách khảo sát, phiếu, xác nhận nộp và phản hồi. Các lượt kiểm dùng dữ liệu giả và MySQL biệt lập. Nhóm thực hiện phần đánh giá trên điện thoại thật. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)
+
+Người dùng xác nhận cách hiển thị giảng viên theo phân công hiện tại và chọn kiểm trên iPhone sau. AI bổ sung tên hiển thị vào danh sách nhiệm vụ thuộc lớp sinh viên còn đăng ký. Các lượt kiểm dùng tài khoản và lớp đồng giảng giả. [Báo cáo UI-3](UI_BAO_CAO_UI_3.md)
+
+## Vận hành cục bộ · 24/11/2026
+
+Trợ lý chuyển thư mục dự án theo yêu cầu, cập nhật hướng dẫn mở dự án và kiểm tra tệp khởi động từ vị trí mới.
+
+Trợ lý sửa cách lấy chữ đại diện cho tên bắt đầu bằng cụm “Quản trị” và thêm kiểm thử hồi quy.
+
+Trợ lý bổ sung chỉ dẫn Mailpit và hướng dẫn trình diễn kích hoạt quản trị viên. Lượt kiểm tạo tài khoản, nhận thư và xác thực hai bước dùng MySQL, Mailpit và tài khoản giả trong môi trường riêng.
+
+Trợ lý điều chỉnh điều kiện cấp QR ở cuối phiên thiết lập TOTP và kiểm thử các mốc thời gian bằng tài khoản giả trong MySQL riêng.
+
+Ngày 24/11/2026, trợ lý thực hiện ASTRA-0 của đợt kiểm định và chốt bản cuối. Tên model theo prompt người dùng gửi là ChatGPT-6.2 Astra. Xem [báo cáo đường cơ sở](astra/BASELINE.md).
+
+24/11/2026 · Theo quyết định `DUYỆT SỬA BASELINE F-01`, trợ lý cập nhật phụ thuộc Next.js và lockfile, đo lại trên MySQL giả riêng, ghi cả kết quả npm audit còn mở và kết quả 6 ca E2E. [Hồ sơ](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
+
+Trợ lý lưu tệp tiêu chí chốt bản cuối do người dùng cung cấp và đối chiếu SHA-256 với tệp đính kèm. [Hồ sơ nguồn](astra/BASELINE.md#hồ-sơ-nguồn-và-cách-chạy-lại).
+
+Trợ lý sửa F-03 sau khi nhóm duyệt, bổ sung ca hồi quy MySQL, đối chiếu danh sách và chi tiết phản hồi rồi ghi nhận F-04. [Báo cáo ASTRA-1](KIEM_DINH_ASTRA.md).
+
+26/11/2026 · Kiểm định ASTRA-1 trên dữ liệu giả. Trợ lý đối chiếu đặc tả, quyền và mã, đo 5 API, kiểm 30 giao diện theo vai trò/chiều rộng, thử restore và ghi nhận giới hạn bằng chứng. Nhóm quyết định phạm vi sửa ở [G1](KIEM_DINH_ASTRA.md).
+
+27/11/2026 · Trợ lý sửa F-04 theo quyết định của nhóm, bổ sung kiểm thử HTTP và rút gọn tổng kết công việc tuần 14–15.
+
+27/11/2026 · Trợ lý thực hiện quyết định «DUYỆT: F-02», kiểm tra lại bản sửa F-03 trên GitHub và ghi riêng giới hạn của thư viện nhúng trong Prisma CLI.
+
+27/11/2026 · Nhóm quyết định giữ cách đăng nhập hiện tại của Thanh tra. Trợ lý đối chiếu mã và đọc cấu hình MySQL để xác nhận.

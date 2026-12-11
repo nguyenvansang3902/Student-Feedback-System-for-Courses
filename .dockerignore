@@ -16,6 +16,10 @@
 !src/**
 src/generated/
 src/**/.env*
+!public/
+!public/editorial/
+!public/editorial/*.webp
+!public/editorial/academic-film.*.mp4
 !resources/
 !resources/fonts/
 !resources/fonts/NotoSans-Regular.ttf

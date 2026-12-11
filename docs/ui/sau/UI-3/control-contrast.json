@@ -1,0 +1,44 @@
+{
+  "browser": "157.0.4341.60",
+  "viewport": {
+    "width": 360,
+    "height": 800
+  },
+  "screens": [
+    {
+      "name": "task-list",
+      "controlsMeasured": 1,
+      "minControlContrast": 3.76,
+      "mutedTextMeasured": 3,
+      "minMutedTextContrast": 7.22,
+      "transitionsActive": false,
+      "reducedMotionTransitionsDisabled": true
+    },
+    {
+      "name": "survey-form",
+      "controlsMeasured": 10,
+      "minControlContrast": 3.76,
+      "mutedTextMeasured": 21,
+      "minMutedTextContrast": 7.22,
+      "transitionsActive": true,
+      "reducedMotionTransitionsDisabled": true
+    },
+    {
+      "name": "survey-form-selected",
+      "controlsMeasured": 1,
+      "minControlContrast": 7.14,
+      "mutedTextMeasured": 21,
+      "minMutedTextContrast": 7.17,
+      "transitionsActive": false
+    },
+    {
+      "name": "feedback-create",
+      "controlsMeasured": 12,
+      "minControlContrast": 3.76,
+      "mutedTextMeasured": 11,
+      "minMutedTextContrast": 7.17,
+      "transitionsActive": true,
+      "reducedMotionTransitionsDisabled": true
+    }
+  ]
+}

@@ -45,7 +45,7 @@ export async function seedWeek7ReadinessData(
       where: {
         OR: [
           { id: { in: semesterIds } },
-          { code: { in: ["W7-HK-MO", "W7-HK-KHOA"] } },
+          { code: { in: ["LT-2026-I-01", "LT-2026-I-02"] } },
         ],
       },
     }),
@@ -82,11 +82,11 @@ export async function seedWeek7ReadinessData(
   await tx.semester.createMany({
     data: semesterIds.map((semesterId, index) => ({
       id: semesterId,
-      code: index === 0 ? "W7-HK-MO" : "W7-HK-KHOA",
+      code: index === 0 ? "LT-2026-I-01" : "LT-2026-I-02",
       name:
         index === 0
-          ? "Học kỳ thử dữ liệu sẵn sàng Tuần 7"
-          : "Học kỳ thử lỗi khóa sổ Tuần 7",
+          ? "Học kỳ 1 · 2026–2027 (lưu trữ 1)"
+          : "Học kỳ 1 · 2026–2027 (lưu trữ 2)",
       startsOn: new Date("2026-09-30T00:00:00Z"),
       endsOn: new Date("2027-01-15T00:00:00Z"),
     })),

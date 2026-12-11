@@ -1,4 +1,5 @@
 import type { CampaignSummary } from "@/server/services/campaign-types";
+import { StatusBadge } from "../design/primitives";
 export type {
   CampaignAction,
   CampaignDetail,
@@ -41,6 +42,10 @@ export const scopeLabels = {
   DEPARTMENT: "Theo bộ môn",
   SECTIONS: "Danh sách lớp học phần",
 };
+export const campaignNumber = new Intl.NumberFormat("vi-VN", {
+  maximumFractionDigits: 2,
+});
+
 export function vietnamInput(value: string): string {
   const date = new Date(value);
   return Number.isNaN(date.getTime())
@@ -64,10 +69,21 @@ export function CampaignStatus({
   status: CampaignSummary["status"];
 }) {
   return (
-    <span
-      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${status === "DANG_MO" ? "bg-teal-100 text-teal-900" : status === "HUY" ? "bg-red-50 text-red-800" : "bg-slate-100 text-slate-700"}`}
-    >
+    <StatusBadge tone={campaignStatusTones[status]}>
       {statusLabels[status]}
-    </span>
+    </StatusBadge>
   );
 }
+
+const campaignStatusTones = {
+  NHAP: "neutral",
+  CHO_XAC_NHAN_DL: "warning",
+  CHO_DUYET: "warning",
+  DA_DUYET: "info",
+  DANG_MO: "success",
+  DA_DONG: "neutral",
+  DA_TONG_HOP: "info",
+  DA_CONG_BO: "success",
+  LUU_TRU: "neutral",
+  HUY: "danger",
+} as const;

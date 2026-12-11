@@ -5,15 +5,12 @@ import { seedDemo, type DemoSize } from "../src/server/services/demo-seed";
 try {
   const size = process.env.DEMO_SIZE ?? "medium";
   const result = await seedDemo(
-    { kind: "SERVER_CONSOLE", reason: "Tạo dữ liệu giả minh họa Tuần 5" },
+    { kind: "SERVER_CONSOLE", reason: "Tạo dữ liệu giả cho kịch bản demo UI-D" },
     size as DemoSize,
   );
   console.log(
-    "Seed danh mục/tài khoản/đăng ký hoàn tất:",
+    "Seed dữ liệu demo hoàn tất:",
     JSON.stringify(result),
-  );
-  console.log(
-    "Đã thêm dữ liệu giả khảo sát/phản hồi theo quyền người dùng cho phép. Các API/màn hình nghiệp vụ sẽ được làm đúng tuần sau.",
   );
 } catch {
   console.error(

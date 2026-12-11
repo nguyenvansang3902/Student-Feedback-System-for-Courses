@@ -1,0 +1,103 @@
+@media print {
+  main:has([data-report-print]) {
+    min-width: 0;
+    padding: 0;
+    background: white !important;
+  }
+
+  [data-report-print] {
+    print-color-adjust: exact;
+  }
+
+  [data-report-print] :is(section, article, div, figure) {
+    box-shadow: none !important;
+  }
+
+  body:has([data-report-print]),
+  body:has([data-report-print]) > div,
+  body:has([data-report-print]) > div > div {
+    display: block;
+    min-height: 0;
+    max-width: none;
+    background: white !important;
+    color: black !important;
+  }
+
+  body:has([data-report-print]) > div > :is(a, header),
+  body:has([data-report-print]) > div > div > aside,
+  body:has([data-report-print]) > div > div > div > footer,
+  main:has([data-report-print]) > :not([data-report-print]),
+  [data-report-print] :is(button, summary, a[href^="#"]) {
+    display: none !important;
+  }
+
+  [data-report-print-header] {
+    display: block !important;
+    margin-bottom: 0.75rem;
+  }
+
+  [data-report-print] * {
+    color: black !important;
+  }
+
+  [data-report-print] :is([data-report-keep], img, svg, tr, blockquote) {
+    break-inside: avoid;
+  }
+
+  [data-report-print] :is(h2, h3, caption) {
+    break-after: avoid;
+  }
+
+  [data-report-print] :has(> table) {
+    overflow: visible;
+    max-height: none;
+  }
+
+  [data-report-print] table {
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  [data-report-print] :is(th, td) {
+    position: static;
+    white-space: normal;
+  }
+
+  [data-report-print] thead {
+    display: table-header-group;
+  }
+
+  [data-report-print] table[data-report-wide],
+  [data-report-print] [data-report-wide] tbody {
+    display: block;
+  }
+
+  [data-report-print] [data-report-wide] thead {
+    display: none;
+  }
+
+  [data-report-print] [data-report-wide] tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem;
+    border-block-end: 1px solid var(--color-app-line);
+  }
+
+  [data-report-print] [data-report-wide] :is(th, td) {
+    padding: 0.25rem;
+    border: 0;
+    text-align: start;
+  }
+
+  [data-report-print] [data-report-wide] :is(th, td[colspan]) {
+    grid-column: 1 / -1;
+  }
+
+  [data-report-print] [data-report-print-label]::before {
+    display: block;
+    content: attr(data-report-print-label);
+    font-weight: 600;
+  }
+}

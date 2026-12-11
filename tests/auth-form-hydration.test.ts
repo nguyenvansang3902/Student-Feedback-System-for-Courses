@@ -58,3 +58,22 @@ describe("FR-01/FR-07/BR-30 — không gửi bí mật bằng GET trước hydra
     },
   );
 });
+
+it("FR-05 — chỉ dẫn đến Mailpit khi kích hoạt trên bản chạy cục bộ", () => {
+  const mailpitUrl = "http://localhost:8025";
+  for (const mode of ["request-activation", "activate"] as const) {
+    const html = renderToStaticMarkup(
+      createElement(AuthForm, { mode, mailpitUrl }),
+    );
+    if (mode === "request-activation") {
+      expect(html).toContain(`href="${mailpitUrl}"`);
+      expect(html).toContain("hộp thư Mailpit");
+    } else {
+      expect(html).not.toContain("Mailpit");
+    }
+  }
+  const withoutMailpit = renderToStaticMarkup(
+    createElement(AuthForm, { mode: "request-activation" }),
+  );
+  expect(withoutMailpit).not.toContain("Mailpit");
+});

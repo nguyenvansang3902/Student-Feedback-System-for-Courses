@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  ArrowRight,
+  ChevronDown,
+  CircleCheck,
+  ShieldAlert,
+} from "lucide-react";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import {
@@ -11,6 +17,13 @@ import {
 } from "../admin/ui";
 import { useClientReady } from "../auth/use-client-ready";
 import {
+  Alert,
+  Card,
+  EmptyState,
+  PageHeader,
+  Skeleton,
+} from "../design/primitives";
+import {
   feedbackError,
   feedbackRequest,
   useFeedbackResource,
@@ -21,6 +34,7 @@ import {
   validateFeedbackFiles,
   violationLabels,
 } from "./labels";
+import { FeedbackCategoryCards } from "./feedback-category-cards";
 import type {
   FeedbackCategory,
   FeedbackOptions,
@@ -107,18 +121,34 @@ export function FeedbackCreate() {
   if (createdId)
     return (
       <>
-        <h1 className="text-3xl font-bold text-slate-950">Đã gửi phản hồi</h1>
-        <p className="mt-4 text-sm leading-7 text-slate-600">
-          Phản hồi đã được lưu và chuyển đến đơn vị xử lý. Sinh viên có thể theo
-          dõi hoặc trao đổi thêm tại trang chi tiết.
-        </p>
+        <PageHeader
+          role="SINH_VIEN"
+          title="Đã gửi phản hồi"
+          description="Phản hồi đã được lưu và chuyển đến đơn vị xử lý. Sinh viên có thể theo dõi hoặc trao đổi thêm tại trang chi tiết."
+          illustration={
+            <span className="grid size-14 place-items-center rounded-app-card bg-app-success-soft text-app-success">
+              <CircleCheck aria-hidden="true" className="size-7" />
+            </span>
+          }
+          actions={
+            <>
+              <Link href={`/phan-hoi/${createdId}`} className={buttonStyle}>
+                Xem phản hồi vừa gửi
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+              <Link href="/phan-hoi" className={secondaryStyle}>
+                Danh sách phản hồi
+              </Link>
+            </>
+          }
+        />
         {duplicateWarning && (
           <Notice message="Đã có phản hồi với nội dung trùng trong khoảng thời gian cảnh báo. Sinh viên có thể theo dõi và trao đổi tại phản hồi đã gửi." />
         )}
         <Notice error message={error} />
         {!uploaded && files.length > 0 && (
-          <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-            <p className="text-sm leading-7 text-amber-900">
+          <div className="mt-5 rounded-app-card border border-app-amber bg-app-amber-soft p-4">
+            <p className="text-sm leading-7 text-app-amber-950">
               Phản hồi đã gửi, phần tệp đính kèm chưa hoàn tất. Không cần gửi
               lại phản hồi.
             </p>
@@ -142,33 +172,31 @@ export function FeedbackCreate() {
             >
               {busy ? "Đang tải tệp…" : "Thử tải tệp đính kèm lại"}
             </button>
-            <p className="mt-3 text-xs leading-6 text-amber-900">
+            <p className="mt-3 text-xs leading-6 text-app-amber-950">
               Nếu kết nối bị ngắt sau khi tải tệp, mở chi tiết để kiểm tra danh
               sách tệp trước khi thử lại.
             </p>
           </div>
         )}
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={`/phan-hoi/${createdId}`} className={buttonStyle}>
-            Xem phản hồi vừa gửi
-          </Link>
-          <Link href="/phan-hoi" className={secondaryStyle}>
-            Danh sách phản hồi
-          </Link>
-        </div>
       </>
     );
 
   return (
     <>
-      <h1 className="text-3xl font-bold text-slate-950">
-        Gửi phản hồi môn học
-      </h1>
+      <PageHeader
+        role="SINH_VIEN"
+        title="Gửi phản hồi môn học"
+        description="Chọn lớp học phần và loại phản hồi, sau đó mô tả sự việc hoặc góp ý."
+      />
       <Notice error message={options.error ?? error} />
       {options.loading && (
-        <p role="status" className="py-8 text-sm text-slate-500">
-          Đang tải lớp học phần…
-        </p>
+        <Card className="mt-5 space-y-4 p-4 sm:p-6">
+          <p role="status" className="text-sm text-app-muted">
+            Đang tải lớp học phần…
+          </p>
+          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-20 w-full" />
+        </Card>
       )}
       {options.error && (
         <button className={secondaryStyle} onClick={options.reload}>
@@ -176,9 +204,19 @@ export function FeedbackCreate() {
         </button>
       )}
       {options.data && !options.data.item.sections.length && (
-        <p className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-7 text-slate-600">
-          Chưa có lớp học phần đủ điều kiện gửi phản hồi trong học kỳ được phép.
-        </p>
+        <div className="mt-5">
+          <EmptyState
+            title="Chưa có lớp học phần đủ điều kiện"
+            action={
+              <Link href="/phan-hoi" className={secondaryStyle}>
+                Về danh sách
+              </Link>
+            }
+          >
+            Sinh viên có thể gửi phản hồi khi có lớp học phần trong học kỳ được
+            phép.
+          </EmptyState>
+        </div>
       )}
       {options.data && options.data.item.sections.length > 0 && (
         <form
@@ -186,7 +224,7 @@ export function FeedbackCreate() {
           method="post"
           onSubmit={submit}
           aria-busy={busy}
-          className="mt-6 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"
+          className="mt-5 space-y-6 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6"
         >
           <Field label="Lớp học phần" id="feedback-section">
             <select
@@ -212,24 +250,41 @@ export function FeedbackCreate() {
               ))}
             </select>
           </Field>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Loại phản hồi" id="feedback-category">
-              <select
-                id="feedback-category"
-                value={category}
-                disabled={blocked}
-                className={inputStyle}
-                onChange={(event) =>
-                  setCategory(event.target.value as FeedbackCategory)
-                }
-              >
-                {options.data.item.categories.map((value) => (
-                  <option key={value} value={value}>
-                    {categoryLabels[value] ?? value}
-                  </option>
-                ))}
-              </select>
-            </Field>
+          <FeedbackCategoryCards
+            categories={options.data.item.categories}
+            category={category}
+            disabled={blocked}
+            onChange={setCategory}
+          />
+          <div className="grid items-start gap-5 sm:grid-cols-2">
+            <details className="group min-w-0 rounded-app-control border border-app-line">
+              <summary className="ui-focus ui-interactive flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-app-control px-3 py-2 text-sm font-semibold text-app-primary hover:bg-app-primary-50 [&::-webkit-details-marker]:hidden">
+                Chọn từ danh sách
+                <ChevronDown
+                  aria-hidden="true"
+                  className="size-4 shrink-0 group-open:rotate-180"
+                />
+              </summary>
+              <div className="min-w-0 border-t border-app-line p-3">
+                <Field label="Loại phản hồi" id="feedback-category">
+                  <select
+                    id="feedback-category"
+                    value={category}
+                    disabled={blocked}
+                    className={inputStyle}
+                    onChange={(event) =>
+                      setCategory(event.target.value as FeedbackCategory)
+                    }
+                  >
+                    {options.data.item.categories.map((value) => (
+                      <option key={value} value={value}>
+                        {categoryLabels[value] ?? value}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
+            </details>
             <Field label="Mức độ" id="feedback-severity">
               <select
                 id="feedback-severity"
@@ -248,19 +303,19 @@ export function FeedbackCreate() {
             </Field>
           </div>
           {category === "THI_KET_THUC_HOC_PHAN" && (
-            <div
-              role="note"
-              className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900"
-            >
-              {options.data.item.examNotice}
+            <div role="note">
+              <Alert tone="warning">{options.data.item.examNotice}</Alert>
             </div>
           )}
           {serious ? (
-            <fieldset className="space-y-5 rounded-xl border border-amber-200 bg-amber-50 p-5">
-              <legend className="px-2 text-sm font-bold text-amber-950">
-                Khiếu nại chính thức
+            <fieldset className="min-w-0 space-y-5 rounded-app-card border border-app-amber bg-app-amber-50 p-4">
+              <legend className="px-2 text-sm font-bold text-app-amber-950">
+                <span className="inline-flex items-center gap-2">
+                  <ShieldAlert aria-hidden="true" className="size-4 shrink-0" />
+                  Khiếu nại chính thức
+                </span>
               </legend>
-              <p className="text-sm leading-7 text-amber-950">
+              <p className="text-sm leading-7 text-app-amber-950">
                 Hồ sơ được chuyển đến Phòng Thanh tra. Nêu cụ thể sự việc, thời
                 điểm và lớp học phần liên quan. Hệ thống ghi nhận ở mức quản lý,
                 không thay thế quy trình thanh tra hoặc kỷ luật chính thức của
@@ -285,14 +340,14 @@ export function FeedbackCreate() {
                   ))}
                 </select>
               </Field>
-              <fieldset className="space-y-3">
-                <legend className="mb-3 text-sm font-semibold text-slate-800">
+              <fieldset className="space-y-2">
+                <legend className="mb-3 text-sm font-semibold text-app-ink">
                   Mức độ hiển thị danh tính
                 </legend>
                 {[
                   {
                     value: "AN_DANH_HOAN_TOAN",
-                    label: "Ẩn danh hoàn toàn với người xử lý",
+                    label: "Ẩn tên với Thanh tra",
                   },
                   {
                     value: "CHO_THANH_TRA_BIET",
@@ -301,10 +356,10 @@ export function FeedbackCreate() {
                 ].map((choice) => (
                   <label
                     key={choice.value}
-                    className="flex items-start gap-3 text-sm leading-6 text-slate-800"
+                    className="flex min-h-11 items-center gap-3 rounded-app-control border border-app-control bg-app-surface px-3 py-2 text-sm leading-6 text-app-text"
                   >
                     <input
-                      className="mt-1 accent-teal-800"
+                      className="ui-focus size-4 shrink-0 accent-app-primary"
                       type="radio"
                       name="identityLevel"
                       value={choice.value}
@@ -316,29 +371,29 @@ export function FeedbackCreate() {
                   </label>
                 ))}
               </fieldset>
-              <p className="text-xs leading-6 text-slate-600">
+              <p className="text-xs leading-6 text-app-muted">
                 Hệ thống vẫn lưu thông tin để trao đổi và thông báo đúng sinh
                 viên. Danh tính không được cung cấp cho người bị phản ánh.
               </p>
-              <label className="flex items-start gap-3 text-sm leading-6 text-slate-800">
+              <label className="flex min-h-11 items-center gap-3 rounded-app-control border border-app-control bg-app-surface px-3 py-2 text-sm leading-6 text-app-text">
                 <input
                   type="checkbox"
                   name="acknowledgedSerious"
                   required
                   disabled={blocked}
-                  className="mt-1 accent-teal-800"
+                  className="ui-focus size-4 shrink-0 accent-app-primary"
                 />
                 Tôi đã đọc và hiểu nội dung về khiếu nại chính thức.
               </label>
             </fieldset>
           ) : (
-            <label className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+            <label className="flex min-h-11 items-center gap-3 rounded-app-control border border-app-control bg-app-primary-50 px-3 py-2 text-sm leading-6 text-app-text">
               <input
                 type="checkbox"
                 checked={isAnonymous}
                 disabled={blocked}
                 onChange={(event) => setAnonymous(event.target.checked)}
-                className="mt-1 accent-teal-800"
+                className="ui-focus size-4 shrink-0 accent-app-primary"
               />
               Ẩn danh với người xử lý. Hệ thống vẫn lưu thông tin để sinh viên
               theo dõi và trao đổi.
@@ -352,7 +407,7 @@ export function FeedbackCreate() {
               minLength={5}
               maxLength={200}
               disabled={blocked}
-              className={inputStyle}
+              className={`${inputStyle} min-w-0`}
             />
           </Field>
           <Field label="Nội dung phản hồi" id="feedback-body">
@@ -388,7 +443,7 @@ export function FeedbackCreate() {
               }}
             />
           </Field>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 border-t border-app-line pt-4 sm:flex-row">
             <button type="submit" className={buttonStyle} disabled={blocked}>
               {busy ? "Đang gửi…" : "Gửi phản hồi"}
             </button>

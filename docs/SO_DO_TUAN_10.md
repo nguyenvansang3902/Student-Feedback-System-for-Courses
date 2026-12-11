@@ -44,7 +44,7 @@ flowchart TD
     G -->|Có| H[404, không có trong hàng đợi hoặc danh sách giao]
     G -->|Không| I[Nội dung và chứng cứ, kiểm toán lượt xem/tải]
     I --> J{Mức danh tính}
-    J -->|Ẩn danh hoàn toàn| K[Sinh viên ẩn danh]
+    J -->|Ẩn tên với Thanh tra| K[Sinh viên ẩn danh]
     J -->|Cho Thanh tra biết| L[Danh tính, kiểm toán lượt xem]
     E -->|Lãnh đạo| M[Tóm tắt loại, trạng thái và kết luận nếu có]
     E -->|ADMIN hoặc ĐBCL| H

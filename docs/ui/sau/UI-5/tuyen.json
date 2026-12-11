@@ -1,0 +1,710 @@
+{
+  "verificationBuild": "f2c57e0",
+  "totalTemplates": 58,
+  "coverage": "100%",
+  "counts": {
+    "screen": 55,
+    "redirect": 2,
+    "production-404": 1,
+    "unverified": 0
+  },
+  "broadAudit": {
+    "source": "ee95bb6",
+    "widths": [
+      360,
+      768,
+      1440
+    ],
+    "routeRoleViews": 137,
+    "captures": 411,
+    "axeRuns": 411,
+    "viewsSeriousOrCritical": 0,
+    "horizontalOverflow": 0
+  },
+  "adminFocusedAudits": 8,
+  "e2e": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "routes": [
+    {
+      "route": "/phan-hoi/cau-hinh/bat-thuong",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--phan-hoi-cau-hinh-bat-thuong--360.jpg"
+    },
+    {
+      "route": "/quan-tri/cau-hinh-khao-sat",
+      "role": "ADMIN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360
+      ],
+      "image": "nguong-khao-sat-360-dark.jpg"
+    },
+    {
+      "route": "/quan-tri/cau-hinh-ket-qua",
+      "role": "ADMIN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360
+      ],
+      "image": "tuyen/cau-hinh-ket-qua-360-dark.jpg"
+    },
+    {
+      "route": "/quan-tri/nguoi-dung/tao",
+      "role": "ADMIN",
+      "source": "f2c57e0",
+      "kind": "screen",
+      "widths": [
+        360,
+        1440
+      ],
+      "image": "tuyen/tao-tai-khoan-360-light.jpg"
+    },
+    {
+      "route": "/quan-tri/chinh-sach-mfa",
+      "role": "ADMIN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360
+      ],
+      "image": "tuyen/chinh-sach-mfa-360-dark.jpg"
+    },
+    {
+      "route": "/thanh-tra/bat-thuong",
+      "role": "THANH_TRA",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/thanh_tra--thanh-tra-bat-thuong--360.jpg"
+    },
+    {
+      "route": "/quan-tri/nguoi-dung",
+      "role": "ADMIN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        1440
+      ],
+      "image": "nguoi-dung-360-light.jpg"
+    },
+    {
+      "route": "/danh-muc/nhap-lieu",
+      "role": "PHONG_DAO_TAO",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/phong_dao_tao--danh-muc-nhap-lieu--360.jpg"
+    },
+    {
+      "route": "/phan-hoi/cau-hinh",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--phan-hoi-cau-hinh--360.jpg"
+    },
+    {
+      "route": "/bao-mat/thiet-lap",
+      "role": "ADMIN",
+      "source": "f2c57e0",
+      "kind": "screen",
+      "widths": [
+        360,
+        1440
+      ],
+      "image": "tuyen/thiet-lap-mfa-360-light.jpg"
+    },
+    {
+      "route": "/quan-tri/nhat-ky",
+      "role": "ADMIN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        1440
+      ],
+      "image": "nhat-ky-1440-dark.jpg"
+    },
+    {
+      "route": "/dot-khao-sat/moi",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--dot-khao-sat-moi--360.jpg"
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "role": "CONG_KHAI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/cong_khai--dat-lai-mat-khau--360.jpg"
+    },
+    {
+      "route": "/bao-mat/xac-thuc",
+      "role": "ADMIN",
+      "source": "f2c57e0",
+      "kind": "screen",
+      "widths": [
+        360,
+        1440
+      ],
+      "image": "tuyen/xac-thuc-mfa-360-light.jpg"
+    },
+    {
+      "route": "/bao-cao/cau-hinh",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--bao-cao-cau-hinh--360.jpg"
+    },
+    {
+      "route": "/dev/style-guide",
+      "source": "f2c57e0",
+      "kind": "production-404",
+      "status": 404
+    },
+    {
+      "route": "/khong-co-quyen",
+      "role": "CONG_KHAI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/cong_khai--khong-co-quyen--360.jpg"
+    },
+    {
+      "route": "/bao-mat/chu-ky",
+      "role": "ADMIN",
+      "source": "f2c57e0",
+      "kind": "screen",
+      "widths": [
+        360,
+        1440
+      ],
+      "image": "tuyen/chuyen-chu-ky-360-light.jpg"
+    },
+    {
+      "route": "/quen-mat-khau",
+      "role": "CONG_KHAI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/cong_khai--quen-mat-khau--360.jpg"
+    },
+    {
+      "route": "/mau-phieu/moi",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--mau-phieu-moi--360.jpg"
+    },
+    {
+      "route": "/kien-nghi/gui",
+      "role": "PHONG_KHAO_THI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/phong_khao_thi--kien-nghi-gui--360.jpg"
+    },
+    {
+      "route": "/phan-hoi/gui",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--phan-hoi-gui--360.jpg"
+    },
+    {
+      "route": "/dot-khao-sat",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--dot-khao-sat--360.jpg"
+    },
+    {
+      "route": "/doi-mat-khau",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--doi-mat-khau--360.jpg"
+    },
+    {
+      "route": "/giai-trinh",
+      "role": "GIANG_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/giang_vien--giai-trinh--360.jpg"
+    },
+    {
+      "route": "/thong-bao",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--thong-bao--360.jpg"
+    },
+    {
+      "route": "/thanh-tra",
+      "role": "LANH_DAO",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/lanh_dao--thanh-tra--360.jpg"
+    },
+    {
+      "route": "/tai-khoan",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--tai-khoan--360.jpg"
+    },
+    {
+      "route": "/mau-phieu",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--mau-phieu--360.jpg"
+    },
+    {
+      "route": "/kien-nghi",
+      "role": "TRUONG_BO_MON",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/truong_bo_mon--kien-nghi--360.jpg"
+    },
+    {
+      "route": "/kich-hoat",
+      "role": "CONG_KHAI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/cong_khai--kich-hoat--360.jpg"
+    },
+    {
+      "route": "/dang-nhap",
+      "role": "CONG_KHAI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/cong_khai--dang-nhap--360.jpg"
+    },
+    {
+      "route": "/suc-khoe",
+      "role": "CONG_KHAI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/cong_khai--suc-khoe--360.jpg"
+    },
+    {
+      "route": "/quan-tri",
+      "role": "ADMIN",
+      "source": "f2c57e0",
+      "kind": "redirect",
+      "observed": "/quan-tri/nguoi-dung"
+    },
+    {
+      "route": "/phan-hoi",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--phan-hoi--360.jpg"
+    },
+    {
+      "route": "/khao-sat",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--khao-sat--360.jpg"
+    },
+    {
+      "route": "/danh-muc",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "redirect",
+      "observed": "/danh-muc/[entity]"
+    },
+    {
+      "route": "/ket-qua",
+      "role": "GIANG_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/giang_vien--ket-qua--360.jpg"
+    },
+    {
+      "route": "/bao-cao",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--bao-cao--360.jpg"
+    },
+    {
+      "route": "/",
+      "role": "CONG_KHAI",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/cong_khai--trang-chu--360.jpg"
+    },
+    {
+      "route": "/ket-qua/[campaignId]/lop/[sectionId]",
+      "role": "GIANG_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/giang_vien--ket-qua-campaignId-lop-sectionId--360.jpg"
+    },
+    {
+      "route": "/phan-hoi/chuyen/[feedbackId]",
+      "role": "TRUONG_BO_MON",
+      "source": "f2c57e0",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/phan-hoi-chuyen-thanh-tra-360.jpg"
+    },
+    {
+      "route": "/chua-hoan-thanh/[campaignId]",
+      "role": "TRUONG_BO_MON",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/truong_bo_mon--chua-hoan-thanh-campaignId--360.jpg"
+    },
+    {
+      "route": "/thanh-tra/bat-thuong/[id]",
+      "role": "THANH_TRA",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/thanh_tra--thanh-tra-bat-thuong-id--360.jpg"
+    },
+    {
+      "route": "/quan-tri/nguoi-dung/[id]",
+      "role": "ADMIN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360
+      ],
+      "image": "khoa-tai-khoan-360-light.jpg"
+    },
+    {
+      "route": "/mau-phieu/[id]/xem-truoc",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--mau-phieu-id-xem-truoc--360.jpg"
+    },
+    {
+      "route": "/khao-sat/[taskId]/da-nop",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--khao-sat-taskId-da-nop--360.jpg"
+    },
+    {
+      "route": "/kiem-duyet/[campaignId]",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--kiem-duyet-campaignId--360.jpg"
+    },
+    {
+      "route": "/ket-qua/[campaignId]",
+      "role": "GIANG_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/giang_vien--ket-qua-campaignId--360.jpg"
+    },
+    {
+      "route": "/khong-gian/[role]",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--khong-gian-SINH_VIEN--360.jpg"
+    },
+    {
+      "route": "/khao-sat/[taskId]",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--khao-sat-taskId--360.jpg"
+    },
+    {
+      "route": "/dot-khao-sat/[id]",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--dot-khao-sat-id--360.jpg"
+    },
+    {
+      "route": "/danh-muc/[entity]",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--danh-muc-hoc-ky--360.jpg"
+    },
+    {
+      "route": "/giai-trinh/[id]",
+      "role": "TRUONG_BO_MON",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/truong_bo_mon--giai-trinh-id--360.jpg"
+    },
+    {
+      "route": "/thanh-tra/[id]",
+      "role": "LANH_DAO",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/lanh_dao--thanh-tra-id--360.jpg"
+    },
+    {
+      "route": "/mau-phieu/[id]",
+      "role": "CAN_BO_DBCL",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/can_bo_dbcl--mau-phieu-id--360.jpg"
+    },
+    {
+      "route": "/kien-nghi/[id]",
+      "role": "TRUONG_BO_MON",
+      "source": "f2c57e0",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/kien-nghi-chi-tiet-360.jpg"
+    },
+    {
+      "route": "/phan-hoi/[id]",
+      "role": "SINH_VIEN",
+      "source": "ee95bb6",
+      "kind": "screen",
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "image": "tuyen/sinh_vien--phan-hoi-id--360.jpg"
+    }
+  ],
+  "extra404": {
+    "route": "(404)",
+    "role": "CONG_KHAI",
+    "source": "ee95bb6",
+    "kind": "screen",
+    "widths": [
+      360,
+      768,
+      1440
+    ],
+    "image": "tuyen/cong_khai--404--360.jpg"
+  }
+}

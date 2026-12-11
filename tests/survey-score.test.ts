@@ -191,6 +191,8 @@ describe("FR-60/61 — BR-07/11/12 tổng hợp chính xác", () => {
     expect(result.overallScore).toBe(4.5);
     expect(result.rating).toBe("Tốt");
     expect(surveyScoreBand("4.499")).toBe("Tốt");
+    expect(surveyScoreBand(1)).toBe("Kém");
+    expect(() => surveyScoreBand("0.9")).toThrow();
   });
   it("BR-11 thang 1–4 giữ giá trị gốc, không tự chuẩn hóa lên thang 5", () => {
     const simple = {
@@ -433,6 +435,17 @@ describe("FR-60/61 — BR-07/11/12 tổng hợp chính xác", () => {
   });
   it("BR-11 đọc chi tiết version2 đã kiểm đếm, fail closed dữ liệu cũ/hỏng", () => {
     expect(parseSurveyAggregateDetails(details())).not.toBeNull();
+    const legacy = details({
+      bands: [
+        { minScore: 4, label: "Cao" },
+        { minScore: "0", label: "Thấp" },
+      ],
+    });
+    expect(parseSurveyAggregateDetails(legacy)?.bands).toEqual([
+      { minScore: 4, label: "Cao" },
+      { minScore: 1, label: "Thấp" },
+    ]);
+    expect(legacy.bands.at(-1)?.minScore).toBe("0");
     expect(parseSurveyAggregateDetails({ version: 1 })).toBeNull();
     const corrupt = structuredClone(details());
     corrupt.score.groups[0].questions[0].sum = 999;

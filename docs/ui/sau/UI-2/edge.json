@@ -1,0 +1,435 @@
+{
+  "browser": "msedge",
+  "version": "157.0.4341.60",
+  "testedOn": "2026-11-18T13:04:15.766Z",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 800
+    },
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "violations": [],
+  "variants": {
+    "candidate": {
+      "origin": "https://127.0.0.1:3141",
+      "routes": [
+        {
+          "route": "/",
+          "status": 200,
+          "title": "Trang chủ | Khảo sát & phản hồi",
+          "headings": [
+            "Khảo sát và phản hồi về môn học"
+          ],
+          "language": "vi",
+          "captures": [
+            {
+              "width": 320,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 360,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 768,
+              "height": 1024,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "overflow": 0,
+              "axe": []
+            }
+          ],
+          "metadata": {
+            "theme": "#005f5a",
+            "assets": {
+              "svg": {
+                "url": "https://127.0.0.1:3141/icon.svg?icon.41vd80255vltc.svg",
+                "status": 200,
+                "contentType": "image/svg+xml",
+                "bytes": 390
+              },
+              "touch": {
+                "url": "https://127.0.0.1:3141/apple-icon.png?apple-icon.2eoeokkx7cvlk.png",
+                "status": 200,
+                "contentType": "image/png",
+                "bytes": 4961,
+                "size": [
+                  180,
+                  180
+                ]
+              },
+              "share": {
+                "url": "https://127.0.0.1:3141/anh-chia-se/opengraph-image.png",
+                "status": 200,
+                "contentType": "image/png",
+                "bytes": 47231
+              }
+            }
+          }
+        },
+        {
+          "route": "/dang-nhap",
+          "status": 200,
+          "title": "Đăng nhập | Khảo sát & phản hồi",
+          "headings": [
+            "Đăng nhập"
+          ],
+          "language": "vi",
+          "captures": [
+            {
+              "width": 320,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 360,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 768,
+              "height": 1024,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "overflow": 0,
+              "axe": []
+            }
+          ],
+          "controls": [
+            {
+              "field": "identifier",
+              "border": [
+                117,
+                133,
+                155,
+                255
+              ],
+              "borderWidth": 1,
+              "fill": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "outside": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "disabled": false,
+              "autocomplete": "username",
+              "inputMode": "",
+              "ratioOnWhite": 3.76,
+              "ratioOutside": 3.76
+            },
+            {
+              "field": "password",
+              "border": [
+                117,
+                133,
+                155,
+                255
+              ],
+              "borderWidth": 1,
+              "fill": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "outside": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "disabled": false,
+              "autocomplete": "current-password",
+              "inputMode": "",
+              "ratioOnWhite": 3.76,
+              "ratioOutside": 3.76
+            }
+          ],
+          "origins": [
+            "https://127.0.0.1:3141"
+          ],
+          "keyboard": [
+            {
+              "field": "identifier",
+              "autocomplete": "username",
+              "visibleIndicator": true,
+              "uncovered": true
+            },
+            {
+              "field": "password",
+              "autocomplete": "current-password",
+              "visibleIndicator": true,
+              "uncovered": true
+            }
+          ]
+        },
+        {
+          "route": "/kich-hoat",
+          "status": 200,
+          "title": "Kích hoạt tài khoản | Khảo sát & phản hồi",
+          "headings": [
+            "Kích hoạt tài khoản"
+          ],
+          "language": "vi",
+          "captures": [
+            {
+              "width": 320,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 360,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 768,
+              "height": 1024,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "overflow": 0,
+              "axe": []
+            }
+          ],
+          "controls": [
+            {
+              "field": "email",
+              "border": [
+                117,
+                133,
+                155,
+                255
+              ],
+              "borderWidth": 1,
+              "fill": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "outside": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "disabled": false,
+              "autocomplete": "email",
+              "inputMode": "",
+              "ratioOnWhite": 3.76,
+              "ratioOutside": 3.76
+            }
+          ]
+        },
+        {
+          "route": "/quen-mat-khau",
+          "status": 200,
+          "title": "Quên mật khẩu | Khảo sát & phản hồi",
+          "headings": [
+            "Quên mật khẩu"
+          ],
+          "language": "vi",
+          "captures": [
+            {
+              "width": 320,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 360,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 768,
+              "height": 1024,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "overflow": 0,
+              "axe": []
+            }
+          ],
+          "controls": [
+            {
+              "field": "email",
+              "border": [
+                117,
+                133,
+                155,
+                255
+              ],
+              "borderWidth": 1,
+              "fill": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "outside": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "disabled": false,
+              "autocomplete": "email",
+              "inputMode": "",
+              "ratioOnWhite": 3.76,
+              "ratioOutside": 3.76
+            }
+          ]
+        },
+        {
+          "route": "/dat-lai-mat-khau",
+          "status": 200,
+          "title": "Đặt lại mật khẩu | Khảo sát & phản hồi",
+          "headings": [
+            "Đặt lại mật khẩu"
+          ],
+          "language": "vi",
+          "captures": [
+            {
+              "width": 320,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 360,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 768,
+              "height": 1024,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "overflow": 0,
+              "axe": []
+            }
+          ],
+          "controls": []
+        },
+        {
+          "route": "/ui2-kiem-thu-trang-khong-ton-tai",
+          "status": 404,
+          "title": "Không tìm thấy trang | Khảo sát & phản hồi",
+          "headings": [
+            "Không tìm thấy trang"
+          ],
+          "language": "vi",
+          "captures": [
+            {
+              "width": 320,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 360,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 768,
+              "height": 1024,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "overflow": 0,
+              "axe": []
+            }
+          ]
+        },
+        {
+          "route": "/khong-co-quyen",
+          "status": 200,
+          "title": "Không đủ quyền truy cập | Khảo sát & phản hồi",
+          "headings": [
+            "Không đủ quyền truy cập"
+          ],
+          "language": "vi",
+          "captures": [
+            {
+              "width": 320,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 360,
+              "height": 800,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 768,
+              "height": 1024,
+              "overflow": 0,
+              "axe": []
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "overflow": 0,
+              "axe": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

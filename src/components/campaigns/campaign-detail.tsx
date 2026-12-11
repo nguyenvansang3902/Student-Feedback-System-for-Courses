@@ -1,15 +1,10 @@
 "use client";
 import Link from "next/link";
+import { formatVietnameseDateTime } from "../design/date-time";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  buttonStyle,
-  Field,
-  inputStyle,
-  Notice,
-  secondaryStyle,
-  vietnamTime,
-} from "../admin/ui";
+import { Field, inputStyle, Notice, secondaryStyle } from "../admin/ui";
+import { Alert, Button, PageHeader, Skeleton } from "../design/primitives";
 import {
   campaignRequest,
   CampaignRequestError,
@@ -17,9 +12,11 @@ import {
   useCampaignResource,
 } from "./campaign-client";
 import { CampaignForm } from "./campaign-form";
+import { CampaignLifecycle } from "./campaign-lifecycle";
 import { CampaignProgress } from "./campaign-progress";
 import { CampaignReadinessPanel } from "./campaign-readiness-panel";
 import {
+  campaignNumber,
   CampaignStatus,
   scopeLabels,
   statusLabels,
@@ -44,6 +41,9 @@ const actionLabels: Record<CampaignAction, string> = {
   extend: "Gia hạn khảo sát",
   close: "Đóng khảo sát sớm",
 };
+const campaignBackLink =
+  "ui-focus inline-flex min-h-11 items-center rounded-app-control text-sm font-semibold text-app-primary hover:underline";
+
 function actionsFor(
   item: Detail,
   access: CampaignCapabilities,
@@ -51,11 +51,19 @@ function actionsFor(
   if (item.semesterLocked) return [];
   const result: CampaignAction[] = [];
   if (access.submit && item.status === "NHAP") result.push("submit");
-  if (access.confirm && item.status === "CHO_XAC_NHAN_DL" && item.reviewRestriction !== "SELF") {
+  if (
+    access.confirm &&
+    item.status === "CHO_XAC_NHAN_DL" &&
+    item.reviewRestriction !== "SELF"
+  ) {
     if (!item.reviewRestriction) result.push("confirm");
     result.push("return");
   }
-  if (access.approve && item.status === "CHO_DUYET" && item.reviewRestriction !== "SELF") {
+  if (
+    access.approve &&
+    item.status === "CHO_DUYET" &&
+    item.reviewRestriction !== "SELF"
+  ) {
     if (!item.reviewRestriction) result.push("approve");
     result.push("reject");
   }
@@ -104,6 +112,14 @@ function ActionPanel({
         );
   const confirmBlocked =
     selected === "confirm" && (!ready || !ready.canConfirm);
+  const dataConfirmation =
+    item.status === "CHO_XAC_NHAN_DL" && actions.includes("confirm");
+  function selectAction(action: CampaignAction) {
+    setSelected(action);
+    setReason("");
+    setError(undefined);
+  }
+
   async function act(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selected || busy || dirty || confirmBlocked) return;
@@ -137,65 +153,89 @@ function ActionPanel({
   return (
     <section
       aria-labelledby="campaign-actions-title"
-      className="rounded-2xl border border-teal-200 bg-teal-50/50 p-5 sm:p-6"
+      className={`min-w-0 rounded-app-card border p-4 sm:p-6 ${dataConfirmation ? "border-app-amber-600 bg-app-amber-50" : "border-app-line bg-app-surface shadow-app-card"}`}
     >
       <h2
         id="campaign-actions-title"
-        className="text-lg font-bold text-slate-900"
+        className="text-lg font-bold text-app-ink"
       >
-        Bước tiếp theo
+        {dataConfirmation ? "Xử lý xác nhận dữ liệu" : "Bước tiếp theo"}
       </h2>
       {dirty && (
         <Notice message="Bản nháp có thay đổi chưa lưu. Lưu thay đổi trước khi thực hiện bước tiếp theo." />
       )}
       <form onSubmit={act} className="mt-5 space-y-5">
         <fieldset disabled={busy || dirty} className="min-w-0 space-y-5">
-          <div className="max-w-lg">
-            <Field label="Thao tác với đợt" id="campaign-action">
-              <select
-                id="campaign-action"
-                className={inputStyle}
-                value={selected}
-                onChange={(event) => {
-                  setSelected(event.target.value as CampaignAction);
-                  setReason("");
-                  setError(undefined);
-                }}
-              >
+          {dataConfirmation ? (
+            <fieldset className="min-w-0">
+              <legend className="text-sm font-semibold text-app-ink">
+                Thao tác với đợt
+              </legend>
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {actions.map((action) => (
-                  <option value={action} key={action}>
+                  <label
+                    key={action}
+                    className="ui-wrap has-checked:border-app-primary has-checked:bg-app-primary-50 has-[:focus-visible]:outline-app-focus flex min-h-11 cursor-pointer items-center gap-3 rounded-app-control border border-app-control bg-app-surface px-3 py-2 text-sm font-semibold text-app-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-disabled:cursor-not-allowed"
+                  >
+                    <input
+                      type="radio"
+                      name="campaign-action"
+                      value={action}
+                      className="size-4 shrink-0 accent-app-primary"
+                      checked={selected === action}
+                      onChange={() => selectAction(action)}
+                    />
                     {actionLabels[action]}
-                  </option>
+                  </label>
                 ))}
-              </select>
-            </Field>
-          </div>
+              </div>
+            </fieldset>
+          ) : (
+            <div className="max-w-lg">
+              <Field label="Thao tác với đợt" id="campaign-action">
+                <select
+                  id="campaign-action"
+                  className={inputStyle}
+                  value={selected}
+                  onChange={(event) =>
+                    selectAction(event.target.value as CampaignAction)
+                  }
+                >
+                  {actions.map((action) => (
+                    <option value={action} key={action}>
+                      {actionLabels[action]}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+          )}
           {selected === "submit" && (
-            <p className="text-sm leading-7 text-slate-600">
+            <p className="text-sm leading-6 text-app-text">
               PĐT sẽ đối chiếu dữ liệu đào tạo trước khi đợt được trình lãnh
               đạo. Sau khi trình, nội dung bản nháp không còn chỉnh trực tiếp.
             </p>
           )}
           {selected === "approve" && (
-            <p className="text-sm leading-7 text-slate-600">
+            <p className="text-sm leading-6 text-app-text">
               Phê duyệt sẽ khóa mẫu phiếu và giữ nguyên phạm vi. Hệ thống mở
               khảo sát khi đến thời điểm đã đặt.
             </p>
           )}
           {selected === "withdraw" && (
-            <p className="text-sm leading-7 text-slate-600">
+            <p className="text-sm leading-6 text-app-text">
               Đợt trở về bản nháp để chỉnh sửa. Dữ liệu cần được PĐT xác nhận và
               lãnh đạo duyệt lại; mẫu đã khóa vẫn giữ nguyên.
             </p>
           )}
           {selected === "cancel" && (
-            <p className="text-sm leading-7 text-red-800">
+            <p className="text-sm leading-6 text-app-danger">
               Đợt sẽ chuyển sang đã hủy và không tự mở theo lịch. Không thể hủy
               một đợt đã bắt đầu khảo sát.
             </p>
           )}
           {selected === "close" && (
-            <p className="text-sm leading-7 text-red-800">
+            <p className="text-sm leading-6 text-app-danger">
               Khảo sát kết thúc ngay sau khi đóng sớm. Vui lòng kiểm tra tiến độ
               trước khi xác nhận.
             </p>
@@ -238,31 +278,40 @@ function ActionPanel({
             </Field>
           )}
           {confirmBlocked && (
-            <p className="text-sm leading-7 text-red-800" role="status">
-              {ready
-                ? "Chưa thể xác nhận vì dữ liệu còn lỗi chặn. PĐT cần bổ sung dữ liệu hoặc trả về bản nháp."
-                : "Cần tải kết quả kiểm tra dữ liệu trước khi xác nhận."}
-            </p>
+            <Alert tone={ready ? "warning" : "info"}>
+              {!ready
+                ? "Cần tải kết quả kiểm tra dữ liệu trước khi xác nhận."
+                : ready.blockers.length
+                  ? "Dữ liệu còn lỗi chặn. Hãy bổ sung dữ liệu hoặc trả về bản nháp."
+                  : "Chưa có lớp trong phạm vi. Hãy bổ sung dữ liệu hoặc trả về bản nháp."}
+            </Alert>
           )}
         </fieldset>
         <Notice message={error} error />
         {conflict && (
-          <p className="text-sm leading-7 text-slate-600">
+          <p className="text-sm leading-6 text-app-text">
             Trạng thái hoặc dữ liệu có thể đã thay đổi. Dùng nút tải lại bản đã
             lưu ở đầu trang trước khi thử tiếp.
           </p>
         )}
-        <button
-          className={buttonStyle}
+        <Button
+          variant={
+            selected === "return"
+              ? "secondary"
+              : selected === "cancel" || selected === "close"
+                ? "danger"
+                : "primary"
+          }
           type="submit"
-          disabled={busy || dirty || confirmBlocked || !selected}
+          pending={busy}
+          disabled={dirty || confirmBlocked || !selected}
         >
           {busy
             ? "Đang xử lý…"
             : selected
               ? actionLabels[selected]
               : "Thực hiện"}
-        </button>
+        </Button>
       </form>
     </section>
   );
@@ -281,45 +330,46 @@ function CampaignFacts({ item }: { item: Detail }) {
       "Phạm vi",
       `${scopeLabels[item.scope]}${named.facultyName ? ` · ${named.facultyName}` : named.departmentName ? ` · ${named.departmentName}` : ""}`,
     ],
-    ["Số lớp trong phạm vi", String(item.sectionCount)],
-    ["Bắt đầu · giờ Việt Nam", vietnamTime(item.startsAt)],
-    ["Kết thúc · giờ Việt Nam", vietnamTime(item.endsAt)],
+    ["Số lớp trong phạm vi", campaignNumber.format(item.sectionCount)],
+    ["Bắt đầu · giờ Việt Nam", formatVietnameseDateTime(item.startsAt)],
+    ["Kết thúc · giờ Việt Nam", formatVietnameseDateTime(item.endsAt)],
     [
       "Ngưỡng công bố",
-      `${item.minResponses} phiếu và ${Number((item.minRate * 100).toFixed(2))}% tham gia`,
+      `${campaignNumber.format(item.minResponses)} phiếu và ${campaignNumber.format(item.minRate * 100)}% tham gia`,
     ],
     [
       "Ngưỡng cảnh báo cải tiến",
-      `${item.warningScore} điểm · thời hạn giải trình ${item.explanationDays} ngày`,
+      `${campaignNumber.format(item.warningScore)} điểm · thời hạn giải trình ${campaignNumber.format(item.explanationDays)} ngày`,
     ],
   ];
   return (
     <section
       aria-labelledby="campaign-facts-title"
-      className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+      className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6"
     >
-      <h2
-        id="campaign-facts-title"
-        className="text-lg font-bold text-slate-900"
-      >
+      <h2 id="campaign-facts-title" className="text-lg font-bold text-app-ink">
         Thông tin đã lưu
       </h2>
       <dl className="mt-5 grid gap-5 sm:grid-cols-2">
         {facts.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-xs font-medium text-slate-500">{label}</dt>
-            <dd className="mt-1.5 break-words text-sm leading-7 text-slate-800">
+          <div
+            key={label}
+            className="min-w-0 rounded-app-control bg-app-subtle p-3"
+          >
+            <dt className="text-xs font-medium text-app-muted">{label}</dt>
+            <dd className="ui-wrap mt-1 text-sm leading-6 text-app-ink">
               {value}
             </dd>
           </div>
         ))}
       </dl>
       {item.scope === "SECTIONS" && named.selectedSections && (
-        <details className="mt-5 border-t border-slate-100 pt-4">
-          <summary className="cursor-pointer text-sm font-semibold text-teal-800">
-            Các lớp được chọn ({named.selectedSections.length})
+        <details className="mt-5 border-t border-app-line pt-4">
+          <summary className="ui-focus min-h-6 cursor-pointer rounded-app-control text-sm font-semibold text-app-primary">
+            Các lớp được chọn (
+            {campaignNumber.format(named.selectedSections.length)})
           </summary>
-          <ul className="mt-3 max-h-64 space-y-2 overflow-y-auto text-sm leading-7 text-slate-600">
+          <ul className="ui-wrap mt-3 max-h-64 space-y-2 overflow-y-auto text-sm leading-6 text-app-text">
             {named.selectedSections.map((section) => (
               <li key={section.id}>
                 <strong>{section.code}</strong> · {section.name}
@@ -329,7 +379,7 @@ function CampaignFacts({ item }: { item: Detail }) {
         </details>
       )}
       {item.mandatory && (
-        <p className="mt-4 text-sm font-medium text-teal-800">
+        <p className="mt-4 text-sm font-medium text-app-primary">
           Đợt được đánh dấu cần hoàn thành.
         </p>
       )}
@@ -420,37 +470,39 @@ export function CampaignDetail({
   const confirmation = item.latestConfirmation;
   return (
     <>
-      <Link
-        href="/dot-khao-sat"
-        className="rounded text-sm font-semibold text-teal-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
-      >
+      <Link href="/dot-khao-sat" className={campaignBackLink}>
         ← Danh sách đợt khảo sát
       </Link>
-      <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="break-words text-3xl font-bold tracking-tight text-slate-950">
-            {item.title}
-          </h1>
-          <p className="mt-3 text-sm leading-7 text-slate-500">
-            Cập nhật {vietnamTime(item.updatedAt)} · giờ Việt Nam
-          </p>
-        </div>
-        <CampaignStatus status={item.status} />
-      </div>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button
-          className={secondaryStyle}
-          type="button"
-          onClick={() => void reload()}
-          disabled={busy}
-        >
-          Tải lại bản đã lưu{dirty ? " (bỏ thay đổi chưa lưu)" : ""}
-        </button>
-        <p className="text-xs leading-6 text-slate-500">
-          Lịch mở và đóng được kiểm tra lại khi truy cập; màn hình tự cập nhật
-          mỗi 30 giây trong thời gian chờ mở hoặc đang mở.
-        </p>
-      </div>
+      <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="calendar"
+          />
+        }
+        className="mt-2"
+        title={item.title}
+        eyebrow={<CampaignStatus status={item.status} />}
+        description={
+          <>
+            Cập nhật {formatVietnameseDateTime(item.updatedAt)} · giờ Việt Nam
+            {["DA_DUYET", "DANG_MO"].includes(item.status) && (
+              <p className="mt-1">Trang tự cập nhật mỗi 30 giây.</p>
+            )}
+          </>
+        }
+        actions={
+          <button
+            className={secondaryStyle}
+            type="button"
+            onClick={() => void reload()}
+            disabled={busy}
+          >
+            Tải lại bản đã lưu{dirty ? " (bỏ thay đổi chưa lưu)" : ""}
+          </button>
+        }
+      />
       <Notice message={notice} />
       <Notice message={error} error />
       {item.semesterLocked && (
@@ -460,6 +512,7 @@ export function CampaignDetail({
         <Notice message="Dữ liệu đã thay đổi sau lần xác nhận. Danh sách được chốt theo dữ liệu tại lúc mở và thông báo đã được tạo cho PĐT, ĐBCL." />
       )}
       <div className="mt-6 space-y-6">
+        <CampaignLifecycle status={item.status} />
         {access.write && item.status === "NHAP" && !item.semesterLocked ? (
           <CampaignForm
             key={`edit:${item.id}:${item.revision}`}
@@ -478,45 +531,6 @@ export function CampaignDetail({
           error={ready.error}
           reload={ready.reload}
         />
-        {confirmation && (
-          <section
-            aria-labelledby="campaign-confirmation-title"
-            className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
-          >
-            <h2
-              id="campaign-confirmation-title"
-              className="text-lg font-bold text-slate-900"
-            >
-              Bản chụp xác nhận gần nhất
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-slate-700">
-              {confirmation.status === "DA_XAC_NHAN"
-                ? "Đã xác nhận dữ liệu"
-                : "Đã trả về bản nháp"}{" "}
-              · {vietnamTime(confirmation.occurredAt)}
-            </p>
-            <p className="mt-2 text-sm text-slate-600">
-              Người thực hiện: {confirmation.confirmedByName}
-            </p>
-            <p className="mt-2 text-sm text-slate-600">
-              {confirmation.sectionCount} lớp · {confirmation.pairCount} cặp
-              sinh viên – lớp · {confirmation.warnings.length} cảnh báo
-            </p>
-            {confirmation.reason && (
-              <p className="mt-3 break-words whitespace-pre-wrap text-sm leading-7 text-slate-600">
-                Ghi chú: {confirmation.reason}
-              </p>
-            )}
-            <details className="mt-4 text-xs text-slate-500">
-              <summary className="cursor-pointer font-semibold text-teal-800">
-                Dấu kiểm tra bản chụp dữ liệu
-              </summary>
-              <p className="mt-2 break-all font-mono">
-                {confirmation.snapshotHash}
-              </p>
-            </details>
-          </section>
-        )}
         {item.reviewRestriction === "SELF" && (
           <Notice message="Đợt này cần một người khác xác nhận hoặc xét duyệt." />
         )}
@@ -537,6 +551,47 @@ export function CampaignDetail({
             ready.reload();
           }}
         />
+        {confirmation && (
+          <section
+            aria-labelledby="campaign-confirmation-title"
+            className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6"
+          >
+            <h2
+              id="campaign-confirmation-title"
+              className="text-lg font-bold text-app-ink"
+            >
+              Bản chụp xác nhận gần nhất
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-app-ink">
+              {confirmation.status === "DA_XAC_NHAN"
+                ? "Đã xác nhận dữ liệu"
+                : "Đã trả về bản nháp"}{" "}
+              · {formatVietnameseDateTime(confirmation.occurredAt)}
+            </p>
+            <p className="ui-wrap mt-2 text-sm text-app-text">
+              Người thực hiện: {confirmation.confirmedByName}
+            </p>
+            <p className="mt-2 text-sm text-app-text">
+              {campaignNumber.format(confirmation.sectionCount)} lớp ·{" "}
+              {campaignNumber.format(confirmation.pairCount)} cặp sinh viên –
+              lớp · {campaignNumber.format(confirmation.warnings.length)} cảnh
+              báo
+            </p>
+            {confirmation.reason && (
+              <p className="ui-wrap mt-3 whitespace-pre-wrap text-sm leading-6 text-app-text">
+                Ghi chú: {confirmation.reason}
+              </p>
+            )}
+            <details className="mt-4 text-xs text-app-muted">
+              <summary className="ui-focus min-h-6 cursor-pointer rounded-app-control font-semibold text-app-primary">
+                Dấu kiểm tra bản chụp dữ liệu
+              </summary>
+              <p className="mt-2 break-all font-mono">
+                {confirmation.snapshotHash}
+              </p>
+            </details>
+          </section>
+        )}
         {access.progress &&
           [
             "DANG_MO",
@@ -549,29 +604,32 @@ export function CampaignDetail({
           )}
         <section
           aria-labelledby="campaign-history-title"
-          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+          className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6"
         >
           <h2
             id="campaign-history-title"
-            className="text-lg font-bold text-slate-900"
+            className="text-lg font-bold text-app-ink"
           >
             Lịch sử gần đây
           </h2>
           <ol className="mt-5 space-y-4">
             {item.history.map((event) => (
-              <li key={event.id} className="border-l-2 border-teal-200 pl-4">
-                <p className="text-sm font-semibold text-slate-800">
+              <li
+                key={event.id}
+                className="border-l-2 border-app-primary-500 pl-4"
+              >
+                <p className="text-sm font-semibold text-app-ink">
                   {event.action &&
                   actionLabels[event.action.toLowerCase() as CampaignAction]
                     ? actionLabels[event.action.toLowerCase() as CampaignAction]
                     : `${statusLabels[event.fromStatus]} → ${statusLabels[event.toStatus]}`}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
-                  {vietnamTime(event.occurredAt)} ·{" "}
+                <p className="ui-wrap mt-1 text-xs text-app-muted">
+                  {formatVietnameseDateTime(event.occurredAt)} ·{" "}
                   {event.actorName ?? "Chưa xác định"}
                 </p>
                 {event.reason && (
-                  <p className="mt-2 break-words whitespace-pre-wrap text-sm leading-7 text-slate-600">
+                  <p className="ui-wrap mt-2 whitespace-pre-wrap text-sm leading-6 text-app-text">
                     {event.reason}
                   </p>
                 )}
@@ -579,7 +637,7 @@ export function CampaignDetail({
             ))}
           </ol>
           {!item.history.length && (
-            <p className="mt-4 text-sm text-slate-500">
+            <p className="mt-4 text-sm text-app-muted">
               Chưa có lịch sử chuyển trạng thái.
             </p>
           )}
@@ -610,19 +668,21 @@ export function NewCampaign() {
   }
   return (
     <>
-      <Link
-        href="/dot-khao-sat"
-        className="rounded text-sm font-semibold text-teal-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
-      >
+      <Link href="/dot-khao-sat" className={campaignBackLink}>
         ← Danh sách đợt khảo sát
       </Link>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-950">
-        Tạo đợt khảo sát
-      </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-        Lưu bản nháp, trình PĐT xác nhận dữ liệu rồi trình lãnh đạo phê duyệt.
-        Hệ thống chốt đối tượng khảo sát khi đợt bắt đầu.
-      </p>
+      <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="calendar"
+          />
+        }
+        className="mt-2"
+        title="Tạo đợt khảo sát"
+        description="Phòng Đào tạo xác nhận dữ liệu trước khi đợt được trình lãnh đạo phê duyệt."
+      />
       <Notice message={settings.error} error />
       {settings.error && (
         <button
@@ -634,9 +694,12 @@ export function NewCampaign() {
         </button>
       )}
       {settings.loading && (
-        <p className="mt-6 text-sm text-slate-500" role="status">
-          Đang tải cấu hình mặc định…
-        </p>
+        <div className="mt-6">
+          <p className="text-sm text-app-muted" role="status">
+            Đang tải cấu hình mặc định…
+          </p>
+          <Skeleton className="mt-2 h-28 w-full" />
+        </div>
       )}
       {settings.data && (
         <div className="mt-7">

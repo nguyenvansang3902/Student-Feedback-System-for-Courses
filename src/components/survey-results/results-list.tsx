@@ -1,4 +1,5 @@
 "use client";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import type {
@@ -7,6 +8,7 @@ import type {
 } from "@/server/services/survey-results-types";
 import { inputStyle, Notice, Pager, secondaryStyle } from "../admin/ui";
 import { CampaignStatus } from "../campaigns/types";
+import { EmptyState, PageHeader, Skeleton } from "../design/primitives";
 import { useResultsResource } from "./results-client";
 
 export function ResultsList() {
@@ -29,25 +31,40 @@ export function ResultsList() {
   }
   return (
     <>
-      <h1 className="text-3xl font-bold text-slate-950">Kết quả khảo sát</h1>
+      <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="columns"
+          />
+        }
+        title="Kết quả khảo sát"
+      />
       <form
         onSubmit={filter}
-        className="mt-6 flex flex-wrap items-end gap-3 rounded-2xl border border-slate-200 bg-white p-5"
+        className="mt-6 flex flex-wrap items-end gap-3 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"
       >
         <div className="min-w-0 flex-1 basis-64">
           <label
             htmlFor="results-search"
-            className="mb-2 block text-sm font-semibold text-slate-700"
+            className="mb-2 block text-sm font-semibold text-app-ink"
           >
             Tên đợt khảo sát
           </label>
-          <input
-            id="results-search"
-            name="search"
-            type="search"
-            maxLength={100}
-            className={inputStyle}
-          />
+          <div className="relative">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-app-muted"
+            />
+            <input
+              id="results-search"
+              name="search"
+              type="search"
+              maxLength={100}
+              className={`${inputStyle} pl-9`}
+            />
+          </div>
         </div>
         <button type="submit" className={secondaryStyle}>
           Tìm kiếm
@@ -60,11 +77,19 @@ export function ResultsList() {
           Tải lại
         </button>
       </form>
+      {search && (
+        <p className="ui-wrap mt-3 inline-block rounded-app-control bg-app-primary-50 px-3 py-1 text-sm font-medium text-app-primary">
+          Đang tìm: {search}
+        </p>
+      )}
       <Notice message={resource.error} error />
       {resource.loading && (
-        <p role="status" className="py-8 text-sm text-slate-500">
-          Đang tải danh sách…
-        </p>
+        <div className="mt-6 space-y-3">
+          <p role="status" className="text-sm text-app-muted">
+            Đang tải danh sách…
+          </p>
+          <Skeleton className="h-28" />
+        </div>
       )}
       {resource.data && (
         <>
@@ -72,19 +97,19 @@ export function ResultsList() {
             {resource.data.items.map((item) => (
               <article
                 key={item.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5"
+                className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="break-words text-lg font-bold text-slate-900">
+                    <h2 className="ui-wrap text-lg font-bold text-app-ink">
                       <Link
                         href={`/ket-qua/${item.id}`}
-                        className="rounded hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-teal-700"
+                        className="ui-focus rounded-app-control text-app-primary hover:underline"
                       >
                         {item.title}
                       </Link>
                     </h2>
-                    <p className="mt-2 text-sm text-slate-500">
+                    <p className="ui-wrap mt-2 text-sm text-app-muted">
                       {item.semesterName} · {item.templateName}
                     </p>
                   </div>
@@ -115,9 +140,11 @@ export function ResultsList() {
             ))}
           </div>
           {!resource.data.items.length && (
-            <p className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-sm text-slate-600">
-              Chưa có đợt khảo sát phù hợp trong phạm vi được giao.
-            </p>
+            <div className="mt-5">
+              <EmptyState title="Chưa có đợt khảo sát phù hợp trong phạm vi được giao.">
+                {null}
+              </EmptyState>
+            </div>
           )}
           <Pager page={page} total={resource.data.total} change={setPage} />
         </>

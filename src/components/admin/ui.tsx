@@ -1,8 +1,9 @@
 import { type ReactNode } from "react";
-import { focusRing } from "../auth/auth-shell";
-export const inputStyle = `w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 disabled:bg-slate-100 ${focusRing}`;
-export const buttonStyle = `rounded-xl bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-900 disabled:cursor-wait disabled:opacity-50 ${focusRing}`;
-export const secondaryStyle = `rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 ${focusRing}`;
+import { Alert, buttonClass } from "@/components/design/primitives";
+export const inputStyle =
+  "ui-control ui-focus w-full rounded-xl border border-app-control bg-app-surface px-3 py-2.5 text-sm text-app-ink disabled:bg-app-subtle";
+export const buttonStyle = buttonClass({});
+export const secondaryStyle = buttonClass({ variant: "secondary" });
 export function Field({
   label,
   id,
@@ -18,12 +19,12 @@ export function Field({
     <div>
       <label
         htmlFor={id}
-        className="mb-2 block text-sm font-semibold text-slate-700"
+        className="mb-2 block text-sm font-semibold text-app-text"
       >
         {label}
       </label>
       {children}
-      {hint && <p className="mt-2 text-xs leading-6 text-slate-500">{hint}</p>}
+      {hint && <p className="mt-2 text-xs leading-6 text-app-muted">{hint}</p>}
     </div>
   );
 }
@@ -35,11 +36,8 @@ export function Notice({
   error?: boolean;
 }) {
   return message ? (
-    <div
-      role={error ? "alert" : "status"}
-      className={`my-4 rounded-xl border p-4 text-sm leading-7 ${error ? "border-red-200 bg-red-50 text-red-800" : "border-teal-200 bg-teal-50 text-teal-900"}`}
-    >
-      {message}
+    <div className="my-4">
+      <Alert tone={error ? "danger" : "success"}>{message}</Alert>
     </div>
   ) : null;
 }
@@ -59,7 +57,7 @@ export function Pager({
       aria-label="Phân trang"
       className="mt-5 flex flex-wrap items-center justify-between gap-3"
     >
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-app-muted">
         Trang {page} / {Math.max(1, Math.ceil(total / pageSize))} · {total} kết
         quả
       </p>

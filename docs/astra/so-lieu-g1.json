@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-26",
+  "sourceCommit": "64fcb4b",
+  "runtime": "isolated synthetic",
+  "httpProduction": [
+    {"path":"/","status":200,"securityHeaders":"passed","matchingNonce":true},
+    {"path":"/dang-nhap","status":200,"securityHeaders":"passed","matchingNonce":true},
+    {"path":"/kich-hoat","status":200,"securityHeaders":"passed","matchingNonce":true},
+    {"path":"/duong-dan-khong-ton-tai-tuan13","status":404,"securityHeaders":"passed","matchingNonce":true},
+    {"path":"/api/health","status":200,"securityHeaders":"passed","matchingNonce":null},
+    {"path":"/api/auth/me","status":401,"securityHeaders":"passed","matchingNonce":null},
+    {"path":"/api/reports","status":401,"securityHeaders":"passed","matchingNonce":null}
+  ],
+  "latency": [
+    {"route":"/api/survey-results","p95ms":40.8,"queries":20,"selects":18},
+    {"route":"/api/student-surveys","p95ms":36.7,"queries":19,"selects":17},
+    {"route":"/api/notifications","p95ms":22.2,"queries":12,"selects":10},
+    {"route":"/api/feedback?view=queue","p95ms":187.6,"queries":75,"selects":58},
+    {"route":"/api/admin/audit","p95ms":22.5,"queries":11,"selects":10}
+  ],
+  "browserPublic": [
+    {"route":"/","js":8,"encoded":141873,"decoded":473505,"lcp":1300,"cls":0,"nav":1},
+    {"route":"/dang-nhap","js":8,"encoded":149082,"decoded":495395,"lcp":64,"cls":0.009713785722520615,"nav":1},
+    {"route":"/kich-hoat","js":8,"encoded":149082,"decoded":495395,"lcp":76,"cls":0,"nav":1},
+    {"route":"/quen-mat-khau","js":8,"encoded":149082,"decoded":495395,"lcp":76,"cls":0.00009665959676106771,"nav":1},
+    {"route":"/dat-lai-mat-khau","js":8,"encoded":149082,"decoded":495395,"lcp":116,"cls":0.00009665959676106771,"nav":1}
+  ],
+  "optionMutationVitest": {"numPassedTests":2252,"numFailedTests":0,"numPendingTests":1},
+  "snapshots": [
+    {"role":"sinh_vien","width":1280,"file":"anh/sinh_vien-1280.png","axe":"4.14.0","rulesPassed":29,"violations":0,"incomplete":["color-contrast"],"sha256":"d46fff30c88dde1bd988fd95e67d758514fb1b44efbb55c0fac665294982d349"},
+    {"role":"sinh_vien","width":768,"file":"anh/sinh_vien-768.png","axe":"4.14.0","rulesPassed":29,"violations":0,"incomplete":["color-contrast"],"sha256":"8391bc7e4be397f80d0d80aa82e4b50c24b32c0cd7f726bc2202cd2d43f43ee8"},
+    {"role":"sinh_vien","width":360,"file":"anh/sinh_vien-360.png","axe":"4.14.0","rulesPassed":30,"violations":0,"incomplete":["color-contrast"],"sha256":"91264c360c1763926825185f524f51f4abe86b2808e04255d2f2e3870166a3f1"},
+    {"role":"giang_vien","width":1280,"file":"anh/giang_vien-1280.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"cc6f515769ab4663fd1ed2874f92713a8d50747abe4c690b634c9a2106665be8"},
+    {"role":"giang_vien","width":768,"file":"anh/giang_vien-768.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"81e394ee4ae32f5a97a509cde9491352dd6cbbc6de9b151aa51c5fa04d05c401"},
+    {"role":"giang_vien","width":360,"file":"anh/giang_vien-360.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"92be37633211ef2017b75cbfede01c3f3b66bd61a6e6ed75cde17f5a0fba6da1"},
+    {"role":"truong_bo_mon","width":1280,"file":"anh/truong_bo_mon-1280.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"45ba5dea70f291849ebe3e2ef8c5b225658bf2df318631ec71b9b34109d517ed"},
+    {"role":"truong_bo_mon","width":768,"file":"anh/truong_bo_mon-768.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"32d9db83488c2890c2b5f8e9320a0b53f5a1959c0175973e1b79416d97b7160d"},
+    {"role":"truong_bo_mon","width":360,"file":"anh/truong_bo_mon-360.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"9099bfd96062065a3cfc8a8de4bd4a796f1353502998f6c30f6e9430f9afdaec"},
+    {"role":"truong_khoa","width":1280,"file":"anh/truong_khoa-1280.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"dd6437a56db81fef43c5250c1a859b690f483daa22bd917880079e171f165b13"},
+    {"role":"truong_khoa","width":768,"file":"anh/truong_khoa-768.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"9a4b1c0ced54de89aeb67b01ea42558899de983d7761b3df9cc693d08c3d3cca"},
+    {"role":"truong_khoa","width":360,"file":"anh/truong_khoa-360.png","axe":"4.14.0","rulesPassed":25,"violations":0,"incomplete":["color-contrast"],"sha256":"da2cb9620a878f3e88f9a2749f99c4b0bfef5de38d4e1fb72b8c49b6301651f2"},
+    {"role":"can_bo_dbcl","width":1280,"file":"anh/can_bo_dbcl-1280.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"0ea415485f44aa914fc34dad4a559bb0db139f7b7024d553696a58a912c88867"},
+    {"role":"can_bo_dbcl","width":768,"file":"anh/can_bo_dbcl-768.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"e1c32c3ece20e426787f93d5088d12cc1bdbdd08ad4b872aa7ab24615dfa862c"},
+    {"role":"can_bo_dbcl","width":360,"file":"anh/can_bo_dbcl-360.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"a532e24bfd7ec3b71ae695a26a9906e780ff5678fb2846b53ebada1907626131"},
+    {"role":"lanh_dao","width":1280,"file":"anh/lanh_dao-1280.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"293d0558c9e2c4e02549cf49fd7a0e02dd53c735ca0b848ed2af1ba7a220bc8a"},
+    {"role":"lanh_dao","width":768,"file":"anh/lanh_dao-768.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"7954124731050d09a38650c4007a7adb3202e0288b87558b272aac3f5930f1a8"},
+    {"role":"lanh_dao","width":360,"file":"anh/lanh_dao-360.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"6bbd01c5c1ae28826cc0e3059faf1bacb9a8fd29d62aa28a8475e899b2a6026f"},
+    {"role":"admin","width":1280,"file":"anh/admin-1280.png","axe":"4.14.0","rulesPassed":29,"violations":0,"incomplete":["color-contrast"],"sha256":"5414531b011f40407ce517ec3c1bc916f88c7ba08f4f758734ce48934ffca245"},
+    {"role":"admin","width":768,"file":"anh/admin-768.png","axe":"4.14.0","rulesPassed":29,"violations":0,"incomplete":["color-contrast"],"sha256":"8e95efa8ecd3e48164b113f0e9724906ba7627f1c7a64640a1268be48c6f5a3d"},
+    {"role":"admin","width":360,"file":"anh/admin-360.png","axe":"4.14.0","rulesPassed":30,"violations":0,"incomplete":["color-contrast"],"sha256":"4925bd7ca86b977825aace3ab24c40ca0775c4c9355e1162064cf99a8742e254"},
+    {"role":"phong_dao_tao","width":1280,"file":"anh/phong_dao_tao-1280.png","axe":"4.14.0","rulesPassed":27,"violations":0,"incomplete":["color-contrast"],"sha256":"379cb73b4e72347c042caa1f5560d68e853fd1604c893ecea51a25b21ad204a6"},
+    {"role":"phong_dao_tao","width":768,"file":"anh/phong_dao_tao-768.png","axe":"4.14.0","rulesPassed":27,"violations":0,"incomplete":["color-contrast"],"sha256":"7ca20963ff6888dd864b4295cfde91c24de59d8f2c84a9d73d82835d54ff2001"},
+    {"role":"phong_dao_tao","width":360,"file":"anh/phong_dao_tao-360.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"425debbb3d8193be8954cfcd5d48804aceeee88558bfd96f5ab4d899e0250a11"},
+    {"role":"phong_khao_thi","width":1280,"file":"anh/phong_khao_thi-1280.png","axe":"4.14.0","rulesPassed":29,"violations":0,"incomplete":["color-contrast"],"sha256":"c73839abdc52b99042cfae5781075b77e9a6ddb3d1bb2036d6f60624d2e562c7"},
+    {"role":"phong_khao_thi","width":768,"file":"anh/phong_khao_thi-768.png","axe":"4.14.0","rulesPassed":30,"violations":0,"incomplete":["color-contrast"],"sha256":"649cdc7a1240b8c47f43d7ecbab79b6db8b49c6a4a6f91dbca52512d03c623d3"},
+    {"role":"phong_khao_thi","width":360,"file":"anh/phong_khao_thi-360.png","axe":"4.14.0","rulesPassed":30,"violations":0,"incomplete":["color-contrast"],"sha256":"3b62eb2524b845a4c185595ff44a58af223d20d997909926f5d81c717c43c852"},
+    {"role":"thanh_tra","width":1280,"file":"anh/thanh_tra-1280.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"8f5e78217c34e2f5c9bbc8092b8c23228e7722772ea0553da1779e9d68c89991"},
+    {"role":"thanh_tra","width":768,"file":"anh/thanh_tra-768.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"4105db38959efadcf4006e408ea63a1c975d4d37346d5e036790fadbde7a88ed"},
+    {"role":"thanh_tra","width":360,"file":"anh/thanh_tra-360.png","axe":"4.14.0","rulesPassed":28,"violations":0,"incomplete":["color-contrast"],"sha256":"e1e88c98babd23de19648ed660ac9789a9640aa1708e3b22925782c62cd87ffa"}
+  ]
+}

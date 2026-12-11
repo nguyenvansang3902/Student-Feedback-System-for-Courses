@@ -245,20 +245,61 @@ describe("BR-32 / FR-07 — service MFA có policy và CAS", () => {
       data: expect.objectContaining({ action: "MFA_SETUP_EXPIRY_CAPPED" }),
     });
   });
-  it("QR không sống vượt hạn phiên tạm và không cấp lại khi phiên hết hạn", async () => {
+  it.each([false, true])(
+    "phiên còn 50 giây yêu cầu đăng nhập lại trước khi cấp QR mới (đã có QR hết hạn: %s)",
+    async (hadExpiredQr) => {
+      const identity = actor("MFA_SETUP");
+      const sessionExpiry = new Date(Date.now() + 50_000);
+      useActor(identity, sessionExpiry);
+      if (hadExpiredQr) {
+        const { row } = credential(identity, true);
+        row.pendingExpiresAt = new Date(Date.now() - 1);
+      } else db.totpCredential.findUnique.mockResolvedValue(null);
+
+      await expect(startMfaSetup(identity, context)).rejects.toMatchObject({
+        code: "MFA_SETUP_WINDOW_TOO_SHORT",
+        status: 409,
+      });
+      vi.setSystemTime(sessionExpiry);
+      await expect(startMfaSetup(identity, context)).rejects.toMatchObject({
+        code: "INVALID_SESSION",
+      });
+      expect(db.totpCredential.upsert).not.toHaveBeenCalled();
+      expect(db.totpCredential.update).not.toHaveBeenCalled();
+      expect(db.userSession.create).not.toHaveBeenCalled();
+      expect(db.userSession.updateMany).not.toHaveBeenCalled();
+    },
+  );
+  it("phiên còn đúng 60 giây cấp QR đủ hạn và giữ QR đó khi tải lại lúc còn 50 giây", async () => {
     const identity = actor("MFA_SETUP");
-    useActor(identity, new Date("2026-10-31T06:00:15.000Z"));
+    const sessionExpiry = new Date(Date.now() + 60_000);
+    useActor(identity, sessionExpiry);
     db.totpCredential.findUnique.mockResolvedValue(null);
-    const result = await startMfaSetup(identity, context);
-    expect(result.expiresAt).toBe("2026-10-31T06:00:15.000Z");
-    expect(result.sessionExpiresAt).toBe(result.expiresAt);
-    db.totpCredential.upsert.mockClear();
-    vi.setSystemTime(new Date(result.sessionExpiresAt));
+    const created = await startMfaSetup(identity, context);
+    expect(created.expiresAt).toBe(sessionExpiry.toISOString());
+    expect(Date.parse(created.expiresAt) - Date.parse(created.serverNow)).toBe(
+      60_000,
+    );
+
+    db.totpCredential.findUnique.mockResolvedValue(
+      db.totpCredential.upsert.mock.calls[0][0].create,
+    );
+    vi.setSystemTime(new Date(Date.now() + 10_000));
+    const reused = await startMfaSetup(identity, context);
+    expect(reused.expiresAt).toBe(created.expiresAt);
+    expect(reused.secret).toBe(created.secret);
+    expect(db.totpCredential.upsert).toHaveBeenCalledOnce();
+    expect(db.totpCredential.update).not.toHaveBeenCalled();
+  });
+  it("phiên ngắn không cắt hạn của QR đang còn hiệu lực ở phiên khác", async () => {
+    const identity = actor("MFA_SETUP");
+    useActor(identity, new Date(Date.now() + 50_000));
+    credential(identity, true);
     await expect(startMfaSetup(identity, context)).rejects.toMatchObject({
-      code: "INVALID_SESSION",
+      code: "MFA_SETUP_WINDOW_TOO_SHORT",
     });
+    expect(db.totpCredential.update).not.toHaveBeenCalled();
     expect(db.totpCredential.upsert).not.toHaveBeenCalled();
-    expect(db.userSession.create).not.toHaveBeenCalled();
   });
   it("credential đã bật không bị đổi secret hoặc thời hạn bởi chức năng tạo QR", async () => {
     const identity = actor("MFA_SETUP");

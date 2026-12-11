@@ -1,0 +1,31 @@
+{
+  "testedCommit": "54450a7036df79c61c0c939b2ed6a717d826ec1e",
+  "check": {
+    "command": "npm run check",
+    "exitCode": 0,
+    "testFilesPassed": 97,
+    "testsPassed": 2209,
+    "testsSkipped": 1,
+    "skipReason": "Windows permissions prevented creating a file symlink for the storage case.",
+    "coveragePercent": {
+      "statements": 78.83,
+      "branches": 73.86,
+      "functions": 82.42,
+      "lines": 80.06
+    }
+  },
+  "endToEnd": {
+    "command": "node scripts/run-week12-e2e.mjs",
+    "exitCode": 0,
+    "browser": "Chromium via Playwright",
+    "server": "Next.js development",
+    "isolatedDatabaseVerified": true,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "durationMs": 352831.0,
+    "applicationServerStopped": true,
+    "testServicesStopped": true
+  }
+}

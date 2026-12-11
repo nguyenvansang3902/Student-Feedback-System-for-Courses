@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "a4c017b00e846e7a2629e9dfced6e9f1de916e76",
+  "check": {
+    "files": 97,
+    "passed": 2210,
+    "skipped": 1,
+    "skipReason": "Windows symlink permissions",
+    "vitestSeconds": 10.94
+  },
+  "playwright": {
+    "isolatedMysql": true,
+    "casesPassedAcrossRuns": 6,
+    "accessibility": {
+      "passed": 3,
+      "coTeachingDisplay360px": true
+    },
+    "initialUcGold": "One case lost the localhost connection with ECONNRESET; subsequent serial cases did not start.",
+    "ucGoldRerun": {
+      "passed": 3,
+      "failed": 0,
+      "durationMs": 145363.308
+    }
+  }
+}

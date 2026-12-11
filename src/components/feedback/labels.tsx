@@ -1,3 +1,5 @@
+import type { FeedbackStatus as FeedbackState } from "@/server/services/feedback-types";
+import { StatusBadge } from "../design/primitives";
 import { type ReactNode } from "react";
 
 export const categoryLabels: Record<string, string> = {
@@ -93,4 +95,19 @@ export function validateFeedbackFiles(
     if (file.size <= 0 || file.size > 5 * 1024 * 1024)
       return "Mỗi tệp phải có nội dung và không vượt quá 5 MB.";
   }
+}
+
+const statusTones = {
+  MOI: "neutral",
+  DA_TIEP_NHAN: "info",
+  DANG_XU_LY: "warning",
+  DA_TRA_LOI: "success",
+  DA_DONG: "neutral",
+  TU_CHOI: "danger",
+} as const satisfies Record<FeedbackState, string>;
+
+export function StudentFeedbackStatus({ status }: { status: FeedbackState }) {
+  return (
+    <StatusBadge tone={statusTones[status]}>{statusLabels[status]}</StatusBadge>
+  );
 }

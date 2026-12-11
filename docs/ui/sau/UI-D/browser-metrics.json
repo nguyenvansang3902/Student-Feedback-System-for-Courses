@@ -1,0 +1,34 @@
+{
+  "mode": "Chromium loopback development, warm server and new browser contexts, 390px, no network throttling",
+  "publicHome": {
+    "lcpMs": 84,
+    "cls": 0.0002,
+    "rounds": [
+      {
+        "lcpMs": 84,
+        "cls": 0.0002
+      },
+      {
+        "lcpMs": 92,
+        "cls": 0.0002
+      },
+      {
+        "lcpMs": 80,
+        "cls": 0.0002
+      }
+    ]
+  },
+  "loginField": {
+    "border": [
+      117,
+      133,
+      155
+    ],
+    "surface": [
+      255,
+      255,
+      255
+    ],
+    "contrast": 3.76
+  }
+}

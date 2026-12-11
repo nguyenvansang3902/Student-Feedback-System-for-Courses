@@ -15,7 +15,7 @@
 | FR-76; BR-21/22 | Chuyển tiếp/từ chối phải có lý do; chuyển về MOI, người nhận cũ mất quyền đọc/ghi; gửi lại cùng lệnh chuyển chỉ nhận biên nhận, không thêm lịch sử |
 | FR-146; BR-54 phần lõi | Phòng Đào tạo nhận và xử lý TO_CHUC_LOP_HOC; SLA và leo thang còn Tuần 11 |
 | FR-149; BR-56 phần lõi | Phòng Khảo thí nhận THI_KET_THUC_HOC_PHAN; lời nhắc không thay thủ tục phúc khảo có thể cấu hình; kiểm tra thành phần không tự chuyển sang Khảo thí |
-| FR-153; BR-26/63 phần tiếp nhận | Form nghiêm trọng có năm loại vi phạm, KHIEU_NAI cố định, cảnh báo chính thức, hai mức danh tính; mặc định ẩn danh hoàn toàn, giới hạn gửi được kiểm đồng thời |
+| FR-153; BR-26/63 phần tiếp nhận | Form nghiêm trọng có năm loại vi phạm, KHIEU_NAI cố định, cảnh báo chính thức, hai mức danh tính; mặc định ẩn tên với Thanh tra, giới hạn gửi được kiểm đồng thời |
 | FR-155; BR-61/62 | Tạo hồ sơ TIEP_NHAN; loại giảng viên/trưởng bộ môn/trưởng khoa liên quan khỏi danh sách, quyền xem và giao xử lý, kể cả đa vai trò Thanh tra; kiểm toán lượt mở/tải chứng cứ |
 
 **FR-154 chỉ hoàn thành phần khởi tạo TIEP_NHAN, chưa tick toàn bộ.** Không có hành động xác minh, kết luận, thông báo kết luận, đóng hồ sơ, chuyển từ phản hồi thường sang Thanh tra, SLA/quá hạn/leo thang, hài lòng hoặc mở lại. Các enum và cột hạn tương lai không được tính là nghiệp vụ đã hoàn thành. FR-145 vẫn còn backlog; FR-160 kiểm đầy đủ ở Tuần 13.

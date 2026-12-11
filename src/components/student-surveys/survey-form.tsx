@@ -1,20 +1,30 @@
 "use client";
+import {
+  Check,
+  ChevronLeft,
+  ClipboardList,
+  LockKeyhole,
+  TriangleAlert,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type FormEvent,
+} from "react";
 import type {
   StudentSurveyAnswerInput,
   StudentSurveyDetail,
   StudentSurveyQuestion,
   StudentSurveySubmitResult,
 } from "@/server/services/student-survey-types";
-import {
-  buttonStyle,
-  inputStyle,
-  Notice,
-  secondaryStyle,
-  vietnamTime,
-} from "../admin/ui";
+import { buttonStyle, inputStyle, Notice, secondaryStyle } from "../admin/ui";
+import { formatVietnameseDateTime } from "../design/date-time";
+import { PageHeader } from "../design/primitives";
+import { StatusIllustration } from "../design/status-illustration";
 import {
   surveyMessageOf,
   surveyRequest,
@@ -36,6 +46,7 @@ import {
   readSurveyClock,
   syncSurveyClock,
 } from "./survey-clock";
+import style from "./survey-form.module.css";
 
 type TaskResult = { item: StudentSurveyDetail; serverTime: string };
 
@@ -46,6 +57,17 @@ const questionLabels = {
   BOOLEAN: "Có / Không",
   TEXT: "Tự luận",
 };
+const likertWords = {
+  four: ["Rất không đồng ý", "Không đồng ý", "Đồng ý", "Rất đồng ý"],
+  five: [
+    "Rất không đồng ý",
+    "Không đồng ý",
+    "Trung lập",
+    "Đồng ý",
+    "Rất đồng ý",
+  ],
+};
+const formatNumber = new Intl.NumberFormat("vi-VN");
 const draftMessages = {
   empty:
     "Bản nháp được lưu tự động trên trình duyệt này khi sinh viên trả lời.",
@@ -56,6 +78,11 @@ const draftMessages = {
   unavailable:
     "Trình duyệt không cho lưu nháp. Hãy giữ trang này mở đến khi nộp thành công.",
 };
+
+function focusSurveyTarget(target: HTMLElement | null) {
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView({ block: "start" });
+}
 
 function SurveyQuestion({
   question,
@@ -74,45 +101,43 @@ function SurveyQuestion({
 }) {
   const id = `survey-question-${question.id}`;
   const na = !!answer?.isNotApplicable;
+  const likert = question.type === "LIKERT";
   const set = (value: Omit<StudentSurveyAnswerInput, "questionId">) =>
     change({ questionId: question.id, ...value });
-  const choices =
-    question.type === "LIKERT"
-      ? Array.from(
-          { length: (question.scaleMax ?? 5) - (question.scaleMin ?? 1) + 1 },
-          (_, at) => ({
-            id: String(at + (question.scaleMin ?? 1)),
-            label: String(at + (question.scaleMin ?? 1)),
-          }),
-        )
-      : question.type === "BOOLEAN"
-        ? [
-            { id: "true", label: "Có" },
-            { id: "false", label: "Không" },
-          ]
-        : question.options;
+  const choices = likert
+    ? Array.from(
+        { length: (question.scaleMax ?? 5) - (question.scaleMin ?? 1) + 1 },
+        (_, at) => ({
+          id: String(at + (question.scaleMin ?? 1)),
+          label: String(at + (question.scaleMin ?? 1)),
+        }),
+      )
+    : question.type === "BOOLEAN"
+      ? [
+          { id: "true", label: "Có" },
+          { id: "false", label: "Không" },
+        ]
+      : question.options;
   return (
     <fieldset
       id={id}
       tabIndex={-1}
       disabled={disabled}
       aria-describedby={`${id}-hint${invalid ? ` ${id}-error` : ""}`}
-      className={`min-w-0 rounded-xl border p-4 outline-offset-4 focus:outline-2 focus:outline-teal-700 ${invalid ? "border-red-300 bg-red-50/30" : "border-slate-200"}`}
+      className={`min-w-0 rounded-app-control border p-3 focus:outline-2 focus:outline-offset-2 focus:outline-app-focus sm:p-4 ${invalid ? "border-app-danger bg-app-danger-soft/40" : "border-app-line"}`}
     >
-      <legend className="max-w-full px-2 text-base font-semibold break-words text-slate-900">
+      <legend className="ui-wrap max-w-full px-1.5 text-base leading-6 font-semibold text-app-ink">
         {index}. {question.label}{" "}
         {question.required && (
-          <span className="text-red-700">
+          <span className="text-app-danger">
             * <span className="sr-only">Bắt buộc</span>
           </span>
         )}
       </legend>
-      <p id={`${id}-hint`} className="mb-4 text-xs leading-6 text-slate-600">
+      <p id={`${id}-hint`} className="mb-3 text-xs leading-5 text-app-muted">
         {questionLabels[question.type]} ·{" "}
         {question.required ? "Bắt buộc" : "Không bắt buộc"}
-        {question.type === "LIKERT"
-          ? ` · ${question.scaleMin}–${question.scaleMax} điểm`
-          : ""}
+        {likert ? ` · ${question.scaleMin}–${question.scaleMax} điểm` : ""}
       </p>
       {question.type === "TEXT" ? (
         <>
@@ -123,35 +148,47 @@ function SurveyQuestion({
             id={`${id}-text`}
             rows={4}
             maxLength={4000}
-            className={inputStyle}
+            className={`${inputStyle} min-w-0 resize-y`}
             value={answer?.valueText ?? ""}
             disabled={na || disabled}
             aria-required={question.required && !na}
             aria-invalid={invalid}
+            aria-describedby={`${id}-count`}
             onChange={(event) => set({ valueText: event.target.value })}
           />
-          <p className="mt-2 text-right text-xs text-slate-500">
-            {answer?.valueText?.length ?? 0} / 4.000 ký tự
+          <p
+            id={`${id}-count`}
+            className="mt-2 text-right text-xs text-app-muted tabular-nums"
+          >
+            {formatNumber.format(answer?.valueText?.length ?? 0)} / 4.000 ký tự
           </p>
         </>
       ) : (
         <div
           className={
-            question.type === "LIKERT" ? "flex flex-wrap gap-3" : "space-y-3"
+            likert
+              ? `grid gap-2 ${choices.length === 4 ? "md:grid-cols-4" : "md:grid-cols-5"}`
+              : "grid gap-2"
           }
         >
-          {choices.map((choice) => {
-            const checked =
-              question.type === "LIKERT"
-                ? answer?.valueNumber === Number(choice.id)
-                : question.type === "BOOLEAN"
-                  ? typeof answer?.valueBoolean === "boolean" &&
-                    String(answer.valueBoolean) === choice.id
-                  : !!answer?.valueOptionIds?.includes(choice.id);
+          {choices.map((choice, choiceIndex) => {
+            const checked = likert
+              ? answer?.valueNumber === Number(choice.id)
+              : question.type === "BOOLEAN"
+                ? typeof answer?.valueBoolean === "boolean" &&
+                  String(answer.valueBoolean) === choice.id
+                : !!answer?.valueOptionIds?.includes(choice.id);
+            const selected = checked && !na;
+            const meaning = likert
+              ? (choices.length === 4 ? likertWords.four : likertWords.five)[
+                  choiceIndex
+                ]
+              : undefined;
+            const meaningId = `${id}-choice-${choice.id}-meaning`;
             return (
               <label
                 key={choice.id}
-                className={`flex min-w-0 items-start gap-3 rounded-xl border px-4 py-3 text-sm leading-6 ${checked && !na ? "border-teal-700 bg-teal-50 text-teal-950" : "border-slate-200 text-slate-700"} ${na ? "opacity-50" : ""}`}
+                className={`ui-interactive flex min-h-11 min-w-0 items-center gap-2 rounded-app-control border px-2.5 py-2 text-sm leading-5 ${likert ? "md:flex-wrap md:content-center md:justify-center md:text-center" : ""} ${selected ? "border-app-primary bg-app-primary-100 text-app-primary-dark" : "border-app-control bg-app-surface text-app-text"} ${na || disabled ? "cursor-not-allowed" : "cursor-pointer hover:bg-app-primary-50"}`}
               >
                 <input
                   type={
@@ -159,14 +196,15 @@ function SurveyQuestion({
                   }
                   name={id}
                   value={choice.id}
-                  checked={!na && checked}
+                  checked={selected}
                   disabled={na || disabled}
                   aria-required={question.required && !na}
                   aria-invalid={invalid}
-                  className="mt-1 h-4 w-4 shrink-0 accent-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+                  aria-label={meaning ? choice.label : undefined}
+                  aria-describedby={meaning ? meaningId : undefined}
+                  className="ui-focus size-4 shrink-0 accent-app-primary"
                   onChange={(event) => {
-                    if (question.type === "LIKERT")
-                      set({ valueNumber: Number(choice.id) });
+                    if (likert) set({ valueNumber: Number(choice.id) });
                     else if (question.type === "BOOLEAN")
                       set({ valueBoolean: choice.id === "true" });
                     else if (question.type === "SINGLE_CHOICE")
@@ -181,19 +219,37 @@ function SurveyQuestion({
                       });
                   }}
                 />
-                <span className="min-w-0 break-words">{choice.label}</span>
+                <span
+                  className={`ui-wrap min-w-0 ${likert ? "font-semibold tabular-nums" : "flex-1"}`}
+                >
+                  {choice.label}
+                </span>
+                {meaning && (
+                  <span
+                    id={meaningId}
+                    className="ui-wrap min-w-0 flex-1 text-xs text-app-muted md:basis-full"
+                  >
+                    {meaning}
+                  </span>
+                )}
+                {selected && (
+                  <Check
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-app-primary md:order-first"
+                  />
+                )}
               </label>
             );
           })}
         </div>
       )}
       {question.allowNA && (
-        <label className="mt-4 flex items-start gap-3 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-700">
+        <label className="mt-3 flex min-h-11 items-center gap-3 border-t border-app-line py-2 text-sm leading-6 text-app-text">
           <input
             type="checkbox"
             checked={na}
             disabled={disabled}
-            className="mt-1 h-4 w-4 shrink-0 accent-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+            className="ui-focus size-4 shrink-0 accent-app-primary"
             onChange={(event) =>
               set(event.target.checked ? { isNotApplicable: true } : {})
             }
@@ -204,15 +260,20 @@ function SurveyQuestion({
       {!question.required && !na && isSurveyAnswerFilled(question, answer) && (
         <button
           type="button"
-          className="mt-3 rounded text-xs font-semibold text-teal-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+          className="ui-focus mt-1 min-h-11 rounded-app-control px-1 text-sm font-semibold text-app-primary underline underline-offset-4"
           onClick={() => set({})}
         >
           Bỏ câu trả lời này
         </button>
       )}
       {invalid && (
-        <p id={`${id}-error`} className="mt-3 text-sm text-red-800">
-          Hãy trả lời câu bắt buộc này hoặc chọn Không áp dụng nếu được phép.
+        <p
+          id={`${id}-error`}
+          className="mt-3 text-sm font-medium text-app-danger"
+        >
+          {question.allowNA
+            ? "Hãy trả lời câu này hoặc chọn Không áp dụng với tôi."
+            : "Hãy trả lời câu bắt buộc này."}
         </p>
       )}
     </fieldset>
@@ -243,6 +304,10 @@ export function StudentSurveyForm({
   const [busy, setBusy] = useState(false);
   const [needsStatusCheck, setNeedsStatusCheck] = useState(false);
   const [invalidIds, setInvalidIds] = useState<string[]>([]);
+  const focusValidation = useRef(false);
+  const errorSummary = useRef<HTMLElement>(null);
+  const progressBar = useRef<HTMLDivElement>(null);
+  const submitBar = useRef<HTMLDivElement>(null);
   const pending = useRef(false);
   const savingAllowed = useRef(true);
   const draftEpoch = useRef(0);
@@ -264,6 +329,13 @@ export function StudentSurveyForm({
   const requiredAnswered = required.filter((question) =>
     isSurveyAnswerFilled(question, draft.answers[question.id]),
   ).length;
+
+  useEffect(() => {
+    if ((error || focusValidation.current) && errorSummary.current) {
+      focusValidation.current = false;
+      focusSurveyTarget(errorSummary.current);
+    }
+  }, [error, invalidIds]);
 
   useEffect(() => {
     if (!initial.canSubmit || !initial.template) {
@@ -519,10 +591,8 @@ export function StudentSurveyForm({
     );
     setInvalidIds(missing.map((question) => question.id));
     if (missing.length) {
-      setError(
-        `Còn ${missing.length} câu bắt buộc chưa được trả lời. Vui lòng kiểm tra các câu được đánh dấu.`,
-      );
-      document.getElementById(`survey-question-${missing[0].id}`)?.focus();
+      focusValidation.current = true;
+      setError(undefined);
       return;
     }
     pending.current = true;
@@ -629,76 +699,129 @@ export function StudentSurveyForm({
       setBusy(false);
     }
   }
+
+  function keepFocusVisible(event: FocusEvent<HTMLFormElement>) {
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.matches(":focus-visible"))
+      return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target) return;
+      const progress = progressBar.current;
+      const actions = submitBar.current;
+      if (!progress || !actions) return;
+      const progressRect = progress.getBoundingClientRect();
+      const actionsRect = actions.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const top =
+        !progress.contains(target) &&
+        getComputedStyle(progress).position === "sticky" &&
+        progressRect.top <= 68
+          ? Math.max(72, progressRect.bottom + 8)
+          : 72;
+      const bottom =
+        !actions.contains(target) &&
+        getComputedStyle(actions).position === "sticky"
+          ? Math.min(window.innerHeight - 8, actionsRect.top - 8)
+          : window.innerHeight - 8;
+      if (targetRect.top < top) window.scrollBy(0, targetRect.top - top);
+      else if (
+        targetRect.bottom > bottom &&
+        targetRect.top < bottom + actionsRect.height
+      )
+        window.scrollBy(
+          0,
+          Math.min(targetRect.bottom - bottom, targetRect.top - top),
+        );
+    });
+  }
+
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-6xl">
       <Link
         href="/khao-sat"
-        className="rounded text-sm font-semibold text-teal-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+        className="ui-focus inline-flex min-h-11 items-center gap-2 rounded-app-control px-1.5 text-sm font-semibold text-app-primary hover:underline hover:underline-offset-4"
       >
-        ← Khảo sát của tôi
+        <ChevronLeft aria-hidden="true" className="size-4" />
+        Khảo sát của tôi
       </Link>
-      <header className="mt-5 rounded-2xl border border-teal-200 bg-white p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <p className="text-xs leading-6 font-semibold text-teal-800">
-            {item.semesterName} · {item.sectionCode}
-          </p>
-          <SurveyStatus availability={item.availability} />
-        </div>
-        <h1 className="mt-3 text-3xl font-bold break-words text-slate-950">
-          {item.courseName}
-        </h1>
-        <p className="mt-2 break-words text-sm text-slate-600">
-          {item.campaignTitle}
-        </p>
-        <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+      <PageHeader
+        className="mt-3"
+        role="SINH_VIEN"
+        eyebrow={`${item.semesterName} · ${item.sectionCode}`}
+        title={item.courseName}
+        description={item.campaignTitle}
+        actions={<SurveyStatus availability={item.availability} />}
+      />
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        <dl className="grid content-start gap-3 rounded-app-card border border-app-line bg-app-surface px-4 py-4 text-sm min-[480px]:grid-cols-2">
           <div>
-            <dt className="text-xs text-slate-500">Bắt đầu · giờ Việt Nam</dt>
-            <dd className="mt-1 text-slate-700">
-              {vietnamTime(item.startsAt)}
+            <dt className="text-xs text-app-muted">Bắt đầu · giờ Việt Nam</dt>
+            <dd className="mt-1 text-app-text">
+              <time dateTime={item.startsAt}>
+                {formatVietnameseDateTime(item.startsAt)}
+              </time>
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">
+            <dt className="text-xs text-app-muted">
               Kết thúc theo lịch · giờ Việt Nam
             </dt>
-            <dd className="mt-1 text-slate-700">{vietnamTime(item.endsAt)}</dd>
+            <dd className="mt-1 text-app-text">
+              <time dateTime={item.endsAt}>
+                {formatVietnameseDateTime(item.endsAt)}
+              </time>
+            </dd>
           </div>
         </dl>
-        <p className="mt-5 text-sm leading-7 text-slate-600">
-          Phiếu trả lời được lưu riêng với trạng thái nhiệm vụ; dữ liệu ứng dụng
-          không gắn phiếu với tài khoản của sinh viên. Nội dung tự luận có thể
-          tự tiết lộ danh tính, vì vậy sinh viên nên tránh ghi tên hoặc mã sinh
-          viên.
-        </p>
-      </header>
+        <aside className="flex items-start gap-3 rounded-app-card border border-app-primary-200 bg-app-primary-50 p-4 text-sm leading-6 text-app-primary-dark">
+          <LockKeyhole aria-hidden="true" className="mt-1 size-4 shrink-0" />
+          <div className="min-w-0">
+            <p className="font-semibold">Quyền riêng tư của phiếu</p>
+            <p className="mt-1">
+              Phiếu trả lời được lưu riêng với trạng thái nhiệm vụ; dữ liệu ứng
+              dụng không gắn phiếu với tài khoản của sinh viên. Nội dung tự luận
+              có thể tự tiết lộ danh tính, vì vậy sinh viên nên tránh ghi tên
+              hoặc mã sinh viên.
+            </p>
+          </div>
+        </aside>
+      </div>
       {!item.canSubmit || !template ? (
-        <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-xl font-bold text-slate-900">
-            {availabilityLabels[item.availability]}
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-slate-600">
-            {item.availability === "NOT_OPEN"
-              ? "Sinh viên có thể quay lại trong thời gian đợt khảo sát nhận phiếu."
-              : "Nhiệm vụ hiện không nhận phiếu. Trạng thái và thời gian được máy chủ kiểm tra lại khi nộp."}
-          </p>
-          <Notice
-            message={
-              draft.message.includes("đã được xóa") ? draft.message : undefined
-            }
+        <section className="mt-5 flex flex-wrap items-center gap-4 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:flex-nowrap sm:p-6">
+          <StatusIllustration
+            kind={item.availability === "NOT_OPEN" ? "tasks" : "locked"}
+            className="size-24 shrink-0 sm:size-32"
           />
-          <button
-            type="button"
-            className={`mt-4 ${secondaryStyle}`}
-            disabled={busy}
-            onClick={() => void checkStatus()}
-          >
-            Kiểm tra trạng thái
-          </button>
-          <Notice message={error} error />
+          <div className="min-w-0">
+            <h2 className="text-xl font-bold text-app-ink">
+              {availabilityLabels[item.availability]}
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-app-muted">
+              {item.availability === "NOT_OPEN"
+                ? "Sinh viên có thể quay lại trong thời gian đợt khảo sát nhận phiếu."
+                : "Nhiệm vụ hiện không nhận phiếu. Trạng thái và thời gian được máy chủ kiểm tra lại khi nộp."}
+            </p>
+            <Notice
+              message={
+                draft.message.includes("đã được xóa")
+                  ? draft.message
+                  : undefined
+              }
+            />
+            <button
+              type="button"
+              className={`mt-4 ${secondaryStyle}`}
+              disabled={busy}
+              onClick={() => void checkStatus()}
+            >
+              Kiểm tra trạng thái
+            </button>
+            <Notice message={error} error />
+          </div>
         </section>
       ) : (
         <>
-          <aside className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950">
+          <aside className="mt-4 rounded-app-card border border-app-line bg-app-amber-50 p-4 text-sm leading-6 text-app-amber-950">
             <p className="font-semibold">Lưu ý khi dùng thiết bị chung</p>
             <p>
               Nháp chỉ lưu trên trình duyệt này, tối đa 7 ngày. Người dùng chung
@@ -711,92 +834,183 @@ export function StudentSurveyForm({
           </aside>
           <form
             onSubmit={(event) => void submit(event)}
-            className="mt-6 space-y-6"
+            onFocus={keepFocusVisible}
+            className={`${style.form} mt-4 space-y-4`}
             noValidate
           >
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="flex flex-wrap justify-between gap-2 text-sm">
-                <p className="font-semibold text-slate-900">
-                  Tiến trình: {answered}/{questions.length} câu
+            <div
+              ref={progressBar}
+              className={`${style.progress} rounded-app-card border border-app-line bg-app-surface px-4 py-3 shadow-app-card`}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm tabular-nums">
+                <p className="font-semibold text-app-ink">
+                  Đã trả lời {formatNumber.format(answered)}/
+                  {formatNumber.format(questions.length)} câu
                 </p>
-                <p className="text-slate-600">
-                  Bắt buộc: {requiredAnswered}/{required.length}
+                <p className="text-xs text-app-muted">
+                  Bắt buộc {formatNumber.format(requiredAnswered)}/
+                  {formatNumber.format(required.length)}
                 </p>
               </div>
-              <div
-                role="progressbar"
+              <progress
                 aria-label="Tiến trình trả lời khảo sát"
-                aria-valuemin={0}
-                aria-valuemax={questions.length}
-                aria-valuenow={answered}
-                className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"
-              >
-                <div
-                  className="h-full rounded-full bg-teal-700"
-                  style={{
-                    width: `${questions.length ? (answered / questions.length) * 100 : 0}%`,
-                  }}
-                />
-              </div>
-              <p className="mt-3 text-xs text-slate-500">
-                {template.name} · Phiên bản {template.version}. Dấu * là câu bắt
-                buộc.
-              </p>
+                max={questions.length || 1}
+                value={answered}
+                className={`${style.meter} mt-2 block h-2 w-full overflow-hidden rounded-full bg-app-subtle`}
+              />
             </div>
-            {template.groups.map((group, groupIndex) => (
+            {(error || invalidIds.length > 0) && (
               <section
-                key={group.id}
-                aria-labelledby={`survey-group-${group.id}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"
+                ref={errorSummary}
+                tabIndex={-1}
+                aria-labelledby="survey-error-summary"
+                className="flex items-start gap-3 rounded-app-card border border-app-danger bg-app-danger-soft px-4 py-3 text-app-danger focus:outline-2 focus:outline-offset-2 focus:outline-app-focus"
               >
-                <h2
-                  id={`survey-group-${group.id}`}
-                  className="text-xl font-bold break-words text-slate-950"
-                >
-                  {groupIndex + 1}. {group.title}
-                </h2>
-                <div className="mt-6 space-y-7">
-                  {group.questions.map((question, questionIndex) => (
-                    <SurveyQuestion
-                      key={question.id}
-                      question={question}
-                      index={`${groupIndex + 1}.${questionIndex + 1}`}
-                      answer={draft.answers[question.id]}
-                      disabled={busy || !draft.ready}
-                      invalid={invalidIds.includes(question.id)}
-                      change={change}
-                    />
-                  ))}
+                <TriangleAlert
+                  aria-hidden="true"
+                  className="mt-1 size-4 shrink-0"
+                />
+                <div className="min-w-0">
+                  <h2 id="survey-error-summary" className="font-semibold">
+                    {invalidIds.length
+                      ? "Câu bắt buộc chưa trả lời"
+                      : "Trạng thái phiếu khảo sát"}
+                  </h2>
+                  <p role="alert" className="mt-1 text-sm leading-6">
+                    {error ??
+                      `Còn ${formatNumber.format(invalidIds.length)} câu bắt buộc. Chọn một câu để đến phần trả lời.`}
+                  </p>
+                  {invalidIds.length > 0 && (
+                    <ul className="mt-1">
+                      {questions
+                        .filter((question) => invalidIds.includes(question.id))
+                        .map((question) => {
+                          const anchor = `survey-question-${question.id}`;
+                          return (
+                            <li key={question.id}>
+                              <a
+                                href={`#${anchor}`}
+                                className="ui-focus ui-wrap inline-flex min-h-11 items-center rounded-app-control py-1 text-sm font-semibold underline underline-offset-4"
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  focusSurveyTarget(
+                                    document.getElementById(anchor),
+                                  );
+                                }}
+                              >
+                                {question.label}
+                              </a>
+                            </li>
+                          );
+                        })}
+                    </ul>
+                  )}
                 </div>
               </section>
-            ))}
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-              <h2 className="text-lg font-bold text-slate-950">
+            )}
+            <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_13rem]">
+              <nav
+                aria-label="Các nhóm câu hỏi"
+                className={`${style.sidebar} hidden rounded-app-card border border-app-line bg-app-surface p-3 shadow-app-card xl:col-start-2 xl:row-start-1 xl:block`}
+              >
+                <p className="flex items-start gap-2 px-2 pb-2 text-sm font-semibold text-app-ink">
+                  <ClipboardList
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0 text-app-primary"
+                  />
+                  Các nhóm câu hỏi
+                </p>
+                <ol className="space-y-1">
+                  {template.groups.map((group, index) => {
+                    const anchor = `survey-group-${group.id}`;
+                    return (
+                      <li key={group.id}>
+                        <a
+                          href={`#${anchor}`}
+                          className="ui-focus ui-wrap flex min-h-11 items-center rounded-app-control px-2 py-1 text-sm leading-5 text-app-primary hover:bg-app-primary-50"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            focusSurveyTarget(document.getElementById(anchor));
+                          }}
+                        >
+                          {index + 1}. {group.title}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </nav>
+              <div className="min-w-0 space-y-4 xl:col-start-1 xl:row-start-1">
+                <p className="ui-wrap px-1 text-xs leading-6 text-app-muted">
+                  {template.name} · Phiên bản {template.version}. Dấu * là câu
+                  bắt buộc.
+                </p>
+                {template.groups.map((group, groupIndex) => (
+                  <section
+                    key={group.id}
+                    aria-labelledby={`survey-group-${group.id}`}
+                    className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-3 shadow-app-card sm:p-5"
+                  >
+                    <h2
+                      id={`survey-group-${group.id}`}
+                      tabIndex={-1}
+                      className="ui-wrap flex min-w-0 items-start gap-2 rounded-app-control text-lg font-bold text-app-ink focus:outline-2 focus:outline-offset-2 focus:outline-app-focus sm:text-xl"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="inline-grid size-7 shrink-0 place-items-center rounded-app-control bg-app-primary-100 text-sm text-app-primary-dark tabular-nums"
+                      >
+                        {groupIndex + 1}
+                      </span>
+                      <span>{group.title}</span>
+                    </h2>
+                    <div className="mt-4 space-y-4">
+                      {group.questions.map((question, questionIndex) => (
+                        <SurveyQuestion
+                          key={question.id}
+                          question={question}
+                          index={`${groupIndex + 1}.${questionIndex + 1}`}
+                          answer={draft.answers[question.id]}
+                          disabled={busy || !draft.ready}
+                          invalid={invalidIds.includes(question.id)}
+                          change={change}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </div>
+            <section className="rounded-app-card border border-app-line bg-app-surface p-4 sm:p-6">
+              <h2 className="text-lg font-bold text-app-ink">
                 Kiểm tra trước khi nộp
               </h2>
-              <p className="mt-2 text-sm leading-7 text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-app-muted">
                 Mỗi nhiệm vụ chỉ nộp một lần. Sau khi gửi thành công, sinh viên
                 không thể đọc lại, sửa hoặc xóa nội dung phiếu.
               </p>
-              <Notice message={error} error />
-              <div className="mt-5 flex flex-wrap gap-3">
-                <button
-                  type="submit"
-                  disabled={busy || needsStatusCheck || !draft.ready}
-                  className={buttonStyle}
-                >
-                  {busy ? "Đang kiểm tra và gửi…" : "Nộp phiếu khảo sát"}
-                </button>
-                <button
-                  type="button"
-                  className={secondaryStyle}
-                  disabled={busy}
-                  onClick={() => void checkStatus()}
-                >
-                  Kiểm tra trạng thái
-                </button>
-              </div>
             </section>
+            <div
+              ref={submitBar}
+              data-survey-actions
+              className={`${style.actions} flex flex-wrap gap-2 rounded-app-card border border-app-line bg-app-surface p-2.5 shadow-app-raised sm:justify-end sm:p-3`}
+            >
+              <button
+                type="submit"
+                disabled={busy || needsStatusCheck || !draft.ready}
+                className={`${buttonStyle} min-w-0 flex-1 max-sm:px-2 sm:flex-none`}
+              >
+                {busy ? "Đang kiểm tra và gửi…" : "Nộp phiếu khảo sát"}
+              </button>
+              <button
+                type="button"
+                className={`${secondaryStyle} min-w-0 flex-1 max-sm:px-2 sm:flex-none`}
+                disabled={busy}
+                onClick={() => void checkStatus()}
+              >
+                Kiểm tra trạng thái
+              </button>
+            </div>
           </form>
         </>
       )}

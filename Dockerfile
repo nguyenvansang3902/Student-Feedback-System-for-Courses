@@ -27,6 +27,7 @@ FROM base AS production
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public/editorial ./public/editorial
 COPY --from=build --chown=node:node /app/resources/fonts ./resources/fonts
 EXPOSE 3000
 CMD ["node", "server.js"]

@@ -1,3 +1,4 @@
+import { testMailpitOrigin } from "./lib/test-mailpit";
 import "dotenv/config";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
@@ -40,6 +41,7 @@ for (const key of [
 ])
   if (process.env[key])
     assert.notEqual(test.pathname, new URL(process.env[key]!).pathname);
+const mailpitOrigin = testMailpitOrigin();
 process.env.DATABASE_URL = test.href;
 const db = getDb(),
   prefix = `W11N${randomUUID().replaceAll("-", "").slice(0, 8)}`;
@@ -331,7 +333,7 @@ try {
     "hai worker song song gửi một thư/người đủ quyền, chặn 3 người đã mất quyền hoặc xung đột",
   );
   const messages = (await (
-    await fetch("http://127.0.0.1:8025/api/v1/messages?limit=100", {
+    await fetch(mailpitOrigin + "/api/v1/messages?limit=100", {
       signal: AbortSignal.timeout(10000),
     })
   ).json()) as { messages: { ID: string; To: { Address: string }[] }[] };
@@ -340,7 +342,7 @@ try {
   );
   assert(email, "Chưa thấy thư fixture trong Mailpit");
   const detail = (await (
-    await fetch(`http://127.0.0.1:8025/api/v1/message/${email.ID}`, {
+    await fetch(`${mailpitOrigin}/api/v1/message/${email.ID}`, {
       signal: AbortSignal.timeout(10000),
     })
   ).json()) as { Subject: string; Text: string; HTML: string };

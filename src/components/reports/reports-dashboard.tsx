@@ -11,10 +11,17 @@ import {
   inputStyle,
   Notice,
   secondaryStyle,
-  vietnamTime,
 } from "../admin/ui";
 import { roleLabels } from "../auth/destination";
 import { useClientReady } from "../auth/use-client-ready";
+import { formatVietnameseDateTime } from "../design/date-time";
+import { PrintReport } from "../design/print-report";
+import {
+  EmptyState,
+  PageHeader,
+  RoleBadge,
+  Skeleton,
+} from "../design/primitives";
 import {
   buildReportQuery,
   changeReportFilter,
@@ -88,7 +95,7 @@ function filterDescription(
       ? options.courses.find((row) => row.id === filters.courseId)?.name
       : null,
   ];
-  return entries.filter((entry): entry is string => !!entry).join(" · ");
+  return entries.filter((entry): entry is string => !!entry);
 }
 export function ReportsDashboardPanel() {
   const resource = useReportsResource<ReportsOptions>("/api/reports/options");
@@ -96,9 +103,12 @@ export function ReportsDashboardPanel() {
     <>
       <Notice error message={resource.error} />
       {resource.loading && (
-        <p role="status" className="py-8 text-sm text-slate-500">
-          Đang tải phạm vi báo cáo…
-        </p>
+        <div className="space-y-3">
+          <p role="status" className="text-sm text-app-muted">
+            Đang tải phạm vi báo cáo…
+          </p>
+          <Skeleton className="h-32" />
+        </div>
       )}
       {resource.data && <ReportsWorkspace initialOptions={resource.data} />}
     </>
@@ -190,23 +200,29 @@ export function ReportsWorkspace({
     dashboard?.role ?? (applied.role as keyof typeof roleLabels);
   return (
     <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-950">Báo cáo</h1>
-          <p className="mt-3 text-sm font-semibold text-teal-800">
-            {roleLabels[appliedRole]}
-          </p>
-        </div>
-        {initialOptions.capabilities.settingsRead && (
-          <Link href="/bao-cao/cau-hinh" className={secondaryStyle}>
-            Cấu hình ngưỡng báo cáo
-          </Link>
-        )}
-      </div>
+      <PageHeader
+        illustration={
+          <span
+            aria-hidden="true"
+            className="chapter-plate"
+            data-chapter="columns"
+          />
+        }
+        title="Báo cáo"
+        role={appliedRole}
+        description={<RoleBadge role={appliedRole} />}
+        actions={
+          initialOptions.capabilities.settingsRead && (
+            <Link href="/bao-cao/cau-hinh" className={secondaryStyle}>
+              Cấu hình ngưỡng báo cáo
+            </Link>
+          )
+        }
+      />
       <form
         method="post"
         onSubmit={apply}
-        className="mt-6 rounded-2xl border border-slate-200 bg-white p-5"
+        className="mt-6 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-5"
       >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Góc nhìn theo vai trò" id="report-role">
@@ -327,18 +343,34 @@ export function ReportsWorkspace({
         </p>
       )}
       {resource.loading && (
-        <p role="status" className="py-8 text-sm text-slate-500">
-          Đang tổng hợp báo cáo…
-        </p>
+        <div className="mt-6 space-y-3">
+          <p role="status" className="text-sm text-app-muted">
+            Đang tổng hợp báo cáo…
+          </p>
+          <Skeleton className="h-32" />
+        </div>
       )}
       {dashboard && (
         <>
           <div className="my-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm leading-7 text-slate-600">
-              {appliedDescription}
-            </p>
-            <p className="text-xs text-slate-500">
-              Dữ liệu báo cáo lúc {vietnamTime(dashboard.generatedAt)}
+            <ul
+              aria-label="Bộ lọc đang áp dụng"
+              className="flex min-w-0 flex-wrap gap-2"
+            >
+              {appliedDescription.map((name, index) => (
+                <li
+                  key={index}
+                  className="ui-wrap rounded-app-control bg-app-subtle px-2.5 py-1 text-sm text-app-text"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-app-muted">
+              Dữ liệu báo cáo lúc{" "}
+              <time dateTime={dashboard.generatedAt}>
+                {formatVietnameseDateTime(dashboard.generatedAt)}
+              </time>
             </p>
             {dashboard.exportable && (
               <div
@@ -368,16 +400,21 @@ export function ReportsWorkspace({
               </div>
             )}
           </div>
-          <div className="space-y-6">
-            {dashboard.sections.map((section) => (
-              <ReportSectionView key={section.key} section={section} />
-            ))}
-            {!dashboard.sections.length && (
-              <p className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
-                Chưa có dữ liệu báo cáo trong phạm vi được phép.
-              </p>
-            )}
-          </div>
+          <PrintReport
+            title="Báo cáo khảo sát và phản hồi"
+            scope={appliedDescription.join(" · ")}
+          >
+            <div className="mt-5 space-y-6">
+              {dashboard.sections.map((section) => (
+                <ReportSectionView key={section.key} section={section} />
+              ))}
+              {!dashboard.sections.length && (
+                <EmptyState title="Chưa có dữ liệu báo cáo trong phạm vi được phép.">
+                  {null}
+                </EmptyState>
+              )}
+            </div>
+          </PrintReport>
         </>
       )}
     </>

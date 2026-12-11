@@ -53,7 +53,7 @@ export async function seedWeek9ResultsData(
       where: {
         OR: [
           { id: { in: semesterIds } },
-          { code: { in: ["W9-HK-HIEN-TAI", "W9-HK-TRUOC"] } },
+          { code: { in: ["LT-2026-I-03", "LT-2025-II-01"] } },
         ],
       },
     }),
@@ -160,15 +160,15 @@ export async function seedWeek9ResultsData(
     data: [
       {
         id: semesterIds[0],
-        code: "W9-HK-HIEN-TAI",
-        name: "Học kỳ kết quả minh họa",
+        code: "LT-2026-I-03",
+        name: "Học kỳ 1 · 2026–2027 (lưu trữ 3)",
         startsOn: new Date("2026-09-30"),
         endsOn: new Date("2027-01-15"),
       },
       {
         id: semesterIds[1],
-        code: "W9-HK-TRUOC",
-        name: "Học kỳ trước để đối chiếu",
+        code: "LT-2025-II-01",
+        name: "Học kỳ 2 · 2025–2026 (lưu trữ)",
         startsOn: new Date("2026-02-01"),
         endsOn: new Date("2026-06-30"),
       },

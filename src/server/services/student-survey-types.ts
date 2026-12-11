@@ -26,6 +26,10 @@ export interface StudentSurveyItem {
   availability: StudentSurveyAvailability;
 }
 
+export interface StudentSurveyListItem extends StudentSurveyItem {
+  lecturerNames: string[];
+}
+
 export interface StudentSurveyOption {
   id: string;
   label: string;
@@ -63,7 +67,7 @@ export interface StudentSurveyListInput {
   status?: StudentSurveyStatus;
 }
 export interface StudentSurveyList {
-  items: StudentSurveyItem[];
+  items: StudentSurveyListItem[];
   total: number;
   page: number;
   pageSize: number;

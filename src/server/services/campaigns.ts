@@ -1,3 +1,4 @@
+import { campaignAcademicYears, standardSemesters } from "./campaign-calendar";
 import { eventActorLabel } from "../policies/event-actor";
 import { createHash } from "node:crypto";
 import type { Prisma } from "../../generated/prisma/client";
@@ -37,6 +38,7 @@ import { parseTemplateInput, templateInputSchema } from "./template-input";
 import {
   campaignActions,
   type CampaignAction,
+  type CampaignCalendar,
   type CampaignConfirmation,
   type CampaignDetail,
   type CampaignListInput,
@@ -476,6 +478,70 @@ export async function getCampaignReadiness(actor: AuthActor, id: string) {
     key,
   );
 }
+export async function getCampaignCalendar(
+  actor: AuthActor,
+): Promise<CampaignCalendar> {
+  return authorized(actor, "campaigns:write", async (tx) => {
+    const { currentYear, years } = campaignAcademicYears(new Date());
+    const readSemesters = () =>
+      tx.semester.findMany({
+        select: {
+          id: true,
+          code: true,
+          name: true,
+          startsOn: true,
+          lockedAt: true,
+        },
+        orderBy: [{ startsOn: "asc" }, { code: "asc" }],
+      });
+    const [existing, template] = await Promise.all([
+      readSemesters(),
+      tx.surveyTemplate.findFirst({
+        where: { isDefault: true },
+        select: { id: true },
+        orderBy: { id: "asc" },
+      }),
+    ]);
+    const codes = new Set(existing.map((term) => term.code));
+    const missing = years
+      .flatMap(standardSemesters)
+      .filter((term) => !codes.has(term.code));
+    let semesters = existing;
+    if (missing.length) {
+      await tx.semester.createMany({ data: missing, skipDuplicates: true });
+      semesters = await readSemesters();
+    }
+    const archivedCodes = new Set([
+      "LT-2026-I-01",
+      "LT-2026-I-02",
+      "LT-2026-I-03",
+      "LT-2025-II-01",
+    ]);
+    const terms = semesters.map((term) => {
+      const match = /^HK(I{1,3})-(\d{4})$/.exec(term.code);
+      const year = match
+        ? Number(match[2])
+        : term.startsOn.getUTCFullYear() -
+          Number(term.startsOn.getUTCMonth() < 8);
+      return {
+        id: term.id,
+        year,
+        label: match ? `Học kỳ ${match[1].length} (HK${match[1]})` : term.name,
+        selectable:
+          years.includes(year) &&
+          !term.lockedAt &&
+          !archivedCodes.has(term.code),
+      };
+    });
+    return {
+      currentYear,
+      years,
+      terms,
+      defaultTemplateId: template?.id ?? null,
+    };
+  });
+}
+
 export async function getCampaignOptions(
   actor: AuthActor,
   input: CampaignOptionInput,

@@ -610,9 +610,13 @@ function inspectionScope(actor: AuthActor): Prisma.CourseSectionWhereInput {
     },
   };
 }
-function queueWhere(actor: AuthActor): Prisma.FeedbackWhereInput {
+export function feedbackQueueWhere(
+  actor: AuthActor,
+  role?: Role,
+): Prisma.FeedbackWhereInput {
   const OR: Prisma.FeedbackWhereInput[] = [];
   for (const grant of actorGrants(actor)) {
+    if (role && grant.role !== role) continue;
     const recipient = {
       recipients: {
         some: {
@@ -717,7 +721,9 @@ export async function listFeedback(
     async (tx, fresh) => {
       const where: Prisma.FeedbackWhereInput = {
         AND: [
-          data.view === "mine" ? { authorId: fresh.userId } : queueWhere(fresh),
+          data.view === "mine"
+            ? { authorId: fresh.userId }
+            : feedbackQueueWhere(fresh),
           ...(data.status ? [{ status: data.status }] : []),
           ...(data.category ? [{ category: data.category }] : []),
         ],

@@ -1,0 +1,23 @@
+{
+  "source": "dbfc0db707337ad0718899967cc4c776ae09d8bf",
+  "command": "node scripts/run-week12-e2e.mjs",
+  "browser": "Chromium (Playwright)",
+  "server": "Next.js development",
+  "startedAtUtc": "2026-11-12T09:31:54.028Z",
+  "finishedAtUtc": "2026-11-12T09:34:17.7668496Z",
+  "durationMs": 143391.575,
+  "exitCode": 0,
+  "passed": 6,
+  "failed": 0,
+  "flaky": 0,
+  "skipped": 0,
+  "isolatedTestDatabase": true,
+  "scenarios": [
+    "W13 NFR-15 — trang tài khoản công khai, bàn phím và axe ở desktop/360px",
+    "W13 FR-90/160 NFR-15 — dashboard mười vai trò với axe, bàn phím và 360px",
+    "W13 FR-50/70/153 NFR-15 — khảo sát và phản hồi sinh viên, đủ nhãn và thao tác bàn phím",
+    "UC-GOLD — quy trình từ lập đợt tới báo cáo và các nhánh bổ sung",
+    "TC-ALL-01 / BR-67 — dashboard mười vai trò, ngưỡng và IDOR",
+    "FR-90/91 — dashboard desktop/mobile và không tràn trang"
+  ]
+}

@@ -1,5 +1,31 @@
 # Tiến độ yêu cầu chức năng
 
+11/12/2026 · Tuần 15. Đã kiểm sạch từ migration đến báo cáo, sao lưu và khôi phục. [Kết quả ASTRA-4](astra/ASTRA_4.md)
+
+10/12/2026 · ASTRA-3U. Đã phối màu lại đuốc và bình ô liu, phân biệt thanh đầu trang và khung tổng quan với nền trắng. Cả mười vai trò dùng chung nút tài khoản.
+
+10/12/2026 · Tuần 15. Đã đóng ASTRA-3U sau khi đối chiếu ba trang thí điểm, mười vai trò và hai trang công khai ở cả chế độ sáng và tối. [So sánh giao diện](astra/so-sanh-giao-dien.html)
+
+10/12/2026 · Tuần 15. Căn giữa chữ chân trang và đặt đuốc bên trái và bình bên phải.
+
+10/12/2026 · Tuần 15. Đổi nền sáng sang trắng và thay hình đàn ở cuối menu bằng cuộn giấy với bút lông.
+
+04/12/2026 · Tuần 15. Video tổng quan tự phát ở mười vai trò. Đã bỏ khung tranh đăng nhập, đổi màu nút sang #D97757, khôi phục chấm vàng trên logo và thêm họa tiết ở menu, chân trang.
+
+04/12/2026 · Tuần 15. Thay bảng màu và tranh minh họa cho mười vai trò, màn công khai, mẫu phiếu, báo cáo và danh mục đào tạo. [So sánh giao diện](astra/so-sanh-giao-dien.html)
+
+03/12/2026 · Hoàn thiện giao diện tuần 15: thu gọn bộ lọc trên điện thoại, ưu tiên tên môn và tên đợt, làm rõ lối vào phê duyệt cho lãnh đạo. [Ba trang thí điểm](astra/UI_TINH_CHINH.md)
+
+01/12/2026 · Cập nhật thư viện Windows theo F-18. Tiến độ chức năng vẫn là 79/84 yêu cầu. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)
+
+01/12/2026 · Đã bổ sung BR-74 cho tệp nhập danh mục và báo cáo xuất. Tổng yêu cầu chức năng đạt 79/84. [Kết quả CH-06](KIEM_DINH_ASTRA.md#kết-quả-ch-06)
+
+01/12/2026 · Đã kiểm người thực hiện trong lịch sử đóng, mở đợt và chuyển cấp phản hồi. Tổng chức năng đạt 79/84 FR. [Kết quả F-16](KIEM_DINH_ASTRA.md#kết-quả-f-16)
+
+30/11/2026 · Đã bổ sung kiểm soát cấp vai trò nhạy cảm theo BR-71 và sàn 3 phiếu khi công bố kết quả theo BR-73. Tiến độ chức năng vẫn là 79/84 FR. [Tiến độ kiểm định riêng](ASTRA_TRANG_THAI.md)
+
+27/11/2026 · Đã bổ sung BR-69 và kiểm từng đáp án trong phiếu nhiều lựa chọn. Hai việc này hoàn thiện các chức năng hiện có, giữ tổng 79/84 FR. [Tuần 15](bao-cao-tien-do/tuan-15.md)
+
 **Tuần 15 · Cập nhật đến 27/11/2026.** Luồng khảo sát qua 6/6 ca Playwright ngày 11/11. Các cập nhật tiếp theo gồm giao diện theo vai trò, chế độ tối và quyền xem phản hồi theo đơn vị. Tiến độ chức năng đạt **213/219 điểm, 79/84 yêu cầu**. [Chi tiết tuần 15](bao-cao-tien-do/tuan-15.md)
 
 **Tuần 14 · 10–11/11/2026.** Đã đóng gói website bằng Docker và hoàn tất FR-103. Bản khôi phục khớp 46 bảng, 811 dòng và một tệp đính kèm. [Chi tiết tuần 14](bao-cao-tien-do/tuan-14.md)
@@ -175,7 +201,7 @@ Bằng chứng: [nghiệm thu Tuần6](NGHIEM_THU_TUAN_06.md), [báo cáo](bao-c
 | BR-60 | P0 | Tuần11 | Đạt Tuần11: hồ sơ đi đủ xác minh/kết luận/thông báo/đóng; Tuần12 bổ sung hồ sơ nguồn bất thường không gắn SV |
 | BR-61 | P0 | Tuần10–13 | Tuần13 đã đối chiếu xung đột động GV/TBM/TK kể cả đa vai trò trên đọc/list/count/giao/tải/thống kê/thông báo; runtime và CI đúng nguồn qua. Không nhận mọi tổ hợp dữ liệu đều đã thử |
 | BR-62 | P0 | Tuần10–13 | Đạt Tuần11: quyền TT, kết luận/thông báo đúng mức tiết lộ, LĐ chỉ tóm tắt; Tuần12 giữ giới hạn trên thống kê/xuất tệp |
-| BR-63 | P0 | Tuần10–13 | Đạt tiếp nhận: mặc định ẩn danh hoàn toàn, danh tính chỉ mở cho TT khi sinh viên chọn, audit; giới hạn ẩn danh mức ứng dụng được ghi rõ |
+| BR-63 | P0 | Tuần10–13 | Đạt tiếp nhận: mặc định ẩn tên với Thanh tra, danh tính chỉ mở cho TT khi sinh viên chọn, audit; giới hạn ẩn danh mức ứng dụng được ghi rõ |
 | BR-64 | P1 | Tuần11 | Đạt Tuần11: chuyển hồ sơ một chiều có lý do, kiểm quyền/xung đột động và audit |
 | BR-65 | P1 | Tuần12 | Tuần12 đã hiện thực chỉ số/ngưỡng/xem xét/CAS/hồ sơ bất thường; unit/MySQL/E2E/CI qua, kiểm tay toàn luồng còn chờ |
 | BR-66 | P1 | Tuần12 | Tuần12 đã hiện thực thống kê Thanh tra có ngưỡng, không định danh; MySQL/xuất tệp/CI qua, kiểm tay còn chờ |
@@ -230,3 +256,29 @@ Hoàn tất FR-66/74/75/80/81/82/152/154/156/157; thêm 23 điểm, tổng188/21
 Chín FR-90/91/92/93/94/147/151/158/159 đã có mã, tài liệu và kiểm tự động. Nguồn6692854e97088845ce5b263318dfb1f6239fef04, [CI41588831428](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/41588831428) qua check/smoke/e2e; Linux1285/1285 trong86tệp, E2E3/3; Windows1284passed/1skip, build qua. MySQL báo cáo13+bất thường9, xuất tệp10; hồi quy12/19/43,SQL16,demo19.
 
 Kiểm tay đã tạo mẫu/đợt, xác nhận/phê duyệt, nộp một phiếu và gửi phản hồi ẩn danh. Công cụ điều khiển Windows dừng vì không xác định URL đủ chắc chắn, nên còn các bước cuối UC-GOLD tại [Mục8](UC_GOLD_TUAN_12.md). Không nhận E2E thay kiểm tay. Giữ **188/219=85,8%,68/84FR**, chưa tick chín FR; mục tiêu sau nghiệm thu208/219=95,0%,77/84FR. Main giữ Tuần11; nhánh tính năng lưu toàn bộ công việc Tuần12. Không bắt đầu Tuần13/UI-n.
+
+## Vận hành cục bộ · 24/11/2026
+
+Đã chuyển thư mục dự án và kiểm tra tệp khởi động tại vị trí mới. Trang đăng nhập trả HTTP 200, kho Git và volume MySQL khớp với trước khi chuyển. [Đường dẫn hiện tại](PROJECT_STATE.md#chạy-và-kiểm-tra)
+
+Chữ đại diện của “Quản trị dự án” lấy chữ đầu của hai cụm “Quản trị” và “Dự án”, hiển thị `QD`.
+
+Trang kích hoạt có liên kết đến Mailpit cho bản chạy cục bộ và giải thích điều kiện gửi thư. Đã bổ sung các bước tạo quản trị viên, kích hoạt qua email và thiết lập TOTP để trình diễn.
+
+Màn thiết lập TOTP giải thích thời hạn riêng của phiên và QR. Mỗi mã QR mới dùng đủ 60 giây tính từ lúc máy chủ cấp. Khi phiên còn dưới 60 giây và cần QR mới, nút **Đăng nhập lại** đưa người dùng về bước nhập mật khẩu.
+
+## Kiểm định cuối ngày 24/11/2026
+
+Mốc `truoc-chot` qua check với 2.252 ca đạt và 1 bỏ qua. Build trả mã 1. ASTRA-0 chờ duyệt sửa đường cơ sở. [Báo cáo](astra/BASELINE.md).
+
+24/11/2026 · Bản vá F-01 đã qua build và 6/6 E2E, bộ check giữ 2.252 đạt và 1 bỏ qua. Audit còn 3 gói mức cao của F-02. [Bảng so sánh ở G0](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
+
+Đã nhận tài liệu tham chiếu thứ tư ở G0. [Trạng thái ASTRA](ASTRA_TRANG_THAI.md).
+
+F-03 đã qua 8/8 ca MySQL Thanh tra, 2.252 test đạt và 1 bỏ qua trong check, cùng 6/6 ca E2E. [Báo cáo kiểm định](KIEM_DINH_ASTRA.md).
+
+26/11/2026 · ASTRA-1 đã lập hồ sơ G1. Check 2.252 đạt/1 bỏ qua, E2E 6/6, HTTP Tuần 7 19/19 trên Mailpit đúng stack, Tuần 8 17/17, khóa khảo sát 8/8, Thanh tra 8/8. Bản thử đã chụp dashboard của 10 vai trò ở 3 chiều rộng. [Bằng chứng](astra/PHEP_DO_ASTRA_1.md).
+
+27/11/2026 · F-02 giữ Prisma 7 và vá Effect của bộ đọc cấu hình. Đã chạy lại toàn bộ luồng khảo sát. Điểm chức năng giữ 213/219. [Kết quả](astra/XAC_MINH_SAU_F02.md).
+
+27/11/2026 · Đã chốt F-05 theo BR-32 và FR-08. Thanh tra dùng luồng đăng nhập thông thường.

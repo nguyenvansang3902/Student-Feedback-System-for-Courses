@@ -1,0 +1,181 @@
+import { FooterImprint } from "@/components/design/footer-imprint";
+import Link from "next/link";
+import {
+  Bell,
+  BookOpen,
+  CalendarDays,
+  ChartNoAxesCombined,
+  ChevronDown,
+  ClipboardList,
+  FileText,
+  GraduationCap,
+  KeyRound,
+  LayoutDashboard,
+  LibraryBig,
+  Menu,
+  MessageSquare,
+  MessageSquarePlus,
+  NotebookPen,
+  ScrollText,
+  Shield,
+  SlidersHorizontal,
+  TriangleAlert,
+  Upload,
+  Users,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import type { Role } from "@/generated/prisma/enums";
+import type { AuthActor } from "@/server/auth/types";
+import { Brand } from "@/components/auth/auth-shell";
+import { LogoutButton } from "@/components/auth/logout-button";
+import { roleTone } from "@/components/design/primitives";
+import { roleLabels } from "@/components/auth/destination";
+import { ThemeToggle } from "@/components/design/theme-toggle";
+import { getAppNavigation, getAppRole } from "./navigation";
+import {
+  AppBreadcrumbs,
+  MobileNavigation,
+  WorkspaceNavigation,
+} from "./shell-navigation";
+
+const navIcons: Record<string, LucideIcon> = {
+  account: LayoutDashboard,
+  notifications: Bell,
+  workspace: GraduationCap,
+  surveys: ClipboardList,
+  campaigns: CalendarDays,
+  templates: FileText,
+  results: ChartNoAxesCombined,
+  reports: ScrollText,
+  feedback: MessageSquare,
+  "feedback-create": MessageSquarePlus,
+  improvements: NotebookPen,
+  recommendations: BookOpen,
+  inspection: Shield,
+  anomalies: TriangleAlert,
+  imports: Upload,
+  users: Users,
+  audit: ScrollText,
+  "mfa-policy": KeyRound,
+  "survey-threshold": SlidersHorizontal,
+  "results-settings": SlidersHorizontal,
+  "feedback-settings": SlidersHorizontal,
+  "anomaly-settings": SlidersHorizontal,
+  "report-settings": SlidersHorizontal,
+};
+
+function AccountMenu({ role }: { role?: Role }) {
+  return (
+    <details className="relative">
+      <summary className="account-trigger ui-focus ui-interactive">
+        <span className="sr-only">Menu tài khoản · </span>
+        {role && <span className="account-emblem" aria-hidden="true" />}
+        <span>{role ? roleLabels[role] : "Tài khoản"}</span>
+        <ChevronDown className="size-4 shrink-0" aria-hidden="true" />
+      </summary>
+      <div className="absolute end-0 top-full z-10 mt-2 w-56 rounded-xl border border-app-line bg-app-surface p-2 shadow-lg">
+        <Link
+          href="/tai-khoan"
+          prefetch={false}
+          className="ui-focus flex min-h-11 items-center rounded-lg px-2.5 text-sm font-semibold text-app-text hover:bg-app-subtle"
+        >
+          Tài khoản của tôi
+        </Link>
+        <Link
+          href="/doi-mat-khau"
+          prefetch={false}
+          className="ui-focus flex min-h-11 items-center rounded-lg px-2.5 text-sm font-semibold text-app-text hover:bg-app-subtle"
+        >
+          Đổi mật khẩu
+        </Link>
+        <div className="mt-1 border-t border-app-line pt-2 sm:hidden [&_button]:w-full">
+          <LogoutButton />
+        </div>
+      </div>
+    </details>
+  );
+}
+
+export function AppShell({
+  actor,
+  children,
+  role = getAppRole(actor),
+  privacy = false,
+  quiet = false,
+}: {
+  actor: AuthActor;
+  children: ReactNode;
+  role?: Role;
+  privacy?: boolean;
+  quiet?: boolean;
+}) {
+  const groups = getAppNavigation(actor, role).map((group) => ({
+    ...group,
+    items: group.items.map((item) => {
+      const Icon = navIcons[item.id] ?? LibraryBig;
+      return {
+        ...item,
+        icon: <Icon className="size-4 shrink-0" aria-hidden="true" />,
+      };
+    }),
+  }));
+  return (
+    <div
+      className="relative min-h-screen bg-app-canvas text-app-ink"
+      data-editorial-role={privacy ? undefined : role}
+      data-role-tone={quiet ? "oversight" : roleTone(role)}
+    >
+      <a
+        href="#noi-dung-chinh"
+        className="ui-focus sr-only rounded-lg bg-app-surface p-3 font-semibold text-app-primary focus:not-sr-only focus:absolute focus:start-3 focus:top-3 focus:z-50"
+      >
+        Bỏ qua tới nội dung
+      </a>
+      <header className="academic-masthead sticky top-0 z-40 border-b border-app-line">
+        <div className="mx-auto flex min-h-16 max-w-[96rem] items-center gap-2 px-3 sm:gap-3 sm:px-5 lg:px-8">
+          <MobileNavigation
+            groups={groups}
+            openIcon={<Menu className="size-5" aria-hidden="true" />}
+            closeIcon={<X className="size-5" aria-hidden="true" />}
+          />
+          <div className="min-w-0 flex-1 [&>a>span:nth-child(2)]:sr-only sm:[&>a>span:nth-child(2)]:not-sr-only">
+            <Brand />
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <ThemeToggle />
+            {!privacy && <AccountMenu role={role} />}
+            <div
+              className={`[&_button]:min-h-11 [&_button]:px-2 sm:[&_button]:px-4 ${privacy ? "" : "hidden sm:block"}`}
+            >
+              <LogoutButton />
+            </div>
+          </div>
+        </div>
+      </header>
+      <div className="mx-auto grid min-h-[calc(100dvh_-_4rem)] max-w-[96rem] lg:grid-cols-[14rem_minmax(0,1fr)]">
+        <aside className="hidden border-e border-app-line bg-app-surface lg:block">
+          <div className="sticky top-16 max-h-[calc(100dvh_-_4rem)] overflow-y-auto p-3">
+            <WorkspaceNavigation groups={groups} />
+          </div>
+        </aside>
+        <div className="flex min-w-0 flex-col">
+          <main
+            id="noi-dung-chinh"
+            tabIndex={-1}
+            className="min-w-0 flex-1 scroll-mt-20 [&_:where(a,button,input,select,textarea,[tabindex])]:scroll-mt-20 px-4 py-6 focus:outline-none sm:px-6 lg:px-8 lg:py-8"
+          >
+            <AppBreadcrumbs groups={groups} />
+            {children}
+          </main>
+          <footer className="academic-footer">
+            <FooterImprint className="px-4 sm:px-6 lg:px-8">
+              Khảo sát và phản hồi về môn học
+            </FooterImprint>
+          </footer>
+        </div>
+      </div>
+    </div>
+  );
+}

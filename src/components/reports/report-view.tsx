@@ -1,10 +1,25 @@
+import { LockKeyhole, Table2 } from "lucide-react";
 import { useId } from "react";
-import { focusRing } from "../auth/auth-shell";
 import type {
   ReportColumn,
   ReportRow,
   ReportSection,
 } from "@/server/services/reports-types";
+
+const countFormat = new Intl.NumberFormat("vi-VN", {
+  maximumFractionDigits: 0,
+});
+const scoreFormat = new Intl.NumberFormat("vi-VN", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const decimalFormat = new Intl.NumberFormat("vi-VN", {
+  maximumFractionDigits: 2,
+});
+const percentFormat = new Intl.NumberFormat("vi-VN", {
+  style: "percent",
+  maximumFractionDigits: 2,
+});
 
 export function reportCellValue(row: ReportRow, column: ReportColumn) {
   return row.suppressed ? null : (row.cells[column.key] ?? null);
@@ -18,27 +33,34 @@ export function formatReportCell(
   if (value === null || (typeof value === "number" && !Number.isFinite(value)))
     return "—";
   if (typeof value === "string") return value;
-  if (format === "percent")
-    return new Intl.NumberFormat("vi-VN", {
-      style: "percent",
-      maximumFractionDigits: 2,
-    }).format(value);
-  return new Intl.NumberFormat("vi-VN", {
-    minimumFractionDigits: format === "score" ? 2 : 0,
-    maximumFractionDigits: format === "count" ? 0 : 2,
-  }).format(value);
+  if (format === "percent") return percentFormat.format(value);
+  if (format === "score") return scoreFormat.format(value);
+  if (format === "count") return countFormat.format(value);
+  return decimalFormat.format(value);
 }
-export function ReportDataTable({ section }: { section: ReportSection }) {
+
+export function ReportDataTable({
+  section,
+  id,
+}: {
+  section: ReportSection;
+  id?: string;
+}) {
+  const wide = section.columns.length > 7;
   return (
     <div
+      id={id}
       role="region"
       aria-label={`Bảng số liệu ${section.title}`}
       tabIndex={0}
-      className={`mt-5 overflow-x-auto rounded-xl border border-slate-200 ${focusRing}`}
+      className="ui-focus mt-5 max-h-[32rem] scroll-mt-16 overflow-auto rounded-app-control border border-app-line"
     >
-      <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+      <table
+        data-report-wide={wide ? "" : undefined}
+        className="w-full min-w-[32rem] border-separate border-spacing-0 text-left text-sm"
+      >
         <caption className="sr-only">Số liệu {section.title}</caption>
-        <thead className="bg-slate-50 text-slate-600">
+        <thead className="sticky top-0 bg-app-subtle text-app-text">
           <tr>
             <th scope="col" className="px-4 py-3 font-semibold">
               Mục
@@ -47,34 +69,49 @@ export function ReportDataTable({ section }: { section: ReportSection }) {
               <th
                 key={column.key}
                 scope="col"
-                className="px-4 py-3 font-semibold"
+                className={`px-4 py-3 font-semibold ${column.format === "text" ? "" : "text-right"}`}
               >
                 {column.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody>
           {section.rows.map((row) => (
-            <tr key={row.key}>
+            <tr key={row.key} className="hover:bg-app-subtle">
               <th
                 scope="row"
-                className="max-w-sm break-words px-4 py-3 font-medium text-slate-800"
+                className="ui-wrap max-w-sm border-t border-app-line px-4 py-3 font-medium text-app-ink"
               >
                 {row.label}
               </th>
-              {section.columns.map((column) => (
+              {row.suppressed ? (
                 <td
-                  key={column.key}
-                  className={`px-4 py-3 ${row.suppressed ? "text-slate-500" : "text-slate-700"}`}
+                  colSpan={section.columns.length}
+                  className="border-t border-app-line px-4 py-3 text-app-amber"
                 >
-                  {formatReportCell(
-                    reportCellValue(row, column),
-                    column.format,
-                    row.suppressed,
-                  )}
+                  <span className="inline-flex items-center gap-2">
+                    <LockKeyhole
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    />
+                    Chưa đủ dữ liệu
+                  </span>
                 </td>
-              ))}
+              ) : (
+                section.columns.map((column) => (
+                  <td
+                    key={column.key}
+                    data-report-print-label={wide ? column.label : undefined}
+                    className={`ui-wrap border-t border-app-line px-4 py-3 text-app-text ${column.format === "text" ? "" : "text-right tabular-nums"}`}
+                  >
+                    {formatReportCell(
+                      reportCellValue(row, column),
+                      column.format,
+                    )}
+                  </td>
+                ))
+              )}
             </tr>
           ))}
         </tbody>
@@ -82,129 +119,143 @@ export function ReportDataTable({ section }: { section: ReportSection }) {
     </div>
   );
 }
+
 export function ReportMetricCards({ section }: { section: ReportSection }) {
-  const numeric = section.columns.filter((column) => column.format !== "text");
+  const columns = section.columns.filter((column) => column.format !== "text");
+  const rows = section.rows.filter((row) => !row.suppressed);
   const metrics =
-    section.rows.length === 1
-      ? numeric.map((column) => ({
+    rows.length === 1
+      ? columns.map((column) => ({
           key: column.key,
           label: column.label,
-          value: reportCellValue(section.rows[0], column),
+          value: reportCellValue(rows[0], column),
           format: column.format,
-          suppressed: section.rows[0].suppressed,
+          rowLabel: section.rows.length === 1 ? null : rows[0].label,
         }))
-      : numeric.length === 1 && section.rows.length <= 8
-        ? section.rows.map((row) => ({
+      : columns.length === 1 && rows.length <= 8
+        ? rows.map((row) => ({
             key: row.key,
             label: row.label,
-            value: reportCellValue(row, numeric[0]),
-            format: numeric[0].format,
-            suppressed: row.suppressed,
+            value: reportCellValue(row, columns[0]),
+            format: columns[0].format,
+            rowLabel: null,
           }))
         : [];
   if (!metrics.length) return null;
   return (
-    <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {metrics.map((metric) => (
         <div
           key={metric.key}
-          className="min-w-0 rounded-xl border border-teal-100 bg-teal-50/50 p-4"
+          className="min-w-0 rounded-app-control border border-app-line bg-app-primary-50 p-4"
         >
-          <dt className="break-words text-sm leading-6 text-slate-600">
+          <dt className="ui-wrap text-sm font-medium text-app-muted">
             {metric.label}
+            {metric.rowLabel && (
+              <span className="block text-xs">{metric.rowLabel}</span>
+            )}
           </dt>
-          <dd
-            className={`mt-2 break-words font-semibold ${metric.suppressed ? "text-sm text-slate-500" : "text-2xl text-teal-950"}`}
-          >
-            {formatReportCell(metric.value, metric.format, metric.suppressed)}
+          <dd className="ui-wrap mt-1 text-3xl font-bold text-app-primary tabular-nums">
+            {formatReportCell(metric.value, metric.format)}
           </dd>
         </div>
       ))}
     </dl>
   );
 }
+
 function ReportBarChart({
   section,
   column,
+  tableId,
 }: {
   section: ReportSection;
   column: ReportColumn;
+  tableId: string;
 }) {
-  const titleId = useId(),
-    rows = section.rows.slice(0, 20);
-  const values = rows
-    .map((row) => reportCellValue(row, column))
-    .filter(
-      (value): value is number =>
-        typeof value === "number" && Number.isFinite(value) && value >= 0,
-    );
+  const titleId = useId();
+  const values = section.rows.flatMap((row) => {
+    const value = reportCellValue(row, column);
+    return typeof value === "number" && Number.isFinite(value) && value >= 0
+      ? [{ key: row.key, label: row.label, value }]
+      : [];
+  });
   if (!values.length) return null;
   const max =
     column.format === "percent"
       ? 1
       : column.format === "score"
         ? 5
-        : Math.max(1, ...values);
+        : Math.max(1, ...values.map(({ value }) => value));
   const isOverdue = /overdue|late|qua_han/i.test(column.key);
   return (
     <figure
-      className="min-w-0 rounded-xl border border-slate-200 p-4"
+      className="min-w-0 rounded-app-control border border-app-line bg-app-surface p-3 sm:p-4"
       aria-labelledby={titleId}
     >
-      <figcaption id={titleId} className="font-semibold text-slate-800">
+      <figcaption id={titleId} className="ui-wrap font-semibold text-app-ink">
         {column.label}
       </figcaption>
-      <div className="mt-4 space-y-4">
-        {rows.map((row) => {
-          const value = reportCellValue(row, column),
-            numeric =
-              typeof value === "number" && Number.isFinite(value) && value >= 0
-                ? value
-                : null;
-          return (
-            <div key={row.key}>
-              <div className="mb-1.5 flex items-start justify-between gap-3 text-xs leading-5">
-                <span className="min-w-0 break-words text-slate-600">
-                  {row.label}
-                </span>
-                <span className="shrink-0 font-semibold text-slate-800">
-                  {formatReportCell(value, column.format, row.suppressed)}
-                </span>
-              </div>
-              {numeric !== null && (
-                <div
-                  aria-hidden="true"
-                  className="h-2.5 overflow-hidden rounded-full bg-slate-100"
-                >
-                  <div
-                    className={`h-full rounded-full ${isOverdue ? "bg-red-700" : "bg-teal-700"}`}
-                    style={{
-                      width: `${Math.max(0, Math.min(100, (numeric / max) * 100))}%`,
-                    }}
-                  />
-                </div>
-              )}
+      <p className="mt-1 text-xs text-app-muted tabular-nums">
+        Thang biểu đồ 0–{formatReportCell(max, column.format)}
+      </p>
+      <ul className="mt-3 space-y-3">
+        {values.slice(0, 20).map(({ key, label, value }) => (
+          <li
+            key={key}
+            className="ui-focus group rounded-app-control px-2 py-1"
+            tabIndex={0}
+            title={`${label}: ${formatReportCell(value, column.format)}`}
+          >
+            <div className="mb-1.5 flex items-start justify-between gap-2 text-sm leading-5">
+              <span className="ui-wrap min-w-0 text-app-text">{label}</span>
+              <strong className="shrink-0 text-app-ink tabular-nums">
+                {formatReportCell(value, column.format)}
+              </strong>
             </div>
-          );
-        })}
-      </div>
-      {section.rows.length > 20 && (
-        <p className="mt-4 text-xs leading-6 text-slate-500">
-          Biểu đồ hiển thị 20 mục đầu. Bảng số liệu bên dưới có đầy đủ các mục.
+            <div
+              aria-hidden="true"
+              className="h-2 overflow-hidden rounded-full bg-app-subtle"
+            >
+              <div
+                className={`h-full rounded-full ${isOverdue ? "bg-app-danger" : "bg-app-primary"}`}
+                style={{
+                  width: `${Math.max(0, Math.min(100, (value / max) * 100))}%`,
+                }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+      {values.length > 20 && (
+        <p className="mt-3 text-xs leading-6 text-app-muted">
+          Biểu đồ hiển thị 20 mục đầu. Bảng số liệu có đầy đủ các mục.
         </p>
       )}
+      <a
+        href={`#${tableId}`}
+        aria-describedby={titleId}
+        className="ui-focus mt-3 inline-flex min-h-11 items-center gap-2 rounded-app-control px-2 text-sm font-semibold text-app-primary hover:bg-app-primary-50"
+      >
+        <Table2 aria-hidden="true" className="size-4 shrink-0" />
+        Xem dạng bảng
+      </a>
     </figure>
   );
 }
+
 export function ReportSectionView({ section }: { section: ReportSection }) {
+  const tableId = useId();
   const chartColumns = section.columns
     .filter((column) => column.format !== "text")
     .slice(0, 2);
   return (
-    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-      <h2 className="text-xl font-bold text-slate-950">{section.title}</h2>
+    <section className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-3 shadow-app-card sm:p-6">
+      <h2 className="ui-wrap text-xl font-bold text-app-ink">
+        {section.title}
+      </h2>
       {section.message && (
-        <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm leading-7 text-amber-900">
+        <p className="ui-wrap mt-3 rounded-app-control bg-app-amber-50 p-3 text-sm leading-6 text-app-amber">
           {section.message}
         </p>
       )}
@@ -212,20 +263,21 @@ export function ReportSectionView({ section }: { section: ReportSection }) {
         <>
           <ReportMetricCards section={section} />
           {section.rows.length > 1 && chartColumns.length > 0 && (
-            <div className="mt-5 grid gap-4 lg:grid-cols-2">
+            <div className="mt-5 grid min-w-0 gap-4 lg:grid-cols-2">
               {chartColumns.map((column) => (
                 <ReportBarChart
                   key={column.key}
                   section={section}
                   column={column}
+                  tableId={tableId}
                 />
               ))}
             </div>
           )}
-          <ReportDataTable section={section} />
+          <ReportDataTable section={section} id={tableId} />
         </>
       ) : (
-        <p className="mt-4 text-sm leading-7 text-slate-500">
+        <p className="mt-4 text-sm leading-6 text-app-muted">
           Chưa có dữ liệu theo bộ lọc đã chọn.
         </p>
       )}

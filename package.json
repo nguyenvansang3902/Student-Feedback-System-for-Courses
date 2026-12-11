@@ -14,7 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "build:load": "node scripts/build-week13-load.mjs",
     "test:load": "node scripts/prepare-week13-load.mjs && tsx scripts/verify-week13-load.ts --production",
-    "check": "npm run db:validate && npm run db:generate && npm run design:check && eslint . && tsc --noEmit && vitest run --coverage",
+    "check": "npm run db:validate && npm run db:generate && npm run design:check && node scripts/check-access-coverage.mjs && node scripts/check-privacy-copy.mjs && eslint . && tsc --noEmit && vitest run --coverage",
     "test:survey-locks": "node scripts/prepare-week13-load.mjs && node scripts/prepare-week13-load.mjs --locks && tsx scripts/verify-week13-survey-locks.ts",
     "pretest": "npm run db:generate",
     "test:integration": "node scripts/verify-database.mjs",
@@ -31,6 +31,7 @@
     "design:check": "node scripts/export-erd.mjs --check",
     "auth:key": "node scripts/generate-auth-key.mjs",
     "db:seed": "tsx scripts/seed-auth.ts && tsx scripts/seed-demo.ts",
+    "seed": "npm run db:seed",
     "demo": "node scripts/demo.mjs",
     "predemo": "npm run db:generate",
     "test:auth": "tsx scripts/verify-auth.ts",
@@ -86,6 +87,7 @@
     "dotenv": "18.0.5",
     "exceljs": "4.4.0",
     "jose": "6.2.13",
+    "lucide-react": "1.72.0",
     "next": "16.4.6",
     "nodemailer": "10.1.7",
     "otplib": "13.5.0",
@@ -123,7 +125,8 @@
       "effect": "3.22.1"
     },
     "exceljs": {
-      "uuid": "11.1.1"
+      "uuid": "11.1.1",
+      "unzipper": "0.12.5"
     }
   },
   "engines": {

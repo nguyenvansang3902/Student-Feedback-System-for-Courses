@@ -11,6 +11,7 @@ import {
 } from "../admin/ui";
 import { resultsMessageOf } from "./results-client";
 import { useAdminResource } from "../admin/admin-client";
+import { SettingsCard } from "../admin/settings-card";
 
 async function saveSettings(body: Record<string, unknown>) {
   const tokenResponse = await fetch("/api/admin/csrf", {
@@ -47,7 +48,13 @@ function SettingsForm({
   initial: SurveyResultSettingsDTO;
   reload: () => void;
 }) {
-  const [bands, setBands] = useState(initial.ratingBands),
+  const [bands, setBands] = useState(() =>
+      initial.ratingBands.map((band) => ({
+        ...band,
+        minScore: String(band.minScore),
+      })),
+    ),
+    [showScoreErrors, setShowScoreErrors] = useState(false),
     [expectedUpdatedAt, setExpectedUpdatedAt] = useState(initial.updatedAt),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -86,47 +93,55 @@ function SettingsForm({
     }
   }
   return (
-    <form
-      onSubmit={submit}
-      className="mt-6 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
-    >
-      <section aria-labelledby="rating-bands-title">
-        <h2
-          id="rating-bands-title"
-          className="text-lg font-bold text-slate-900"
-        >
-          Mức đánh giá
-        </h2>
-        <p className="mt-2 text-sm leading-7 text-slate-600">
-          Sắp xếp điểm tối thiểu từ cao xuống thấp. Mức cuối bắt đầu từ 0.
-        </p>
-        <div className="mt-4 space-y-3">
+    <form onSubmit={submit} aria-busy={busy} className="mt-6 space-y-4">
+      <SettingsCard
+        title="Mức đánh giá"
+        description="Nhập điểm từ cao xuống thấp. Điểm tối thiểu của mức cuối là 1."
+      >
+        <div className="space-y-3">
           {bands.map((band, index) => (
             <div
               key={index}
-              className="grid items-end gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-[160px_minmax(0,1fr)_auto]"
+              className="grid items-end gap-3 rounded-xl bg-app-subtle p-3 sm:grid-cols-[minmax(7rem,10rem)_minmax(0,1fr)_auto]"
             >
               <Field id={`rating-min-${index}`} label="Điểm tối thiểu">
                 <input
                   id={`rating-min-${index}`}
                   type="number"
-                  min={0}
-                  max={5}
+                  min={1}
+                  max={index === bands.length - 1 ? 1 : 5}
                   step="0.0001"
                   required
+                  aria-invalid={
+                    (showScoreErrors && band.minScore === "") || undefined
+                  }
+                  aria-describedby={
+                    showScoreErrors && band.minScore === ""
+                      ? `rating-error-${index}`
+                      : undefined
+                  }
+                  onInvalid={() => setShowScoreErrors(true)}
                   value={band.minScore}
                   disabled={busy}
                   onChange={(event) =>
                     setBands(
                       bands.map((value, position) =>
                         position === index
-                          ? { ...value, minScore: Number(event.target.value) }
+                          ? { ...value, minScore: event.target.value }
                           : value,
                       ),
                     )
                   }
                   className={inputStyle}
                 />
+                {showScoreErrors && band.minScore === "" && (
+                  <p
+                    id={`rating-error-${index}`}
+                    className="mt-2 text-sm text-app-danger"
+                  >
+                    Vui lòng nhập điểm tối thiểu.
+                  </p>
+                )}
               </Field>
               <Field id={`rating-label-${index}`} label="Tên mức">
                 <input
@@ -166,40 +181,52 @@ function SettingsForm({
           type="button"
           className={`${secondaryStyle} mt-3`}
           disabled={busy || bands.length >= 20}
-          onClick={() => setBands([...bands, { minScore: 0, label: "" }])}
+          onClick={() => setBands([...bands, { minScore: "", label: "" }])}
         >
           Thêm mức
         </button>
-      </section>
-      <Field
-        id="result-keywords"
-        label="Từ khóa cần kiểm duyệt"
-        hint="Mỗi dòng một từ hoặc cụm từ. Góp ý trùng từ khóa sẽ được gắn cờ để cán bộ xem xét."
+      </SettingsCard>
+      <SettingsCard
+        title="Kiểm duyệt góp ý"
+        description="Góp ý trùng từ khóa sẽ được gắn cờ để cán bộ xem xét."
       >
-        <textarea
+        <Field
           id="result-keywords"
-          name="keywords"
-          rows={7}
-          maxLength={10000}
-          defaultValue={initial.sensitiveKeywords.join("\n")}
-          disabled={busy}
-          className={inputStyle}
-        />
-      </Field>
-      <Field id="result-settings-totp" label="Mã xác thực hai bước mới">
-        <input
-          id="result-settings-totp"
-          name="stepUpCode"
-          required
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          pattern="[0-9]{6}"
-          minLength={6}
-          maxLength={6}
-          disabled={busy}
-          className={inputStyle}
-        />
-      </Field>
+          label="Từ khóa cần kiểm duyệt"
+          hint="Nhập mỗi từ hoặc cụm từ trên một dòng."
+        >
+          <textarea
+            id="result-keywords"
+            name="keywords"
+            rows={7}
+            maxLength={10000}
+            defaultValue={initial.sensitiveKeywords.join("\n")}
+            disabled={busy}
+            className={inputStyle}
+          />
+        </Field>
+      </SettingsCard>
+      <SettingsCard
+        title="Xác nhận thay đổi"
+        description="Dùng mã xác thực hai bước hiện tại của quản trị viên để lưu."
+      >
+        <div className="max-w-sm">
+          <Field id="result-settings-totp" label="Mã xác thực hai bước mới">
+            <input
+              id="result-settings-totp"
+              name="stepUpCode"
+              required
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+              minLength={6}
+              maxLength={6}
+              disabled={busy}
+              className={inputStyle}
+            />
+          </Field>
+        </div>
+      </SettingsCard>
       <Notice message={notice} />
       <Notice message={error} error />
       <div className="flex flex-wrap gap-3">
@@ -224,12 +251,12 @@ export function ResultSettingsPanel() {
   );
   return (
     <>
-      <h1 className="text-3xl font-bold text-slate-950">
+      <h1 className="text-3xl font-bold text-app-ink">
         Cấu hình kết quả khảo sát
       </h1>
       <Notice message={resource.error} error />
       {resource.loading && (
-        <p role="status" className="py-8 text-sm text-slate-500">
+        <p role="status" className="py-8 text-sm text-app-muted">
           Đang tải cấu hình…
         </p>
       )}

@@ -643,13 +643,15 @@ try {
     clipped.count === 1,
     "Không tìm thấy phiên setup của fixture cần rút hạn.",
   );
-  const initialSetup = setupMetadata(
-    await request("/api/auth/mfa-setup", expired.jar, {}),
-  );
+  const shortWindow = await request("/api/auth/mfa-setup", expired.jar, {});
+  ensure(shortWindow.status === 409 && shortWindow.data.code === "MFA_SETUP_WINDOW_TOO_SHORT",
+    "Phiên còn 45 giây phải yêu cầu đăng nhập lại trước khi cấp QR mới.");
+  const requestedAt = Date.now();
+  const initialSetup = setupMetadata(await request("/api/auth/mfa-setup", adminJar1, {}));
   ensure(
-    initialSetup.expiresAt === clippedExpiry.toISOString() &&
-      initialSetup.sessionExpiresAt === clippedExpiry.toISOString(),
-    "QR phải bị cắt đúng hạn phiên khi phiên còn dưới60giây.",
+    Date.parse(initialSetup.expiresAt) >= requestedAt + 60000 &&
+      initialSetup.sessionExpiresAt === pendingRow.expiresAt.toISOString(),
+    "Phiên đủ thời gian phải cấp QR đủ 60 giây và giữ nguyên hạn phiên.",
   );
   const repeatedSetup = setupMetadata(
     await request("/api/auth/mfa-setup", adminJar1, {}),
@@ -732,7 +734,7 @@ try {
     "QR mới chưa được bật trước xác nhận và hạn DB phải khớpDTO.",
   );
   pass(
-    "QR tối đa60giây/cắt theo phiên, gọi lại không gia hạn, hết hạn403 riêng và đổi đồng thời đúng một lần",
+    "QR tối đa 60 giây trong hạn phiên, gọi lại giữ hạn đã cấp, hết hạn trả 403 và đổi đồng thời đúng một lần",
   );
   const enrolled1 = await enroll(admin1, adminJar1);
   ensure(

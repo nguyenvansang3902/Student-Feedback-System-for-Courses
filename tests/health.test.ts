@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "../src/app/api/health/route";
 
-describe("GET /api/health", () => {
+describe("FR-102: GET /api/health", () => {
   it("trả về trạng thái ứng dụng rõ ràng mà không nhận là đã kiểm tra MySQL", async () => {
     const response = GET();
 

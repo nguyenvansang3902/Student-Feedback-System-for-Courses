@@ -1,0 +1,422 @@
+[
+  {
+    "role": "SINH_VIEN",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "SINH_VIEN",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "SINH_VIEN",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "SINH_VIEN",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "SINH_VIEN",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "SINH_VIEN",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "CAN_BO_DBCL",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "CAN_BO_DBCL",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "CAN_BO_DBCL",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "CAN_BO_DBCL",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "CAN_BO_DBCL",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "CAN_BO_DBCL",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "LANH_DAO",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "LANH_DAO",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "LANH_DAO",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "LANH_DAO",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "LANH_DAO",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "LANH_DAO",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "GIANG_VIEN",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "GIANG_VIEN",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "GIANG_VIEN",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "GIANG_VIEN",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "GIANG_VIEN",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "GIANG_VIEN",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_BO_MON",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_BO_MON",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_BO_MON",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_BO_MON",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_BO_MON",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_BO_MON",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_KHOA",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_KHOA",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_KHOA",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_KHOA",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_KHOA",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "TRUONG_KHOA",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_DAO_TAO",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_DAO_TAO",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_DAO_TAO",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_DAO_TAO",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_DAO_TAO",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_DAO_TAO",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_KHAO_THI",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_KHAO_THI",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_KHAO_THI",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_KHAO_THI",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_KHAO_THI",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "PHONG_KHAO_THI",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "THANH_TRA",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "THANH_TRA",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "THANH_TRA",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "THANH_TRA",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "THANH_TRA",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "THANH_TRA",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "ADMIN",
+    "theme": "light",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "ADMIN",
+    "theme": "light",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "ADMIN",
+    "theme": "light",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "ADMIN",
+    "theme": "dark",
+    "width": 360,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "ADMIN",
+    "theme": "dark",
+    "width": 768,
+    "overflow": 0,
+    "violations": []
+  },
+  {
+    "role": "ADMIN",
+    "theme": "dark",
+    "width": 1280,
+    "overflow": 0,
+    "violations": []
+  }
+]

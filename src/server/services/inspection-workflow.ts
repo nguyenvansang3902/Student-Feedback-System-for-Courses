@@ -213,6 +213,8 @@ async function officers(
       roleLabel: "Thanh tra",
     }));
 }
+export const terminalInspectionStatuses = ["DONG", "TU_CHOI", "CHUYEN_LAI"] as const;
+
 export function inspectionOverdue(
   row: {
     status: string;
@@ -223,7 +225,7 @@ export function inspectionOverdue(
   now = new Date(),
 ) {
   return (
-    !["DONG", "TU_CHOI", "CHUYEN_LAI"].includes(row.status) &&
+    !terminalInspectionStatuses.some((status) => status === row.status) &&
     ((!row.acceptedAt && now > row.acceptDueAt) || now > row.completeDueAt)
   );
 }
@@ -347,7 +349,7 @@ async function dto(
     })),
   };
 }
-function inspectionScope(actor: AuthActor): Prisma.CourseSectionWhereInput {
+export function inspectionScope(actor: AuthActor): Prisma.CourseSectionWhereInput {
   const grants = actorGrants(actor);
   return {
     NOT: [

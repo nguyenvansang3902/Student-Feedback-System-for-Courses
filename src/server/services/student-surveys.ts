@@ -3,7 +3,11 @@ import { z } from "zod";
 import type { Prisma } from "../../generated/prisma/client";
 import { getDb } from "../../lib/db";
 import { AuthError, type AuthActor } from "../auth/types";
-import { requireCan, type PolicyAction } from "../policies/can";
+import {
+  requireCan,
+  sectionScopeWhere,
+  type PolicyAction,
+} from "../policies/can";
 import {
   assertFreshActor,
   lockAdminMutations,
@@ -36,6 +40,7 @@ export type {
   StudentSurveyItem,
   StudentSurveyList,
   StudentSurveyListInput,
+  StudentSurveyListItem,
   StudentSurveySubmitResult,
   StudentSurveyTemplate,
 } from "./student-survey-types";
@@ -302,7 +307,45 @@ export async function listStudentSurveys(
       }),
       tx.surveyTask.count({ where }),
     ]);
-    return { items: rows.map((row) => item(row, now)), total, page, pageSize };
+    const sectionIds = [...new Set(rows.map((row) => row.sectionId))];
+    const sections = sectionIds.length
+      ? await tx.courseSection.findMany({
+          where: {
+            id: { in: sectionIds },
+            AND: [sectionScopeWhere(fresh)],
+            // Vai trò bổ sung không mở rộng dữ liệu hiển thị cho nhiệm vụ sinh viên.
+            enrollments: {
+              some: { studentId: fresh.userId, withdrawnAt: null },
+            },
+          },
+          select: {
+            id: true,
+            teaching: {
+              orderBy: [
+                { isLead: "desc" },
+                { teacher: { displayName: "asc" } },
+                { teacherId: "asc" },
+              ],
+              select: { teacher: { select: { displayName: true } } },
+            },
+          },
+        })
+      : [];
+    const lecturerNamesBySection = new Map(
+      sections.map((section) => [
+        section.id,
+        section.teaching.map(({ teacher }) => teacher.displayName),
+      ]),
+    );
+    return {
+      items: rows.map((row) => ({
+        ...item(row, now),
+        lecturerNames: lecturerNamesBySection.get(row.sectionId) ?? [],
+      })),
+      total,
+      page,
+      pageSize,
+    };
   });
 }
 

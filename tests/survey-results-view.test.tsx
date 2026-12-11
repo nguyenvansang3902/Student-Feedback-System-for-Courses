@@ -62,6 +62,10 @@ describe("W9 BR-07/11/57 — hiển thị số liệu có điều kiện", () =>
     expect(summary).toContain("Chưa đủ mẫu để công bố");
     expect(summary).not.toContain("4,50");
     expect(summary).not.toContain("Tốt");
+    expect(summary).not.toContain("Số phiếu");
+    expect(summary).not.toContain("Nhiệm vụ khảo sát");
+    expect(summary).not.toContain("Tỉ lệ tham gia");
+    expect(summary).not.toContain("50%");
   });
   it("điểm null hiển thị thiếu dữ liệu và không thành 0", () => {
     const html = renderToStaticMarkup(

@@ -1,0 +1,536 @@
+{
+  "sourceCommit": "f2c57e0",
+  "baselineBuildId": "Z5cYPJRfvcXmtKY7TZYjv",
+  "buildId": "EQ75PHl1degy5GzlqoWCF",
+  "method": "Unique initial route chunks from matching Build and RSC manifests, gzip level 9.",
+  "commonRoutes": 56,
+  "maximumRawGrowth": {
+    "route": "/ket-qua/[campaignId]",
+    "rawBefore": 489488,
+    "rawAfter": 528029,
+    "gzipBefore": 146945,
+    "gzipAfter": 160280,
+    "rawPct": 7.874,
+    "gzipPct": 9.075
+  },
+  "maximumGzipGrowth": {
+    "route": "/ket-qua/[campaignId]",
+    "rawBefore": 489488,
+    "rawAfter": 528029,
+    "gzipBefore": 146945,
+    "gzipAfter": 160280,
+    "rawPct": 7.874,
+    "gzipPct": 9.075
+  },
+  "routesOverTenPercent": [],
+  "newRoutesWithoutComparator": [
+    "/dev/style-guide",
+    "/khong-co-quyen"
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "rawBefore": 465172,
+      "rawAfter": 472364,
+      "gzipBefore": 138861,
+      "gzipAfter": 141714,
+      "rawPct": 1.546,
+      "gzipPct": 2.055
+    },
+    {
+      "route": "/bao-cao",
+      "rawBefore": 489845,
+      "rawAfter": 520824,
+      "gzipBefore": 147677,
+      "gzipAfter": 158940,
+      "rawPct": 6.324,
+      "gzipPct": 7.627
+    },
+    {
+      "route": "/bao-cao/cau-hinh",
+      "rawBefore": 481261,
+      "rawAfter": 509162,
+      "gzipBefore": 145165,
+      "gzipAfter": 155823,
+      "rawPct": 5.797,
+      "gzipPct": 7.342
+    },
+    {
+      "route": "/bao-mat/chu-ky",
+      "rawBefore": 489437,
+      "rawAfter": 515786,
+      "gzipBefore": 146961,
+      "gzipAfter": 156520,
+      "rawPct": 5.384,
+      "gzipPct": 6.504
+    },
+    {
+      "route": "/bao-mat/thiet-lap",
+      "rawBefore": 489162,
+      "rawAfter": 515511,
+      "gzipBefore": 146728,
+      "gzipAfter": 156287,
+      "rawPct": 5.387,
+      "gzipPct": 6.515
+    },
+    {
+      "route": "/bao-mat/xac-thuc",
+      "rawBefore": 489162,
+      "rawAfter": 515511,
+      "gzipBefore": 146728,
+      "gzipAfter": 156287,
+      "rawPct": 5.387,
+      "gzipPct": 6.515
+    },
+    {
+      "route": "/chua-hoan-thanh/[campaignId]",
+      "rawBefore": 479471,
+      "rawAfter": 507509,
+      "gzipBefore": 143866,
+      "gzipAfter": 155008,
+      "rawPct": 5.848,
+      "gzipPct": 7.745
+    },
+    {
+      "route": "/dang-nhap",
+      "rawBefore": 477043,
+      "rawAfter": 501287,
+      "gzipBefore": 142986,
+      "gzipAfter": 152008,
+      "rawPct": 5.082,
+      "gzipPct": 6.31
+    },
+    {
+      "route": "/danh-muc",
+      "rawBefore": 473123,
+      "rawAfter": 492561,
+      "gzipBefore": 141662,
+      "gzipAfter": 149431,
+      "rawPct": 4.108,
+      "gzipPct": 5.484
+    },
+    {
+      "route": "/danh-muc/[entity]",
+      "rawBefore": 491437,
+      "rawAfter": 519338,
+      "gzipBefore": 147579,
+      "gzipAfter": 158217,
+      "rawPct": 5.677,
+      "gzipPct": 7.208
+    },
+    {
+      "route": "/danh-muc/nhap-lieu",
+      "rawBefore": 486405,
+      "rawAfter": 514306,
+      "gzipBefore": 146578,
+      "gzipAfter": 157233,
+      "rawPct": 5.736,
+      "gzipPct": 7.269
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "rawBefore": 477043,
+      "rawAfter": 501287,
+      "gzipBefore": 142986,
+      "gzipAfter": 152008,
+      "rawPct": 5.082,
+      "gzipPct": 6.31
+    },
+    {
+      "route": "/doi-mat-khau",
+      "rawBefore": 477043,
+      "rawAfter": 501287,
+      "gzipBefore": 142986,
+      "gzipAfter": 152008,
+      "rawPct": 5.082,
+      "gzipPct": 6.31
+    },
+    {
+      "route": "/dot-khao-sat",
+      "rawBefore": 482724,
+      "rawAfter": 510512,
+      "gzipBefore": 145351,
+      "gzipAfter": 155977,
+      "rawPct": 5.756,
+      "gzipPct": 7.311
+    },
+    {
+      "route": "/dot-khao-sat/[id]",
+      "rawBefore": 508328,
+      "rawAfter": 540597,
+      "gzipBefore": 151753,
+      "gzipAfter": 163443,
+      "rawPct": 6.348,
+      "gzipPct": 7.703
+    },
+    {
+      "route": "/dot-khao-sat/moi",
+      "rawBefore": 508328,
+      "rawAfter": 540597,
+      "gzipBefore": 151753,
+      "gzipAfter": 163443,
+      "rawPct": 6.348,
+      "gzipPct": 7.703
+    },
+    {
+      "route": "/giai-trinh",
+      "rawBefore": 479608,
+      "rawAfter": 507572,
+      "gzipBefore": 144554,
+      "gzipAfter": 155242,
+      "rawPct": 5.831,
+      "gzipPct": 7.394
+    },
+    {
+      "route": "/giai-trinh/[id]",
+      "rawBefore": 483792,
+      "rawAfter": 511756,
+      "gzipBefore": 145568,
+      "gzipAfter": 156229,
+      "rawPct": 5.78,
+      "gzipPct": 7.324
+    },
+    {
+      "route": "/ket-qua",
+      "rawBefore": 480672,
+      "rawAfter": 509312,
+      "gzipBefore": 144920,
+      "gzipAfter": 155727,
+      "rawPct": 5.958,
+      "gzipPct": 7.457
+    },
+    {
+      "route": "/ket-qua/[campaignId]",
+      "rawBefore": 489488,
+      "rawAfter": 528029,
+      "gzipBefore": 146945,
+      "gzipAfter": 160280,
+      "rawPct": 7.874,
+      "gzipPct": 9.075
+    },
+    {
+      "route": "/ket-qua/[campaignId]/lop/[sectionId]",
+      "rawBefore": 489488,
+      "rawAfter": 528029,
+      "gzipBefore": 146945,
+      "gzipAfter": 160280,
+      "rawPct": 7.874,
+      "gzipPct": 9.075
+    },
+    {
+      "route": "/khao-sat",
+      "rawBefore": 481689,
+      "rawAfter": 516694,
+      "gzipBefore": 145148,
+      "gzipAfter": 157731,
+      "rawPct": 7.267,
+      "gzipPct": 8.669
+    },
+    {
+      "route": "/khao-sat/[taskId]",
+      "rawBefore": 493604,
+      "rawAfter": 531844,
+      "gzipBefore": 148572,
+      "gzipAfter": 162055,
+      "rawPct": 7.747,
+      "gzipPct": 9.075
+    },
+    {
+      "route": "/khao-sat/[taskId]/da-nop",
+      "rawBefore": 477525,
+      "rawAfter": 508767,
+      "gzipBefore": 143577,
+      "gzipAfter": 155029,
+      "rawPct": 6.542,
+      "gzipPct": 7.976
+    },
+    {
+      "route": "/khong-gian/[role]",
+      "rawBefore": 478000,
+      "rawAfter": 506038,
+      "gzipBefore": 143314,
+      "gzipAfter": 154328,
+      "rawPct": 5.866,
+      "gzipPct": 7.685
+    },
+    {
+      "route": "/kich-hoat",
+      "rawBefore": 477043,
+      "rawAfter": 501287,
+      "gzipBefore": 142986,
+      "gzipAfter": 152008,
+      "rawPct": 5.082,
+      "gzipPct": 6.31
+    },
+    {
+      "route": "/kiem-duyet/[campaignId]",
+      "rawBefore": 481109,
+      "rawAfter": 509147,
+      "gzipBefore": 144376,
+      "gzipAfter": 155616,
+      "rawPct": 5.828,
+      "gzipPct": 7.785
+    },
+    {
+      "route": "/kien-nghi",
+      "rawBefore": 479871,
+      "rawAfter": 507835,
+      "gzipBefore": 144625,
+      "gzipAfter": 155309,
+      "rawPct": 5.827,
+      "gzipPct": 7.387
+    },
+    {
+      "route": "/kien-nghi/[id]",
+      "rawBefore": 481426,
+      "rawAfter": 509390,
+      "gzipBefore": 145121,
+      "gzipAfter": 155802,
+      "rawPct": 5.809,
+      "gzipPct": 7.36
+    },
+    {
+      "route": "/kien-nghi/gui",
+      "rawBefore": 480700,
+      "rawAfter": 508647,
+      "gzipBefore": 144857,
+      "gzipAfter": 155522,
+      "rawPct": 5.814,
+      "gzipPct": 7.362
+    },
+    {
+      "route": "/mau-phieu",
+      "rawBefore": 481270,
+      "rawAfter": 509154,
+      "gzipBefore": 144961,
+      "gzipAfter": 155609,
+      "rawPct": 5.794,
+      "gzipPct": 7.345
+    },
+    {
+      "route": "/mau-phieu/[id]",
+      "rawBefore": 492544,
+      "rawAfter": 520428,
+      "gzipBefore": 147753,
+      "gzipAfter": 158355,
+      "rawPct": 5.661,
+      "gzipPct": 7.175
+    },
+    {
+      "route": "/mau-phieu/[id]/xem-truoc",
+      "rawBefore": 480735,
+      "rawAfter": 508636,
+      "gzipBefore": 144744,
+      "gzipAfter": 155359,
+      "rawPct": 5.804,
+      "gzipPct": 7.334
+    },
+    {
+      "route": "/mau-phieu/moi",
+      "rawBefore": 492544,
+      "rawAfter": 520428,
+      "gzipBefore": 147753,
+      "gzipAfter": 158355,
+      "rawPct": 5.661,
+      "gzipPct": 7.175
+    },
+    {
+      "route": "/phan-hoi",
+      "rawBefore": 494083,
+      "rawAfter": 525827,
+      "gzipBefore": 148673,
+      "gzipAfter": 160392,
+      "rawPct": 6.425,
+      "gzipPct": 7.882
+    },
+    {
+      "route": "/phan-hoi/[id]",
+      "rawBefore": 504432,
+      "rawAfter": 537125,
+      "gzipBefore": 150791,
+      "gzipAfter": 162723,
+      "rawPct": 6.481,
+      "gzipPct": 7.913
+    },
+    {
+      "route": "/phan-hoi/cau-hinh",
+      "rawBefore": 482557,
+      "rawAfter": 510521,
+      "gzipBefore": 145448,
+      "gzipAfter": 156142,
+      "rawPct": 5.795,
+      "gzipPct": 7.352
+    },
+    {
+      "route": "/phan-hoi/cau-hinh/bat-thuong",
+      "rawBefore": 488617,
+      "rawAfter": 516784,
+      "gzipBefore": 147448,
+      "gzipAfter": 158166,
+      "rawPct": 5.765,
+      "gzipPct": 7.269
+    },
+    {
+      "route": "/phan-hoi/chuyen/[feedbackId]",
+      "rawBefore": 489727,
+      "rawAfter": 518135,
+      "gzipBefore": 147691,
+      "gzipAfter": 158456,
+      "rawPct": 5.801,
+      "gzipPct": 7.289
+    },
+    {
+      "route": "/phan-hoi/gui",
+      "rawBefore": 488146,
+      "rawAfter": 523650,
+      "gzipBefore": 147273,
+      "gzipAfter": 160063,
+      "rawPct": 7.273,
+      "gzipPct": 8.685
+    },
+    {
+      "route": "/quan-tri",
+      "rawBefore": 473123,
+      "rawAfter": 492561,
+      "gzipBefore": 141662,
+      "gzipAfter": 149431,
+      "rawPct": 4.108,
+      "gzipPct": 5.484
+    },
+    {
+      "route": "/quan-tri/cau-hinh-ket-qua",
+      "rawBefore": 482840,
+      "rawAfter": 511287,
+      "gzipBefore": 145336,
+      "gzipAfter": 156100,
+      "rawPct": 5.892,
+      "gzipPct": 7.406
+    },
+    {
+      "route": "/quan-tri/cau-hinh-khao-sat",
+      "rawBefore": 480558,
+      "rawAfter": 509709,
+      "gzipBefore": 144888,
+      "gzipAfter": 155856,
+      "rawPct": 6.066,
+      "gzipPct": 7.57
+    },
+    {
+      "route": "/quan-tri/chinh-sach-mfa",
+      "rawBefore": 479765,
+      "rawAfter": 507834,
+      "gzipBefore": 144736,
+      "gzipAfter": 155176,
+      "rawPct": 5.851,
+      "gzipPct": 7.213
+    },
+    {
+      "route": "/quan-tri/nguoi-dung",
+      "rawBefore": 490647,
+      "rawAfter": 521223,
+      "gzipBefore": 147223,
+      "gzipAfter": 158501,
+      "rawPct": 6.232,
+      "gzipPct": 7.66
+    },
+    {
+      "route": "/quan-tri/nguoi-dung/[id]",
+      "rawBefore": 490647,
+      "rawAfter": 521223,
+      "gzipBefore": 147223,
+      "gzipAfter": 158501,
+      "rawPct": 6.232,
+      "gzipPct": 7.66
+    },
+    {
+      "route": "/quan-tri/nguoi-dung/tao",
+      "rawBefore": 490647,
+      "rawAfter": 521223,
+      "gzipBefore": 147223,
+      "gzipAfter": 158501,
+      "rawPct": 6.232,
+      "gzipPct": 7.66
+    },
+    {
+      "route": "/quan-tri/nhat-ky",
+      "rawBefore": 479931,
+      "rawAfter": 508854,
+      "gzipBefore": 144523,
+      "gzipAfter": 155459,
+      "rawPct": 6.026,
+      "gzipPct": 7.567
+    },
+    {
+      "route": "/quen-mat-khau",
+      "rawBefore": 477043,
+      "rawAfter": 501287,
+      "gzipBefore": 142986,
+      "gzipAfter": 152008,
+      "rawPct": 5.082,
+      "gzipPct": 6.31
+    },
+    {
+      "route": "/suc-khoe",
+      "rawBefore": 465172,
+      "rawAfter": 472364,
+      "gzipBefore": 138861,
+      "gzipAfter": 141714,
+      "rawPct": 1.546,
+      "gzipPct": 2.055
+    },
+    {
+      "route": "/tai-khoan",
+      "rawBefore": 473123,
+      "rawAfter": 492561,
+      "gzipBefore": 141662,
+      "gzipAfter": 149431,
+      "rawPct": 4.108,
+      "gzipPct": 5.484
+    },
+    {
+      "route": "/thanh-tra",
+      "rawBefore": 482459,
+      "rawAfter": 514947,
+      "gzipBefore": 145638,
+      "gzipAfter": 157567,
+      "rawPct": 6.734,
+      "gzipPct": 8.191
+    },
+    {
+      "route": "/thanh-tra/[id]",
+      "rawBefore": 511715,
+      "rawAfter": 548031,
+      "gzipBefore": 153404,
+      "gzipAfter": 166529,
+      "rawPct": 7.097,
+      "gzipPct": 8.556
+    },
+    {
+      "route": "/thanh-tra/bat-thuong",
+      "rawBefore": 488617,
+      "rawAfter": 516784,
+      "gzipBefore": 147448,
+      "gzipAfter": 158166,
+      "rawPct": 5.765,
+      "gzipPct": 7.269
+    },
+    {
+      "route": "/thanh-tra/bat-thuong/[id]",
+      "rawBefore": 488617,
+      "rawAfter": 516784,
+      "gzipBefore": 147448,
+      "gzipAfter": 158166,
+      "rawPct": 5.765,
+      "gzipPct": 7.269
+    },
+    {
+      "route": "/thong-bao",
+      "rawBefore": 480650,
+      "rawAfter": 508741,
+      "gzipBefore": 144039,
+      "gzipAfter": 155257,
+      "rawPct": 5.844,
+      "gzipPct": 7.788
+    }
+  ]
+}

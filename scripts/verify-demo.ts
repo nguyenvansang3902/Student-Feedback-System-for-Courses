@@ -499,8 +499,16 @@ const run = async (size: DemoSize) => {
         code: { startsWith: "DEMO-LHP" },
       },
     }),
-    db.user.count({ where: { loginCode: { startsWith: "DEMO-GV" } } }),
-    db.user.count({ where: { loginCode: { startsWith: "DEMO-SV" } } }),
+    db.user.count({
+      where: {
+        OR: [{ loginCode: { startsWith: "DEMO-GV" } }, { loginCode: "GVKS" }],
+      },
+    }),
+    db.user.count({
+      where: {
+        OR: [{ loginCode: { startsWith: "DEMO-SV" } }, { loginCode: "SVKS" }],
+      },
+    }),
     db.enrollment.count({
       where: {
         section: {
@@ -519,7 +527,7 @@ try {
   assert.equal(identity[0].uuid, marker.serverUuid);
   assert.equal(identity[0].database, marker.database);
   const original = await db.user.findUniqueOrThrow({
-    where: { loginCode: "DEMO-SV00001" },
+    where: { id: demoId("SV:0") },
   });
   const legacyId = demoId("survey-data:template"),
     previousBuiltinId = demoId("week6-default-template"),
@@ -658,7 +666,7 @@ try {
   );
   const newOperators = await db.user.findMany({
     where: {
-      loginCode: { in: ["PDT2026001", "KT2026001", "TT2026001", "TT2026002"] },
+      loginCode: { in: ["PDTKS", "KTKS", "TTKS", "TT2026002"] },
     },
     include: { roles: true },
     orderBy: { loginCode: "asc" },
@@ -669,10 +677,10 @@ try {
       ...user.roles.map((grant) => `${grant.role}:${grant.scopeKey}`),
     ]),
     [
-      ["KT2026001", "PHONG_KHAO_THI:GLOBAL"],
-      ["PDT2026001", "PHONG_DAO_TAO:GLOBAL"],
-      ["TT2026001", "THANH_TRA:GLOBAL"],
+      ["KTKS", "PHONG_KHAO_THI:GLOBAL"],
+      ["PDTKS", "PHONG_DAO_TAO:GLOBAL"],
       ["TT2026002", "THANH_TRA:GLOBAL"],
+      ["TTKS", "THANH_TRA:GLOBAL"],
     ],
   );
   assert(
@@ -739,7 +747,13 @@ try {
   assert.equal(
     await db.surveyTemplate.count({
       where: {
-        id: { notIn: [demoId("week9:template"), demoId("week12:template")] },
+        id: {
+          notIn: [
+            demoId("week9:template"),
+            demoId("week12:template"),
+            demoId("ui-d:template"),
+          ],
+        },
       },
     }),
     2 +

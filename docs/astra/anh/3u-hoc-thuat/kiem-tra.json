@@ -1,0 +1,964 @@
+{
+  "publicPages": [
+    {
+      "route": "/",
+      "mode": "light",
+      "width": 360,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "mode": "light",
+      "width": 768,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "mode": "light",
+      "width": 1280,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "mode": "dark",
+      "width": 360,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "mode": "dark",
+      "width": 768,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "mode": "dark",
+      "width": 1280,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "light",
+      "width": 360,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "light",
+      "width": 768,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "light",
+      "width": 1280,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "dark",
+      "width": 360,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "dark",
+      "width": 768,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "dark",
+      "width": 1280,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "light",
+      "width": 360,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "light",
+      "width": 768,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "light",
+      "width": 1280,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "dark",
+      "width": 360,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "dark",
+      "width": 768,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "dark",
+      "width": 1280,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "light",
+      "width": 360,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "light",
+      "width": 768,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "light",
+      "width": 1280,
+      "bg": "rgb(248, 241, 230)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "dark",
+      "width": 360,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "dark",
+      "width": 768,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "dark",
+      "width": 1280,
+      "bg": "rgb(36, 31, 27)",
+      "overflow": 0,
+      "font": true,
+      "violations": []
+    }
+  ],
+  "authenticatedScreens": [
+    {
+      "role": "SINH_VIEN",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "SINH_VIEN",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "SINH_VIEN",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "SINH_VIEN",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "SINH_VIEN",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "SINH_VIEN",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "CAN_BO_DBCL",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "CAN_BO_DBCL",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "CAN_BO_DBCL",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "CAN_BO_DBCL",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "CAN_BO_DBCL",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "CAN_BO_DBCL",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "LANH_DAO",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "LANH_DAO",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "LANH_DAO",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "LANH_DAO",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "LANH_DAO",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "LANH_DAO",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "GIANG_VIEN",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "GIANG_VIEN",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "GIANG_VIEN",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "GIANG_VIEN",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "GIANG_VIEN",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "GIANG_VIEN",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_BO_MON",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_BO_MON",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_BO_MON",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_BO_MON",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_BO_MON",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_BO_MON",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_KHOA",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_KHOA",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_KHOA",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_KHOA",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_KHOA",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "TRUONG_KHOA",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_DAO_TAO",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_DAO_TAO",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_DAO_TAO",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_DAO_TAO",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_DAO_TAO",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_DAO_TAO",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_KHAO_THI",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_KHAO_THI",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_KHAO_THI",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_KHAO_THI",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_KHAO_THI",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "PHONG_KHAO_THI",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "THANH_TRA",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "THANH_TRA",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "THANH_TRA",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "THANH_TRA",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "THANH_TRA",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "THANH_TRA",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "ADMIN",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "ADMIN",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "ADMIN",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "ADMIN",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "ADMIN",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "role": "ADMIN",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "sinh-vien",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "sinh-vien",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "sinh-vien",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "sinh-vien",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "sinh-vien",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "sinh-vien",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "thong-bao",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "thong-bao",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "thong-bao",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "thong-bao",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "phan-hoi",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "phan-hoi",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "phan-hoi",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "phan-hoi",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "quan-ly",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "quan-ly",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "quan-ly",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "quan-ly",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "quan-ly",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "quan-ly",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "mau-phieu",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "mau-phieu",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "mau-phieu",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "mau-phieu",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "ket-qua",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "ket-qua",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "ket-qua",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "ket-qua",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "bao-cao",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "bao-cao",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "bao-cao",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "bao-cao",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "danh-muc",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "danh-muc",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "danh-muc",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "danh-muc",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tong-quan",
+      "theme": "light",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tong-quan",
+      "theme": "light",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tong-quan",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tong-quan",
+      "theme": "dark",
+      "width": 360,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tong-quan",
+      "theme": "dark",
+      "width": 768,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tong-quan",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tao-dot",
+      "theme": "light",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tao-dot",
+      "theme": "light",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tao-dot",
+      "theme": "dark",
+      "width": 390,
+      "overflow": 0,
+      "violations": []
+    },
+    {
+      "name": "tao-dot",
+      "theme": "dark",
+      "width": 1280,
+      "overflow": 0,
+      "violations": []
+    }
+  ]
+}

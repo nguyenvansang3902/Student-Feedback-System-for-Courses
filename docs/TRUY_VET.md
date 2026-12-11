@@ -1,5 +1,34 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+BR-74 · 11/12/2026. Đã kiểm lại các ca nhập/xuất sau khi vá bộ đọc ZIP và xác minh đọc/ghi XLSX trong image bàn giao. [ASTRA-4](astra/ASTRA_4.md)
+
+U-04/U-05 · Tên vai trò và hình đại diện cùng nằm trong một nút tài khoản. Ca Playwright về nhận diện mười vai trò kiểm tên đầy đủ, hình đúng vai trò và việc bỏ chữ viết tắt.
+
+U-01–U-05 · 10/12/2026. Ba trang thí điểm, mười tổng quan vai trò và chân trang dùng chung đã được đối chiếu trong bản cuối ASTRA-3U. [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
+
+U-01 · Chân trang theo vai trò dùng bố cục ba cột với đuốc bên trái, chữ ở giữa và bình bên phải.
+
+U-01 · Nền trắng dùng chung và biểu tượng bút lông trong menu máy tính, điện thoại.
+
+U-01–U-03 · Chấm vàng #FBBF24 dùng chung ở logo và biểu tượng tab. Video tự phát, tranh đăng nhập và họa tiết điều hướng → bộ kiểm Playwright và [34 lượt đo bố cục, tương phản và trợ năng](astra/anh/3u-bo-cuc/kiem-tra.json).
+
+U-01–U-03 · Kiểm tra nhận diện mười vai trò bằng Playwright. Đo tràn ngang và chạy axe trên các màn công khai, tổng quan và nghiệp vụ ở hai chế độ màu. [Số đo](astra/anh/3u-hoc-thuat/kiem-tra.json)
+
+U-01–U-03 · Danh sách khảo sát sinh viên, quản lý đợt và tổng quan lãnh đạo → đối chiếu cùng dữ liệu ở ba độ rộng, kiểm bàn phím, axe và dung lượng JS. [Kết quả](astra/UI_TINH_CHINH.md)
+
+F-18 · Cảnh báo công cụ Windows → [lockfile](../package-lock.json) → cài sạch, kiểm phiên bản thực tế, gọi npm.cmd và audit production. [Kết quả](KIEM_DINH_ASTRA.md#kết-quả-f-18)
+
+| Quy tắc bổ sung | Cài đặt | Kiểm thử |
+| --- | --- | --- |
+| BR-74 · Tệp nhập và xuất | [Đọc CSV/XLSX](../src/server/services/import-file.ts), [giới hạn](../src/server/services/import-limits.ts), [xuất báo cáo](../src/server/services/reports-export.ts) | [TC-CH-06 nhập](../tests/import-file.test.ts), [TC-CH-06 xuất](../tests/reports-export.test.ts), [hai bước nhập qua HTTP](../scripts/verify-week5.ts) |
+| CH-01 · Người thực hiện trong lịch sử | [Phân loại tác nhân](../src/server/policies/event-actor.ts), [nhật ký](../src/server/services/audit.ts) | [TC-CH-01](../tests/event-actor.test.ts), [mở đợt khi sinh viên truy cập](../scripts/verify-week7.ts), [chuyển cấp](../scripts/verify-week11-feedback.ts), [lọc nhật ký](../scripts/verify-week11-inspection.ts) |
+| BR-73 · Sàn công bố 3 phiếu | [Ngưỡng chung](../src/lib/survey-publication.ts), [tính lại từ số phiếu, kể cả đợt cũ](../src/server/services/survey-score.ts) | [Biên 2–3 phiếu và tỷ lệ](../tests/survey-score.test.ts), [màn hình kết quả, báo cáo và CSV](../scripts/verify-week12-reports.ts) |
+| BR-69 · Người xét duyệt độc lập | [Đợt khảo sát](../src/server/services/campaigns.ts), [giải trình](../src/server/policies/improvement-workflows.ts), [chuyển cấp phản hồi](../src/server/services/feedback-sla.ts) | [Tuần 7](../scripts/verify-week7.ts), [giải trình](../scripts/verify-week11-workflows.ts), [phản hồi](../scripts/verify-week11-feedback.ts) |
+| BR-71 · Cấp quyền nhạy cảm | [Phân biệt vai trò và phạm vi mới](../src/lib/sensitive-grants.ts), [kiểm TOTP, lưu lý do và gửi thông báo](../src/server/services/users.ts) | [Kiểm quyền](../tests/rbac-services.test.ts), [HTTP và MySQL](../scripts/verify-week4.ts), [biểu mẫu](../tests/e2e/accessibility.spec.ts) |
+| BR-04 · Lưu đủ đáp án đã chọn | [Xử lý đầu vào](../src/server/services/student-survey-input.ts) | [So sánh tập lựa chọn](../tests/student-survey-input.test.ts), [đọc lại phiếu từ MySQL](../scripts/verify-week8.ts) |
+
+Ngày 24/11/2026, kiểm 10/10 tài khoản mẫu đuôi `KS` trên cổng 3000. HTTP đăng nhập, đọc vai trò và đăng xuất đều trả 200. ADMIN yêu cầu TOTP sau mật khẩu. Hai lượt seed riêng giữ nguyên ID và mật khẩu của các tài khoản đã chuyển mã. `npm run check` đạt 2.243 ca trong 97 tệp và bỏ qua một ca cần quyền tạo symlink trên Windows. [Hướng dẫn](HUONG_DAN_SU_DUNG.md)
+
 Lượt hồi quy UC-GOLD ngày 11/11/2026 kiểm lại chuỗi tạo đợt, xác nhận, chốt danh sách, nộp phiếu, công bố, giải trình, phản hồi và xuất báo cáo. Sơ đồ mười vai trò dẫn về đặc tả và Điều chỉnh số 01. [UC-GOLD Tuần 15](UC_GOLD_TUAN_15.md) · [Sơ đồ ca sử dụng](SO_DO_CA_SU_DUNG_TUAN_15.md) · [Nghiệm thu bản 1.0](NGHIEM_THU_TUAN_15.md)
 
 Cập nhật 05/11/2026. Nguồn chức năng `831d14decd9d6a562a1f9ecc0a53f6a4fadc8248`; [CI 41904262769](https://github.com/nguyenvansang3902/Student-Feedback-System-for-Courses/actions/runs/41904262769) đã qua check/e2e/smoke đúng nguồn đã sửa harness lịch. Đã chốt FR/điểm ngày 05/11; các mốc dưới bảng là lịch sử.
@@ -458,3 +487,131 @@ Lượt GUI riêng trên Chrome chỉ hoàn tất: ĐBCL tạo mẫu/đợt ph�
 Migration/seed trên **database chính** đã áp dụng riêng với nhánh mã: runtime45model/thiết kế47, còn SurveyReminder và ImportBatch chỉ thiết kế; hash **43bảng/9.451bản ghi cũ** giữ nguyên, seed lặp giữ **45bảng/9.519bản ghi**. Kiểm lại sau khi dừng GUI ngày03/11/2026 lúc **08:46 UTC** tiếp tục qua cả hai mốc. Không sửa bundle cũ, reset dữ liệu hoặc đổi MFA chủ dự án. Xem [nghiệm thu kỹ thuật](NGHIEM_THU_TUAN_12.md), [bằng chứng](assets/tuan-12/verification.json), [công thức](CONG_THUC_BAO_CAO.md) và [ADR-012](decisions/ADR-012-bao-cao-va-nguong-du-lieu.md).
 
 Tiến độ nghiệm thu giữ **188/219 = 85,8%,68/84FR**; **208/219 = 95,0%,77/84FR** là mục tiêu khi chốt chín FR/20điểm, chưa tick. FR-145 còn backlog; FR-160 chưa đủ toàn bộ Tuần13. Cần bổ sung phần thủ công còn thiếu trước khi nghiệm thu/gộp nguồn; không tự bắt đầu Tuần13 hoặc UI-n.
+
+## Truy vết kiểm thử giao diện
+
+Baseline UI-0 dựa trên đúng bản `v1.0`. Các ca chưa đủ phạm vi được đưa vào mốc liên quan khi chỉnh UI. [Báo cáo và bằng chứng](UI_KIEM_TOAN.md)
+
+| Mã | Baseline hoặc mốc kiểm lại |
+| --- | --- |
+| TC-UI-01 | `npm run check` cục bộ và CI đúng thẻ, gồm job e2e. Chạy lại sau từng giai đoạn. |
+| TC-UI-02 | Axe UI-0 theo manifest. Còn lỗi tương phản ở trang chủ và các mục cần rà tay. |
+| TC-UI-03 | Ba cỡ màn hình của lượt chụp và bốn màn công khai ở 320/360 px. Kiểm đủ P0/P1 ở UI-5. |
+| TC-UI-04 | Luồng bàn phím hoàn chỉnh ở UI-2 và UI-3. |
+| TC-UI-05 | Giảm chuyển động khi hoàn thiện hiệu ứng ở UI-5. |
+| TC-UI-06 | Kiểm style guide dev trả 404 production khi thêm route UI-1. |
+| TC-UI-07 | Tải đăng nhập và phiếu đang mở trên production, 25 request cùng nguồn gốc trong mẫu đo. Kiểm lại ở UI-2/UI-3. [Bằng chứng](ui/baseline-network.json) |
+| TC-UI-08 | So thông tin xuất hiện trên phiếu với ảnh và cấu trúc baseline khi làm UI-3. |
+| TC-UI-09 | Lighthouse mobile trang chủ đã có baseline. Performance 85 thấp hơn 90. |
+| TC-UI-10 | Thử chuỗi dài và dấu tiếng Việt trên AppShell, thẻ, bảng ở UI-1/UI-4. |
+| TC-UI-11 | Thử danh sách ít/nhiều bản ghi, lỗi mạng và phiên hết hạn ở UI-4/UI-5. |
+| TC-UI-12 | Viền và chữ phụ đã đo từ CSS thực tế. Viền chưa đạt 3:1 ở các mẫu xác thực. |
+| TC-UI-13 | Kiểm mã màu cứng sau khi tạo token chung ở UI-1. |
+| TC-UI-14 | Manifest có số H1. Liên kết nội bộ ở trang chủ và tài khoản còn dùng ↗. Rà tiếp title và liên kết ở UI-1/UI-2. |
+| TC-UI-15 | Thử tên dài và chuỗi không có khoảng trắng ở UI-1. |
+| TC-UI-16 | Kiểm vị trí focus với đầu trang dính ở UI-1/UI-3. |
+| TC-UI-17 | Kiểm định dạng số và ngày theo màn ở UI-3/UI-4. |
+| TC-UI-18 | Kiểm tính lặp của seed và S1–S8 ở UI-D. |
+| TC-UI-19 | Đối chiếu 10 vai trò và phạm vi thẻ ở UI-1. |
+
+### Kết quả UI-1 ngày 12/11/2026
+
+| Mã | Kết quả đã đo |
+| --- | --- |
+| TC-UI-01 | `npm run check` qua 2.209, bỏ qua một ca quyền symlink Windows. Lượt kiểm lại ngày 17/11 cho cùng kết quả. Playwright qua 6/6 ngày 12/11 trên `dbfc0db`. |
+| TC-UI-02 / 03 | 36 ảnh production qua axe và không tràn ngang. Mười trang chủ cũng được kiểm chiều rộng 320 và 360 px. |
+| TC-UI-04 / 16 | E2E cũ về bàn phím qua. Menu mở bằng Enter, đóng bằng Escape và trả focus cho nút mở. |
+| TC-UI-06 | Style guide 200 ở dev, 404 trên production đã dựng. |
+| TC-UI-07 / 08 | Đăng nhập và phiếu tải cùng nguồn trong lượt đo. HTML phiếu mẫu không chứa tên, mã hay email người làm. |
+| TC-UI-09 | Lighthouse mobile trang chủ trung vị 100 Accessibility và 100 Performance trên máy thử. |
+| TC-UI-12 / 13 | Viền đăng nhập đạt 3,76:1. Kiểm token qua 33 trường hợp. Không thấy mã màu hex trong tệp TS/TSX của `src/components`. |
+| TC-UI-14 / 15 | Bỏ ký hiệu mũi tên chéo nội bộ còn lại. Trang chủ vai trò có một H1. Đã thử tên 80 ký tự ở 360 px. |
+| TC-UI-19 | 11 ca chọn thẻ theo quyền. Kiểm thực tế 10 vai trò và các thẻ số liệu từ demo. |
+
+[Hồ sơ UI-1 và các phần còn phải kiểm ở giai đoạn sau](UI_BAO_CAO_UI_1.md)
+
+### Kết quả UI-D ngày 17/11/2026
+
+| Mã | Kết quả đã đo |
+| --- | --- |
+| TC-UI-01 | `npm run check` qua 2.209 ca, bỏ qua một ca quyền symlink Windows. Playwright 6/6. Bộ kiểm seed cũ 19/19 nhóm. |
+| TC-UI-02 / 03 / 12 | Chín mẫu UI-D qua axe và kiểm tràn ngang. Viền ô đăng nhập 3,76:1. |
+| TC-UI-18 | Hai lượt `npm run seed` khớp SHA-256 của 34 bảng dữ liệu seed. S1–S8 đạt trên database thử có ADMIN cấp qua CLI. Prisma và khóa ngoại MySQL giữ tách riêng nhiệm vụ và phiếu trả lời. |
+
+[Báo cáo và bằng chứng UI-D](UI_BAO_CAO_UI_D.md)
+
+### Kết quả UI-2 ngày 18/11/2026
+
+| Mã | Kết quả trong phạm vi UI-2 |
+| --- | --- |
+| TC-UI-01 | `npm run check` đạt 2.209 ca, một ca symlink bỏ qua trên Windows. Playwright Chromium đạt 6/6 trên MySQL hồi quy riêng. |
+| TC-UI-02 / 03 | Bảy màn công khai trên Chrome và Edge có 56 lượt axe, không có vi phạm và không tràn ngang. Bốn trạng thái 2FA và màn lỗi 500 được kiểm riêng. Kiểm bổ sung 390, 1280 px và mô phỏng 200% trên Chromium. |
+| TC-UI-04 / 05 / 16 | Kiểm Tab trên đăng nhập ở 360 px, vòng focus hiện rõ. Lượt kiểm reduced motion trên màn công khai. Bộ E2E kiểm lại luồng điền phiếu và bàn phím đã có. |
+| TC-UI-06 / 07 | Style guide trả HTTP 404 trên production. Đăng nhập tải tài nguyên cùng nguồn trong các lượt kiểm. |
+| TC-UI-09 | Lighthouse mobile ba lượt đạt Accessibility 100, Performance 100, CLS 0. LCP trung vị 770,90 ms. JS của 56 route chung đạt giới hạn tăng 10%. |
+| TC-UI-12 / 13 | Viền hai ô đăng nhập là 3,76:1. Mẫu công khai dùng thành phần và token hiện có. |
+| TC-UI-14 | Bảy màn công khai có một H1 và title theo mẫu. Tài nguyên nhận diện tải thành công. Phạm vi kiểm màn lỗi 500 ghi riêng trong báo cáo. |
+
+[Báo cáo và bằng chứng UI-2](UI_BAO_CAO_UI_2.md)
+
+### Kết quả UI-3 ngày 23/11/2026
+
+| Mã | Kết quả trong phạm vi UI-3 |
+| --- | --- |
+| TC-UI-01 | `npm run check` đạt 2.209 ca, một ca bỏ qua do quyền symlink Windows. Playwright 6/6 trên bản `8b2ed08` và MySQL hồi quy riêng. |
+| TC-UI-02 / 03 | Danh sách, phiếu và phản hồi qua axe trên Chromium hoặc Edge ở 360 px. Phiếu được kiểm thêm năm kích thước. |
+| TC-UI-04 / 16 | Bàn phím thay đổi mức Likert, cập nhật tiến độ và đưa focus tới câu bắt buộc còn thiếu. Focus nhìn thấy ở 360 px giữa hai thanh dính. |
+| TC-UI-06 / 07 / 08 | Style guide trả 404 trên production. Phiếu tải cùng nguồn và phần chữ của phiếu, màn xác nhận không lộ tên, mã hoặc email của sinh viên thử. |
+| TC-UI-09 | Trang chủ đạt Accessibility và Performance 100 qua ba lượt Lighthouse mobile. LCP trung vị 764,47 ms, CLS 0. JavaScript của 56 route chung tăng trong giới hạn 10%. |
+| TC-UI-14 / 17 | Logo mẫu B và ba tài nguyên nhận diện dùng đúng bản dựng. Ngày trên phiếu và lịch sử phản hồi được kiểm định dạng `dd/MM/yyyy` trên máy chủ thử. |
+
+[Báo cáo và bằng chứng UI-3](UI_BAO_CAO_UI_3.md)
+
+| Bổ sung UI-3 trên `a4c017b` | Kết quả |
+| --- | --- |
+| FR-50 / BR-16 / BR-50 | Danh sách hiển thị tên theo phân công hiện tại cho lớp sinh viên còn đăng ký. Kiểm lớp đồng giảng, nhiệm vụ đã rút, tài khoản nhiều vai trò và phiếu chi tiết chỉ dùng dữ liệu đã có. |
+| TC-UI-01 / 02 / 03 | 2.210 ca đạt và một ca symlink bỏ qua trên Windows. Playwright đạt đủ sáu ca qua hai lượt. Edge ở 360 px hiển thị tên trên 16 nhiệm vụ demo, không có lỗi axe. |
+| TC-UI-05 / 12 | Đo ở 360 px, viền thấp nhất 3,76:1 và chữ phụ thấp nhất 7,17:1. Chuyển tiếp của các điều khiển đo được tắt khi chọn giảm chuyển động. |
+| TC-UI-09 | Cả 56 route chung đạt ngưỡng JavaScript. Lighthouse mobile đạt 100/100 ở cả ba lượt, CLS 0 và LCP trung vị 771,75 ms. |
+
+## Kiểm thử UI-4 và UI-5
+
+| Mã | Bằng chứng |
+| --- | --- |
+| TC-UI-01 | UI-4 đạt 6/6 ca hồi quy Playwright. Bộ kiểm UI-5 báo số ca và phạm vi trong [báo cáo UI-5](UI_BAO_CAO_UI_5.md). |
+| TC-UI-02 / 03 / 14 | 411 lần đo axe và độ rộng trên bản production UI-5. Lượt có ảnh đều có một H1. Các lượt bổ sung dùng bản dựng cuối cho đường dẫn động và trạng thái 2FA. [Danh mục 58 mẫu route](ui/sau/UI-5/tuyen.json) |
+| TC-UI-04 / 07 / 08 / 16 / 19 | Bộ hồi quy kiểm mười vai trò, điều hướng bằng bàn phím, trang phiếu không thêm thông tin định danh, focus dưới thanh dính và mạng cùng nguồn. [Kiểm thử UI-5](UI_BAO_CAO_UI_5.md) |
+| TC-UI-05 / 12 / 13 | Đo nút chuyển chế độ 44×44, chuyển tiếp 0 giây khi giảm chuyển động, 66 cặp tương phản trên hai bảng màu và rà mã màu ở thành phần TSX. [Thiết kế](UI_THIET_KE.md) |
+| TC-UI-06 / 09 | Style guide production trả 404. Đo Lighthouse mobile và JavaScript của 56 route chung. [Số đo](UI_BAO_CAO_UI_5.md) |
+| TC-UI-17 | Điểm có dấu phẩy thập phân, thời điểm hiển thị năm bốn chữ số và theo giờ Việt Nam. Kiểm ngày xuất trong ba bản in A4. [Kết quả UI-4](UI_BAO_CAO_UI_4.md) · [Bản in UI-5](UI_BAO_CAO_UI_5.md) |
+| BR-57 / BR-67 | Biểu đồ, thay thế dạng bảng và in lọc theo ngưỡng. Thống kê của Khảo thí dùng nhóm gộp. [Kiểm riêng UI-4](UI_BAO_CAO_UI_4.md) |
+
+[Hồi quy](ui/sau/UI-3/current-lecturers-regression.json) · [Tương phản](ui/sau/UI-3/control-contrast.json) · [Hiệu năng](ui/sau/UI-3/current-lecturers-lighthouse.json)
+
+## Kiểm tra sau khi chuyển thư mục · 24/11/2026
+
+Tệp khởi động mở web ở cổng 3000 và tác vụ lịch. Trang đăng nhập trả HTTP 200. `npm run check` chạy 97 tệp, 2.243 ca đạt, 1 ca bỏ qua. Container, volume, số lượng tài khoản, đợt khảo sát, phiếu và câu trả lời khớp trước và sau khi chuyển.
+
+Kiểm thử kết xuất xác nhận “Quản trị dự án” hiển thị `QD`, kể cả khi tên có khoảng trắng thừa hoặc dùng ký tự Unicode dạng tổ hợp. `npm run check` sau bản sửa chạy 98 tệp, 2.248 ca đạt và 1 ca bỏ qua.
+
+FR-05 và FR-07 được kiểm tra bằng API với MySQL và Mailpit riêng. Quản trị viên đang thao tác xác nhận bằng TOTP mới để tạo ADMIN chờ kích hoạt. Yêu cầu kích hoạt trả phản hồi chung và chỉ gửi thư cho tài khoản đủ điều kiện. Tài khoản mới dùng liên kết để đặt mật khẩu, thiết lập QR, xác nhận TOTP và nhận 10 mã khôi phục. Lần đăng nhập kế tiếp yêu cầu mã TOTP mới. Chrome xác nhận trang kích hoạt ở cổng 3000 giữ liên kết Mailpit sau khi gửi yêu cầu giả lập ở độ rộng 360 px. `npm run check` chạy 98 tệp, 2.249 ca đạt và 1 ca bỏ qua.
+
+FR-07 và BR-32 có kiểm thử mốc còn 50 và đúng 60 giây. Lượt API trong MySQL riêng kiểm trường hợp cấp QR đầu tiên, yêu cầu cấp lại sau khi QR hết hạn, giữ hạn của QR còn hiệu lực và đăng nhập lại để nhận QR mới. Chrome với đồng hồ mô phỏng xác nhận thông báo phút cuối và nút **Đăng nhập lại**. `npm run check` chạy 98 tệp, 2.252 ca đạt và 1 ca bỏ qua.
+
+## Truy vết kiểm định cuối
+
+ASTRA-0 ngày 24/11/2026 đối chiếu tag `truoc-chot` với bản cài sạch. F-01 ghi lỗi chặn build, F-02 ghi cảnh báo chuỗi phụ thuộc. [Lệnh, kết quả và phạm vi kiểm](astra/BASELINE.md).
+
+F-01 · Quyết định `DUYỆT SỬA BASELINE F-01` → commit `e850c97` → cài sạch Next.js 16.4.6, build mã 0, check và E2E qua. [Bằng chứng](astra/BASELINE.md#kết-quả-sau-khi-duyệt-f-01-ngày-24112026).
+
+Phụ lục A của ASTRA dùng mục 3 trong [tài liệu gốc](goc/prompt_toi_thuong_chot_ban_cuoi.md) để đối chiếu CH-01–CH-16 và HN-01–HN-09 khi kiểm định.
+
+BR-62, BR-63, BR-68 và FR-12 → `listAuditLogs` → ca F-03 trong `scripts/verify-week11-inspection.ts` → kiểm tra trước và sau bản sửa `64fcb4b`. [Báo cáo](KIEM_DINH_ASTRA.md).
+
+26/11/2026 · [Kiểm kê độc lập ASTRA-1](astra/DOI_CHIEU_ASTRA_1.md) đối chiếu 130 mã BR/FR P0/P1, 44 route và 58 trang. [Phụ lục G1](astra/PHU_LUC_ASTRA_1.md) phân tích thêm 16 FR P0 thiếu nhãn test trực tiếp. Các phát hiện và giới hạn đã kiểm được ghi ở [báo cáo](KIEM_DINH_ASTRA.md).
+
+27/11/2026 · F-04 → phạm vi danh sách, tổng và chi tiết phản hồi → `src/server/services/feedback.ts` → [kiểm thử khi bộ môn tắt và mở lại](../scripts/verify-week10.ts).
+
+27/11/2026 · F-02 → package.json và lockfile → bản cài sạch, 11 migration, seed, build và 6 ca E2E. F-03 → hai tệp vá trên main khớp bản đã kiểm ở nhánh phát triển. [Bằng chứng](astra/XAC_MINH_SAU_F02.md).
+
+27/11/2026 · BR-32, FR-07 và FR-08 → [chính sách xác thực](../src/server/auth/mfa-policy.ts) → [kiểm thử vai trò mặc định](../tests/mfa-crypto.test.ts) → [quyết định F-05](KIEM_DINH_ASTRA.md#quyết-định-g1).

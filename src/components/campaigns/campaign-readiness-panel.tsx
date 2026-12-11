@@ -1,7 +1,10 @@
 "use client";
+import { formatVietnameseDateTime } from "../design/date-time";
+import { CircleCheck, CircleMinus, CircleX, TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { Notice, Pager, secondaryStyle, vietnamTime } from "../admin/ui";
-import type { CampaignReadiness } from "./types";
+import { Notice, Pager, secondaryStyle } from "../admin/ui";
+import { Skeleton, StatusBadge } from "../design/primitives";
+import { campaignNumber, type CampaignReadiness } from "./types";
 
 const rules = {
   "RS-01": "Giảng viên phụ trách",
@@ -11,6 +14,31 @@ const rules = {
   "RS-05": "Số sinh viên và ngưỡng mẫu",
   "RS-06": "Tài khoản hoạt động và email",
 };
+
+const outcomeStyles = {
+  pass: { tone: "success", label: "Đạt", Icon: CircleCheck },
+  warning: { tone: "warning", label: "Cảnh báo", Icon: TriangleAlert },
+  blocker: { tone: "danger", label: "Lỗi chặn", Icon: CircleX },
+  noClass: { tone: "neutral", label: "Chưa có lớp", Icon: CircleMinus },
+} as const;
+
+function ReadinessOutcome({
+  outcome,
+}: {
+  outcome: keyof typeof outcomeStyles;
+}) {
+  const { tone, label, Icon } = outcomeStyles[outcome];
+
+  return (
+    <StatusBadge tone={tone}>
+      <span className="flex items-center gap-1.5">
+        <Icon aria-hidden="true" className="size-4 shrink-0" />
+        {label}
+      </span>
+    </StatusBadge>
+  );
+}
+
 export function CampaignReadinessPanel({
   item,
   loading,
@@ -28,22 +56,23 @@ export function CampaignReadinessPanel({
     page,
     Math.max(1, Math.ceil(issues.length / 20)),
   );
+
   return (
     <section
       aria-labelledby="campaign-readiness-title"
-      className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+      className="min-w-0 rounded-app-card border border-app-line bg-app-surface p-4 shadow-app-card sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2
             id="campaign-readiness-title"
-            className="text-lg font-bold text-slate-900"
+            className="text-lg font-bold text-app-ink"
           >
             Kiểm tra dữ liệu sẵn sàng
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-500">
-            Kiểm tra dữ liệu đào tạo hiện tại. PĐT xác nhận khi không còn lỗi
-            chặn; các cảnh báo cần có ghi chú.
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-app-muted">
+            Phòng Đào tạo chỉ xác nhận khi không có lỗi chặn. Nếu có cảnh báo,
+            cần ghi chú khi xác nhận.
           </p>
         </div>
         <button
@@ -60,54 +89,65 @@ export function CampaignReadinessPanel({
       </div>
       <Notice message={error} error />
       {loading && (
-        <p role="status" className="mt-5 text-sm text-slate-500">
-          Đang đối chiếu phạm vi, giảng viên và đăng ký…
-        </p>
+        <div className="mt-4">
+          <p role="status" className="text-sm text-app-muted">
+            Đang đối chiếu phạm vi, giảng viên và đăng ký…
+          </p>
+          <Skeleton className="mt-2 h-14 w-full" />
+        </div>
       )}
       {item && (
         <>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl bg-slate-50 p-4">
-              <p className="text-xs text-slate-500">Lớp trong phạm vi</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
-                {item.sectionCount}
-              </p>
+          <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-app-control bg-app-subtle p-4">
+              <dt className="text-xs text-app-muted">Lớp trong phạm vi</dt>
+              <dd className="mt-1 text-2xl font-bold tabular-nums text-app-ink">
+                {campaignNumber.format(item.sectionCount)}
+              </dd>
             </div>
-            <div className="rounded-xl bg-slate-50 p-4">
-              <p className="text-xs text-slate-500">Cặp sinh viên – lớp</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
-                {item.pairCount}
-              </p>
+            <div className="rounded-app-control bg-app-subtle p-4">
+              <dt className="text-xs text-app-muted">Cặp sinh viên – lớp</dt>
+              <dd className="mt-1 text-2xl font-bold tabular-nums text-app-ink">
+                {campaignNumber.format(item.pairCount)}
+              </dd>
             </div>
             <div
-              className={`rounded-xl p-4 ${item.canConfirm ? "bg-teal-50 text-teal-900" : "bg-red-50 text-red-900"}`}
+              className={`rounded-app-control p-4 ${!item.canConfirm ? "bg-app-danger-soft text-app-danger" : item.warnings.length ? "bg-app-amber-soft text-app-amber" : "bg-app-success-soft text-app-success"}`}
             >
-              <p className="text-xs">Kết quả kiểm tra</p>
-              <p className="mt-1 font-bold">
-                {item.canConfirm ? "Không có lỗi chặn" : "Còn lỗi chặn"}
-              </p>
-              <p className="mt-1 text-xs">
-                {item.blockers.length} lỗi · {item.warnings.length} cảnh báo
-              </p>
+              <dt className="text-xs">Kết quả kiểm tra</dt>
+              <dd className="mt-1 font-bold">
+                {item.canConfirm
+                  ? "Không có lỗi chặn"
+                  : item.blockers.length
+                    ? "Còn lỗi chặn"
+                    : "Chưa có lớp trong phạm vi"}
+                <span className="mt-1 block text-xs font-normal">
+                  {campaignNumber.format(item.blockers.length)} lỗi chặn ·{" "}
+                  {campaignNumber.format(item.warnings.length)} cảnh báo
+                </span>
+              </dd>
             </div>
-          </div>
+          </dl>
           <dl className="mt-5 grid gap-2 sm:grid-cols-2">
             {Object.entries(rules).map(([code, label]) => {
-              const found = issues.filter((issue) => issue.code === code),
-                blocked = found.some((issue) => issue.severity === "BLOCKING");
+              const outcome = item.blockers.some((issue) => issue.code === code)
+                ? "blocker"
+                : item.warnings.some((issue) => issue.code === code)
+                  ? "warning"
+                  : !item.sectionCount && code !== "RS-03"
+                    ? "noClass"
+                    : "pass";
               return (
                 <div
                   key={code}
-                  className="flex items-start justify-between gap-3 rounded-lg border border-slate-100 p-3 text-sm"
+                  className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-app-control border border-app-line px-3 py-2 text-sm"
                 >
-                  <dt className="min-w-0 text-slate-700">
-                    <strong className="mr-1 text-slate-900">{code}</strong>{" "}
+                  <dt className="ui-wrap min-w-0 text-app-text">
+                    <strong className="mr-1 text-app-ink">{code}</strong>{" "}
                     {label}
                   </dt>
-                  <dd
-                    className={`shrink-0 text-xs font-semibold ${blocked ? "text-red-700" : found.length ? "text-amber-800" : "text-teal-800"}`}
-                  >
-                    {blocked ? "Cần sửa" : found.length ? "Cảnh báo" : "Đạt"}
+                  <dd>
+                    <ReadinessOutcome outcome={outcome} />
                   </dd>
                 </div>
               );
@@ -115,7 +155,7 @@ export function CampaignReadinessPanel({
           </dl>
           {issues.length > 0 && (
             <div className="mt-5">
-              <h3 className="text-sm font-semibold text-slate-900">
+              <h3 className="text-sm font-semibold text-app-ink">
                 Nội dung cần kiểm tra
               </h3>
               <ul className="mt-3 space-y-2">
@@ -124,7 +164,7 @@ export function CampaignReadinessPanel({
                   .map((issue, index) => (
                     <li
                       key={`${issue.code}:${issue.sectionId}:${index}`}
-                      className={`rounded-xl border p-4 text-sm leading-7 ${issue.severity === "BLOCKING" ? "border-red-100 bg-red-50 text-red-900" : "border-amber-100 bg-amber-50 text-amber-950"}`}
+                      className={`ui-wrap rounded-app-control p-3 text-sm leading-6 ${issue.severity === "BLOCKING" ? "bg-app-danger-soft text-app-danger" : "bg-app-amber-soft text-app-amber"}`}
                     >
                       <p className="font-semibold">
                         {issue.code} · {issue.sectionCode ?? "Toàn đợt"} ·{" "}
@@ -143,10 +183,9 @@ export function CampaignReadinessPanel({
               />
             </div>
           )}
-          <p className="mt-4 text-xs leading-6 text-slate-500">
-            Kiểm tra lúc {vietnamTime(item.checkedAt)}. Dữ liệu được kiểm tra
-            lại trong giao dịch xác nhận; nội dung trên không thay cho bước xác
-            nhận của PĐT.
+          <p className="mt-4 text-xs leading-6 text-app-muted">
+            Kiểm tra lúc {formatVietnameseDateTime(item.checkedAt)}. Hệ thống sẽ
+            đối chiếu lại dữ liệu khi xác nhận.
           </p>
         </>
       )}

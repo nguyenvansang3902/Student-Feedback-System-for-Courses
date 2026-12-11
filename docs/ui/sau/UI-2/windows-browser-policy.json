@@ -1,0 +1,37 @@
+{
+  "log": "Microsoft-Windows-CodeIntegrity/Operational",
+  "records": [
+    {
+      "time": "2026-11-18T20:01:16.5743976+07:00",
+      "eventId": 3077,
+      "recordId": 201021,
+      "browser": "WebKit",
+      "blockedFile": "brotlicommon.dll",
+      "reason": "Blocked by Windows Code Integrity enterprise signing requirements"
+    },
+    {
+      "time": "2026-11-18T20:01:16.5724951+07:00",
+      "eventId": 3033,
+      "recordId": 201019,
+      "browser": "WebKit",
+      "blockedFile": "brotlicommon.dll",
+      "reason": "Blocked by Windows Code Integrity enterprise signing requirements"
+    },
+    {
+      "time": "2026-11-18T20:01:11.6086570+07:00",
+      "eventId": 3077,
+      "recordId": 201016,
+      "browser": "Firefox",
+      "blockedFile": "firefox.exe",
+      "reason": "Blocked by Windows Code Integrity enterprise signing requirements"
+    },
+    {
+      "time": "2026-11-18T20:01:11.5498682+07:00",
+      "eventId": 3033,
+      "recordId": 201014,
+      "browser": "Firefox",
+      "blockedFile": "firefox.exe",
+      "reason": "Blocked by Windows Code Integrity enterprise signing requirements"
+    }
+  ]
+}

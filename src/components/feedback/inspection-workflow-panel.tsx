@@ -300,13 +300,19 @@ export function InspectionWorkflowPanel({
       )}
       {!!item.notes?.length && (
         <Panel title="Ghi chú xác minh">
-          <ol className="space-y-5">
+          <ol className="ms-1.5 border-s border-app-control ps-5">
             {item.notes.map((note) => (
-              <li key={note.id} className="border-l-2 border-teal-200 pl-4">
+              <li
+                key={note.id}
+                className="relative pb-5 before:absolute before:-start-[1.7rem] before:top-1.5 before:size-3 before:rounded-full before:border-2 before:border-app-control before:bg-app-surface last:pb-0"
+              >
                 <p className="text-sm font-semibold">
-                  {note.authorLabel} · {vietnamTime(note.createdAt)}
+                  {note.authorLabel} ·{" "}
+                  <time dateTime={note.createdAt}>
+                    {vietnamTime(note.createdAt)}
+                  </time>
                 </p>
-                <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 text-slate-700">
+                <p className="mt-2 wrap-anywhere whitespace-pre-wrap text-sm leading-7 text-app-text">
                   {note.body}
                 </p>
                 {!!note.attachments.length && (
@@ -315,7 +321,7 @@ export function InspectionWorkflowPanel({
                       <li key={file.id}>
                         <a
                           href={file.downloadUrl}
-                          className="text-sm font-semibold text-teal-800 underline"
+                          className="ui-focus wrap-anywhere rounded text-sm font-semibold text-app-ink underline"
                           download
                         >
                           {file.displayName} ({Math.ceil(file.byteSize / 1024)}{" "}

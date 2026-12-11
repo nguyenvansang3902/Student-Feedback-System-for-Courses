@@ -459,7 +459,7 @@ export function CatalogPanel({
   return (
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="chapter-title" data-chapter="archive">
           <p className="text-xs font-bold tracking-wider text-teal-800 uppercase">
             Danh mục đào tạo
           </p>

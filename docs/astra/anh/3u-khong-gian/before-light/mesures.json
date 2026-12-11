@@ -1,0 +1,125 @@
+[
+  {
+    "name": "sinh-vien",
+    "width": 360,
+    "jsBytes": 622959,
+    "overflow": 0,
+    "sections": [
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)"
+    ],
+    "violations": [],
+    "height": 806
+  },
+  {
+    "name": "sinh-vien",
+    "width": 768,
+    "jsBytes": 622959,
+    "overflow": 0,
+    "sections": [
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)"
+    ],
+    "violations": [],
+    "height": 1024
+  },
+  {
+    "name": "sinh-vien",
+    "width": 1280,
+    "jsBytes": 622959,
+    "overflow": 0,
+    "sections": [
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)",
+      "Phương pháp học tập (giả lập)"
+    ],
+    "violations": [],
+    "height": 900
+  },
+  {
+    "name": "quan-ly",
+    "width": 360,
+    "jsBytes": 616728,
+    "overflow": 0,
+    "sections": [
+      "DEMO — Đợt có cảnh báo khảo sát",
+      "DEMO — Đợt có yêu cầu giải trình",
+      "Kết quả học kỳ trước (giả lập)",
+      "Kết quả khảo sát môn học (giả lập Tuần 9)"
+    ],
+    "violations": [],
+    "height": 969
+  },
+  {
+    "name": "quan-ly",
+    "width": 768,
+    "jsBytes": 616728,
+    "overflow": 0,
+    "sections": [
+      "DEMO — Đợt có cảnh báo khảo sát",
+      "DEMO — Đợt có yêu cầu giải trình",
+      "Kết quả học kỳ trước (giả lập)",
+      "Kết quả khảo sát môn học (giả lập Tuần 9)"
+    ],
+    "violations": [],
+    "height": 1024
+  },
+  {
+    "name": "quan-ly",
+    "width": 1280,
+    "jsBytes": 616728,
+    "overflow": 0,
+    "sections": [
+      "DEMO — Đợt có cảnh báo khảo sát",
+      "DEMO — Đợt có yêu cầu giải trình",
+      "Kết quả học kỳ trước (giả lập)",
+      "Kết quả khảo sát môn học (giả lập Tuần 9)"
+    ],
+    "violations": [],
+    "height": 900
+  },
+  {
+    "name": "tong-quan",
+    "width": 360,
+    "jsBytes": 598573,
+    "overflow": 0,
+    "sections": [
+      "Việc cần làm",
+      "Chức năng",
+      "Tài khoản và bảo mật"
+    ],
+    "violations": [],
+    "height": 1735
+  },
+  {
+    "name": "tong-quan",
+    "width": 768,
+    "jsBytes": 598573,
+    "overflow": 0,
+    "sections": [
+      "Việc cần làm",
+      "Chức năng",
+      "Tài khoản và bảo mật"
+    ],
+    "violations": [],
+    "height": 1203
+  },
+  {
+    "name": "tong-quan",
+    "width": 1280,
+    "jsBytes": 598573,
+    "overflow": 0,
+    "sections": [
+      "Việc cần làm",
+      "Chức năng",
+      "Tài khoản và bảo mật"
+    ],
+    "violations": [],
+    "height": 900
+  }
+]

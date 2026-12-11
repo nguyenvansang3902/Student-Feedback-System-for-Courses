@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     : {}),
   // Giữ AGENTS.md đúng nguyên văn yêu cầu của đề tài.
   agentRules: false,
+  // ExcelJS dùng Node để nạp các bộ đọc ZIP tùy chọn khi cần.
+  serverExternalPackages: ["exceljs"],
   // Máy chủ kiểm thử auth tách output để không dừng phiên dev của người dùng.
   distDir: [
     ".next-auth",

@@ -6,7 +6,7 @@ import { getPageActor } from "@/server/auth/http";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Đổi mật khẩu | Khảo sát & phản hồi",
+  title: "Đổi mật khẩu",
   robots: { index: false, follow: false },
 };
 
@@ -18,9 +18,10 @@ export default async function ChangePasswordPage() {
       title="Đổi mật khẩu"
       description={
         actor.mustChangePassword
-          ? "Tài khoản đang sử dụng mật khẩu tạm. Hãy tạo mật khẩu riêng trước khi tiếp tục sử dụng tài khoản."
-          : "Cập nhật mật khẩu để bảo vệ tài khoản. Các phiên đăng nhập hiện có sẽ kết thúc sau khi đổi thành công."
+          ? "Tài khoản đang dùng mật khẩu tạm. Hãy đổi mật khẩu để tiếp tục."
+          : "Sau khi đổi mật khẩu, các phiên đăng nhập hiện tại sẽ kết thúc."
       }
+      illustration="security"
     >
       <AuthForm mode="change" />
     </AuthShell>

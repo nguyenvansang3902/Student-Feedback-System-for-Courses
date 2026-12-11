@@ -953,7 +953,7 @@ try {
     assert.deepEqual(Object.keys(comment).sort(), ["questionLabel", "text"]);
   noPrivate({ ...classResult, comments: [] }, [...userIds]);
   pass(
-    "BR-03/07/08/34/FR-64: GV chỉ lớp mình, TBM/TK đúng đơn vị, IDOR404; lớp thiếu mẫu ẩnđiểm/TEXT, so sánh gộp toànphiếu4,64",
+    "FR-61 / FR-63 / BR-03/07/08/34/FR-64: GV chỉ lớp mình, TBM/TK đúng đơn vị, IDOR404; lớp thiếu mẫu ẩnđiểm/TEXT, so sánh gộp toànphiếu4,64",
   );
 
   // Thay phân công sau tổng hợp để kiểm ngưỡng KT dùng snapshot, quyền GV dùng phân công hiện tại.
@@ -1018,7 +1018,7 @@ try {
     "ASSESSMENT",
   );
   pass(
-    "TC-KT-01/BR-57:≥2 GV snapshot cùngmôn; điểm nhóm4,68, không lớp/GV/TEXT; thiếu mẫuẩn; union KT+GV không nới quyền lớp",
+    "FR-150 / TC-KT-01/BR-57:≥2 GV snapshot cùngmôn; điểm nhóm4,68, không lớp/GV/TEXT; thiếu mẫuẩn; union KT+GV không nới quyền lớp",
   );
 
   const beforeAudit = await db.auditLog.count({

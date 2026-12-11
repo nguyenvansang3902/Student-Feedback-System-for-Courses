@@ -1,0 +1,50 @@
+{
+  "browser": "157.0.4341.60",
+  "dimensions": {
+    "scroll": 360,
+    "width": 360,
+    "titleCount": 1,
+    "headerBottom": 127,
+    "toolbarTop": 720,
+    "focusTop": 370,
+    "focusBottom": 386,
+    "targetHeight": 44,
+    "progressPosition": "sticky",
+    "toolbarPosition": "sticky",
+    "outlineWidth": "2px"
+  },
+  "checks": [
+    {
+      "width": 320,
+      "height": 800,
+      "violations": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "violations": []
+    }
+  ],
+  "fullYear": true,
+  "surveySubmissions": 0
+}

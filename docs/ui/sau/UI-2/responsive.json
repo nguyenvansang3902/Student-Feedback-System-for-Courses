@@ -1,0 +1,568 @@
+{
+  "at": "2026-11-18T13:03:35.201Z",
+  "origin": "https://127.0.0.1:3141",
+  "browser": "Chromium 156.0.8078.4",
+  "method": "Sequential public GET only. Browser zoom equivalent uses 640×400 CSS px at DPR 2. Text scaling test changes the root font size from the stylesheet default to 200% in the test tab only. Neither method changes browser settings or project files.",
+  "samples": [
+    {
+      "route": "/",
+      "mode": "390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "mode": "390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/khong-co-quyen",
+      "mode": "390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/ui2-kiem-thu-trang-khong-ton-tai",
+      "mode": "390",
+      "status": 404,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/",
+      "mode": "1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "mode": "1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/khong-co-quyen",
+      "mode": "1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/ui2-kiem-thu-trang-khong-ton-tai",
+      "mode": "1280",
+      "status": 404,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/",
+      "mode": "browser-zoom-equivalent-200",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        640,
+        400
+      ],
+      "dpr": 2,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 640,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "browser-zoom-equivalent-200",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        640,
+        400
+      ],
+      "dpr": 2,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 640,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "browser-zoom-equivalent-200",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        640,
+        400
+      ],
+      "dpr": 2,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 640,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "browser-zoom-equivalent-200",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        640,
+        400
+      ],
+      "dpr": 2,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 640,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "mode": "browser-zoom-equivalent-200",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        640,
+        400
+      ],
+      "dpr": 2,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 640,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/khong-co-quyen",
+      "mode": "browser-zoom-equivalent-200",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        640,
+        400
+      ],
+      "dpr": 2,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 640,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/ui2-kiem-thu-trang-khong-ton-tai",
+      "mode": "browser-zoom-equivalent-200",
+      "status": 404,
+      "pass": true,
+      "viewport": [
+        640,
+        400
+      ],
+      "dpr": 2,
+      "rootFont": 16,
+      "rootFontBefore": 16,
+      "scrollWidth": 640,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/",
+      "mode": "text-200-at-1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "text-200-at-1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "text-200-at-1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "text-200-at-1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "mode": "text-200-at-1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/khong-co-quyen",
+      "mode": "text-200-at-1280",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/ui2-kiem-thu-trang-khong-ton-tai",
+      "mode": "text-200-at-1280",
+      "status": 404,
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 1280,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/",
+      "mode": "text-200-at-390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dang-nhap",
+      "mode": "text-200-at-390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/kich-hoat",
+      "mode": "text-200-at-390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/quen-mat-khau",
+      "mode": "text-200-at-390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/dat-lai-mat-khau",
+      "mode": "text-200-at-390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/khong-co-quyen",
+      "mode": "text-200-at-390",
+      "status": 200,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    },
+    {
+      "route": "/ui2-kiem-thu-trang-khong-ton-tai",
+      "mode": "text-200-at-390",
+      "status": 404,
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "rootFont": 32,
+      "rootFontBefore": 16,
+      "scrollWidth": 390,
+      "outside": [],
+      "overflownControlLabels": []
+    }
+  ]
+}

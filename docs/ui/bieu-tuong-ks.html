@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#005f5a">
+    <title>Hai mẫu biểu tượng KS | Khảo sát &amp; phản hồi</title>
+    <style>
+      @font-face{font-family:Be Vietnam Pro;src:url("../../src/app/fonts/be-vietnam-pro/BeVietnamPro-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+      @font-face{font-family:Be Vietnam Pro;src:url("../../src/app/fonts/be-vietnam-pro/BeVietnamPro-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+      :root{color-scheme:light;--canvas:#f7faf9;--surface:#fff;--ink:#0f172b;--muted:#475569;--line:#dce7e4;--teal:#005f5a;--pale:#d5f5f0;--amber:#fbbf24;--amber-ink:#92400e;--amber-pale:#fef3c7;font-family:"Be Vietnam Pro",Arial,sans-serif}
+      *{box-sizing:border-box}
+      body{margin:0;background:var(--canvas);color:var(--ink);line-height:1.6}
+      main{max-width:1080px;margin:auto;padding:clamp(36px,7vw,100px) clamp(16px,5vw,36px)}
+      h1{font-size:clamp(28px,4.6vw,52px);line-height:1.12;letter-spacing:-.05em;margin:0}
+      .intro{margin:14px 0 32px;color:var(--muted)}
+      .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+      article{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 32px -20px #07322f55}
+      .plate{display:grid;place-items:center;min-height:230px;background-color:#eef9f6;background-image:radial-gradient(#0b706a28 1px,transparent 1px);background-size:18px 18px;border-bottom:1px solid var(--line)}
+      .mark{display:block;width:108px;height:108px;flex:none}
+      .body{padding:24px;min-width:0}
+      .option{margin-right:7px;padding:4px 9px;border-radius:6px;background:var(--amber-pale);color:var(--amber-ink);font-size:14px}
+      h2{font-size:clamp(18px,2.4vw,23px);margin:0;line-height:1.4}
+      article p{color:var(--muted);margin:12px 0 18px;min-height:3.2em}
+      .sample{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:11px;font-size:13px;font-weight:700;margin:10px 0}
+      .tab{background:var(--canvas);border-radius:10px 10px 0 0;border-bottom:3px solid var(--teal)}
+      .sample svg{display:block;flex:none;width:36px;height:36px}
+      .tab svg{width:16px;height:16px}
+      .tab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .note{margin-top:20px;color:var(--muted);font-size:14px}
+      #symbols{position:absolute;width:0;height:0;overflow:hidden}
+      @media(max-width:680px){.grid{grid-template-columns:1fr}.plate{min-height:170px}.mark{width:86px;height:86px}.body{padding:18px}article p{min-height:0}}
+    </style>
+  </head>
+  <body>
+    <svg id="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="mark-a" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="16" fill="#005f5a"/>
+        <path d="M19 17h26a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H31l-9 6v-6h-3a6 6 0 0 1-6-6V23a6 6 0 0 1 6-6Z" fill="#d5f5f0"/>
+        <path d="m24 30 6 6 12-12" fill="none" stroke="#005f5a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="16" r="6" fill="#fbbf24"/>
+      </symbol>
+      <symbol id="mark-b" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="16" fill="#005f5a"/>
+        <path d="M19 17h26a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H31l-9 6v-6h-3a6 6 0 0 1-6-6V23a6 6 0 0 1 6-6Z" fill="#d5f5f0"/>
+        <rect x="21" y="31" width="5.5" height="7" rx="1.5" fill="#005f5a"/>
+        <rect x="29.25" y="26" width="5.5" height="12" rx="1.5" fill="#005f5a"/>
+        <rect x="37.5" y="21" width="5.5" height="17" rx="1.5" fill="#005f5a"/>
+        <circle cx="48" cy="16" r="6" fill="#fbbf24"/>
+      </symbol>
+    </svg>
+    <main>
+      <h1>Hai mẫu biểu tượng KS</h1>
+      <p class="intro">So sánh ở kích thước dùng trên website và tab trình duyệt.</p>
+      <div class="grid">
+        <article>
+          <div class="plate"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark-a"/></svg></div>
+          <div class="body">
+            <h2><span class="option">A</span>Bong bóng và dấu tích</h2>
+            <p>Gợi thao tác hoàn thành phiếu hoặc gửi phản hồi.</p>
+            <div class="sample"><svg aria-hidden="true" focusable="false"><use href="#mark-a"/></svg>Khảo sát &amp; phản hồi</div>
+            <div class="sample tab"><svg aria-hidden="true" focusable="false"><use href="#mark-a"/></svg><span>Đăng nhập | Khảo sát &amp; phản hồi</span></div>
+          </div>
+        </article>
+        <article>
+          <div class="plate"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark-b"/></svg></div>
+          <div class="body">
+            <h2><span class="option">B</span>Bong bóng và ba cột</h2>
+            <p>Gợi kết quả tổng hợp từ khảo sát môn học.</p>
+            <div class="sample"><svg aria-hidden="true" focusable="false"><use href="#mark-b"/></svg>Khảo sát &amp; phản hồi</div>
+            <div class="sample tab"><svg aria-hidden="true" focusable="false"><use href="#mark-b"/></svg><span>Đăng nhập | Khảo sát &amp; phản hồi</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="note">Mẫu B đã được chọn cho logo, favicon và ảnh chia sẻ.</p>
+    </main>
+  </body>
+</html>
