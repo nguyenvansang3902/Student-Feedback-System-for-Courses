@@ -54,7 +54,7 @@ Tài khoản minh họa `TKKS`.
 Tài khoản minh họa `DBCLKS`.
 
 1. Mở **Mẫu phiếu khảo sát**, tạo bản nháp từ mẫu mặc định hoặc tạo mẫu mới. Kiểm tra loại câu, thứ tự, câu bắt buộc và nhóm **Kiểm tra, đánh giá**, rồi **Xem trước**. Nếu mẫu đã khóa, tạo phiên bản mới để sửa.
-2. Mở **Đợt khảo sát** → **Tạo đợt khảo sát**. Chọn học kỳ, mẫu, phạm vi, lịch và ngưỡng, lưu rồi **Trình PĐT xác nhận**. Theo dõi dữ liệu được xác nhận và quyết định phê duyệt. Đợt mở theo lịch đã duyệt.
+2. Mở **Đợt khảo sát** → **Tạo đợt khảo sát**. Chọn mẫu mặc định ở mục Mẫu phiếu khảo sát. Tại biểu mẫu tạo đợt, chọn học kỳ, năm học, phạm vi, lịch và ngưỡng, lưu rồi **Trình PĐT xác nhận**. Theo dõi dữ liệu được xác nhận và quyết định phê duyệt. Đợt mở theo lịch đã duyệt.
 3. Sau khi đợt đóng, vào **Kết quả khảo sát**, bấm **Tổng hợp kết quả**. Xử lý các mục **Kiểm duyệt góp ý** đang chờ bằng lựa chọn và lý do phù hợp. Khi đủ điều kiện, bấm **Công bố kết quả**. Mở **Báo cáo**, áp dụng bộ lọc rồi tải tệp cần dùng.
 
 ![Danh sách đợt khảo sát của cán bộ Đảm bảo chất lượng](assets/tuan-14/huong-dan-ui/05-can-bo-dbcl.png)

@@ -1,6 +1,8 @@
 # Trạng thái kiểm định cuối
 
-**11/12/2026 · ASTRA-4.** Hoàn tất xác minh trên bản cài mới. ASTRA-5 giao cho nhóm. Chờ quyết định G3 để gộp main và tạo tag mới. [Phiếu nghiệm thu](astra/ASTRA_4.md)
+**11/12/2026 · ASTRA-6.** Nhóm duyệt G3 cho bản `7182269`. Commit gộp `2095019` trên main có cùng cây tệp với bản được duyệt. Mốc bàn giao là `v1.0.0`. [Hướng dẫn trên máy mới và thực hành 10 vai trò](../HUONG_DAN_CHAY_VA_10_VAI_TRO.txt)
+
+**11/12/2026 · ASTRA-4.** Hoàn tất xác minh trên bản cài mới. ASTRA-5 giao cho nhóm. Nhóm đã duyệt G3 sau khi nhận phiếu nghiệm thu. [Phiếu nghiệm thu](astra/ASTRA_4.md)
 
 **10/12/2026 · Hoàn tất ASTRA-3U.** Đã nghiệm thu ba trang thí điểm và tổng quan mười vai trò sau khi nhóm chọn giao diện học thuật. Bản production build thành công. 2.288 kiểm thử đạt, một ca bỏ qua. Playwright đạt 11/11. [So sánh giao diện](astra/so-sanh-giao-dien.html) · [Phiếu nghiệm thu](astra/UI_TINH_CHINH.md#nghiệm-thu-ngày-10122026)
 

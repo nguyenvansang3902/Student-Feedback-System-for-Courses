@@ -1,5 +1,7 @@
 # Tuần 15 · Khảo sát, giao diện và phân quyền
 
+- **11/12/2026 · Bàn giao sau tuần 15.** Nhóm duyệt kết quả [ASTRA-4](../astra/ASTRA_4.md). Đóng băng mã nguồn ở v1.0.0, bổ sung [hướng dẫn thực hành](../../HUONG_DAN_CHAY_VA_10_VAI_TRO.txt).
+
 - **11/11.** Kiểm tra luồng mở đợt khảo sát, nộp phiếu, công bố kết quả và xuất CSV, Excel, PDF. Cả 6 ca Playwright đều đạt. [Kết quả kiểm thử](../UC_GOLD_TUAN_15.md)
 - **12–24/11.** Trên bản phát triển, cập nhật giao diện cho 10 vai trò, từ màn sinh viên trả lời khảo sát trên điện thoại đến màn quản lý và xem kết quả. Bổ sung chế độ tối và bố cục in. Đã kiểm giao diện ở ba độ rộng màn hình. Lượt thử trên iPhone thật còn chờ.
 - **25–27/11.** Giới hạn dữ liệu phản hồi trong nhật ký quản trị và ẩn phản hồi của bộ môn đã ngừng hoạt động khỏi hàng đợi Trưởng khoa. Cập nhật thư viện Effect mà Prisma dùng để đọc cấu hình. Đã chạy lại migration, nạp dữ liệu mẫu và kiểm tra luồng khảo sát.

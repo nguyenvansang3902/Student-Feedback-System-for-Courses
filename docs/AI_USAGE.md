@@ -1,5 +1,7 @@
 # Nhật ký sử dụng AI
 
+11/12/2026 · Theo yêu cầu của nhóm, Codex thực hiện bàn giao, biên tập README và viết hướng dẫn vận hành, đối chiếu tài khoản với seed và lệnh với cấu hình Docker Compose.
+
 11/12/2026 · Codex kiểm bản cài mới, vá phụ thuộc đọc ZIP, kiểm Excel trong image production và lập phiếu bàn giao kỹ thuật. Nhóm tự viết phần học thuật.
 
 10/12/2026 · Codex chỉnh bảng màu của chân trang, đầu trang và nút tài khoản theo phản hồi từ ảnh chụp. Kiểm tra bằng bàn phím và chụp lại hai vai trò ở chế độ sáng và tối.

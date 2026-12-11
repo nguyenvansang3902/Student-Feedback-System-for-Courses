@@ -1,0 +1,88 @@
+KHẢO SÁT VÀ PHẢN HỒI VỀ MÔN HỌC · HƯỚNG DẪN THỰC HÀNH v1.0.0
+
+1. MỞ WEBSITE TRÊN MÁY MỚI
+
+• Tải ZIP v1.0.0, giải nén. Mở thư mục chứa package.json, compose.demo.yml và thư mục scripts. Trên Windows, gõ powershell vào thanh địa chỉ của thư mục rồi nhấn Enter.
+• Cài Node.js 24 và Docker Desktop. Mở Docker Desktop, đợi engine chạy ở chế độ Linux containers. Trên Linux có thể dùng Docker Engine với Docker Compose v2. Máy cần Internet trong lần dựng đầu.
+• Trong cửa sổ lệnh, kiểm tra lần lượt:
+    node --version
+    docker compose version
+    docker info --format "{{.OSType}}"
+  Lệnh đầu phải hiện v24.x, lệnh cuối hiện linux.
+• Khởi động từ thư mục đã giải nén:
+    node scripts/start-demo-compose.mjs
+  Đợi đến khi hiện “Website demo”. Lệnh tự dựng ứng dụng, tạo cấu hình, cập nhật cơ sở dữ liệu, nạp dữ liệu giả và mở dịch vụ gửi thư thử.
+• Mở http://127.0.0.1:3014/dang-nhap trên chính máy vừa chạy. Nhập SVKS và mật khẩu DemoKS. Sau khi đăng nhập sẽ thấy trang tổng quan của Sinh viên. Thư kích hoạt hoặc thư thông báo trong demo đến hộp thư http://127.0.0.1:8034.
+• Để dừng và giữ lại tiến độ:
+    docker compose --env-file .local/week14-demo/.env -f compose.demo.yml -p sfs-week14-demo stop
+  Ngày sau mở Docker và chạy lại lệnh node ở trên, từ cùng thư mục. Giữ thư mục .local/week14-demo và các volume Docker để mở tiếp dữ liệu đã thao tác. Lệnh down -v sẽ xóa volume, kể cả cơ sở dữ liệu.
+
+2. THỬ LẦN ĐẦU
+
+Đầu tiên, dùng SVKS mở “Khảo sát của tôi”. Chọn một nhiệm vụ đang nhận phiếu và đọc các câu hỏi. Bạn có thể xem trước khi quyết định nộp. Mỗi nhiệm vụ chỉ nộp thành công một lần. Sau đó đăng xuất, vào LDKS, mở “Báo cáo”, chọn bộ lọc và bấm “Xem báo cáo”. Hai lượt này cho thấy sinh viên nhập ý kiến ở đâu và đơn vị quản lý đọc số liệu ở đâu.
+
+Chín tài khoản có sẵn trong demo cục bộ dùng mật khẩu ban đầu DemoKS. Mỗi lần thử vai trò khác, bấm “Đăng xuất” rồi đăng nhập lại. Các tab trong cùng trình duyệt thường dùng chung phiên. Muốn theo dõi hai tài khoản cùng lúc, dùng hai hồ sơ trình duyệt riêng. Nếu tài khoản từng đổi mật khẩu, dùng mật khẩu đã đặt.
+
+3. MƯỜI VAI TRÒ VÀ CÁCH THAO TÁC
+
+01 · Sinh viên — SVKS
+  Nhiệm vụ: đánh giá lớp đã học và gửi góp ý cần được xử lý.
+  Thử: Khảo sát của tôi → chọn lớp đang mở → Làm khảo sát → trả lời các câu bắt buộc → Nộp phiếu khảo sát → xác nhận. Quay về danh sách, nhiệm vụ chuyển sang Đã hoàn thành.
+  Nếu cần trao đổi với nhà trường, vào Gửi phản hồi, chọn lớp, loại và mức hiển thị danh tính, rồi gửi. Mở Phản hồi của tôi để xem trạng thái và câu trả lời. Phiếu khảo sát lưu câu trả lời tách khỏi người nộp ở mức ứng dụng. Phản hồi có hồ sơ riêng để theo dõi và trao đổi.
+
+02 · Giảng viên — GVKS
+  Nhiệm vụ: xem kết quả lớp mình dạy, trả lời phản hồi được giao và đề xuất cải tiến.
+  Thử: Kết quả khảo sát → chọn đợt đã công bố → mở lớp được phân công. Với lớp đủ ngưỡng, bạn sẽ thấy thống kê. Khi có yêu cầu ở Giải trình cải tiến, mở hồ sơ, điền nguyên nhân, biện pháp và thời hạn rồi gửi để xét.
+
+03 · Trưởng bộ môn — TBMKS
+  Nhiệm vụ: theo dõi chất lượng các lớp thuộc bộ môn và xét giải trình của giảng viên.
+  Thử: Báo cáo → góc nhìn Trưởng bộ môn → Xem báo cáo. Mở Giải trình cải tiến, chọn hồ sơ đang chờ mình xét, đọc phương án, ghi nhận xét và xác nhận hoặc trả về bổ sung. Kiểm tra trạng thái mới và lịch sử của hồ sơ.
+
+04 · Trưởng khoa — TKKS
+  Nhiệm vụ: theo dõi các bộ môn trong khoa và các công việc cải tiến thuộc phạm vi được giao.
+  Thử: Báo cáo → chọn kỳ hoặc đợt → Xem báo cáo. Đối chiếu tỉ lệ tham gia trước khi so sánh kết quả của các bộ môn. Mở Giải trình cải tiến hoặc Hàng đợi phản hồi để xem những mục cần khoa xử lý.
+
+05 · Cán bộ đảm bảo chất lượng — DBCLKS
+  Nhiệm vụ: chuẩn bị phiếu, tổ chức đợt khảo sát, tổng hợp và công bố kết quả.
+  Thử: vào Mẫu phiếu khảo sát, xem trước và chọn mẫu mặc định. Vào Đợt khảo sát → Tạo đợt khảo sát, điền tên, chọn học kỳ, năm học, phạm vi và thời gian. Lưu bản nháp. Mở chi tiết rồi trình Phòng Đào tạo xác nhận. Ghi lại tên đợt để tìm lại ở hai tài khoản kế tiếp.
+  Khi đợt đã đóng, mở Kết quả khảo sát, tổng hợp, xử lý góp ý đang chờ kiểm duyệt rồi công bố khi đủ điều kiện.
+
+06 · Phòng Đào tạo — PDTKS
+  Nhiệm vụ: quản lý dữ liệu đào tạo và xác nhận danh sách lớp dùng để mở khảo sát.
+  Thử: Đợt khảo sát → chọn đợt chờ xác nhận dữ liệu → kiểm tra phạm vi lớp và cảnh báo. Xác nhận để chuyển tới Lãnh đạo, hoặc trả về bản nháp và ghi lý do cần sửa. Để tập nhập danh mục, vào Nhập dữ liệu, tải mẫu, chọn tệp đã điền và Chạy thử. Xem lỗi từng dòng trước khi chọn Xác nhận nhập.
+
+07 · Lãnh đạo — LDKS
+  Nhiệm vụ: quyết định phê duyệt và đọc kết quả tổng hợp để điều hành.
+  Thử: Đợt khảo sát → mở đợt vừa được Phòng Đào tạo xác nhận → đọc lịch và phạm vi → phê duyệt hoặc từ chối kèm lý do. Đợt được duyệt sẽ mở theo lịch. Để thực hành xuất tệp ngay, vào Báo cáo, chọn một đợt có số liệu, bấm Xem báo cáo rồi Tải CSV, Tải Excel hoặc Tải PDF. Mở tệp để đối chiếu kỳ và phạm vi.
+
+08 · Phòng Khảo thí — KTKS
+  Nhiệm vụ: xem kết quả gộp về kiểm tra, đánh giá và xử lý phản hồi về thi kết thúc học phần.
+  Thử: Kết quả khảo sát → chọn đợt đã công bố → xem nhóm Kiểm tra, đánh giá theo môn, bộ môn hoặc khoa. Nếu hệ thống báo chưa đủ dữ liệu gộp, thử một đợt đủ ngưỡng và có ít nhất hai giảng viên đóng góp dữ liệu hợp lệ. Trong Hàng đợi phản hồi, mở phản hồi về thi được giao để tiếp nhận và trả lời. Thủ tục phúc khảo điểm được thực hiện riêng.
+
+09 · Thanh tra — TTKS
+  Nhiệm vụ: xác minh hồ sơ khiếu nại nghiêm trọng và xem xét dấu hiệu bất thường.
+  Thử: Hồ sơ Thanh tra → lọc trạng thái → mở hồ sơ được giao → đọc lịch sử. Với hồ sơ giả mình có quyền xử lý và không có xung đột lợi ích, tiếp nhận rồi ghi kết quả xác minh, kết luận và đóng theo thứ tự trên màn hình. Trong Cảnh báo khảo sát, mở một cảnh báo để xem chỉ số trước khi ghi nhận đánh giá. Cờ cảnh báo là đầu mối để rà soát.
+
+10 · Quản trị viên — tạo riêng trên máy mới
+  Nhiệm vụ: quản lý tài khoản, vai trò, phạm vi và cấu hình hệ thống. Vai trò này không có quyền đọc phiếu cá nhân hay mở nội dung hồ sơ Thanh tra chỉ vì là quản trị viên.
+  Khi demo đang chạy, mở terminal ở thư mục dự án. Chạy nguyên dòng:
+    docker compose --env-file .local/week14-demo/.env -f compose.demo.yml -p sfs-week14-demo exec web node node_modules/tsx/dist/cli.mjs scripts/admin-console.ts create
+  Nhập mã tài khoản mới, email giả, tên hiển thị, lý do và mật khẩu riêng theo từng lời nhắc. Ví dụ mã QTVDEMO và email qtv@demo.invalid. Khi gõ mật khẩu, terminal sẽ ẩn ký tự.
+  Đăng nhập bằng tài khoản vừa tạo → Bắt đầu thiết lập → quét QR bằng ứng dụng xác thực hỗ trợ chu kỳ 60 giây → nhập mã sáu chữ số → lưu mã khôi phục ở nơi riêng. Sau đó mở Người dùng để tra một tài khoản, xem vai trò và phạm vi; mở Nhật ký kiểm toán để xem các thay đổi đã ghi. Thao tác nhạy cảm có thể yêu cầu mã xác thực mới.
+
+4. ĐI THEO MỘT ĐỢT TỪ ĐẦU ĐẾN CUỐI
+
+Ghi tên đợt, năm học và lớp ra giấy để đổi tài khoản mà vẫn tìm đúng dữ liệu. Thứ tự thực hành là DBCLKS tạo và trình → PDTKS xác nhận dữ liệu → LDKS phê duyệt → SVKS làm phiếu trong thời gian mở, nếu thuộc lớp được mời → DBCLKS tổng hợp, kiểm duyệt và công bố sau khi đóng → GVKS xem lớp hoặc LDKS xuất báo cáo. Có thể dùng một đợt đã công bố sẵn để tập bước đọc kết quả trong khi chờ lịch đợt mới.
+Một sinh viên nộp xong chưa chắc lớp đã đủ ngưỡng công bố. Khi thấy “Chưa đủ dữ liệu”, xem lại số phiếu, phạm vi và trạng thái đợt. Nếu danh sách trống, kiểm tra tài khoản, học kỳ và bộ lọc. Một lớp hết hạn hoặc đã nộp sẽ không có nút nộp mới.
+
+5. NẾU CHƯA MỞ ĐƯỢC
+
+• Không tìm thấy script: mở đúng thư mục có package.json. Nếu ZIP có thư mục con, đi vào thư mục con đó rồi chạy lại.
+• Docker chưa sẵn sàng: mở Docker Desktop, đợi engine chạy và kiểm lại docker info. Nếu báo cổng 3014 hoặc 8034 đang bận, kiểm tra ứng dụng hoặc container đang dùng cổng đó.
+• Xem trạng thái dịch vụ và phần cuối nhật ký:
+    docker compose --env-file .local/week14-demo/.env -f compose.demo.yml -p sfs-week14-demo ps -a
+    docker compose --env-file .local/week14-demo/.env -f compose.demo.yml -p sfs-week14-demo logs --tail 40 seed web scheduler
+  Seed kết thúc với mã 0 là bình thường. Sau đó web phải chạy và báo healthy. Nếu còn volume cũ nhưng mất cấu hình, khôi phục bản sao .local/week14-demo/.env tương ứng.
+• Xem thêm ảnh thao tác theo từng vai trò tại docs/HUONG_DAN_SU_DUNG.md, hướng dẫn vận hành tại docs/VAN_HANH_TUAN_14.md và kết quả nghiệm thu tại docs/astra/ASTRA_4.md.
+
+Trước buổi bảo vệ, mỗi thành viên nên tự đăng nhập vai trò mình sẽ trình bày, thử luồng trên dữ liệu giả, tập ít nhất hai lượt và kiểm tra một lượt trên điện thoại thật. Phần báo cáo học thuật, phân công đóng góp và khai báo sử dụng AI do nhóm tự hoàn thiện.

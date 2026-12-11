@@ -1,5 +1,7 @@
 # Bảng truy vết yêu cầu phiên bản 1.0
 
+11/12/2026 · Bản bàn giao v1.0.0 truy về [nghiệm thu ASTRA-4](astra/ASTRA_4.md), commit 7182269 và commit gộp 2095019 trên main.
+
 BR-74 · 11/12/2026. Đã kiểm lại các ca nhập/xuất sau khi vá bộ đọc ZIP và xác minh đọc/ghi XLSX trong image bàn giao. [ASTRA-4](astra/ASTRA_4.md)
 
 U-04/U-05 · Tên vai trò và hình đại diện cùng nằm trong một nút tài khoản. Ca Playwright về nhận diện mười vai trò kiểm tên đầy đủ, hình đúng vai trò và việc bỏ chữ viết tắt.

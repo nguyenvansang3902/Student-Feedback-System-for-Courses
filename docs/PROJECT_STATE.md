@@ -1,5 +1,7 @@
 # Trạng thái dự án
 
+11/12/2026 · Nhóm duyệt nghiệm thu và chốt phiên bản `v1.0.0` trên main. [Hướng dẫn bàn giao](../HUONG_DAN_CHAY_VA_10_VAI_TRO.txt)
+
 11/12/2026 · ASTRA-4 hoàn tất trên bản cài từ đầu. [Kết quả và điều kiện bàn giao](astra/ASTRA_4.md)
 
 Tuần 15 · Thanh đầu trang dùng màu giấy, nút tài khoản ghép tranh và tên đầy đủ của vai trò. [Tổng quan sinh viên](astra/anh/3u-cau-tai-khoan/tong-quan-sinh-vien.webp)
